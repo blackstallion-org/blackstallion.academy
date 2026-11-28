@@ -545,13 +545,13 @@ function ReelLink({ href, onClose, active, n, title, children }: { href: string;
       onBlur={() => setHot(false)}
       className="group flex items-center justify-between gap-4 border-b border-line py-3"
     >
-      <div className={cn("flex items-baseline gap-4", n === undefined && "pl-9")}>
+      <div className={cn("flex min-w-0 items-baseline gap-4", n === undefined && "pl-9")}>
         {n !== undefined ? <span className="font-mono text-xs text-gold/80">{pad(n)}</span> : <span aria-hidden className="font-mono text-xs text-brass">↳</span>}
         <AnimatedMenuText
           center
           active={hot}
           className={cn(
-            "t-voice transition-colors group-hover:text-gold group-focus-visible:text-gold",
+            "t-voice min-w-0 transition-colors group-hover:text-gold group-focus-visible:text-gold",
             n === undefined ? "text-[clamp(1.05rem,1.6vw,1.35rem)]" : "text-[clamp(1.35rem,2.4vw,2rem)]",
             active ? "text-gold" : n === undefined ? "text-sand" : "text-bone",
           )}
