@@ -6,7 +6,9 @@ import { price } from "./pricing";
  * Reel 10 · The Citadel (school boards). Blueprint R10, revised per the
  * Pan-India Regional Architecture Directive. Funding model corrected by the owner on 16 Nov 2026:
  * the SCHOOL finances, builds and provides the arena and its infrastructure; BSAH provides the equestrian programme,
- * training expertise, operational guidance and programme management under the partnership agreement; the school earns 25–30%.
+ * training expertise, operational guidance and programme management under the partnership agreement. Revenue share (owner's
+ * blueprint, 28 Nov 2026): 25% of the Net Monthly Tuition Pool up to 75 active cadets, 30% from 76 active cadets, on base
+ * tuition only (excluding GST and the ₹5,000 Welcome Kit). `schoolShare()` below is the one place that rule is computed.
  * No claims of signed contracts with named schools anywhere in this file.
  */
 
@@ -30,14 +32,31 @@ export const tiers: Tier[] = [
   { id: "royal", name: "Royal Pavilion", stables: 12, acres: "1.5+ acres", cadets: "300+", capexLakh: 25, capexLabel: "₹25.00 L+", includes: ["12 stables", "Cavalry arena", "VIP deck", "STPCI host venue"] },
 ];
 
-export const TUITION_PER_MONTH = price.core; // ₹ per cadet (Core tier), before GST
+export const TUITION_PER_MONTH = price.core; // ₹ per cadet a month, base tuition before GST (the kit is not part of the pool)
 
-/** School income at a given enrolment and revenue share (before the school's own infrastructure cost). */
-export function simulate(cadets: number, sharePct: number) {
-  const annualTuition = cadets * TUITION_PER_MONTH * 12;
-  const schoolYear = annualTuition * (sharePct / 100);
-  const schoolMonth = schoolYear / 12;
-  return { annualTuition, schoolYear, schoolMonth };
+/** The two-tier revenue share (owner's blueprint, 28 Nov 2026). */
+export const SHARE_TIERS = { threshold: 75, base: 25, upper: 30 } as const;
+
+/** The share rule in one line, for copy. */
+export const shareRule = `25% of the Net Monthly Tuition Pool up to ${SHARE_TIERS.threshold} active cadets, and 30% for ${SHARE_TIERS.threshold + 1}+ active cadets, calculated on base tuition excluding GST and the Welcome Kit`;
+export const shareRuleShort = `a two-tier share of net base tuition (25% up to ${SHARE_TIERS.threshold} active cadets, 30% from ${SHARE_TIERS.threshold + 1})`;
+
+/**
+ * The partner school's share at a given number of active cadets: the whole pool is shared at one rate, 25% up to 75 active
+ * cadets and 30% from 76. Base tuition only (₹ before GST; the Welcome Kit is excluded).
+ */
+export function schoolShare(activeCadets: number) {
+  const cadets = Math.max(0, Math.floor(activeCadets));
+  const pct: number = cadets > SHARE_TIERS.threshold ? SHARE_TIERS.upper : SHARE_TIERS.base;
+  const monthlyPool = cadets * TUITION_PER_MONTH;
+  const schoolMonth = monthlyPool * (pct / 100);
+  return { cadets, pct, monthlyPool, schoolMonth, schoolYear: schoolMonth * 12, schoolFiveYear: schoolMonth * 60 };
+}
+
+/** School income at a given enrolment (before the school's own infrastructure cost), on the two-tier rule. */
+export function simulate(cadets: number) {
+  const r = schoolShare(cadets);
+  return { annualTuition: r.monthlyPool * 12, schoolYear: r.schoolYear, schoolMonth: r.schoolMonth, pct: r.pct };
 }
 
 /** ₹1,44,00,000 → "₹1.44 Cr"; ₹36,00,000 → "₹36.0 L" */
@@ -50,7 +69,7 @@ export function formatINR(n: number) {
 export const model = [
   { n: "01", title: "The school builds the arena", line: "The school finances, builds and provides the equestrian arena and its infrastructure (stables, fencing, utilities, access) to BSAH's specification." },
   { n: "02", title: "BSAH runs the programme", line: "The equestrian programme, ex-cavalry training expertise, operational guidance and programme management, as set out in the partnership agreement." },
-  { n: "03", title: "The school earns 25–30%", line: "Of gross cadet tuition, returned directly to the institution, settled quarterly." },
+  { n: "03", title: "The school earns 25% or 30%", line: "Of the Net Monthly Tuition Pool: 25% up to 75 active cadets, 30% from 76, on base tuition excluding GST and the Welcome Kit. Settled quarterly." },
 ];
 
 export const seals = [

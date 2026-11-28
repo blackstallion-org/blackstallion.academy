@@ -21,6 +21,19 @@ test("every numbered page has one title and one address", () => {
   assert.equal(new Set(items.map((r) => r.title)).size, items.length, "two pages share a title");
 });
 
+test("the Index lists every numbered page exactly once, in its own act, with anchors only to real pages", () => {
+  const rows = Object.keys(site.acts).flatMap((act) => site.indexFor(act).map((e) => ({ ...e, act })));
+  const numbered = rows.filter((e) => e.n !== undefined);
+  assert.equal(numbered.length, site.TOTAL_REELS, "a numbered page is missing from the Index or listed twice");
+  assert.equal(new Set(numbered.map((e) => e.href)).size, numbered.length, "a page appears twice in the Index");
+  for (const a of site.indexAnchors) {
+    const base = a.href.split("#")[0];
+    assert.ok([...site.reels, ...site.tools].some((p) => p.href === base), `${a.href} anchors a page that is not numbered`);
+    assert.ok(rows.some((e) => e.href === a.href && e.n === undefined), `${a.href} is not in the Index`);
+  }
+  assert.equal(new Set(Object.values(site.acts).map((a) => a.name)).size, 3, "two acts share a name");
+});
+
 test("the inline wordmark always carries its second line", async () => {
   const dir = path.join(root, "components/brand");
   const file = (await readdir(dir)).find((f) => /^Wordmark\.tsx$/.test(f));

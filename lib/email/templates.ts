@@ -10,7 +10,7 @@ const GATE_TITLES: Record<string, string> = {
   hub: "Hub visit request",
   schools: "Campus partnership enquiry",
   partners: "Network partner enquiry",
-  audit: "Board audit request",
+  audit: "Inaugural showcase request",
   mou: "MOU request",
   generic: "General enquiry",
 };

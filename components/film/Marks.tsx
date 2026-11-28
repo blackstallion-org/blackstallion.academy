@@ -1,16 +1,18 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { acts, TOTAL_REELS, type Act } from "@/lib/content/site";
+import { acts, reels, tools, TOTAL_REELS, type Act } from "@/lib/content/site";
 import { cn } from "@/lib/utils";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** "REEL 05 / 15 · ACT II · THE CITADEL" */
-export function ReelMark({ n, act, className }: { n: number; act: Act; className?: string }) {
+/** "CHAPTER 05 / 24 · ACT II · THE CADET & THE ARENA" */
+export function ReelMark({ n, act: fallbackAct, className }: { n: number; act?: Act; className?: string }) {
+  // The act always comes from site.ts by the page's number, so moving a page between acts is one edit (28 Nov 2026).
+  const act = [...reels, ...tools].find((p) => p.n === n)?.act ?? fallbackAct ?? "legend";
   return (
     <p className={cn("label flex flex-wrap items-center gap-x-3 gap-y-1 text-brass", className)}>
       <span className="font-mono text-[0.7rem] tracking-[0.12em] text-gold">
-        REEL {pad(n)} / {TOTAL_REELS}
+        CHAPTER {pad(n)} / {TOTAL_REELS}
       </span>
       <span aria-hidden className="h-px w-6 bg-line/60" />
       <span>
@@ -20,11 +22,11 @@ export function ReelMark({ n, act, className }: { n: number; act: Act; className
   );
 }
 
-/** Small section label. With `reel`, prefixes "REEL 05 ·". */
+/** Small section label. With `reel`, prefixes "CHAPTER 05 ·". */
 export function Label({ children, reel, className }: { children: ReactNode; reel?: number; className?: string }) {
   return (
     <p className={cn("label text-brass", className)}>
-      {reel !== undefined && <span className="mr-2 font-mono tracking-[0.12em] text-gold/90">REEL {pad(reel)} ·</span>}
+      {reel !== undefined && <span className="mr-2 font-mono tracking-[0.12em] text-gold/90">CHAPTER {pad(reel)} ·</span>}
       {children}
     </p>
   );

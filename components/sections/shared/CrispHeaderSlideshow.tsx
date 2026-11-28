@@ -26,7 +26,7 @@ export interface CrispHeaderSlideshowProps {
 
 export function CrispHeaderSlideshow({
   id = "crisp-slideshow",
-  label = "BSAH · ARMOURY & TACK REEL",
+  label = "BSAH · ARMOURY & TACK",
   headlineInscription = "The Sovereign",
   headlineVoice = "Equipment.",
   tagline = "HAND-FORGED SADDLERY · ARCHIVAL TACK · DESERT SPECS",

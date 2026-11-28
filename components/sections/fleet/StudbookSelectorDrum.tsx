@@ -165,7 +165,7 @@ export function StudbookSelectorDrum() {
   return (
     <OsmoLoopingSelector
       id="studbook-selector-drum"
-      label="REEL 06C · SOVEREIGN SELECTION DRUM"
+      label="SOVEREIGN SELECTION DRUM"
       headlineInscription="The Sovereign"
       headlineVoice="Studbook Selector."
       caption="Continuous kinetic drum rotation. Tap any breed, sacred coat colour, or registered fleet stallion to lock the precision brass corner brackets."

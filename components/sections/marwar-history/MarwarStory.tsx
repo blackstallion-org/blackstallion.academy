@@ -14,6 +14,7 @@ import { nextReel, reelNo } from "@/lib/content/site";
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { cn } from "@/lib/utils";
 import { ArchiveViewer } from "./ArchiveViewer";
+import { JourneyFilm } from "@/components/sections/home/JourneyFilm";
 import "./marwar.css";
 
 const REEL = reelNo("/history/marwar");
@@ -149,6 +150,10 @@ export function MarwarStory() {
       <Chapter id="legacy" dark after={<Bridge />}>
         <Stage scene={scenes.legacy} />
       </Chapter>
+
+      {/* The Marwari desert journey film ("The Desert"), moved here from the home page (owner's blueprint, 28 Nov 2026): the bridge
+          from the history to the living horse. */}
+      <JourneyFilm id="desert-journey" />
 
       <Credits />
       <Closing />
@@ -378,7 +383,7 @@ function Closing() {
     <section className="mw-ch tone-dark bg-night" data-mw-outside aria-label="Where to go next">
       <div className="mw-wrap mw-next">
         <Link href={next.href} className="mw-next-reel">
-          <span className="label text-brass">Next reel · {String(next.n).padStart(2, "0")}</span>
+          <span className="label text-brass">Next chapter · {String(next.n).padStart(2, "0")}</span>
           <span className="t-inscribe mt-4 block text-[clamp(1rem,0.8rem+0.8vw,1.4rem)] text-bone">{next.inscription}</span>
           <span className="t-voice block text-[clamp(2rem,1.2rem+3vw,4rem)] leading-tight text-gold">{next.voice}</span>
           <span className="mt-2 block text-sand">{next.title}: {next.blurb}</span>

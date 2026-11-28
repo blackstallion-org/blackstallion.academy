@@ -182,4 +182,4 @@ export function parseProfileUpdate(kind: MemberKind, input: Record<string, FormD
 }
 
 export const STATUS_LABEL: Record<MemberStatus, string> = { pending: "Awaiting review", active: "Active", suspended: "On hold" };
-export const ENQUIRY_KIND_LABEL: Record<string, string> = { cadet: "Cadet enquiry", school: "School enquiry", board_audit: "Board audit" };
+export const ENQUIRY_KIND_LABEL: Record<string, string> = { cadet: "Cadet enquiry", school: "School enquiry", board_audit: "Inaugural showcase" };

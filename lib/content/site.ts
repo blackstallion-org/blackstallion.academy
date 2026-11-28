@@ -8,9 +8,9 @@ import type { MediaKey } from "./media";
 export type Act = "legend" | "citadel" | "ledger";
 
 export const acts: Record<Act, { numeral: string; name: string; zone: string; feeling: string }> = {
-  legend: { numeral: "I", name: "The Legend", zone: "Hook", feeling: "Awe" },
-  citadel: { numeral: "II", name: "The Citadel", zone: "Proof", feeling: "Trust" },
-  ledger: { numeral: "III", name: "The Ledger", zone: "Convert", feeling: "Decision" },
+  legend: { numeral: "I", name: "The Horse & Lineage", zone: "Hook", feeling: "Awe" },
+  citadel: { numeral: "II", name: "The Cadet & the Arena", zone: "Proof", feeling: "Trust" },
+  ledger: { numeral: "III", name: "Campus Partnership & Command", zone: "Convert", feeling: "Decision" },
 };
 
 export type Reel = {
@@ -25,46 +25,68 @@ export type Reel = {
 };
 
 /**
- * The numbered pages, in film order (re-ordered 17 Nov 2026, owner: "place Rani Lakshmibai as 20th" and arrange each act from first
- * principles). Act I is the horse. Act II answers a parent's questions in the order they come: the problem, the method, the
- * programme, who leads it, the horses, safety, the cadets, the parent's view, then the Motion Lab (12, in `tools`). Act III is the
- * decision (school offer, operations, competition, the passport seal, the gate) and then the archive: the land (Marwar), the
- * folklore (the Traditional Lore, 19, beside Marwar, owner 17 Nov) and the people (Rani Lakshmibai 20, Pratap, India, the world, Alexander). /worlds (The Opening) left the menus the same day; the
- * page stays at its address. The Director became a reel (07).
+ * The numbered pages, in Index order. Re-ordered 28 Nov 2026 (owner's Site Architectural Cleanup blueprint): three
+ * non-overlapping acts. Act I is the horse and its lineage (Marwar first, then the lore, the studbook, and the horse's
+ * histories). Act II is the cadet and the arena (syllabus, passport, safety, the circuit, then the why and the science).
+ * Act III is campus partnership and command (the school model, the parent portal, contact, the terminal, the director).
+ * The site directory is called the "Index" (no longer "Reels"); the marks read "Chapter nn / 24".
  */
 export const reels: Reel[] = [
-  { n: 1, href: "/legend", act: "legend", title: "The Marwari", inscription: "The land", voice: "of death.", blurb: "Eight hundred years of the horse that would not leave the field.", image: "duneSilhouette" },
-  { n: 2, href: "/anatomy", act: "legend", title: "The Instrument", inscription: "The", voice: "instrument.", blurb: "Several hundred kilograms that read you first.", image: "anatomyProfile" },
-  { n: 3, href: "/statue", act: "legend", title: "The 3D Monument", inscription: "Cast in bronze.", voice: "Built to endure.", blurb: "Six chapters around the academy's bronze of a cadet and a Marwari.", image: "curriculumHeroStatue" },
-  { n: 4, href: "/why", act: "citadel", title: "Crisis & Cure", inscription: "Digital fragility", voice: "is a choice.", blurb: "Character is forged in the arena.", image: "whyCure" },
-  { n: 5, href: "/science", act: "citadel", title: "The Matrix", inscription: "What the saddle", voice: "does to a child.", blurb: "Four systems, one twenty-minute session.", image: "scienceRider" },
-  { n: 6, href: "/curriculum", act: "citadel", title: "The Ledger", inscription: "Four ranks.", voice: "Thirteen pillars.", blurb: "An athletic curriculum that builds character.", image: "currLedger" },
-  { n: 7, href: "/director", act: "citadel", title: "The Director", inscription: "The", voice: "director.", blurb: "Saef Ullah Khan, Founder & Executive Chairman, and the letter that sets the academy's mandate.", image: "contactGate" },
-  { n: 8, href: "/fleet", act: "citadel", title: "The Studbook", inscription: "Twenty-one", voice: "stallions.", blurb: "Every one has a name.", image: "bgStable" },
-  { n: 9, href: "/safety", act: "citadel", title: "The Shield", inscription: "Safety", voice: "before speed.", blurb: "Ex-cavalry faculty, daily vet care, insurance.", image: "safetyKit" },
-  { n: 10, href: "/cadets", act: "citadel", title: "The Hall of Valour", inscription: "The hall", voice: "of valour.", blurb: "Hour by hour, rank by rank, sealed in brass.", image: "cadetZayd" },
-  { n: 11, href: "/parents", act: "citadel", title: "The Guardian", inscription: "The guardian", voice: "sees every stride.", blurb: "The Guardian App, admissions and fees.", image: "parentsRail" },
-  { n: 13, href: "/schools", act: "ledger", title: "The Citadel", inscription: "Your campus", voice: "becomes a citadel.", blurb: "Tiers, returns and the draft MOU for school boards.", image: "schoolAerial" },
-  { n: 14, href: "/command", act: "ledger", title: "The Command", inscription: "Questions,", voice: "answered.", blurb: "Fees, safety, curriculum and campus information.", image: "bgArena" },
-  { n: 15, href: "/tournaments", act: "ledger", title: "The Circuit", inscription: "Lances down.", voice: "Zones on the circuit.", blurb: "STPCI standings and fixtures.", image: "bgCharge" },
-  { n: 16, href: "/verify", act: "ledger", title: "The Seal", inscription: "Every hour", voice: "sealed in brass.", blurb: "Verify a cadet's passport.", image: "bgPassport" },
-  { n: 17, href: "/contact", act: "ledger", title: "The Gate", inscription: "The arena", voice: "is open.", blurb: "Enrol, partner, or book a board audit.", image: "contactGate" },
-  { n: 18, href: "/history/marwar", act: "ledger", title: "Marwar", inscription: "The horse,", voice: "the crown & the empire.", blurb: "Seven chapters: the Rathore horsemen, the 1818 treaty, the Jodhpur Lancers at Haifa, and the horse that outlived the Empire.", image: "duneSilhouette" },
-  { n: 19, href: "/journal", act: "ledger", title: "The Traditional Lore", inscription: "The traditional", voice: "lore.", blurb: "The black horse, the whorls, the Nukra and the dancers: Marwar's folklore, told as folklore.", image: "journalReins" },
-  { n: 20, href: "/story/rani-lakshmibai", act: "ledger", title: "Rani Lakshmibai", inscription: "Jhansi will not", voice: "be surrendered.", blurb: "Four chapters, painted: the queen who rode out of a besieged fort.", image: "bgCharge" },
-  { n: 21, href: "/story/pratap-chetak", act: "ledger", title: "Pratap & Chetak", inscription: "A bond", voice: "through the storm.", blurb: "Six chapters, painted: the bond, Haldighati in 1576, and the legend of one final leap.", image: "bgCharge" },
-  { n: 22, href: "/history/india", act: "ledger", title: "Horses of India", inscription: "Eight centuries.", voice: "One lineage.", blurb: "From Shalihotra to Haifa: the horses that carried a subcontinent.", image: "duneSilhouette" },
-  { n: 23, href: "/history/world", act: "ledger", title: "Horses of the World", inscription: "Silk roads.", voice: "Iron roads.", blurb: "Xenophon to the Western Front: the horse beside every civilisation.", image: "bgCharge" },
-  { n: 24, href: "/story/alexander-bucephalus", act: "ledger", title: "Alexander & Bucephalus", inscription: "The shadow.", voice: "The boy.", blurb: "Twelve mosaic rooms: a boy, a horse no one could ride, and a city named for it on the Hydaspes.", image: "duneSilhouette" },
+  { n: 1, href: "/history/marwar", act: "legend", title: "Marwar Heritage", inscription: "The horse,", voice: "the crown & the empire.", blurb: "Seven chapters: the Rathore horsemen, the 1818 treaty, the Jodhpur Lancers at Haifa, the horse that outlived the Empire, and the desert journey film.", image: "duneSilhouette" },
+  { n: 2, href: "/journal", act: "legend", title: "The Lore", inscription: "The traditional", voice: "lore.", blurb: "The black horse, the whorls, the curling ears and the cavalry lineage: Marwar's folklore, told as folklore.", image: "journalReins" },
+  { n: 3, href: "/fleet", act: "legend", title: "The Studbook Registry", inscription: "Twenty-one", voice: "stallions.", blurb: "Every one has a name, a care log and a welfare code.", image: "bgStable" },
+  { n: 4, href: "/legend", act: "legend", title: "The Marwari", inscription: "The land", voice: "of death.", blurb: "Eight hundred years of the horse that would not leave the field.", image: "duneSilhouette" },
+  { n: 5, href: "/anatomy", act: "legend", title: "The Instrument", inscription: "The", voice: "instrument.", blurb: "Several hundred kilograms that read you first.", image: "anatomyProfile" },
+  { n: 6, href: "/statue", act: "legend", title: "The 3D Monument", inscription: "Cast in bronze.", voice: "Built to endure.", blurb: "Six chapters around the academy's bronze of a cadet and a Marwari.", image: "curriculumHeroStatue" },
+  { n: 7, href: "/story/pratap-chetak", act: "legend", title: "Pratap & Chetak", inscription: "A bond", voice: "through the storm.", blurb: "Six chapters, painted: the bond, Haldighati in 1576, and the legend of one final leap.", image: "bgCharge" },
+  { n: 8, href: "/story/rani-lakshmibai", act: "legend", title: "Rani Lakshmibai", inscription: "Jhansi will not", voice: "be surrendered.", blurb: "Four chapters, painted: the queen who rode out of a besieged fort.", image: "bgCharge" },
+  { n: 9, href: "/history/india", act: "legend", title: "Horses of India", inscription: "Eight centuries.", voice: "One lineage.", blurb: "From Shalihotra to Haifa: the horses that carried a subcontinent.", image: "duneSilhouette" },
+  { n: 10, href: "/history/world", act: "legend", title: "Horses of the World", inscription: "Silk roads.", voice: "Iron roads.", blurb: "Xenophon to the Western Front: the horse beside every civilisation.", image: "bgCharge" },
+  { n: 11, href: "/story/alexander-bucephalus", act: "legend", title: "Alexander & Bucephalus", inscription: "The shadow.", voice: "The boy.", blurb: "Twelve mosaic rooms: a boy, a horse no one could ride, and a city named for it on the Hydaspes.", image: "duneSilhouette" },
+  { n: 12, href: "/curriculum", act: "citadel", title: "The 4-Level Syllabus", inscription: "Four ranks.", voice: "Fifteen pillars.", blurb: "Squire, Outrider, Cavalier, Sovereign Cadet: an athletic syllabus that builds character.", image: "currLedger" },
+  { n: 13, href: "/cadets", act: "citadel", title: "The Sovereign Passport & Welcome Kit", inscription: "The hall", voice: "of valour.", blurb: "The 32-page passport, the Welcome Kit, and every rank sealed in brass.", image: "cadetZayd" },
+  { n: 14, href: "/safety", act: "citadel", title: "Safety & Ex-Cavalry Command", inscription: "Safety", voice: "before speed.", blurb: "Ex-cavalry faculty, certified gear, daily vet care and 4-tier insurance.", image: "safetyKit" },
+  { n: 15, href: "/tournaments", act: "citadel", title: "STPCI & Interschool Championships", inscription: "Lances down.", voice: "Zones on the circuit.", blurb: "STPCI hubs, standings and fixtures.", image: "bgCharge" },
+  { n: 16, href: "/why", act: "citadel", title: "Crisis & Cure", inscription: "Digital fragility", voice: "is a choice.", blurb: "Character is forged in the arena.", image: "whyCure" },
+  { n: 17, href: "/science", act: "citadel", title: "The Matrix", inscription: "What the saddle", voice: "does to a child.", blurb: "Four systems, one twenty-minute session.", image: "scienceRider" },
+  { n: 19, href: "/verify", act: "citadel", title: "The Seal", inscription: "Every hour", voice: "sealed in brass.", blurb: "Verify a cadet's passport.", image: "bgPassport" },
+  { n: 20, href: "/schools", act: "ledger", title: "School Infrastructure & Turnkey Model", inscription: "Your campus", voice: "becomes a citadel.", blurb: "The turnkey model, the yield calculator and the draft MOU for school boards.", image: "schoolAerial" },
+  { n: 21, href: "/parents", act: "ledger", title: "Sovereign Parent Portal & Telemetry", inscription: "The guardian", voice: "sees every stride.", blurb: "The parent portal, admissions and fees.", image: "parentsRail" },
+  { n: 22, href: "/contact", act: "ledger", title: "Contact & Command Desk", inscription: "The arena", voice: "is open.", blurb: "Enrol, partner, or schedule an inaugural showcase.", image: "contactGate" },
+  { n: 23, href: "/command", act: "ledger", title: "The Command", inscription: "Questions,", voice: "answered.", blurb: "Fees, safety, curriculum and campus information.", image: "bgArena" },
+  { n: 24, href: "/director", act: "ledger", title: "The Director", inscription: "The", voice: "director.", blurb: "Saef Ullah Khan, Founder & Executive Chairman, and the letter that sets the academy's mandate.", image: "contactGate" },
 ];
 
 /**
  * Working pages that sit in the menu beside the reels without being part of the film: they have no reel mark and no end
- * card. The menu numbers them with the reels (so a reel mark reads "REEL n / 24"), after the reels of their act.
+ * card. The Index numbers them with the reels (so a mark reads "CHAPTER n / 24"), after the reels of their act.
  */
 export const tools = [
-  { n: 12, href: "/motion-lab", act: "citadel" as Act, title: "Motion Lab", badge: "3D page" },
+  { n: 18, href: "/motion-lab", act: "citadel" as Act, title: "Motion Lab", badge: "3D page" },
 ] as const;
+
+/**
+ * Index entries that are a part of a numbered page rather than a page (owner's blueprint, 28 Nov 2026): shown without a
+ * number, in their act, right after the page they live on (`after`). Their titles are used only here.
+ */
+export const indexAnchors: { label: string; href: string; act: Act; after: string }[] = [
+  { label: "Equine Welfare & Ethics", href: "/fleet#welfare", act: "legend", after: "/fleet" },
+  { label: "The 15-Pillar Character Map", href: "/curriculum#pillars", act: "citadel", after: "/curriculum" },
+  { label: "Interactive Yield Calculator", href: "/schools#calculator", act: "ledger", after: "/schools" },
+  { label: "The Citadel · Mokila HQ", href: "/contact#hq", act: "ledger", after: "/parents" },
+];
+
+/** One row of the Index: a numbered page, or an unnumbered anchor inside one. */
+export type IndexEntry = { href: string; title: string; n?: number; badge?: string };
+
+/** The Index, act by act: numbered pages in number order, each followed by its anchors. Every numbered page appears once. */
+export function indexFor(act: Act): IndexEntry[] {
+  const pages: IndexEntry[] = [...reels, ...tools]
+    .filter((p) => p.act === act)
+    .sort((a, b) => a.n - b.n)
+    .map((p) => ({ href: p.href, title: p.title, n: p.n, badge: "badge" in p ? p.badge : undefined }));
+  return pages.flatMap((p) => [p, ...indexAnchors.filter((a) => a.after === p.href).map((a) => ({ href: a.href, title: a.label }))]);
+}
 
 /** The menu numbers the reels and the working pages together, so the count is both. */
 export const TOTAL_REELS = reels.length + tools.length;
@@ -133,7 +155,7 @@ export const navCta = { label: "Enrol a cadet", href: "/contact?gate=parents" };
 
 /**
  * The intro film of the whole website ("The Lineage", one minute, /film; owner 17 Nov 2026: "mention it in the navigation").
- * Every menu that shows it (Academy and Heritage menus, the menus' foot, the Reels menu, the footer) uses this one entry, so its
+ * Every menu that shows it (Academy and Heritage menus, the menus' foot, the Index, the footer) uses this one entry, so its
  * title is the same everywhere. `line` is the short description some menus set beside it.
  */
 export const introFilm = { label: "Intro film", href: "/film", line: "The whole website in one minute" } as const;
@@ -221,6 +243,7 @@ export function menuHolds(menu: NavMenu, pathname: string): boolean {
 
 /** The footer's page list: numbered pages only, shown with their own number and title. */
 export const footerNav: NavMenuLink[] = links([
+  "/history/marwar",
   "/legend",
   "/anatomy",
   "/statue",
@@ -250,10 +273,23 @@ export const entity = {
   city: "Hyderabad, Telangana, India",
 };
 
+/**
+ * The academy's headquarters (owner's blueprint, 28 Nov 2026: "The Citadel / Mokila HQ"). The street address has not been
+ * supplied: `addressConfirmed` stays false and the page says "to be confirmed" until it is.
+ */
+export const hq = {
+  name: "The Citadel",
+  place: "Mokila HQ",
+  area: "Mokila, Hyderabad, Telangana",
+  address: "Street address to be confirmed",
+  addressConfirmed: false,
+} as const;
+
+/** The three public inboxes (owner's blueprint, 28 Nov 2026). Every public address on the site is one of these (privacy@ only on /privacy). */
 export const corridors = [
-  { id: "schools", title: "School boards", email: "boards@blackstallion.academy" },
-  { id: "parents", title: "Parent helpdesk", email: "parents@blackstallion.academy" },
-  { id: "partners", title: "Regional partners", email: "partners@blackstallion.academy" },
+  { id: "general", title: "General & Press", email: "contact@blackstallion.academy" },
+  { id: "partners", title: "School Trustees & Principals", email: "partners@blackstallion.academy" },
+  { id: "parents", title: "Parents & Cadet Admissions", email: "parents@blackstallion.academy" },
 ] as const;
 
 /** The footer's small print: pages outside the reels (numbered pages belong in `footerNav`). */

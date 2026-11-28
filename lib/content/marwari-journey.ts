@@ -102,7 +102,7 @@ export const ACTS: { id: ActId; numeral: string; name: string; line: string }[] 
 ];
 
 export const INTRO = {
-  kicker: "Reel 01 · Act I · The Legend",
+  kicker: "Act I · The Horse & Lineage",
   inscription: "The Marwari",
   voice: "would not leave the field.",
   sub: "Marwar is often translated as “the land of death”. It gave India a horse that would not die easily, and would not leave the field.",

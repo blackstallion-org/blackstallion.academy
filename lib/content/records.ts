@@ -22,36 +22,36 @@ export type Credential = {
 
 export const credentials: Credential[] = [
   {
-    code: "BSAH-2026-HYD-042", name: "Cadet Alpha", rank: "knight", rankName: "Cadet Knight", hours: 48,
+    code: "BSAH-2026-HYD-042", name: "Cadet Alpha", rank: "knight", rankName: "Cavalier", hours: 48,
     hub: "zone-01a-financial-district", hubName: "Zone 01A · Financial District Hub", efi: "SAMPLE-EFI-0001", issued: "2026-09-28",
     seals: ["squire", "rider", "knight"],
     milestones: [
-      { date: "2026-03-14", text: "Seal I · Cadet Squire" },
+      { date: "2026-03-14", text: "Seal I · Squire" },
       { date: "2026-05-30", text: "First independent canter" },
-      { date: "2026-06-21", text: "Seal II · Cadet Rider" },
+      { date: "2026-06-21", text: "Seal II · Outrider" },
       { date: "2026-08-09", text: "First peg carried at the gallop" },
-      { date: "2026-09-28", text: "Seal III · Cadet Knight · National STPCI qualifier" },
+      { date: "2026-09-28", text: "Seal III · Cavalier · National STPCI qualifier" },
     ],
   },
   {
-    code: "BSAH-2026-HYD-017", name: "Cadet Bravo", rank: "knight", rankName: "Cadet Knight", hours: 36,
+    code: "BSAH-2026-HYD-017", name: "Cadet Bravo", rank: "knight", rankName: "Cavalier", hours: 36,
     hub: "zone-01c-gachibowli", hubName: "Zone 01C · Gachibowli Academic Axis", efi: "SAMPLE-EFI-0002", issued: "2026-09-12",
     seals: ["squire", "rider", "knight"],
     milestones: [
-      { date: "2026-04-02", text: "Seal I · Cadet Squire" },
-      { date: "2026-06-10", text: "Seal II · Cadet Rider" },
+      { date: "2026-04-02", text: "Seal I · Squire" },
+      { date: "2026-06-10", text: "Seal II · Outrider" },
       { date: "2026-08-23", text: "Mounted archery champion, league round 2" },
-      { date: "2026-09-12", text: "Seal III · Cadet Knight" },
+      { date: "2026-09-12", text: "Seal III · Cavalier" },
     ],
   },
   {
-    code: "BSAH-2026-HYD-088", name: "Cadet Charlie", rank: "rider", rankName: "Cadet Rider", hours: 24,
+    code: "BSAH-2026-HYD-088", name: "Cadet Charlie", rank: "rider", rankName: "Outrider", hours: 24,
     hub: "zone-01b-begumpet", hubName: "Zone 01B · Begumpet Heritage Belt", efi: null, issued: "2026-09-05",
     seals: ["squire", "rider"],
     milestones: [
-      { date: "2026-06-01", text: "Seal I · Cadet Squire" },
+      { date: "2026-06-01", text: "Seal I · Squire" },
       { date: "2026-08-15", text: "Perfect canter score" },
-      { date: "2026-09-05", text: "Seal II · Cadet Rider" },
+      { date: "2026-09-05", text: "Seal II · Outrider" },
     ],
   },
 ];

@@ -149,7 +149,7 @@ export function Terminal({ chips, opening, tall = false, className, variant = "e
                   <span className={styles.deskSpeaker}>{line.who === "you" ? "You asked" : "The academy"}</span>
                   {line.entryId === "fees" && (
                     <dl className={styles.fees}>
-                      {[["Core Cadets", `${priceLabel.core} / month (${inr(total.monthly)})`], ["Onboarding kit, once", `${priceLabel.kit} (${inr(total.kit)})`], ["First month with kit", inr(total.firstMonth)]].map(([label, amount]) => (
+                      {[["Core Cadets", `${priceLabel.core} / month (${inr(total.monthly)})`], ["Sovereign Welcome Kit, once", `${priceLabel.kit} (${inr(total.kit)})`], ["First month with kit", inr(total.firstMonth)]].map(([label, amount]) => (
                         <div key={label}><dt>{label}</dt><dd>{amount}</dd></div>
                       ))}
                     </dl>

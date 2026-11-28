@@ -117,6 +117,36 @@ export const lore = {
       insight: "We view the Nachni tradition through the lens of neuromuscular coordination and collection. The Marwari possesses an innate cadence; certain legendary lines exhibit a natural affinity for rhythmic footfall — a living reminder that physical discipline, core strength and grace can be cultivated in horse and rider alike.",
     },
   ],
+  /**
+   * The academy's own lore (owner's blueprint, 28 Nov 2026, Section 4A): parts V–VIII. Not folklore, so each is one
+   * paragraph in the academy's voice rather than "as the bards told it / how we read it".
+   */
+  academy: [
+    {
+      name: "Why the Marwari Ear Curls",
+      short: "The Curling Ears",
+      tag: "The lyre of the Thar",
+      text: "Bred over centuries in the arid Thar frontier of Marwar, the horse's signature inward-curving lyre ears rotate 180 degrees independently—funneling distant sound while shielding the inner ear from desert wind, sand, and thorn scrub.",
+    },
+    {
+      name: "Trust and Release Over Brute Force",
+      short: "Trust & Release",
+      tag: "The classical cavalry way",
+      text: "A 500 kg warhorse can never be dominated by muscle or shouting. Classical cavalry horsemanship relies on calm posture, unmistakable aids, and releasing pressure the exact microsecond the horse tries.",
+    },
+    {
+      name: "From Arena Stillness to Life Command",
+      short: "Stillness to Command",
+      tag: "Habits forged in the saddle",
+      text: "Every habit forged in the saddle—checking tack before mounting, controlling breath when a mount spooks, and owning every unclear signal without excuses—builds quiet authority that carries straight into academics and adulthood.",
+    },
+    {
+      name: "The Shalihotra & Cavalry Lineage",
+      short: "The Cavalry Lineage",
+      tag: "A living discipline",
+      text: "Rooted in ancient Indian equine treatises and tested across centuries of Rajput and Maratha cavalry campaigns, BSAH preserves classical horsemanship as a living discipline for modern students.",
+    },
+  ],
   vow: {
     inscription: "They called the black horse an omen.",
     voice: "We call it a vow.",

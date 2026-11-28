@@ -10,7 +10,7 @@ import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import styles from "./PassportBook.module.css";
 
-const SEALS = ["Squire", "Rider", "Knight", "Lancer"];
+const SEALS = ["Squire", "Outrider", "Cavalier", "Sovereign"];
 
 /**
  * The Sovereign Cadet Passport as a small 3D object (14 Nov 2026, owner's request: "a book model, animated in 3D").

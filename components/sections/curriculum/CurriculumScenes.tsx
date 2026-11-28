@@ -35,7 +35,7 @@ export function Staircase() {
   return (
     <section aria-labelledby="ranks-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
       <Label>Four ranks</Label>
-      <Headline id="ranks-h" className="mt-4" inscription="Squire to" voice="Sovereign Lancer." />
+      <Headline id="ranks-h" className="mt-4" inscription="Squire to" voice="Sovereign Cadet." />
       <div ref={ref} className="mt-16 grid gap-4 md:h-[62svh] md:grid-cols-4 md:items-end md:gap-2" role="tablist" aria-label="Cadet ranks">
         {ranks.map((r_, i) => (
           <motion.button
@@ -208,7 +208,7 @@ export function DisciplineActionGallery() {
     {
       id: "tentpeg",
       imageKey: "currTentpeg",
-      subtitle: "REEL 01 · CAVALRY LANCE",
+      subtitle: "SCENE 01 · CAVALRY LANCE",
       titleLine1: "LOWERED",
       titleLine2: "LANCE",
       alt: "A lance tip piercing a wooden peg at full gallop in tent-pegging",
@@ -218,7 +218,7 @@ export function DisciplineActionGallery() {
     {
       id: "barrel",
       imageKey: "currBarrel",
-      subtitle: "REEL 02 · ACCELERATION & G-FORCE",
+      subtitle: "SCENE 02 · ACCELERATION & G-FORCE",
       titleLine1: "BARREL",
       titleLine2: "RACING",
       alt: "A rider turning tightly around a barrel in spraying sand",
@@ -228,7 +228,7 @@ export function DisciplineActionGallery() {
     {
       id: "archery",
       imageKey: "currArchery",
-      subtitle: "REEL 03 · INSTINCTIVE BOW",
+      subtitle: "SCENE 03 · INSTINCTIVE BOW",
       titleLine1: "MOUNTED",
       titleLine2: "ARCHERY",
       alt: "A girl cadet drawing a bow at the canter",
@@ -238,7 +238,7 @@ export function DisciplineActionGallery() {
     {
       id: "formation",
       imageKey: "currFormation",
-      subtitle: "REEL 04 · SQUADRON COHESION",
+      subtitle: "SCENE 04 · SQUADRON COHESION",
       titleLine1: "SOVEREIGN",
       titleLine2: "FORMATION",
       alt: "Cadets riding in line formation across an arena at dusk",

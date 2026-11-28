@@ -9,7 +9,7 @@ import { LeadForm, type Field } from "@/components/sections/shared/LeadForm";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import { inr, priceLabel, total } from "@/lib/content/pricing";
-import { network } from "@/lib/content/schools";
+import { network, shareRuleShort } from "@/lib/content/schools";
 import { reelNo } from "@/lib/content/site";
 
 /** Title card · T16 gate. Signature: two gate halves part to reveal the page. */
@@ -58,7 +58,7 @@ const gates: { id: GateId; title: string; header: string; sub: string; line: str
     header: "Enrol a Cadet",
     sub: "Sovereign Character Academy",
     line: "Cadet enrolment portal for parents and guardians.",
-    pricing: [`Core Cadets: ${priceLabel.core} per month (${inr(total.monthly)})`, `Onboarding kit, paid once: ${priceLabel.kit} (${inr(total.kit)})`, `First month with kit: ${inr(total.firstMonth)}`],
+    pricing: [`Core Cadets: ${priceLabel.core} per month (${inr(total.monthly)})`, `Sovereign Welcome Kit, paid once: ${priceLabel.kit} (${inr(total.kit)})`, `First month with kit: ${inr(total.firstMonth)}`],
     email: "parents@blackstallion.academy",
     submit: "SUBMIT CADET APPLICATION",
     fields: [
@@ -75,8 +75,8 @@ const gates: { id: GateId; title: string; header: string; sub: string; line: str
     title: "Partner your campus",
     header: "Partner Your Campus",
     sub: "Equestrian programme partnership",
-    line: "Campus partnership portal. Proposed model: the school finances and builds the arena; BSAH runs the programme; the school earns 25–30% under a signed agreement.",
-    email: "boards@blackstallion.academy",
+    line: `Campus partnership portal. The school allocates the arena and stalls; BSAH runs the programme; the school receives ${shareRuleShort} under a signed agreement.`,
+    email: "partners@blackstallion.academy",
     submit: "REQUEST CAMPUS BLUEPRINT",
     fields: [
       { name: "name", label: "Trustee / Principal Name", required: true, autoComplete: "name" },
@@ -90,18 +90,18 @@ const gates: { id: GateId; title: string; header: string; sub: string; line: str
   },
   {
     id: "audit",
-    title: "Schedule a board audit",
-    header: "Schedule a Board Audit",
-    sub: "Formal Institutional Presentation",
-    line: "Executive board audit: a formal institutional presentation to your board, on your campus or ours.",
-    email: "boards@blackstallion.academy",
-    submit: "CONFIRM BOARD AUDIT",
+    title: "Schedule an inaugural showcase",
+    header: "Schedule an Inaugural Showcase",
+    sub: "Inaugural Assembly Horsemanship Showcase",
+    line: "A live Inaugural Assembly Horsemanship Showcase for your students and parents, with a formal presentation to your board.",
+    email: "partners@blackstallion.academy",
+    submit: "REQUEST INAUGURAL SHOWCASE",
     fields: [
       { name: "name", label: "Board Member Name", required: true, autoComplete: "name" },
       { name: "designation", label: "Designation", required: true },
       { name: "organisation", label: "Target Campus / Circuit", required: true, autoComplete: "organization", wide: true },
-      { name: "date", label: "Proposed Audit Date", type: "date", required: true },
-      { name: "slot", label: "Proposed Audit Slot", type: "select", required: true, options: ["Morning · 09:00 AM–12:00 PM", "Afternoon · 02:00 PM–05:00 PM"] },
+      { name: "date", label: "Proposed Showcase Date", type: "date", required: true },
+      { name: "slot", label: "Proposed Showcase Slot", type: "select", required: true, options: ["Morning · 09:00 AM–12:00 PM", "Afternoon · 02:00 PM–05:00 PM"] },
       { name: "email", label: "Email", type: "email", required: true, autoComplete: "email" },
       { name: "phone", label: "Phone", type: "tel", autoComplete: "tel" },
     ],

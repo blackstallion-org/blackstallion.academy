@@ -11,7 +11,7 @@ import { Wordmark } from "@/components/brand/Wordmark";
 import { SoundToggle } from "@/components/site/SoundToggle";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { AnimatedMenuText } from "@/components/ui/animated-menu";
-import { acts, corridors, introFilm, isConsolePath, menuHolds, navCta, navMenus, reels, tools, type Act, type NavMenu } from "@/lib/content/site";
+import { acts, corridors, introFilm, isConsolePath, menuHolds, navCta, navMenus, indexFor, type Act, type NavMenu } from "@/lib/content/site";
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
@@ -22,7 +22,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Global navigation. Hides while scrolling down, returns on the way up.
  */
 export function SiteNav() {
-  // The staff console has its own header (app/admin/AdminShell.tsx); the film's bar and reels menu stay on the public site.
+  // The staff console has its own header (app/admin/AdminShell.tsx); the film's bar and Index stay on the public site.
   if (isConsolePath(usePathname())) return null;
   return <PublicNav />;
 }
@@ -156,11 +156,11 @@ function PublicNav() {
               }}
               aria-expanded={open}
               aria-controls="site-menu"
-              aria-label="Reels: all pages"
+              aria-label="Index: all pages"
               className="label flex min-h-11 items-center gap-3 px-2 py-2.5 text-bone hover:text-gold"
             >
               {/* Phones show the menu mark only, so the full academy name fits beside the crest. */}
-              <span className="hidden sm:inline">Reels</span>
+              <span className="hidden sm:inline">Index</span>
               <span aria-hidden className="flex flex-col gap-[5px]">
                 <span className="block h-px w-6 bg-current" />
                 <span className="block h-px w-4 self-end bg-current" />
@@ -180,7 +180,7 @@ function PublicNav() {
 /**
  * The header's full-screen editorial mega menu: the ivory page drawn down under the bar, the menu's title and one line, then
  * three columns of italic page titles under thin rules (no numbers: the menus group pages by subject, so reel numbers
- * would jump about; the numbers live in the Reels menu, the footer and each page's reel mark). The bar stays above it, so moving along the five words switches
+ * would jump about; the numbers live in the Index, the footer and each page's chapter mark). The bar stays above it, so moving along the five words switches
  * menus in place. Escape closes and returns focus to the word; a keyboard opening moves focus to the first link; tabbing out
  * closes it. Reduced motion: a plain fade.
  */
@@ -410,15 +410,13 @@ function Menu({ onClose }: { onClose: () => void }) {
     };
   }, [lenis, onClose]);
 
-  const byAct = (act: Act) => reels.filter((r) => r.act === act);
-
   return (
     <motion.div
       id="site-menu"
       ref={panel}
       role="dialog"
       aria-modal="true"
-      aria-label="All reels"
+      aria-label="Index of all pages"
       data-lenis-prevent
       className="tone-light no-print fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-umber"
       initial={{ clipPath: "inset(0 0 100% 0)" }}
@@ -464,8 +462,12 @@ function Menu({ onClose }: { onClose: () => void }) {
         </ul>
       </nav>
 
-      {/* The reels in their three acts, side by side (the original structure; the parchment ground and the colours are the 31 Oct ones). */}
-      <div className="gutter grid gap-12 pb-12 pt-6 md:grid-cols-3 md:gap-10 md:pt-12">
+      {/* The Index: the numbered pages in their three acts, side by side (owner's blueprint, 28 Nov 2026), each act's anchors under their page. */}
+      <div className="gutter pt-8 md:pt-12">
+        <h2 className="t-inscribe text-[clamp(1.6rem,3vw,2.4rem)] tracking-[0.08em] text-bone">Index</h2>
+        <p className="t-story mt-2 max-w-xl text-sand">Three acts: the horse, the cadet, and the campus.</p>
+      </div>
+      <div className="gutter grid gap-12 pb-12 pt-6 md:grid-cols-3 md:gap-10 md:pt-8">
         {(Object.keys(acts) as Act[]).map((act, col) => (
           <motion.div
             key={act}
@@ -477,31 +479,24 @@ function Menu({ onClose }: { onClose: () => void }) {
               Act {acts[act].numeral} · {acts[act].name}
             </p>
             <ul className="mt-4">
-              {byAct(act).map((r) => {
-                const isStatueLink = r.href === "/statue";
-                const active = pathname === r.href || pathname.startsWith(`${r.href}/`) || (isStatueLink && pathname === "/lithos");
+              {indexFor(act).map((e) => {
+                const base = e.href.split("#")[0];
+                const isAnchor = e.n === undefined;
+                const isStatueLink = e.href === "/statue";
+                const active = !isAnchor && (pathname === base || pathname.startsWith(`${base}/`) || (isStatueLink && pathname === "/lithos"));
                 return (
-                  <li key={r.href}>
-                    <ReelLink href={r.href} onClose={onClose} active={active} n={r.n} title={r.title}>
-                      {isStatueLink && (
+                  <li key={e.href}>
+                    <ReelLink href={e.href} onClose={onClose} active={active} n={e.n} title={e.title}>
+                      {(isStatueLink || e.badge) && (
                         // From 1280 px only: in the narrower three-column menu it ran into the next column.
                         <span className="hidden rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-widest text-gold transition-colors group-hover:bg-gold group-hover:text-night xl:inline-block">
-                          3D Model
+                          {e.badge ?? "3D Model"}
                         </span>
                       )}
                     </ReelLink>
                   </li>
                 );
               })}
-              {tools.filter((t) => t.act === act).map((t) => (
-                <li key={t.href}>
-                  <ReelLink href={t.href} onClose={onClose} active={pathname === t.href} n={t.n} title={t.title}>
-                    <span className="hidden rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-widest text-gold transition-colors group-hover:bg-gold group-hover:text-night xl:inline-block">
-                      {t.badge}
-                    </span>
-                  </ReelLink>
-                </li>
-              ))}
             </ul>
           </motion.div>
         ))}
@@ -530,14 +525,14 @@ function Menu({ onClose }: { onClose: () => void }) {
       </div>
 
       <p aria-hidden className="t-inscribe mt-4 select-none overflow-hidden whitespace-nowrap px-[1vw] text-center text-[16.5vw] leading-[0.78] tracking-[-0.02em] text-bone">
-        Chapters
+        Index
       </p>
     </motion.div>
   );
 }
 
-/** One row of the reels menu: the title rolls letter by letter on hover and on keyboard focus. */
-function ReelLink({ href, onClose, active, n, title, children }: { href: string; onClose: () => void; active: boolean; n: number; title: string; children?: React.ReactNode }) {
+/** One row of the Index: the title rolls letter by letter on hover and on keyboard focus. An anchor (no `n`) sits indented under its page. */
+function ReelLink({ href, onClose, active, n, title, children }: { href: string; onClose: () => void; active: boolean; n?: number; title: string; children?: React.ReactNode }) {
   const [hot, setHot] = useState(false);
   return (
     <Link
@@ -550,12 +545,16 @@ function ReelLink({ href, onClose, active, n, title, children }: { href: string;
       onBlur={() => setHot(false)}
       className="group flex items-center justify-between gap-4 border-b border-line py-3"
     >
-      <div className="flex items-baseline gap-4">
-        <span className="font-mono text-xs text-gold/80">{pad(n)}</span>
+      <div className={cn("flex items-baseline gap-4", n === undefined && "pl-9")}>
+        {n !== undefined ? <span className="font-mono text-xs text-gold/80">{pad(n)}</span> : <span aria-hidden className="font-mono text-xs text-brass">↳</span>}
         <AnimatedMenuText
           center
           active={hot}
-          className={cn("t-voice text-[clamp(1.35rem,2.4vw,2rem)] transition-colors group-hover:text-gold group-focus-visible:text-gold", active ? "text-gold" : "text-bone")}
+          className={cn(
+            "t-voice transition-colors group-hover:text-gold group-focus-visible:text-gold",
+            n === undefined ? "text-[clamp(1.05rem,1.6vw,1.35rem)]" : "text-[clamp(1.35rem,2.4vw,2rem)]",
+            active ? "text-gold" : n === undefined ? "text-sand" : "text-bone",
+          )}
         >
           {title}
         </AnimatedMenuText>

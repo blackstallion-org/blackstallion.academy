@@ -9,7 +9,7 @@ import { PageCurtain } from "@/components/sections/shared/PageCurtain";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/cadets" },
-  title: "The Hall of Valour",
+  title: "The Sovereign Passport & Welcome Kit",
   description: "Cadet spotlights, the Sovereign Passport, a cadet's day, the creed and ten-second milestone reels.",
 };
 

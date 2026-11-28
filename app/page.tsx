@@ -1,23 +1,17 @@
-import { HomeTypography, HomeAct as Intermission } from "@/components/sections/home/HomeTypography";
-import { CrisisCure } from "@/components/sections/home/CrisisCure";
-import { Doors } from "@/components/sections/home/Doors";
+import { HomeTypography } from "@/components/sections/home/HomeTypography";
 import { Hero } from "@/components/sections/home/Hero";
-import { HomeChronicle, HomeCommand, Finale } from "@/components/sections/home/HomeClose";
-import { HomeShield, HomeStandings, HomeVerifier } from "@/components/sections/home/HomeConvert";
+import { HomeDifference } from "@/components/sections/home/HomeDifference";
 import { Instrument } from "@/components/sections/home/Instrument";
-import { LedgerAscent } from "@/components/sections/home/LedgerAscent";
-import { StoryStrip } from "@/components/sections/home/StoryStrip";
-import { Studbook } from "@/components/sections/home/Studbook";
-import { HomeThresholds } from "@/components/sections/home/HomeThresholds";
-import { PageCurtain } from "@/components/sections/shared/PageCurtain";
-import { HorseFirst } from "@/components/sections/home/HorseFirst";
-import { FirstRideEditorial } from "@/components/sections/editorial/ReferencePanels";
-import { EditorialGallery } from "@/components/film/EditorialGallery";
-import { JourneyFilm } from "@/components/sections/home/JourneyFilm";
+import { Doors } from "@/components/sections/home/Doors";
+import { HomePassport } from "@/components/sections/home/HomePassport";
+import { HomeCircuit } from "@/components/sections/home/HomeCircuit";
+import { HomeCommand, Finale } from "@/components/sections/home/HomeClose";
 
 /**
- * R00 · The Trailer. Fifteen sections in three zones (Blueprint Part 6, home).
- * Every section teases one reel and hands off to it.
+ * The home page: a composed executive lobby in exactly eight sections (owner's Site Architectural Cleanup blueprint,
+ * 28 Nov 2026). Everything else lives on its own chapter: the desert film on /history/marwar, the crisis slider on /why,
+ * the studbook and the five doors on /fleet, the circuit standings and hub map on /tournaments, the yield calculator on
+ * /schools.
  */
 /** Organisation facts only (names, domain, logo): no ratings, counts or claims that need evidence. */
 const organisationJsonLd = {
@@ -34,38 +28,21 @@ export default function Home() {
   return (
     <HomeTypography>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationJsonLd).replace(/</g, "\\u003c") }} />
-      {/* Zone A · Hook. Order (owner, 2 Nov 2026): the opening zoom (Loader) → who we are and what we do → the hero film →
-          the rest (15 Nov 2026: the Marwar Journey film moved to the middle of the page, after the Studbook). "Bronze and Time" was removed from here the same day. */}
+      {/* 1 · Hero and audience bridge: crest, manifesto, statement, CTAs, three pillars, three audiences */}
       <Hero />
-      <div data-home-story><StoryStrip /></div>
-      <FirstRideEditorial />
+      {/* 2 · The BSAH difference */}
+      <HomeDifference />
+      {/* 3 · The Marwari stallion: six pins and the full-screen anatomy explorer */}
       <Instrument />
-      <EditorialGallery page="home" />
-
-      <Intermission act="citadel" line="Now, the proof." />
-
-      {/* Zone B · Proof. The Matrix (brain, spine, muscle, heart, the walk) lives on /science, in 3D; it no longer repeats here. */}
-      <CrisisCure />
+      {/* 4 · Through the Gate: three dedicated doors */}
       <Doors />
-      <LedgerAscent />
-      <Studbook />
-      {/* 15 Nov 2026 (owner): the Marwar Journey film, full screen, at the middle of the page */}
-      <JourneyFilm />
-      {/* 14 Nov 2026 (owner): five heritage photographs, big (lib/content/home-thresholds.ts) */}
-      <HomeThresholds />
-      {/* 2 Nov 2026: the public colour-palette moodboard (Atelier) is replaced by a photograph and a short story. The colour
-          tokens themselves are unchanged (app/globals.css). */}
-      <HorseFirst />
-
-      <Intermission act="ledger" line="Now, the decision." />
-
-      {/* Zone C · Convert */}
-      <PageCurtain page="home" />
-      <HomeVerifier />
-      <HomeStandings />
-      <HomeShield />
+      {/* 5 · The Sovereign Cadet Passport and the four ranks */}
+      <HomePassport />
+      {/* 6 · Interschool competitions and the STPCI / EFI pathway */}
+      <HomeCircuit />
+      {/* 7 · The Command Terminal */}
       <HomeCommand />
-      <HomeChronicle />
+      {/* 8 · The closing call to action (the footer follows from the layout) */}
       <Finale />
     </HomeTypography>
   );

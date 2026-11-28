@@ -6,9 +6,9 @@ import { clearLeadKey, LeadFormExtras } from "@/components/sections/shared/LeadF
 import { useDialogFocus } from "@/lib/motion/use-dialog-focus";
 import { HUB_DATA } from "./citadel/citadelData";
 import { inr, price } from "@/lib/content/pricing";
+import { SHARE_TIERS, schoolShare } from "@/lib/content/schools";
 
-/** Core Cadets tuition for a year, before GST (₹12,000 × 12 = ₹1,44,000), from the single price source. */
-const CORE_YEAR = price.core * 12;
+const lakh = (n: number) => `₹${(n / 100000).toFixed(2)} L`;
 
 /**
  * "Run the numbers": the tuition-return simulator and the draft-MOU request for school boards.
@@ -17,9 +17,7 @@ const CORE_YEAR = price.core * 12;
  */
 export function CitadelConfigurator() {
   const [currentHub, setCurrentHub] = useState<"standard" | "signature" | "royal">("standard");
-  const [cadets, setCadets] = useState(140);
-  const [tuition, setTuition] = useState(CORE_YEAR);
-  const [share, setShare] = useState(27.5);
+  const [cadets, setCadets] = useState(60);
   const [mouModalOpen, setMouModalOpen] = useState(false);
   const [mouState, mouAction, mouPending] = useActionState(submitLead, null);
   useEffect(() => { if (mouState?.ok) clearLeadKey("mou"); }, [mouState]);
@@ -35,31 +33,30 @@ export function CitadelConfigurator() {
     setCurrentHub(hubKey);
     const data = HUB_DATA[hubKey];
     setCadets(data.defaultCadets);
-    setShare(data.defaultShare);
   };
 
   const hubInfo = HUB_DATA[currentHub];
 
-  // Financial calculations
-  const grossLakhs = (cadets * tuition) / 100000;
-  const schoolAnnualLakhs = grossLakhs * (share / 100);
-  const schoolFiveYrLakhs = schoolAnnualLakhs * 5;
+  // The two-tier rule (owner's blueprint, 28 Nov 2026), computed once in lib/content/schools.ts.
+  const r = schoolShare(cadets);
+  const upperTier = r.pct === SHARE_TIERS.upper;
+  const schoolAnnualLakhs = r.schoolYear / 100000;
 
   return (
     <div ref={scopeRef} className="relative w-full bg-night text-bone font-sans overflow-x-hidden ">
       {/* ===================================================================== */}
       {/* SECTION 4: INTERACTIVE SCHOOL BOARD ROI & TUITION RETURN CALCULATOR   */}
       {/* ===================================================================== */}
-      <section id="simulator" className="scroll-mt-20 py-16 sm:py-24 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+      <section id="calculator" className="scroll-mt-24 py-16 sm:py-24 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
         <div id="roi-section" className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Sliders */}
           <div className="lg:col-span-7 bg-ember border border-line p-6 sm:p-8">
             <div className="text-[11px] font-semibold tracking-[0.2em] text-gold uppercase mb-2">
-              FINANCIAL SIMULATOR · SCHOOL BOARD TREASURY
+              INTERACTIVE YIELD CALCULATOR · SCHOOL BOARD TREASURY
             </div>
-            <h2 className="mb-4 text-bone"><span className="t-inscribe block text-3xl">Run the numbers</span><span className="t-voice block text-3xl text-gold">tuition and return.</span></h2>
-            <p className="text-xs text-dust mb-6">
-              Simulate your institution’s annual tuition share and 5-year accumulation. The school finances and builds the arena; BSAH runs the programme.
+            <h2 className="mb-4 text-bone"><span className="t-inscribe block text-3xl">Run the numbers</span><span className="t-voice block text-3xl text-gold">your institutional yield.</span></h2>
+            <p className="text-sm text-sand mb-6">
+              Your school receives 25% of the Net Monthly Tuition Pool up to {SHARE_TIERS.threshold} active cadets, and 30% for {SHARE_TIERS.threshold + 1}+ active cadets, calculated on {inr(price.core)} base tuition per cadet a month, excluding GST and the {inr(price.kit)} Welcome Kit.
             </p>
 
             {/* Hub Selector Pills */}
@@ -90,81 +87,44 @@ export function CitadelConfigurator() {
               </div>
             </div>
 
-            {/* Slider 1: Cadets */}
+            {/* Active cadets: the one input. Step 1 so the 75 / 76 boundary can be reached exactly (arrow keys move one cadet). */}
             <div className="mb-6">
-              <div className="flex justify-between items-baseline mb-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-bone">
-                  Enrolled Equestrian Cadets
+              <div className="flex flex-wrap justify-between items-baseline gap-2 mb-2">
+                <label htmlFor="calc-cadets" className="text-xs font-semibold uppercase tracking-wider text-bone">
+                  Active cadets
                 </label>
-                <span className="font-display text-xl text-gold">{cadets} Cadets</span>
+                <span className="font-display text-xl text-gold">{cadets} cadets</span>
               </div>
               <input
+                id="calc-cadets"
                 type="range"
-                aria-label="Expected cadet cohort"
-                min={80}
-                max={450}
-                step={10}
+                min={10}
+                max={400}
+                step={1}
                 value={cadets}
+                aria-valuetext={`${cadets} active cadets, ${r.pct}% share`}
                 onChange={(e) => setCadets(Number(e.target.value))}
-                className="w-full accent-gold"
+                className="w-full accent-gold min-h-11"
               />
               <div className="flex justify-between text-[10px] text-dust mt-1">
-                <span>80 Cadets (Standard Min)</span>
-                <span>250 Cadets (Signature)</span>
-                <span>450 Cadets (Royal Estate)</span>
+                <span>10</span>
+                <span>{SHARE_TIERS.threshold} | {SHARE_TIERS.threshold + 1}</span>
+                <span>400</span>
               </div>
             </div>
 
-            {/* Slider 2: Tuition */}
-            <div className="mb-6">
-              <div className="flex justify-between items-baseline mb-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-bone">
-                  Annual Programme Fee per Cadet (₹)
-                </label>
-                <span className="font-display text-xl text-gold">
-                  ₹{tuition.toLocaleString('en-IN')} / yr
-                </span>
-              </div>
-              <input
-                type="range"
-                aria-label="Annual programme fee per cadet"
-                min={72000}
-                max={CORE_YEAR}
-                step={6000}
-                value={tuition}
-                onChange={(e) => setTuition(Number(e.target.value))}
-                className="w-full accent-gold"
-              />
-              <div className="flex justify-between text-[10px] text-dust mt-1">
-                <span>{inr(72000)} (₹6,000/mo)</span>
-                <span>{inr(108000)} (₹9,000/mo)</span>
-                <span>{inr(CORE_YEAR)} (Core Cadets)</span>
-              </div>
-            </div>
-
-            {/* Slider 3: Share % */}
-            <div className="mb-2">
-              <div className="flex justify-between items-baseline mb-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-bone">
-                  School Board Tuition Return Tier
-                </label>
-                <span className="font-display text-xl text-gold">{share.toFixed(1)}%</span>
-              </div>
-              <input
-                type="range"
-                aria-label="School board tuition return tier"
-                min={25}
-                max={30}
-                step={0.5}
-                value={share}
-                onChange={(e) => setShare(Number(e.target.value))}
-                className="w-full accent-gold"
-              />
-              <div className="flex justify-between text-[10px] text-dust mt-1">
-                <span>25.0% (Standard MOU)</span>
-                <span>27.5% (Signature MOU)</span>
-                <span>30.0% (Royal Regional Host)</span>
-              </div>
+            {/* The two tiers: the one that applies is lit */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Revenue-share tiers">
+              {[
+                { on: !upperTier, pct: SHARE_TIERS.base, line: `Up to ${SHARE_TIERS.threshold} active cadets` },
+                { on: upperTier, pct: SHARE_TIERS.upper, line: `${SHARE_TIERS.threshold + 1}+ active cadets` },
+              ].map((t) => (
+                <div key={t.pct} aria-current={t.on ? "true" : undefined} className={`border p-4 transition-colors ${t.on ? "border-gold bg-night" : "border-line"}`}>
+                  <div className={`font-display text-3xl ${t.on ? "text-gold" : "text-dust"}`}>{t.pct}%</div>
+                  <div className="text-xs text-sand mt-1">{t.line}</div>
+                  <div className="text-[10px] uppercase tracking-wider text-dust mt-1">of the Net Monthly Tuition Pool</div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -187,10 +147,10 @@ export function CitadelConfigurator() {
                     Annual Net Return to School Board
                   </div>
                   <div className="font-display text-4xl sm:text-5xl text-gold mt-1">
-                    ₹{schoolAnnualLakhs.toFixed(2)} L
+                    {lakh(r.schoolYear)}
                   </div>
                   <div className="text-[11px] text-dust mt-1">
-                    Recurring tuition share; BSAH runs the programme day to day
+                    {r.pct}% of base tuition · {inr(Math.round(r.schoolMonth))} a month
                   </div>
                 </div>
 
@@ -198,7 +158,7 @@ export function CitadelConfigurator() {
                   <div>
                     <div className="text-[10px] uppercase tracking-wider text-dust">5-Year School Endowment</div>
                     <div className="font-display text-2xl text-bone mt-0.5">
-                      ₹{schoolFiveYrLakhs.toFixed(2)} L
+                      {lakh(r.schoolFiveYear)}
                     </div>
                   </div>
                   <div>
@@ -208,17 +168,21 @@ export function CitadelConfigurator() {
                 </div>
 
                 <div className="border border-line p-4 text-xs space-y-1.5">
-                  <div className="flex justify-between">
-                    <span className="text-dust">Gross Annual Programme Tuition:</span>
-                    <span className="font-semibold text-bone">₹{grossLakhs.toFixed(2)} L</span>
+                  <div className="flex justify-between gap-4">
+                    <span className="text-dust">Net Monthly Tuition Pool:</span>
+                    <span className="font-semibold text-bone">{inr(r.monthlyPool)}</span>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <span className="text-dust">Share tier:</span>
+                    <span className="font-semibold text-gold">{r.pct}% ({upperTier ? `${SHARE_TIERS.threshold + 1}+ cadets` : `up to ${SHARE_TIERS.threshold} cadets`})</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-dust">Arena &amp; infrastructure:</span>
-                    <span className="font-semibold text-gold">Financed and built by the school</span>
+                    <span className="text-dust">Arena &amp; stalls:</span>
+                    <span className="font-semibold text-gold">Allocated by the school</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-dust">Programme, training &amp; management:</span>
-                    <span className="font-semibold text-bone">Provided by BSAH</span>
+                    <span className="text-dust">Horses, instructors, insurance &amp; utilities:</span>
+                    <span className="font-semibold text-bone">Deployed by BSAH</span>
                   </div>
                 </div>
               </div>
@@ -239,7 +203,7 @@ export function CitadelConfigurator() {
         {/* Disclaimer */}
         <div className="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-dust">
           <p>
-            <strong className="text-bone uppercase tracking-wider">Architectural Notice:</strong> The generated visual is a design concept, not a verified architectural plan. Hub dimensions, prices, capacities and commercial terms should be checked against approved BSAH specifications before publication.
+            <strong className="text-bone uppercase tracking-wider">Notice:</strong> Figures are illustrative, on base tuition excluding GST and the Welcome Kit; the signed MOU sets the final terms. Hub dimensions, prices and capacities are design concepts to be checked against approved BSAH specifications.
           </p>
           <a
             href="#citadel-hero"
@@ -350,7 +314,7 @@ export function CitadelConfigurator() {
                 <div role={mouState.ok ? "status" : "alert"} className="p-3 rounded border border-gold text-bone font-medium">
                   <p>{mouState.message}</p>
                   {mouState.errors && <ul className="mt-2">{Object.values(mouState.errors).map((error) => <li key={error}>{error}</li>)}</ul>}
-                  {!mouState.ok && <a href="mailto:boards@blackstallion.academy" className="mt-2 inline-block underline">Email the board office</a>}
+                  {!mouState.ok && <a href="mailto:partners@blackstallion.academy" className="mt-2 inline-block underline">Email the board office</a>}
                 </div>
               )}
 

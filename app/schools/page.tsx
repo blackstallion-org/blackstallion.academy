@@ -13,8 +13,8 @@ import { SchoolRingProgramme } from "@/components/sections/campaign/CampaignSect
 
 export const metadata: Metadata = {
   alternates: { canonical: "/schools" },
-  title: "The Citadel · For school boards",
-  description: "An equestrian programme on your campus: your school builds the arena, BSAH runs the programme, and your school earns 25–30% of tuition. Three tiers, the Pan-India network and a draft MOU.",
+  title: "School Infrastructure & Turnkey Model",
+  description: "A turnkey on-campus equestrian academy: your school allocates the arena, BSAH runs the programme, and your school earns 25% of net base tuition up to 75 active cadets, 30% from 76. The yield calculator, the Pan-India network and a draft MOU.",
 };
 
 export default function SchoolsPage() {
@@ -60,7 +60,7 @@ export default function SchoolsPage() {
           <Cta href="/schools/mou" variant="solid">
             Request a draft MOU
           </Cta>
-          <Cta href="/contact?gate=audit">Schedule a board audit</Cta>
+          <Cta href="/contact?gate=audit">Schedule an inaugural showcase</Cta>
           <Cta href="/command">The Command</Cta>
         </div>
       </section>

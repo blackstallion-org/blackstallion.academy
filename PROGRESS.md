@@ -1671,3 +1671,29 @@ progress in another session. Not tested: Safari and a real phone.
   line each For cadets, For parents, For schools. Copy in `hero` in lib/content/home.ts (`quote`, `sub`, `audience`, `pillars`, `forWhom`; `stats` is kept because
   AcademyStats still reads it), markup in `components/sections/home/Hero.tsx`, styles in `Hero.module.css` (light and dark). Checked at 1440 and 390: no overflow, h1 unchanged.
   Claims to confirm before launch (owner's wording, kept as given): "Certified safety gear", "ex-cavalry supervision", "zero operational headache", "STPCI/EFI competitive pathways".
+- [x] **28 Nov 2026 · Site Architectural Cleanup (owner's blueprint PDF, pre-boardroom consolidation).** Owner's decisions: adopt the PDF ranks and fifteen
+  pillars site-wide; ₹12,500 + GST everywhere (payments included); publish the PDF claims as written; Equine Welfare and Mokila HQ as sections, not routes.
+  - **Index (was "Reels").** Acts renamed: I The Horse & Lineage, II The Cadet & the Arena, III Campus Partnership & Command (no more duplicate "Citadel").
+    Pages renumbered 1–24 in the PDF's order (Marwar Heritage is 01); `indexAnchors` + `indexFor()` in `lib/content/site.ts` add the unnumbered entries (Equine
+    Welfare & Ethics, the 15-Pillar Character Map, the Interactive Yield Calculator, The Citadel · Mokila HQ). Page marks read "CHAPTER nn / 24"; `ReelMark` takes
+    the act from site.ts by number. Stale hard-coded reel numbers removed (Matrix, fleet portal, legend labels); in-page "REEL 0n" slide labels are "SCENE 0n".
+    `tests/site-nav.test.mjs` asserts each page appears once in the Index; `scripts/e2e-smoke.mjs` clicks "Index".
+  - **Emails.** Three public inboxes: contact@ (General & Press), partners@ (School Trustees & Principals), parents@ (Parents & Cadet Admissions). boards@
+    replaced everywhere; privacy@ stays on /privacy only.
+  - **Home = eight sections** (`app/page.tsx`): Hero (stats strip and its 25–30% removed) · NEW `HomeDifference` · the stallion with six new pins (`lib/content/anatomy.ts`:
+    Lyre Ears, Poll & Crest, Withers & Back, Chest & Shoulder, Flank & Barrel, Hocks & Hindquarters; measured on the plate film) and an "Open the full-screen
+    anatomy explorer" CTA; the Full screen button now shows wherever the browser supports it · Doors (PDF copy) · NEW `HomePassport` (four ranks, passport,
+    Welcome Kit) · NEW `HomeCircuit` (STPCI/EFI band) · Command Terminal seeded with the seven-question bank (`homeQuestions`) · Finale (Enrol a Cadet / Partner
+    Your Campus / Schedule an Inaugural Showcase). Removed from home and deleted: StoryStrip, CrisisCure, LedgerAscent, Studbook, HorseFirst, HomeConvert
+    (verifier, standings, shield), HomeChronicle, AcademyStats; intermissions, FirstRide, the home gallery and curtain left the page.
+  - **Moves.** Desert film → /history/marwar (after the legacy chapter). Root cause of the black box: `marwar-journey-v3*` were H.264 High 4:4:4 (yuv444p);
+    re-encoded as `marwar-journey-v4*` (yuv420p, CRF 20/23, faststart), `poster` on the <video>, frame watchdog, intro-aware hold. "Five doors" → /fleet; NEW
+    `WelfareEthics` on /fleet (#welfare); hub map → /tournaments; Mokila HQ block + the three inboxes on /contact (#hq; address marked SAMPLE, to be confirmed).
+  - **Calculator** (/schools#calculator): one active-cadets slider (step 1); `schoolShare()` in `lib/content/schools.ts` applies 25% up to 75 active cadets,
+    30% from 76, on ₹12,500 base tuition (GST and kit excluded); tier cards light up; every "25–30% of gross tuition" line rewritten. `tests/school-share.test.mjs`.
+  - **Content.** Ranks Squire / Outrider / Cavalier / Sovereign Cadet (ids unchanged for the database); pillars 14 Stoic composure & breath regulation and
+    15 Equine stewardship; Welcome Kit contents in `pricing.ts`; four academy lore chapters (V–VIII) on /journal; seven PDF Q&As first in `command.ts`;
+    claims ledger rows added (Blueprint Part 9); page titles aligned with the Index.
+  - **Not done / to confirm:** Mokila HQ street address; the Supabase media bucket needs `node scripts/upload-media.mjs` for the v4 films if
+    NEXT_PUBLIC_MEDIA_BASE_URL is set in production; the homepage stallion is a studio film with pins, not a 3D model (the copy no longer says "3D").
+  - Before/after screenshots: `docs/screenshots/2026-11-28-cleanup/`.

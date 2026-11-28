@@ -12,9 +12,9 @@ import { reelNo } from "@/lib/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/journal" },
-  title: "The Traditional Lore",
+  title: "The Lore",
   description:
-    "Marwar's oral tradition, told as folklore: Kaal the black horse, the hair whorls, the Nukra lineage and the horses born to dance, each beside how BSAH reads it today.",
+    "Marwar's oral tradition, told as folklore (Kaal the black horse, the hair whorls, the Nukra lineage, the horses born to dance), and the academy's own lore: the curling ears, trust and release, arena stillness, and the Shalihotra and cavalry lineage.",
 };
 
 /** One plate per chapter: the photograph, its numeral and where to hold the crop. */
@@ -23,12 +23,20 @@ const plates: { image: MediaKey; numeral: string; position?: string }[] = [
   { image: "legendGrey", numeral: "II" },
   { image: "nukraPortrait", numeral: "III", position: "40% 40%" },
   { image: "legendNachni", numeral: "IV" },
+  { image: "covenantEye", numeral: "V", position: "62% 45%" },
+  { image: "journalReins", numeral: "VI" },
+  { image: "bondField", numeral: "VII" },
+  { image: "legendCavalry", numeral: "VIII" },
 ];
 
-const chapters = lore.items.map((item, i) => ({ ...item, id: `lore-${i + 1}`, plate: plates[i] }));
+/** Parts I–IV are the bards' folklore (two voices); parts V–VIII are the academy's own lore (one paragraph). */
+const chapters = [
+  ...lore.items.map((item) => ({ name: item.name, short: item.name.replace(/ — .*/, ""), tag: item.tag, told: item.lore, read: item.insight as string | undefined })),
+  ...lore.academy.map((item) => ({ name: item.name, short: item.short, tag: item.tag, told: item.text, read: undefined as string | undefined })),
+].map((item, i) => ({ ...item, id: `lore-${i + 1}`, plate: plates[i] }));
 
 /**
- * Reel 24 (since 17 Nov 2026) · The Traditional Lore (16 Nov 2026, owner's brief). It replaces "The Chronicle" and absorbs /lore (which now
+ * Chapter 02 (since 28 Nov 2026) · The Lore (16 Nov 2026, owner's brief). It replaces "The Chronicle" and absorbs /lore (which now
  * redirects here): one page for Marwar's folklore, kept apart from the history (/legend) and the science (/anatomy, /science).
  * Every chapter separates what the bards said from how the academy reads it, and the page says plainly that none of it is a
  * scientific claim. The story index at the foot follows the editorial index the owner chose: a hairline, the title, a line in
@@ -39,7 +47,7 @@ export default function TraditionalLorePage() {
     <>
       {/* Title card */}
       <header className="gutter relative pb-[clamp(3.5rem,8vh,6rem)] pt-[clamp(7rem,14vh,10rem)]">
-        <ReelMark n={reelNo("/journal")} act="ledger" />
+        <ReelMark n={reelNo("/journal")} act="legend" />
         <Headline id="lore-title" as="h1" size="1" animate="mount" className="mt-8" inscription="The traditional" voice="lore." />
         <div className="mt-10 grid gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-16">
           <p className="t-story max-w-xl text-xl leading-relaxed text-sand">
@@ -49,11 +57,11 @@ export default function TraditionalLorePage() {
         </div>
       </header>
 
-      {/* The index sticks only while the four chapters scroll past (its containing block ends with chapter IV). */}
+      {/* The index sticks only while the eight chapters scroll past (its containing block ends with chapter VIII). */}
       <div>
-      <LoreIndex chapters={chapters.map((c) => ({ id: c.id, name: c.name }))} />
+      <LoreIndex chapters={chapters.map((c) => ({ id: c.id, name: c.short }))} />
 
-      {/* Four chapters */}
+      {/* Eight chapters: I–IV the bards' folklore, V–VIII the academy's own lore */}
       {chapters.map((c, i) => {
         const flip = i % 2 === 1;
         return (
@@ -67,14 +75,23 @@ export default function TraditionalLorePage() {
               <div className={`md:col-span-6 ${flip ? "md:order-1 md:col-start-1" : "md:col-start-7"}`}>
                 <p className="font-mono text-[0.68rem] tracking-[0.18em] text-brass">PART {c.plate.numeral} · {c.tag.toUpperCase()}</p>
                 <h2 id={`${c.id}-h`} className="t-voice mt-4 text-[clamp(2.1rem,4.2vw,3.6rem)] leading-[1.05] text-bone">{c.name}</h2>
-                <Reveal className="mt-8 border-t border-line pt-6">
-                  <p className="label text-dust">As the bards told it</p>
-                  <p className="t-story mt-3 text-lg italic leading-relaxed text-sand">{c.lore}</p>
-                </Reveal>
-                <Reveal delay={0.1} className="mt-7 border-t border-line pt-6">
-                  <p className="label text-gold">How we read it today</p>
-                  <p className="mt-3 leading-relaxed text-sand">{c.insight}</p>
-                </Reveal>
+                {c.read !== undefined ? (
+                  <>
+                    <Reveal className="mt-8 border-t border-line pt-6">
+                      <p className="label text-dust">As the bards told it</p>
+                      <p className="t-story mt-3 text-lg italic leading-relaxed text-sand">{c.told}</p>
+                    </Reveal>
+                    <Reveal delay={0.1} className="mt-7 border-t border-line pt-6">
+                      <p className="label text-gold">How we read it today</p>
+                      <p className="mt-3 leading-relaxed text-sand">{c.read}</p>
+                    </Reveal>
+                  </>
+                ) : (
+                  <Reveal className="mt-8 border-t border-line pt-6">
+                    <p className="label text-gold">The academy&rsquo;s lore</p>
+                    <p className="t-story mt-3 text-lg leading-relaxed text-sand">{c.told}</p>
+                  </Reveal>
+                )}
               </div>
             </div>
           </section>

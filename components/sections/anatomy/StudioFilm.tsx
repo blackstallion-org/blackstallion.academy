@@ -94,6 +94,9 @@ export function StudioFilm({
     if (v.paused) { setPaused(false); v.play().catch(() => setPaused(true)); }
     else { setPaused(true); v.pause(); }
   };
+  // Full screen is offered wherever the browser supports it on an element (iPhone Safari does not; there the explorer link serves).
+  const [canFullscreen, setCanFullscreen] = useState(false);
+  useEffect(() => { setCanFullscreen(Boolean(document.fullscreenEnabled && box.current?.requestFullscreen)); }, []);
   const toggleFullscreen = useCallback(() => {
     const el = box.current;
     if (!el) return;
@@ -234,9 +237,11 @@ export function StudioFilm({
             {paused ? "Play film" : "Pause film"}
           </button>
         )}
-        <button type="button" onClick={toggleFullscreen} aria-pressed={fullscreen} className="label hidden min-h-11 rounded-full border border-line bg-black/60 px-4 text-[0.62rem] text-sand backdrop-blur-sm transition-colors hover:text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:inline-flex sm:items-center">
-          {fullscreen ? "Exit full screen" : "Full screen"}
-        </button>
+        {canFullscreen && (
+          <button type="button" onClick={toggleFullscreen} aria-pressed={fullscreen} className="label inline-flex min-h-11 items-center rounded-full border border-line bg-black/60 px-4 text-[0.62rem] text-sand backdrop-blur-sm transition-colors hover:text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+            {fullscreen ? "Exit full screen" : "Full screen"}
+          </button>
+        )}
       </div>
 
       {/* detail slot: a side panel from lg up, a bottom sheet in full screen on small screens; below lg the caller shows it under the plate */}

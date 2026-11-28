@@ -188,7 +188,7 @@ export const GATE_LABELS: Record<string, string> = {
   hub: "School hubs",
   schools: "Schools",
   partners: "Partners",
-  audit: "Board audit",
+  audit: "Inaugural showcase",
   mou: "MOU request",
   generic: "General",
 };
