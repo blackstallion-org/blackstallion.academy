@@ -96,7 +96,7 @@ export function CadetAdmissionPortal() {
           </div>
           <div className="flex items-center gap-3 text-xs text-sand">
             <ShieldCheck size={16} className="text-gold shrink-0" aria-hidden />
-            <span>Onboarding kit, once: {priceLabel.kit} ({inr(total.kit)})</span>
+            <span>Welcome Kit, once: {priceLabel.kit} ({inr(total.kit)})</span>
           </div>
           <div className="flex items-center gap-3 text-xs text-sand">
             <CheckCircle2 size={16} className="text-gold shrink-0" aria-hidden />

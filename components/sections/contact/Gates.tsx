@@ -58,7 +58,7 @@ const gates: { id: GateId; title: string; header: string; sub: string; line: str
     header: "Enrol a Cadet",
     sub: "Sovereign Character Academy",
     line: "Cadet enrolment portal for parents and guardians.",
-    pricing: [`Core Cadets: ${priceLabel.core} per month (${inr(total.monthly)})`, `Onboarding kit, paid once: ${priceLabel.kit} (${inr(total.kit)})`, `First month with kit: ${inr(total.firstMonth)}`],
+    pricing: [`Core Cadets: ${priceLabel.core} per month (${inr(total.monthly)})`, `Welcome Kit, paid once: ${priceLabel.kit} (${inr(total.kit)})`, `First month with kit: ${inr(total.firstMonth)}`],
     email: "parents@blackstallion.academy",
     submit: "SUBMIT CADET APPLICATION",
     fields: [

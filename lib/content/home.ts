@@ -138,7 +138,8 @@ export const command = {
   voice: "command terminal.",
   question: "What is the safety record for Cadet Lancer drills?",
   answer: "BSAH describes certified helmets for every mounted minute, impact-reduction vests for jumping and lance work, and an ex-cavalry supervisor on every mounted drill. Injury records and insurance cover are not published yet: they are being confirmed, and no figures are shown until they are.",
-  chips: ["CapEx & revenue share", "STPCI accreditation", "Curriculum & class timings"],
+  /** How many of the home desk's questions show before "All questions" (the list is `homeQuestions` in command.ts). */
+  visibleChips: 7,
 };
 
 export const chronicle = { inscription: "The traditional", voice: "lore." };

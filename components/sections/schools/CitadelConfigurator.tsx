@@ -7,7 +7,7 @@ import { useDialogFocus } from "@/lib/motion/use-dialog-focus";
 import { HUB_DATA } from "./citadel/citadelData";
 import { inr, price } from "@/lib/content/pricing";
 
-/** Core Cadets tuition for a year, before GST (₹12,000 × 12 = ₹1,44,000), from the single price source. */
+/** Core Cadets tuition for a year, before GST (₹12,500 × 12 = ₹1,50,000), from the single price source. */
 const CORE_YEAR = price.core * 12;
 
 /**

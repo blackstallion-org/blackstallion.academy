@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Terminal } from "./Terminal";
-import { knowledge } from "@/lib/content/command";
+import { homeQuestions, knowledge } from "@/lib/content/command";
 import { command } from "@/lib/content/home";
 import styles from "./CommandExperience.module.css";
 import { FilmImage } from "@/components/film/FilmImage";
@@ -37,6 +37,6 @@ export function CommandTeaser() {
       <Link href="/command">Find an answer <ArrowRight size={20} strokeWidth={1} /></Link>
       <div className={styles.folio}><span>13</span><p>Discipline<br />Character<br />Leadership</p></div>
     </div>
-    <Terminal variant="editorial" titleAs="h3" chips={command.chips} className={styles.teaserTerminal} />
+    <Terminal variant="editorial" titleAs="h3" chips={homeQuestions} visibleChips={command.visibleChips} className={styles.teaserTerminal} />
   </section>;
 }

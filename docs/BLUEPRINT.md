@@ -853,19 +853,19 @@ Content: `lib/content/parents.ts`.
 
 _Updated 16 Nov 2026 (owner): one plan only; the ₹8,500 plan and the "Sovereign Elite" name are retired. Source of truth: `lib/content/pricing.ts`._
 
-- Core Cadets (monthly) · ₹12,000 + 18% GST (₹2,160) = **₹14,160 / month**
+- Core Cadets (monthly) · ₹12,500 + 18% GST (₹2,250) = **₹14,750 / month** (29 Nov 2026; was ₹12,000)
 - Onboarding kit (one-time) · ₹5,000 + 18% GST = **₹5,900** — tunic, helmet, boots, Sovereign Passport (not a tier)
-- First month with kit · **₹20,060**; each month after · ₹14,160
+- First month with kit · **₹20,650**; each month after · ₹14,750
 
 **§4 Standing orders (FAQ)** · S50
 
-- *What age can my child start?* From 8, in the Junior batch. Everyone starts at Cadet Squire, on the ground. (SAMPLE: confirm minimum age)
+- *What age can my child start?* From 6 to 17 (founder, 29 Nov 2026). Everyone starts at Cadet Squire, on the ground.
 - *Does my child need riding experience?* No. Experience moves a cadet faster, never past the rules.
 - *Is it safe?* Safety is the first promise. See the Shield.
 - *Will it clash with school?* Sessions run on your child's own campus, before or after school hours.
 - *What if my child falls?* Falls are part of riding. Cadets wear certified helmets and learn how to fall before they canter. Accident-insurance terms are being confirmed.
 - *Can I watch?* From the rail during sessions; session notes and progress reach parents through the BSAH app the same day (no stall-cam, owner 16 Nov 2026).
-- *How do I pay?* Monthly; the onboarding kit is paid once, with the first month.
+- *How do I pay?* Monthly; the mandatory Cadet Welcome Kit is paid once, with the first month.
 - *Can we pause?* Yes, with 30 days' notice. (SAMPLE)
 
 **§5 CTA** · `ENROL / a cadet.` → `/contact?gate=parents`

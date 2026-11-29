@@ -7,10 +7,10 @@ const p = await loadTs("lib/payments/core.ts");
 const fresh = (amount) => ({ status: "created", amount, refunded: 0, processedEventIds: [] });
 
 test("quote: integer paise with 18% GST from the single price source", () => {
-  assert.deepEqual(p.quote("core_monthly"), { base: 1200000, gst: 216000, total: 1416000, currency: "INR" });
+  assert.deepEqual(p.quote("core_monthly"), { base: 1250000, gst: 225000, total: 1475000, currency: "INR" });
   assert.deepEqual(p.quote("onboarding_kit"), { base: 500000, gst: 90000, total: 590000, currency: "INR" });
-  assert.equal(p.quote("core_monthly").total + p.quote("onboarding_kit").total, 2006000, "first month with kit is ₹20,060");
-  assert.equal(p.quote("core_monthly", 3).total, 3 * 1416000);
+  assert.equal(p.quote("core_monthly").total + p.quote("onboarding_kit").total, 2065000, "first month with kit is ₹20,650");
+  assert.equal(p.quote("core_monthly", 3).total, 3 * 1475000);
   assert.throws(() => p.quote("elite_monthly"), "the retired Elite tier no longer prices");
   assert.throws(() => p.quote("free_ride"));
   assert.throws(() => p.quote("core_monthly", 0));
