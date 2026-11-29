@@ -63,7 +63,8 @@ export function SoundToggle() {
         title="Choose what plays"
         className="label flex min-h-11 items-center gap-2 px-2 py-2.5 text-sand hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       >
-        <span className="hidden sm:inline">Sound</span>
+        {/* The word is dropped at 1200–1365 px, where the five menu words need the room (29 Nov 2026); the state and bars stay. */}
+        <span className="hidden sm:inline min-[75rem]:max-[1365px]:hidden">Sound</span>
         <span className="font-mono tracking-[0.1em] text-gold">{label}</span>
         <span aria-hidden className="relative flex h-3 w-3.5 items-end justify-between">
           {playing ? (

@@ -1715,4 +1715,6 @@ progress in another session. Not tested: Safari and a real phone.
     The desert film left /history/marwar (it now plays in Chapter 01). /journal: "The Unwritten Scripture of the Stable" manifesto
     above the tabs; pillars V–VIII (Devman & Panchkalyan, The Loyalty Vow, The Revaal Gait, Neza Bazi) verbatim; the 28 Nov academy
     lore kept as "From the saddle"; the tab bar always sits below the header on a solid ground.
+  - Header: the five menu words get breathing room (smaller gap, padding before the controls; the word "Sound" hides at 1200–1365 px), checked at 1200–1536 px.
+  - Checked: lint (0 errors), typecheck, 380 unit tests, build, 21/21 e2e; the /legend film decodes frames (no YouTube iframe).
   - Screenshots: `docs/screenshots/2026-11-29-chapters/` (drawer at 1366/1440/1536/390; every touched route at 1440/390).
