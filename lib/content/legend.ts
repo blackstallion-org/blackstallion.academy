@@ -1,3 +1,4 @@
+import { asset } from "./asset";
 import type { MediaKey } from "./media";
 
 /**
@@ -124,6 +125,21 @@ export const lore = {
       "Before modern manuals or arena diagrams existed, the horsemen of Marwar passed down their knowledge through oral ballads, careful observation, and centuries of lived companionship in the desert. Every whorl on a coat, every curve of the ear, and every measured step carried meaning—teaching riders how to read a horse’s spirit before asking for its strength.",
       "At The Black Stallion Academy of Horsemanship, we preserve this living heritage not as nostalgia, but as living discipline—where ancient cavalry wisdom shapes calm, observant, and accountable young leaders.",
     ],
+  },
+  /**
+   * The storm film (owner's clip, 29 Nov 2026): a silent black-and-white study of horses drawn in storm cloud, ending on a herd
+   * across the sky. It sits between the manifesto and the eight pillars. Art, not footage of BSAH horses; the caption says so.
+   */
+  film: {
+    label: "Interlude",
+    inscription: "Out of the storm,",
+    voice: "the herd.",
+    line: "What the ballads carried for centuries, seen the way the bards saw it: horses half weather, half legend, running ahead of the rain.",
+    caption: "A film study in storm cloud and horse · art, not footage of BSAH horses · about 16 seconds, silent.",
+    desktop: asset("/video/storm-herd.mp4"),
+    mobile: asset("/video/storm-herd-mobile.mp4"),
+    poster: asset("/video/storm-herd-poster.webp"),
+    posterMobile: asset("/video/storm-herd-poster-mobile.webp"),
   },
   /** Lore pillars V–VIII (owner's directive, 29 Nov 2026), verbatim, in the same two voices as I–IV. */
   more: [

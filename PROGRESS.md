@@ -1878,3 +1878,9 @@ progress in another session. Not tested: Safari and a real phone.
     instead (21 stallions vet-checked daily, 45-minute sessions, 6 cadets at most per batch, 1 ground spotter per mounted drill).
   - Removed the now-unused "ledger" gallery layout. Claims ledger (Blueprint Part 9) updated.
   - Checked: lint (0 errors), typecheck, 387 unit tests, build, e2e 23/23; screenshots in `docs/screenshots/2026-11-29-safety/`.
+- [x] **29 Nov 2026 · The storm film on /journal (owner's clip).** A silent, black-and-white study of horses drawn in storm cloud
+  (16 s), placed as an interlude between the Traditional Lore manifesto and the eight pillars (`StormFilm.tsx`, copy in
+  `lore.film`, `lib/content/legend.ts`). Web copies in `public/video/storm-herd*` (H.264 yuv420p, faststart, no audio track;
+  2.3 MB desktop, 0.7 MB phone, WebP posters). It plays muted and only while on screen (`TitleLoopVideo`); reduced motion and Data
+  Saver show the poster. Words sit beneath the film; the caption says it is art, not footage of BSAH horses. Checked: lint,
+  typecheck, 387 unit tests, build, e2e 23/23; screenshots in `docs/screenshots/2026-11-29-storm-film/`.

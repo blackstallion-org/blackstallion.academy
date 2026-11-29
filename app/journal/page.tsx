@@ -5,6 +5,7 @@ import { Headline } from "@/components/film/Headline";
 import { Arrow, ReelMark } from "@/components/film/Marks";
 import { Reveal } from "@/components/film/Reveal";
 import { LoreIndex } from "@/components/sections/journal/LoreIndex";
+import { StormFilm } from "@/components/sections/journal/StormFilm";
 import { posts } from "@/lib/content/journal";
 import { lore } from "@/lib/content/legend";
 import type { MediaKey } from "@/lib/content/media";
@@ -66,6 +67,9 @@ export default function TraditionalLorePage() {
           ))}
         </div>
       </section>
+
+      {/* The storm film (owner's clip, 29 Nov 2026): a silent interlude between the manifesto and the eight pillars. */}
+      <StormFilm />
 
       {/* The index sticks only while the eight pillars scroll past (its containing block ends with pillar VIII). */}
       <div>
