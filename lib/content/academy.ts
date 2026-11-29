@@ -18,7 +18,8 @@ export const cadetsClosing = "True valour in the arena is not recklessness—it 
 export const passport = {
   inscription: "The sovereign",
   voice: "passport.",
-  body: "Handcrafted leather, stamped with a heavy brass seal at every rank. It goes wherever the cadet rides, and its code opens a public record.",
+  // 29 Nov 2026: the print specification (KGN Xerox job sheet 02) is 32 pages in a navy leatherette cover with gold foil.
+  body: "Thirty-two pages in navy leatherette and gold foil, stamped with a heavy brass seal at every rank. It goes wherever the cadet rides, and its code opens a public record.",
 };
 
 /**
@@ -165,7 +166,7 @@ export const record: { value: number; prefix?: string; suffix: string; label: st
 ];
 
 export const people: { role: string; line: string; image: MediaKey }[] = [
-  { role: "Chief Cavalry Instructor", line: "Ex-Army RVC. Teaches the fall before the canter. (Role shown; name to follow.)", image: "safetyInstructor" },
+  { role: "Chief Cavalry Instructor", line: "Ex-Army RVC. Teaches the fall before the canter.", image: "safetyInstructor" },
   { role: "Equine veterinarian", line: "Daily rounds: temperatures, eyes, gait, hooves.", image: "safetyVet" },
 ];
 
