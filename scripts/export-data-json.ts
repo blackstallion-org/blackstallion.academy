@@ -130,7 +130,7 @@ const exportData = {
   }),
   anatomy_and_specimen: sanitize({
     hotspots: anatomy.hotspots,
-    layerNames: anatomy.layerNames,
+    points: anatomy.instrumentNodes,
     breedStandard: anatomy.breedStandard,
   }),
   science_and_crucible: sanitize({

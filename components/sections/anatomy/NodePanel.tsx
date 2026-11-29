@@ -101,11 +101,6 @@ export function NodePanel({ node, position, total, surface, onClose, className }
             </motion.div>
           </dl>
 
-          {node.evidence && (
-            <p className="mt-3 text-[0.74rem] leading-snug text-dust">
-              {node.evidence.text} ({node.evidence.cite}.)
-            </p>
-          )}
         </motion.section>
       )}
     </AnimatePresence>

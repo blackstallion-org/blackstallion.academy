@@ -1,29 +1,28 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { hotspots, instrumentNodes, layerNames, type Hotspot } from "@/lib/content/anatomy";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { hotspots, instrumentNodes } from "@/lib/content/anatomy";
 import { NodePanel } from "./NodePanel";
-import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import { StudioFilm } from "./StudioFilm";
 
 type Props = {
-  /** Restrict to some hotspot ids (home uses five). */
+  /** Restrict to some hotspot ids, in plate order. */
   only?: string[];
-  /** "compact": the home plate (studio film, a detail panel per point). "full": four layers. */
-  mode?: "compact" | "full";
   className?: string;
 };
 
 const nodeOf = (id: string) => instrumentNodes.find((n) => n.id === id);
 
 /**
- * S03 specimen hotspots on the studio film of a living black Marwari (StudioFilm): choosing a point moves the camera in while
- * the film keeps playing. The compact home variant opens that point's detail over the film; the full Instrument page keeps its
- * four-layer panel under the plate. The 2D "archive plate" and its switch were removed on 16 Nov 2026 (owner): film only.
+ * Specimen Plate 02 · Conformation study, on the studio film of a living black Marwari (StudioFilm): choosing a point moves the
+ * camera in while the film keeps playing, and that point's card opens beside the horse (from lg up) or under the plate.
+ *
+ * 29 Nov 2026 (founder's directive): seven points, head to tail; the same plate and card on home and /anatomy (the four-layer
+ * `full` mode is retired). The quick-jump bar under the plate steps 1/7 to 7/7 (Prev, Next, a pill per point, or the arrow keys)
+ * and stays in step with the pins on the horse.
  */
-export function SpecimenPlate({ only, mode = "compact", className }: Props) {
+export function SpecimenPlate({ only, className }: Props) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [nearViewport, setNearViewport] = useState(false);
   useEffect(() => {
@@ -36,145 +35,103 @@ export function SpecimenPlate({ only, mode = "compact", className }: Props) {
     return () => observer.disconnect();
   }, []);
   const points = useMemo(() => (only ? hotspots.filter((h) => only.includes(h.id)) : hotspots), [only]);
+  const total = points.length;
   const [activeId, setActiveId] = useState(points[0].id);
-  /** A point has been chosen: the film is in close and the detail is open (otherwise the whole horse shows). */
+  /** A point has been chosen: the film is in close and the card is open (otherwise the whole horse shows). */
   const [armed, setArmed] = useState(false);
+  const pills = useRef<HTMLDivElement>(null);
   const choose = (id: string) => { setActiveId(id); setArmed(true); };
   const close = () => setArmed(false);
-  const active = points.find((h) => h.id === activeId) ?? points[0];
-  const compact = mode === "compact";
-  const activeNode = compact ? nodeOf(active.id) : undefined;
-  const nodeIndex = Math.max(0, points.findIndex((h) => h.id === active.id));
-  const nameOf = (h: Hotspot) => (compact ? nodeOf(h.id)?.name : undefined) ?? h.name;
-  const horsePoints = useMemo(
-    () => points.map((h) => ({ id: h.id, name: nodeOf(h.id)?.name ?? h.name, title: nodeOf(h.id)?.title ?? h.title, x: h.film.x, y: h.film.y })),
+  const index = Math.max(0, points.findIndex((h) => h.id === activeId));
+  const activeNode = nodeOf(points[index].id) ?? null;
+  const step = (by: number) => choose(points[armed ? (index + by + total) % total : by > 0 ? 0 : total - 1].id);
+
+  // keep the chosen pill in view inside the bar (it scrolls sideways on a phone), without moving the page
+  useEffect(() => {
+    const bar = pills.current;
+    const pill = bar?.querySelector<HTMLElement>(`[data-point="${activeId}"]`);
+    if (!bar || !pill || !armed) return;
+    const left = bar.scrollLeft + pill.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - pill.offsetWidth) / 2;
+    bar.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }, [activeId, armed]);
+
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  };
+
+  const filmPoints = useMemo(
+    () => points.map((h) => ({ id: h.id, name: nodeOf(h.id)?.name ?? h.id, title: nodeOf(h.id)?.title ?? "", x: h.film.x, y: h.film.y })),
     [points],
   );
+  const stepButton = "label min-h-11 shrink-0 border border-line px-3 text-sand transition-colors hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
   return (
-    <div ref={viewportRef} className={className}>
+    <div ref={viewportRef} className={className} onKeyDown={onKey}>
       <div className="mb-4 flex items-center gap-2">
         <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-gold" />
         <span className="label text-[0.68rem] text-gold">Specimen plate 02 · Conformation study</span>
       </div>
 
-      <div className="grid gap-10">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         {/* The stage has the film's own shape on a phone (so the film fills it) and is 16:9 from sm, with the film centred and its edges feathered. */}
-        <div className="tone-photo relative aspect-[1136/768] w-full overflow-hidden border border-line bg-black sm:aspect-[16/9]">
+        <div className="tone-photo relative aspect-[1064/720] w-full overflow-hidden border border-line bg-black sm:aspect-[16/9]">
           {nearViewport ? (
             <StudioFilm
               activeId={armed ? activeId : "overview"}
-              points={horsePoints}
+              points={filmPoints}
               onSelect={(id) => {
                 if (id === "overview") close();
                 else choose(id);
               }}
               detail={
-                compact ? (
-                  <NodePanel
-                    node={armed && activeNode ? activeNode : null}
-                    position={nodeIndex + 1}
-                    total={points.length}
-                    surface="overlay"
-                    onClose={close}
-                  />
-                ) : undefined
+                <NodePanel node={armed ? activeNode : null} position={index + 1} total={total} surface="overlay" onClose={close} />
               }
               className="absolute inset-0 h-full w-full"
             />
           ) : null}
         </div>
 
-      {compact ? (
-        <div className="grid gap-6">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a point">
-            {points.map((h) => (
-              <button
-                key={h.id}
-                type="button"
-                onClick={() => choose(h.id)}
-                aria-pressed={h.id === active.id && armed}
-                className={cn(
-                  "label min-h-11 border px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
-                  h.id === active.id && armed ? "border-gold text-gold" : "border-line text-sand",
-                )}
-              >
-                {nameOf(h)}
-              </button>
-            ))}
+        {/* the quick-jump bar: Prev, a pill per point (n/7), Next */}
+        <div className="flex items-stretch gap-2" role="group" aria-label="Points on the plate">
+          <button type="button" onClick={() => step(-1)} className={stepButton} aria-label="Previous point">
+            <span aria-hidden>‹</span><span className="ml-1.5 hidden sm:inline">Prev</span>
+          </button>
+          <div ref={pills} className="flex min-w-0 flex-1 gap-2 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {points.map((h, i) => {
+              const on = h.id === activeId && armed;
+              return (
+                <button
+                  key={h.id}
+                  type="button"
+                  data-point={h.id}
+                  onClick={() => choose(h.id)}
+                  aria-pressed={on}
+                  className={cn(
+                    "label min-h-11 shrink-0 whitespace-nowrap border px-3 py-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gold",
+                    on ? "border-gold text-gold" : "border-line text-sand hover:text-bone",
+                  )}
+                >
+                  <span className="font-mono text-[0.62rem] tracking-[0.1em] text-dust">{i + 1}/{total}</span>
+                  <span className="ml-2">{nodeOf(h.id)?.name ?? h.id}</span>
+                </button>
+              );
+            })}
           </div>
-          {/* The film shows its detail over the stage from lg up; below that it sits here. */}
-          <div aria-live="polite" className="min-h-[12rem] lg:hidden">
-            {!armed ? (
-              <p className="max-w-md text-sand">Choose a point on the horse, or from the list, to look closer and see what it teaches the rider.</p>
-            ) : (
-              <NodePanel node={activeNode ?? null} position={nodeIndex + 1} total={points.length} surface="inline" />
-            )}
-          </div>
+          <button type="button" onClick={() => step(1)} className={stepButton} aria-label="Next point">
+            <span className="mr-1.5 hidden sm:inline">Next</span><span aria-hidden>›</span>
+          </button>
         </div>
-      ) : (
-        <div aria-live="polite" className="min-h-[15rem]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active.id}
-              initial={{ opacity: 0, x: 16 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -16 }}
-              transition={{ duration: 0.45, ease: ease.citadel }}
-            >
-              <Panel h={active} />
-            </motion.div>
-          </AnimatePresence>
-          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Choose a point">
-            {points.map((h) => (
-              <button
-                key={h.id}
-                type="button"
-                onClick={() => choose(h.id)}
-                aria-pressed={h.id === active.id}
-                className={cn("label border px-3 py-2", h.id === active.id ? "border-gold text-gold" : "border-line text-sand")}
-              >
-                {h.name}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-      </div>
-    </div>
-  );
-}
 
-function Panel({ h }: { h: Hotspot }) {
-  return (
-    <div>
-      <p className="label text-brass">{h.name}</p>
-      <h3 className="t-voice mt-2 text-display-3 text-bone">{h.title}</h3>
-      <p className="font-mono mt-3 text-[0.68rem] tracking-[0.12em] text-copper">
-        {h.metric}
-      </p>
-      <p className="label mt-4 text-dust">
-        Trait <span className="ml-2 text-gold">{h.trains}</span>
-      </p>
-      <dl className="mt-6 divide-y divide-line/15 border-y border-line">
-        {layerNames.map((l) => (
-          <div
-            key={l.key}
-            className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"
-          >
-            <dt className="label pt-1 text-dust">{l.label}</dt>
-            <dd
-              className={
-                l.key === "builds"
-                  ? "t-voice text-xl text-gold"
-                  : "text-sand"
-              }
-            >
-              {h.layers[l.key]}
-            </dd>
-          </div>
-        ))}
-      </dl>
+        {/* The film shows the card beside the horse from lg up; below that it sits here. */}
+        <div aria-live="polite" className="min-h-[12rem] lg:hidden">
+          {!armed ? (
+            <p className="max-w-md text-sand">Choose a point on the horse, or step through them above, to look closer and see what it teaches the rider.</p>
+          ) : (
+            <NodePanel node={activeNode} position={index + 1} total={total} surface="inline" />
+          )}
+        </div>
+      </div>
     </div>
   );
 }

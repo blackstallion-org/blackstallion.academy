@@ -56,7 +56,7 @@ export const instrument = {
   inscription: "Several hundred kilograms",
   voice: "that read you first.",
   body: "Every part of the Marwari teaches the rider something. Choose a point on the plate.",
-  points: ["ears", "neck", "saddle", "flank", "hoof"],
+  points: ["ears", "neck", "chest", "saddle", "flank", "hindquarters", "hoof"],
 };
 
 export const matrix = {

@@ -55,7 +55,7 @@ export const unveilings = {
     light: {
       inscription: "Now the",
       voice: "living horse.",
-      line: "Everything below is how to read it: six points on one stallion, and what each one asks of a young rider.",
+      line: "Everything below is how to read it: seven points on one stallion, and what each one asks of a young rider.",
     },
     statue: {
       image: asset("/images/unveil/stone-anatomy.webp"),
