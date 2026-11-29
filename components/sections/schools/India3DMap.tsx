@@ -30,7 +30,7 @@ export const REGIONAL_CIRCUITS: RegionalCircuit[] = [
     code: "01",
     name: "Telangana & Andhra Pradesh Circuit",
     circuit: "Hyderabad Hub Network",
-    tagline: "3 Premier Academy Hubs (01A Narsingi, 01B Begumpet, 01C Gachibowli)",
+    tagline: "2 Hyderabad corridors (01A Narsingi, 01B Jubilee Hills) and 01C Vijayawada",
     lat: 17.385,
     lon: 78.4867,
     demElev: "542m",

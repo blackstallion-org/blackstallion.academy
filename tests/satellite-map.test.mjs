@@ -16,22 +16,23 @@ const inBox = ([lon, lat], [w, s, e, n]) => lon >= w && lon <= e && lat >= s && 
 const HYDERABAD = [78.2, 17.25, 78.6, 17.6];
 const INDIA = [68, 6, 98, 36];
 
-test("three Hyderabad hubs, inside Hyderabad, one per Zone 01 sub-zone", () => {
-  assert.equal(data.hubPlaces.length, 3);
-  assert.deepEqual(data.hubPlaces.map((p) => p.hubId).sort(), ["01A", "01B", "01C"]);
+test("two Hyderabad corridors, inside Hyderabad (Zone 01C is at Vijayawada)", () => {
+  assert.equal(data.hubPlaces.length, 2);
+  assert.deepEqual(data.hubPlaces.map((p) => p.hubId).sort(), ["01A", "01B"]);
   for (const p of data.hubPlaces) assert.ok(inBox(p.lonLat, HYDERABAD), `${p.id} lies outside Hyderabad`);
 });
 
-test("six circuits and two heritage places, inside India", () => {
-  assert.equal(data.nationalPlaces.filter((p) => p.kind === "circuit").length, 6);
-  assert.equal(data.nationalPlaces.filter((p) => p.kind === "heritage").length, 2);
+test("ten circuits, the Vijayawada corridor and one heritage place, inside India", () => {
+  assert.equal(data.nationalPlaces.filter((p) => p.kind === "circuit").length, 11);
+  assert.equal(data.nationalPlaces.filter((p) => p.kind === "heritage").length, 1);
+  assert.ok(data.nationalPlaces.some((p) => p.id === "circuit-01C" && Math.abs(p.lonLat[0] - 80.65) < 0.1), "01C sits at Vijayawada");
   for (const p of data.nationalPlaces) assert.ok(inBox(p.lonLat, INDIA), `${p.id} lies outside India`);
 });
 
 test("ids are unique and the tour visits every hub once", () => {
   const ids = data.allPlaces.map((p) => p.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.deepEqual([...data.tourOrder].sort(), ["01A", "01B", "01C"]);
+  assert.deepEqual([...data.tourOrder].sort(), ["01A", "01B"]);
 });
 
 test("no marker is worded as an operating campus or a signed agreement", () => {
@@ -40,6 +41,14 @@ test("no marker is worded as an operating campus or a signed agreement", () => {
     assert.doesNotMatch(`${p.status} ${p.body}`, /\b(operating campus|now open|enrolling|signed partner)\b/i, p.id);
   }
   for (const p of data.hubPlaces) assert.match(p.status, /proposed/i);
+  for (const p of data.allPlaces) assert.doesNotMatch(`${p.eyebrow} ${p.title}`, /Royal Pavilion|Signature Hub|Standard Hub/, `${p.id} shows a retired tier`);
+});
+
+test("the India view frames Dehradun to Kerala, and the map can zoom out past it", async () => {
+  const [[w, s], [e, n]] = data.views.india.bounds;
+  for (const p of data.nationalPlaces) assert.ok(inBox(p.lonLat, [w, s, e, n]), `${p.id} falls outside the All India view`);
+  const src = await read("components/sections/schools/SatelliteZoneMap.tsx");
+  assert.doesNotMatch(src, /maxBounds: \[\[52, -8\], \[112, 46\]\]/, "the old bounds clipped the top of India on wide screens");
 });
 
 test("the key comes from the environment and is not in source; the policy lets MapTiler through", async () => {

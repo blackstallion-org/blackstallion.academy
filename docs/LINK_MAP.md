@@ -6,7 +6,7 @@ Locally, without Supabase keys, the sign-in-gated forms (`/enroll`, `/account`, 
 
 ## Result
 
-- Pages crawled: **65** (56 answer 200; redirects: `/account` → `/admin/login`, `/enroll` → `/admin/login`, `/enroll/status` → `/admin/login`, `/schools/apply` → `/admin/login`, `/partners/apply` → `/admin/login`, `/careers/apply` → `/admin/login`, `/traditional-lore` → `/journal`, `/passport` → `/sovereign`, `/sovereign` → `/admin/login`).
+- Pages crawled: **64** (55 answer 200; redirects: `/account` → `/admin/login`, `/enroll` → `/admin/login`, `/enroll/status` → `/admin/login`, `/schools/apply` → `/admin/login`, `/partners/apply` → `/admin/login`, `/careers/apply` → `/admin/login`, `/traditional-lore` → `/journal`, `/passport` → `/sovereign`, `/sovereign` → `/admin/login`).
 - Broken internal links (404/500): **0**.
 - Links to a `#anchor` the target page does not have: **0**.
 
@@ -14,39 +14,39 @@ Locally, without Supabase keys, the sign-in-gated forms (`/enroll`, `/account`, 
 
 | # | Chapter | Sub-pages | Links out (other pages) | Linked from (pages) |
 | --- | --- | --- | --- | --- |
-| 01 | The Marwari (`/legend`, 200) | Marwar Heritage (`/history/marwar`, 200) | `/history/marwar`, `/story/pratap-chetak` | 53 pages |
-| 02 | The Instrument (`/anatomy`, 200) | — | — | 53 pages |
-| 03 | The 3D Monument (`/statue`, 200) | — | `/anatomy#study` | 53 pages |
-| 04 | The Traditional Lore (`/journal`, 200) | — | `/journal/from-royalty-to-cart-horse-and-back`, `/journal/omens-of-the-stable`, `/journal/the-dancing-horses-of-marwar`, `/journal/the-horse-that-would-not-leave-the-field`, `/journal/why-the-ears-curl` | 53 pages |
-| 05 | Icons of Valour (`/icons-of-valour`, 200) | Pratap & Chetak (`/story/pratap-chetak`, 200)<br>Rani Lakshmibai (`/story/rani-lakshmibai`, 200)<br>Alexander & Bucephalus (`/story/alexander-bucephalus`, 200) | `/story/alexander-bucephalus`, `/story/pratap-chetak`, `/story/rani-lakshmibai` | 53 pages |
-| 06 | Horses of India & The World (`/horses-of-india-and-the-world`, 200) | Horses of India (`/history/india`, 200)<br>Horses of the World (`/history/world`, 200) | `/history/india`, `/history/world` | 53 pages |
+| 01 | The Marwari (`/legend`, 200) | Marwar Heritage (`/history/marwar`, 200) | `/history/marwar`, `/story/pratap-chetak` | 52 pages |
+| 02 | The Instrument (`/anatomy`, 200) | — | — | 52 pages |
+| 03 | The 3D Monument (`/statue`, 200) | — | `/anatomy#study` | 52 pages |
+| 04 | The Traditional Lore (`/journal`, 200) | — | `/journal/from-royalty-to-cart-horse-and-back`, `/journal/omens-of-the-stable`, `/journal/the-dancing-horses-of-marwar`, `/journal/the-horse-that-would-not-leave-the-field`, `/journal/why-the-ears-curl` | 52 pages |
+| 05 | Icons of Valour (`/icons-of-valour`, 200) | Pratap & Chetak (`/story/pratap-chetak`, 200)<br>Rani Lakshmibai (`/story/rani-lakshmibai`, 200)<br>Alexander & Bucephalus (`/story/alexander-bucephalus`, 200) | `/story/alexander-bucephalus`, `/story/pratap-chetak`, `/story/rani-lakshmibai` | 52 pages |
+| 06 | Horses of India & The World (`/horses-of-india-and-the-world`, 200) | Horses of India (`/history/india`, 200)<br>Horses of the World (`/history/world`, 200) | `/history/india`, `/history/world` | 52 pages |
 
 ## Act II · The Cadet & The Arena
 
 | # | Chapter | Sub-pages | Links out (other pages) | Linked from (pages) |
 | --- | --- | --- | --- | --- |
-| 07 | Crisis & Cure (`/why`, 200) | — | — | 53 pages |
-| 08 | The Matrix (`/curriculum`, 200) | What the Saddle Does (`/science`, 200) | — | 53 pages |
-| 09 | Motion Lab (`/motion-lab`, 200) | — | — | 53 pages |
-| 10 | The Shield (`/safety`, 200) | — | — | 53 pages |
-| 11 | The Guardian (`/parents`, 200) | The Sovereign App (`/app`, 200) | `/app`, `/schools#hubs` | 53 pages |
-| 12 | The Hall of Valour (`/cadets`, 200) | — | `/science`, `/verify/BSAH-2026-HYD-017`, `/verify/BSAH-2026-HYD-042`, `/verify/BSAH-2026-HYD-088` | 53 pages |
+| 07 | Crisis & Cure (`/why`, 200) | — | — | 52 pages |
+| 08 | The Matrix (`/curriculum`, 200) | What the Saddle Does (`/science`, 200) | — | 52 pages |
+| 09 | Motion Lab (`/motion-lab`, 200) | — | — | 52 pages |
+| 10 | The Shield (`/safety`, 200) | — | — | 52 pages |
+| 11 | The Guardian (`/parents`, 200) | The Sovereign App (`/app`, 200) | `/app`, `/schools#hubs` | 52 pages |
+| 12 | The Hall of Valour (`/cadets`, 200) | — | `/science`, `/verify/BSAH-2026-HYD-017`, `/verify/BSAH-2026-HYD-042`, `/verify/BSAH-2026-HYD-088` | 52 pages |
 
 ## Act III · The Citadel & Command
 
 | # | Chapter | Sub-pages | Links out (other pages) | Linked from (pages) |
 | --- | --- | --- | --- | --- |
-| 13 | The Citadel (`/schools`, 200) | — | `/command`, `/schools/access`, `/schools/zone-01a-financial-district`, `/schools/zone-01b-begumpet`, `/schools/zone-01c-gachibowli` | 53 pages |
-| 14 | The Studbook (`/fleet`, 200) | — | — | 53 pages |
-| 15 | The Director (`/director`, 200) | — | — | 53 pages |
-| 16 | The Circuit (`/tournaments`, 200) | The Council · STPCI (`/stpci`, 200) | `/schools/zone-01a-financial-district`, `/schools/zone-01b-begumpet`, `/schools/zone-01c-gachibowli`, `/tournaments/governors-cup-2026`, `/tournaments/hyderabad-interschool-2026`, `/tournaments/junior-lancers-2027` | 53 pages |
-| 17 | The Sovereign Ledger (`/sovereign-ledger`, 200) | — | `/schools/access`, `/schools/access#request-code` | 53 pages |
-| 18 | The Gate & Command (`/contact`, 200) | The Command Terminal (`/command`, 200)<br>The Seal · Verify a Passport (`/verify`, 200) | — | 53 pages |
+| 13 | The Citadel (`/schools`, 200) | — | `/command`, `/schools/access`, `/schools/zone-01a-financial-district`, `/schools/zone-01b-begumpet` | 52 pages |
+| 14 | The Studbook (`/fleet`, 200) | — | — | 52 pages |
+| 15 | The Director (`/director`, 200) | — | — | 52 pages |
+| 16 | The Circuit (`/tournaments`, 200) | The Council · STPCI (`/stpci`, 200) | `/schools/zone-01a-financial-district`, `/schools/zone-01b-begumpet`, `/tournaments/governors-cup-2026`, `/tournaments/hyderabad-interschool-2026`, `/tournaments/junior-lancers-2027` | 52 pages |
+| 17 | The Sovereign Ledger (`/sovereign-ledger`, 200) | — | `/schools/access`, `/schools/access#request-code` | 52 pages |
+| 18 | The Gate & Command (`/contact`, 200) | The Command Terminal (`/command`, 200)<br>The Seal · Verify a Passport (`/verify`, 200) | — | 52 pages |
 
 ## Other pages reached by links (not chapters)
 
-- `/` · in sitemap · linked from 54 page(s)
-- `/admin/login` · linked from 54 page(s)
+- `/` · in sitemap · linked from 53 page(s)
+- `/admin/login` · linked from 53 page(s)
 - `/journal/from-royalty-to-cart-horse-and-back` · linked from 2 page(s)
 - `/journal/omens-of-the-stable` · linked from 2 page(s)
 - `/journal/the-dancing-horses-of-marwar` · linked from 2 page(s)
@@ -55,7 +55,6 @@ Locally, without Supabase keys, the sign-in-gated forms (`/enroll`, `/account`, 
 - `/login` · linked from 1 page(s)
 - `/schools/zone-01a-financial-district` · linked from 2 page(s)
 - `/schools/zone-01b-begumpet` · linked from 2 page(s)
-- `/schools/zone-01c-gachibowli` · linked from 2 page(s)
 - `/tournaments/governors-cup-2026` · linked from 1 page(s)
 - `/tournaments/hyderabad-interschool-2026` · linked from 1 page(s)
 - `/tournaments/junior-lancers-2027` · linked from 1 page(s)
@@ -63,7 +62,7 @@ Locally, without Supabase keys, the sign-in-gated forms (`/enroll`, `/account`, 
 - `/verify/BSAH-2026-HYD-042` · linked from 1 page(s)
 - `/verify/BSAH-2026-HYD-088` · linked from 1 page(s)
 - `/worlds` · in sitemap · linked from 0 page(s)
-- `/worlds/credits` · linked from 53 page(s)
+- `/worlds/credits` · linked from 52 page(s)
 
 ## Sitemap coverage
 

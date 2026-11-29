@@ -130,6 +130,9 @@ const nextConfig = {
     return [
       { source: "/admissions", destination: "/parents", permanent: true },
       { source: "/hubs", destination: "/schools", permanent: true },
+      // Chapter 13 directive (29 Nov 2026): the owner calls the network "/schools/network"; the former 01C Gachibowli page folded into 01B.
+      { source: "/schools/network", destination: "/schools#network", permanent: false },
+      { source: "/schools/zone-01c-gachibowli", destination: "/schools/zone-01b-begumpet", permanent: true },
       { source: "/hub/:slug", destination: "/schools/:slug", permanent: true },
       { source: "/mou-request", destination: "/schools/mou", permanent: true },
       { source: "/command-ai", destination: "/command", permanent: true },

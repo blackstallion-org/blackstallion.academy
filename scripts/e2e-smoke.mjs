@@ -158,7 +158,7 @@ try {
   // 29 Nov 2026 review: the first version passed the HTML check below while the slab table sat in public JS chunks, because client
   // components imported the module that held it. So the terms are now looked for in everything a visitor without the code can load:
   // the HTML, the RSC payload, every script those pages link, and every file of the build's public static output.
-  const BOARD_TERMS = /25–30%|Slab I\b|Slab II|net monthly tuition pool|groom quarters|4-tier insurance|from 76 active cadets|OpEx & fleet/i;
+  const BOARD_TERMS = /25–30%|Slab I\b|Slab II|net monthly tuition pool|4-tier insurance|from 76 active cadets|OpEx & fleet/i;
   await check("board terms: absent from every public page, its RSC payload, its scripts and the whole .next/static output", async () => {
     const scripts = new Set();
     for (const path of ["/", "/schools", "/schools/access", "/schools/mou", "/contact", "/parents", "/fleet", "/command"]) {

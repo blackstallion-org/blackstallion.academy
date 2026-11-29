@@ -7,7 +7,7 @@ import { asset } from "./asset";
  *
  * Audit, by environment and subject:
  * - palaces, havelis and carved doors (Rajasthan architecture): home, about (the /schools arcade was removed on 16 Nov 2026;
- *   its files stay because the home page's HomeThresholds still shows five of them)
+ *   its files stay in public/ for now; the Five Doors gallery that showed five of them left /schools on 29 Nov 2026)
  * - studio portraits on carpets and painted backdrops: fleet
  * - movement: gallop, trot, rearing in dust: science (the body at work), tournaments (speed)
  * - training ground, horses on the lead in fields: curriculum

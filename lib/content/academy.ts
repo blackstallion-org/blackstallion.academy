@@ -8,7 +8,7 @@ import { inr, price, priceLabel, total, welcomeKit } from "./pricing";
 /** SAMPLE spotlights, names from the client docs. */
 export const spotlights: { name: string; rank: string; hub: string; hours: number; honour: string; image: MediaKey; code: string }[] = [
   { name: "Cadet Alpha", rank: "Cavalier", hub: "Zone 01A · Financial District Hub", hours: 48, honour: "National STPCI qualifier", image: "cadetZayd", code: "BSAH-2026-HYD-042" },
-  { name: "Cadet Bravo", rank: "Cavalier", hub: "Zone 01C · Gachibowli Academic Axis", hours: 36, honour: "Mounted archery champion", image: "cadetAnanya", code: "BSAH-2026-HYD-017" },
+  { name: "Cadet Bravo", rank: "Cavalier", hub: "Zone 01B · Begumpet, Jubilee Hills & Gachibowli Academic Axis", hours: 36, honour: "Mounted archery champion", image: "cadetAnanya", code: "BSAH-2026-HYD-017" },
   { name: "Cadet Charlie", rank: "Outrider", hub: "Zone 01B · Begumpet Heritage Belt", hours: 24, honour: "Perfect canter score", image: "cadetRohan", code: "BSAH-2026-HYD-088" },
 ];
 

@@ -55,5 +55,5 @@ plate uses the existing helmet-and-gloves still until a new image can be made (t
   documentary photography for the four frames (owner to supply).
 - [x] Reversing the curtain mid-transition now settles it cleanly instead of replaying it backwards.
 - [x] The kit's piece name is announced once per change to screen readers.
-- [x] WCAG contrast audit, light and dark: 0 failures on /safety and on all 48 sitemap pages. The audit now also reads Tailwind 4's
+- [x] WCAG contrast audit, light and dark: 0 failures on /safety and on all 47 sitemap pages. The audit now also reads Tailwind 4's
   oklab() colours; see PROGRESS.md.

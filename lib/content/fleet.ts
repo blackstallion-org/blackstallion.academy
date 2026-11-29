@@ -2,7 +2,7 @@ import type { MediaKey } from "./media";
 
 /** Reel 06 · The Studbook. SAMPLE profiles from the client's fleet schema (Blueprint R06). */
 
-export type HubSlug = "zone-01a-financial-district" | "zone-01c-gachibowli" | "zone-01b-begumpet";
+export type HubSlug = "zone-01a-financial-district" | "zone-01b-begumpet";
 export type StallStatus = "rest" | "arena" | "feed";
 
 export type Stallion = {
@@ -33,7 +33,7 @@ export const fleet: Stallion[] = [
     pedigree: { sire: "Chetak VIII", dam: "Rani of Badgaon", grandsire: "Vangalia line", granddam: "Kesari" },
   },
   {
-    id: "veer", name: "Veer", breed: "Kathiawari cavalry line", family: "Kathiawari", chip: "356 098 112 004 988", hub: "zone-01c-gachibowli",
+    id: "veer", name: "Veer", breed: "Kathiawari cavalry line", family: "Kathiawari", chip: "356 098 112 004 988", hub: "zone-01b-begumpet",
     character: "The High-Velocity Lancer", quote: "Relentless focus under momentum. Veer answers ten grams of rein.",
     specialty: "Tent pegging & lance precision", age: 6, hands: "15.0", coat: "Chestnut gold", status: "arena", image: "fleetVeer",
     pedigree: { sire: "Toofan of Gondal", dam: "Moti", grandsire: "Sultan", granddam: "Heera" },
@@ -51,7 +51,7 @@ export const fleet: Stallion[] = [
     pedigree: { sire: "Megh", dam: "Dhoop", grandsire: "Indra", granddam: "Saanjh" },
   },
   {
-    id: "kesar", name: "Kesar", breed: "Marwari", family: "Marwari", chip: "356 098 112 005 027", hub: "zone-01c-gachibowli",
+    id: "kesar", name: "Kesar", breed: "Marwari", family: "Marwari", chip: "356 098 112 005 027", hub: "zone-01b-begumpet",
     character: "The Showman", quote: "Steps lightly and loves an audience.",
     specialty: "Mounted archery", age: 8, hands: "14.3", coat: "Skewbald", status: "rest", image: "fleetKesar",
     pedigree: { sire: "Rangeela", dam: "Kesar Kali", grandsire: "Nachan", granddam: "Pari" },

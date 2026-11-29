@@ -68,7 +68,7 @@ Owner decisions in session:
 ## Verification
 - [x] lint: 0 errors, and no new warnings; three old ones are fixed.
 - [x] typecheck, build.
-- [x] 405 unit tests, including the new `tests/act2.test.mjs` and `tests/contrast-tokens.test.mjs`.
+- [x] 406 unit tests (with main merged), including the new `tests/act2.test.mjs` and `tests/contrast-tokens.test.mjs`.
 - [x] e2e: 25/25, including the parents form Step 01 → 02 → 03 and the /stpci footer link.
 - [x] WCAG contrast audit in both themes.
 - [x] Before and after screenshots at 1440 and 390, in light and dark, in `docs/screenshots/2026-11-29-act2/`.
@@ -83,6 +83,6 @@ Owner decisions in session:
 - [x] The morning-card times are minutes from arrival at the stable, covering tack-up before and grooming after the
   45-minute mounted session.
 - [x] The /anatomy `#study` anchor that the Monument chapter links to is restored.
-- [x] Link map regenerated (`docs/LINK_MAP.md`): 65 pages crawled, 0 broken links, 0 missing anchors.
-- [x] WCAG contrast audit with oklab colours resolved: 0 failures on all 48 sitemap pages, in light and dark (/parents, /cadets
+- [x] Link map regenerated (`docs/LINK_MAP.md`): 64 pages crawled (with main merged), 0 broken links, 0 missing anchors.
+- [x] WCAG contrast audit with oklab colours resolved: 0 failures on all 47 sitemap pages, in light and dark (/parents, /cadets
   and /stpci included).

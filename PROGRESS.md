@@ -1973,9 +1973,28 @@ progress in another session. Not tested: Safari and a real phone.
     - the clean-ear uniform photo and the /cadets title card;
     - the saddle-room still;
     - the job sheet's rank names and figures before print.
-  - **Link map** (`docs/LINK_MAP.md`): 65 pages crawled, 0 broken links, 0 missing anchors, every chapter and sub-page in the
+  - **Link map** (`docs/LINK_MAP.md`): 64 pages crawled (after merging main: PR #33 folded the old 01C page into 01B), 0 broken links, 0 missing anchors, every chapter and sub-page in the
     sitemap.
   - **Checked on the final build:**
-    - lint (0 errors), typecheck, 405 unit tests, build, e2e 25/25;
-    - WCAG contrast audit on all 48 sitemap pages, light and dark: 0 failures.
+    - lint (0 errors), typecheck, 406 unit tests (with main merged), build, e2e 25/25;
+    - WCAG contrast audit on all 47 sitemap pages, light and dark: 0 failures.
     - Text over photographs relies on its gradient and is checked by eye in the screenshots.
+- [x] **Session 29 Nov 2026 · Chapter 13 · The Citadel (founder's master directive + the owner's two adjustments).**
+  - **Map (part 01):** the satellite map's pan limits no longer force a zoom that cut off north India on wide screens (maxBounds
+    widened, minZoom 2); "All India" frames Dehradun/Jodhpur to Kerala; the tilt is levelled whenever the camera reaches the national
+    view; the zoom buttons moved top-right under the toolbar (the place card covered them). Ten separate circuits with the directive's
+    25 corridors verbatim (`network` in schools.ts), a pin per circuit city plus 01C at Vijayawada and Marwar; no school names anywhere.
+    Zone 01 is corridors only (owner's answer): 01A and 01B in Hyderabad, the old 01C Gachibowli page folded into 01B (redirect), fleet,
+    records and the sample cadet moved with it. Hub rows, popups and pages show "Planned corridor · 6-stall base", never a tier.
+  - **Scroll glitch:** "10 circuits mapped" is a handled scroll (Lenis re-measured first, its own anchor handler kept out); the Zones
+    map placeholder reserves the map's full height. Lands exactly under the bar at 1440 and 390, no backward jumps.
+  - **Partnership (part 02):** "THE PARTNERSHIP MODEL · Your campus builds the arena. BSAH commands the standard." with the three lines
+    verbatim (also on /sovereign-ledger, which renders the same section); revenue terms stay gated; access hint names the gift box.
+  - **Part 03:** Five Doors gallery deleted (images kept); the three pavilion tabs and 1.5–3 acre copy off the page; new
+    `SixStallCitadel` section (Option A 60×60 square, Option B 60 ft round pen, drawn to one scale; the stable schedule; the owner's
+    estimate line **~₹8.5–11.5 Lakhs**, never ₹15.50–20.70 L). **Sovereign Council archived, not deleted:** `council.visible = false`.
+    Gated brief and MOU now on the 6-stall base (clause 1, `{capex}` ~₹8.5–11.5 Lakhs, tier select removed). `/schools/network`
+    redirects to `/schools#network`. "groom quarters" is public copy now, so it left the board-term leak lists.
+  - Checked: typecheck, lint (0 errors), 388 unit tests, build, e2e 23/23 (board-term scan clean); map framing at 1366/1440/1920/390,
+    zoom-out, overlap and scroll measured in Playwright (map imagery stubbed: no MapTiler key in this container); screenshots in
+    `docs/screenshots/2026-11-29-ch13/`.
