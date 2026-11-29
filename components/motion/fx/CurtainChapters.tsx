@@ -59,6 +59,9 @@ type CurtainChaptersProps = {
   drift?: boolean;
 };
 
+/** The share of a frame's scroll the reader must pass a boundary by before the frame changes. */
+const HYSTERESIS = 0.03;
+
 /** One frame's drift, tied to the scroll through that frame's share of the pinned scene. */
 function Drift({ progress, i, total, on, children }: { progress: MotionValue<number>; i: number; total: number; on: boolean; children: ReactNode }) {
   const scale = useTransform(progress, r(i / total, (i + 1) / total), [1, 1.02]);
@@ -137,10 +140,22 @@ function Stage({ chapters, progress, timeNote, transition = "curtain", drift = f
   const images = useRef<(HTMLDivElement | null)[]>([]);
   const current = useRef(-1);
   const tl = useRef<gsap.core.Timeline | null>(null);
+  /** The frame the running transition came from and went to, so a reversal can run it backwards. */
+  const last = useRef<{ from: number; to: number } | null>(null);
+  const target = useRef(0);
 
+  // Act II directive (29 Nov 2026): a frame changes only once the scroll is clearly past a boundary (HYSTERESIS of a frame's
+  // share), so a reader resting on a boundary or nudging back and forth does not flip the frames to and fro.
   useMotionValueEvent(progress, "change", (p) => {
-    const next = Math.min(chapters.length - 1, Math.floor(p * chapters.length * 0.999));
-    setIndex(next);
+    const raw = p * chapters.length;
+    const cur = target.current;
+    let next = cur;
+    if (raw >= cur + 1 + HYSTERESIS) next = Math.min(chapters.length - 1, Math.floor(raw - HYSTERESIS));
+    else if (raw < cur - HYSTERESIS) next = Math.max(0, Math.floor(raw + HYSTERESIS));
+    if (next !== cur) {
+      target.current = next;
+      setIndex(next);
+    }
   });
 
   useEffect(() => {
@@ -151,7 +166,21 @@ function Stage({ chapters, progress, timeNote, transition = "curtain", drift = f
     // titles rise from the second chapter on.
     if (prev === -1) return;
     const dir = index > prev ? 1 : -1;
+    // Scrolling straight back while a frame is still arriving: run that same transition backwards from where it is, instead of
+    // snapping it to its end and starting a new one (the jump readers saw when changing direction).
+    const running = tl.current;
+    if (running && running.isActive() && last.current && last.current.from === index && last.current.to === prev) {
+      const arriving = prev;
+      last.current = { from: prev, to: index };
+      running.eventCallback("onReverseComplete", () => {
+        gsap.set(sections.current[arriving], { autoAlpha: 0, zIndex: 0 });
+        gsap.set(sections.current[index], { autoAlpha: 1, zIndex: 1 });
+      });
+      running.reverse();
+      return;
+    }
     tl.current?.progress(1);
+    last.current = { from: prev, to: index };
     const t = gsap.timeline({ defaults: { duration: 1.1, ease: "power2.inOut" } });
     if (transition === "crossfade") {
       // The new frame fades in on top; the last one leaves only once it is covered.

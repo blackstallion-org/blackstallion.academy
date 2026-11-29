@@ -71,6 +71,8 @@ export const subpages: { href: string; title: string; chapter: string }[] = [
   { href: "/science", title: "What the Saddle Does", chapter: "/curriculum" },
   // 29 Nov 2026 (founder's launch directive, part 03): the Sovereign App & Portal showcase, in The Guardian's chapter.
   { href: "/app", title: "The Sovereign App", chapter: "/parents" },
+  // Act II directive (29 Nov 2026): the council's own page, opened by the STPCI crest; part of Chapter 16 · The Circuit.
+  { href: "/stpci", title: "The Council · STPCI", chapter: "/tournaments" },
   { href: "/command", title: "The Command Terminal", chapter: "/contact" },
   { href: "/verify", title: "The Seal · Verify a Passport", chapter: "/contact" },
 ];
@@ -237,7 +239,7 @@ export const navMenus: NavMenu[] = [
     lead: "The corps, its passports and its circuit, and how a child joins it.",
     columns: [
       column("The Corps", ["/cadets", "/verify", { label: "Your riding journey", href: "/account" }]),
-      column("The Circuit", ["/motion-lab", "/tournaments", { label: "Horse Shoes & Equipment", href: "/equipment" }]),
+      column("The Circuit", ["/motion-lab", "/tournaments", "/stpci", { label: "Horse Shoes & Equipment", href: "/equipment" }]),
       column("Join the Corps", [
         { label: "Enrol a cadet", href: "/enroll" },
         { label: "Your applications", href: "/enroll/status" },

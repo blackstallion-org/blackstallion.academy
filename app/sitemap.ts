@@ -15,7 +15,7 @@ const STATIC_ROUTES = [
   "/about", "/contact", "/privacy", "/film", "/gallery",
   "/story/pratap-chetak", "/story/rani-lakshmibai", "/story/alexander-bucephalus", "/history/marwar", "/history/india", "/history/world",
   // 29 Nov 2026: the chapters directive's new pages, and Motion Lab (chapter 09)
-  "/icons-of-valour", "/horses-of-india-and-the-world", "/sovereign-ledger", "/motion-lab",
+  "/icons-of-valour", "/horses-of-india-and-the-world", "/sovereign-ledger", "/motion-lab", "/stpci",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

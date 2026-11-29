@@ -4,13 +4,13 @@ import { academyDay } from "@/lib/content/peg";
 
 /**
  * §1b · S68 Curtain day. Four moments of a morning session; each scroll step draws the next frame up over the last
- * like a curtain and its title rises letter by letter. Times are SAMPLE.
+ * like a curtain and its title rises letter by letter. The times are minutes into the session (Act II directive, 29 Nov 2026).
  */
 export function MorningCurtain() {
   return (
     <>
-      <CurtainChapters id="morning" label={morningCurtain.label} chapters={academyDay} timeNote="Sample" />
-      <p className="gutter t-ui pt-4 text-xs text-dust">{morningCurtain.note} (SAMPLE)</p>
+      <CurtainChapters id="morning" label={morningCurtain.label} chapters={academyDay} />
+      <p className="gutter t-ui pt-4 text-xs text-dust">{morningCurtain.note}</p>
     </>
   );
 }

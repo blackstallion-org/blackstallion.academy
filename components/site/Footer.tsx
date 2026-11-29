@@ -34,10 +34,11 @@ function PublicFooter() {
             <figcaption className="label text-[0.62rem]">The academy</figcaption>
           </figure>
           <span aria-hidden="true" className="hidden h-10 w-px bg-current opacity-25 sm:block" />
-          <figure className="flex flex-col items-center gap-3">
-            <Image src="/brand/stpci-medal.webp" alt="School Tent Pegging Council of India seal" width={720} height={745} className="h-[4.5rem] w-auto object-contain sm:h-20" />
-            <figcaption className="label text-[0.62rem]">The council</figcaption>
-          </figure>
+          {/* Act II directive (29 Nov 2026): the council's seal and its label are one link to the council's page. */}
+          <Link href="/stpci" className="group flex flex-col items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" aria-label="The council: the School Tent Pegging Council of India">
+            <Image src="/brand/stpci-medal.webp" alt="" width={720} height={745} className="h-[4.5rem] w-auto object-contain transition-transform duration-500 group-hover:scale-105 sm:h-20" />
+            <span className="label text-[0.62rem] underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-current">The council</span>
+          </Link>
         </div>
 
         <p className="footer-meridian__brand">

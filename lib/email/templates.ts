@@ -21,7 +21,7 @@ export const gateTitle = (gate: string) => GATE_TITLES[gate] ?? "Website enquiry
 const LABELS: Record<string, string> = {
   name: "Name", email: "Email", phone: "Phone", organisation: "Institution", student: "Student", zone: "Zone", tier: "Tier",
   acreage: "Acreage", capacity: "Capacity", designation: "Designation", date: "Preferred date", slot: "Slot", message: "Message",
-  child: "Child", class: "Class", batch: "Batch",
+  child: "Child", class: "Class", batch: "Batch", school: "School", experience: "Riding experience",
 };
 
 export function shell(title: string, inner: string) {

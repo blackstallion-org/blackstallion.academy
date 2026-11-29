@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { MorningCurtain } from "@/components/sections/parents/MorningCurtain";
-import { Headline } from "@/components/film/Headline";
-import { Cta } from "@/components/film/Marks";
-import { HoofPath, ParentsTitle, ParentVantageGallery, Receipt, StandingOrders } from "@/components/sections/parents/ParentScenes";
+import { HoofPath, ParentsTitle, Receipt, StandingOrders } from "@/components/sections/parents/ParentScenes";
+import { GuardianWindows } from "@/components/sections/parents/GuardianWindows";
 import { CadetAdmissionPortal } from "@/components/sections/parents/CadetAdmissionPortal";
 import { ReplayHeadline } from "@/components/motion/ReplayHeadline";
 import { ParentRingVisit } from "@/components/sections/campaign/CampaignSections";
@@ -17,7 +16,8 @@ export default function ParentsPage() {
   return (
     <>
       <ParentsTitle />
-      <ParentVantageGallery />
+      {/* The five windows, tied to the scroll (Act II directive, 29 Nov 2026). */}
+      <GuardianWindows />
       {/* 14 Nov 2026: parents at the riding ring (AI illustrations of the concept). */}
       <ParentRingVisit />
       <MorningCurtain />
@@ -26,16 +26,7 @@ export default function ParentsPage() {
       <StandingOrders />
       <CadetAdmissionPortal />
 
-      {/* §5 · CTA */}
-      <section aria-labelledby="enrol-h" className="gutter relative pb-[clamp(6rem,14vh,12rem)] text-center">
-        <Headline id="enrol-h" size="1" className="mx-auto" inscription="Enrol" voice="a cadet." />
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Cta href="/contact?gate=parents" variant="solid">
-            Start the enquiry
-          </Cta>
-          <Cta href="/schools#hubs">Find your campus</Cta>
-        </div>
-      </section>
+      {/* Act II directive (29 Nov 2026): the separate "Enrol a cadet." banner is gone; the application portal above is the one path. */}
       <ReplayHeadline typeface="brush" id="parents-replay" label="The guardian vow" text="You watch them discover who they are." tone="dark" defaultMode="lines" />
     </>
   );

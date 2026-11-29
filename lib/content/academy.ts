@@ -12,21 +12,27 @@ export const spotlights: { name: string; rank: string; hub: string; hours: numbe
   { name: "Cadet Charlie", rank: "Outrider", hub: "Zone 01B · Begumpet Heritage Belt", hours: 24, honour: "Perfect canter score", image: "cadetRohan", code: "BSAH-2026-HYD-088" },
 ];
 
+/** The signature closing line on /cadets, above "Confidence begins with a quiet hello." (Act II directive, 29 Nov 2026), verbatim. */
+export const cadetsClosing = "True valour in the arena is not recklessness—it is steady hands, a clear head, and respect for the horse when every eye is watching.";
+
 export const passport = {
   inscription: "The sovereign",
   voice: "passport.",
   body: "Handcrafted leather, stamped with a heavy brass seal at every rank. It goes wherever the cadet rides, and its code opens a public record.",
 };
 
+/**
+ * "A cadet's day." (/cadets). Act II directive (29 Nov 2026): a six-stage daily cadence in place of clock times, since school hours
+ * and arena slots differ from campus to campus. The directive's copy, one description per stage (the PDF ran stages 03–06 together
+ * under 02; split here in order).
+ */
 export const day = [
-  { time: "06:00 AM", title: "Stoic daily spark", text: "A 30-second audio brief on courage, in the app." },
-  { time: "07:30 AM", title: "School", text: "The ordinary day. Posture travels with them." },
-  { time: "03:45 PM", title: "The gate", text: "Passport scanned at the stable gate; a parent is alerted." },
-  { time: "04:00 PM", title: "Ground care", text: "Grooming, hooves, tack. The horse comes first." },
-  { time: "04:15 PM", title: "Mounted session", text: "Breath, posture, then the discipline of the day." },
-  { time: "04:45 PM", title: "Log and debrief", text: "Graded on riding, ground and stable. The ledger updates." },
-  { time: "05:00 PM", title: "The reel", text: "A ten-second milestone reel goes home." },
-  { time: "09:00 PM", title: "Lights out", text: "The stallion's night feed, on camera." },
+  { n: "01", stage: "Dawn brief", title: "Stoic Daily Spark", text: "A 30-second morning audio brief on focus and self-command in the Sovereign App." },
+  { n: "02", stage: "School hours", title: "Posture Travels With Them", text: "Upright carriage, calm breath, and classroom discipline." },
+  { n: "03", stage: "Arena arrival", title: "The Gate & Ground Care", text: "Passport check-in alert sent to parents; grooming, hooves, and tack checked before mounting." },
+  { n: "04", stage: "Saddle work", title: "Mounted Session", text: "Breath, balance, and precision aids under ex-cavalry supervision." },
+  { n: "05", stage: "Debrief", title: "Log & Ten-Second Milestone", text: "Riding, ground care, and stability logged to the Sovereign Ledger; milestone clip shared with parents." },
+  { n: "06", stage: "Night watch", title: "Lights Out", text: "Evening feed, hydration check, and stall monitoring for every school-master mount." },
 ];
 
 /** Verbatim from docs/legal/cadet-creed.md */
@@ -49,10 +55,10 @@ export const uniform = [
   { item: "Insignia & accents", spec: "Gold embroidered chest crest and sleeve chevrons, with a braided shoulder cord on the ceremonial tunic. Black belt with a brass buckle for training." },
 ];
 
-/** `track: false` shows the photograph clean, without the posture-tracking overlay (owner, 16 Nov 2026: the tent-peg card). */
-export const reels: { title: string; who: string; image: MediaKey; track?: boolean }[] = [
+/** The ten-second milestone reels (/cadets). Act II directive (29 Nov 2026): every photograph is shown clean, with no drawn overlay. */
+export const reels: { title: string; who: string; image: MediaKey }[] = [
   { title: "First canter", who: "Charlie, 13", image: "cadetRohan" },
-  { title: "First peg carried", who: "Alpha, 15", image: "currTentpeg", track: false },
+  { title: "First peg carried", who: "Alpha, 15", image: "currTentpeg" },
   { title: "Archery at the canter", who: "Bravo, 14", image: "currArchery" },
   { title: "Riding without reins", who: "Cavalier squad", image: "currFormation" },
 ];
@@ -73,6 +79,9 @@ export const fees = [
   { item: "Cadet Welcome Kit (one-time, mandatory)", detail: `${welcomeKit.join(", ")} · ${priceLabel.kit.replace("+ GST", "+ 18% GST")} (${inr(total.kit)}), paid once`, amount: price.kit },
 ];
 
+/** The receipt's last line (Act II directive, 29 Nov 2026). */
+export const feesNote = "School-hosted group discounts apply only under formal school partnership agreements.";
+
 export const faq = [
   { q: "What age can my child start?", a: "The 4-Level Cadet Syllabus is structured for school students aged 6 to 17 (Grades 1 through 12), grouped into age- and skill-appropriate batches of 4 to 6 cadets per arena session. Everyone starts at Squire, on the ground." },
   { q: "Does my child need riding experience?", a: "No. Experience moves a cadet faster, never past the rules." },
@@ -81,7 +90,10 @@ export const faq = [
   { q: "What if my child falls?", a: "Falls are part of riding. Cadets start on calm, temperament-tested school-master horses, wear certified helmets and learn how to fall before they canter, backed by 4-tier institutional insurance." },
   { q: "Can I watch?", a: "From the rail during sessions. After every session, the BSAH app shares what was ridden and how your child is progressing, the same day." },
   { q: "How do I pay?", a: `Monthly. Core Cadets is ${priceLabel.core.replace("+ GST", "+ 18% GST")} (${inr(total.monthly)}) a month; the Cadet Welcome Kit is ${priceLabel.kit} (${inr(total.kit)}), paid once with the first month (${inr(total.firstMonth)} in all). Online payment (including UPI Autopay) is being set up; no payment is taken on this website yet.` },
-  { q: "Can we pause?", a: "Yes, with 30 days' notice. (Sample policy; final terms at enrolment.)" },
+  // Act II directive (29 Nov 2026): Q08 without the sample tag, then Q09 and Q10 verbatim.
+  { q: "Can we pause?", a: "Yes, with 30 days' written notice prior to the next billing cycle, subject to enrolment terms." },
+  { q: "What does my child wear to the first session?", a: "Comfortable full-length trousers (no shorts or loose flowing fabrics), sturdy closed-toe footwear, and a water bottle; certified helmets, riding boots, gloves, and schooling gear are provided or issued through the Cadet Welcome Kit as your child progresses." },
+  { q: "How are batches grouped by age and skill?", a: "Cadets (ages 6–17) are grouped into small, age- and experience-appropriate batches so beginners build calm balance and safety first while experienced riders progress at their own pace." },
 ];
 
 /* ------------------------------------------------------------------ R09 · Safety */

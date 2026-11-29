@@ -1884,3 +1884,33 @@ progress in another session. Not tested: Safari and a real phone.
   2.3 MB desktop, 0.7 MB phone, WebP posters). It plays muted and only while on screen (`TitleLoopVideo`); reduced motion and Data
   Saver show the poster. Words sit beneath the film; the caption says it is art, not footage of BSAH horses. Checked: lint,
   typecheck, 387 unit tests, build, e2e 23/23; screenshots in `docs/screenshots/2026-11-29-storm-film/`.
+- [x] **29 Nov 2026 · Act II close-out: Ch 11 The Guardian (/parents), Ch 12 The Hall of Valour (/cadets), STPCI council page.**
+  Checklist: `docs/ACT2_DIRECTIVE_CHECKLIST.md`.
+  - **/parents:**
+    - Hero anchor line.
+    - Five windows rebuilt as a scroll-tied pinned scene (`GuardianWindows.tsx`, no timers). Window 04 shows the real passport
+      render (`passportCover`) with the new caption.
+    - Morning cards without SAMPLE (00:14–00:58, new caption). The shared curtain has hysteresis and smooth reversal.
+    - Receipt line on school-partnership discounts.
+    - Q08 reworded; Q09 and Q10 added.
+    - Form steps re-fitted: campus, school and experience on Step 02; batch and live summary on Step 03; email-or-phone
+      checked on Step 01; scroll-to-step on phones.
+    - Duplicate "Enrol a cadet." banner removed.
+  - **/cadets:**
+    - The cards and the uniform collection follow the theme (they vanished in dark mode). Photo labels sit on dark gradients.
+    - Uniform photo is the same cadet without a horse.
+    - Passport follows the KGN Xerox print layout (blank identity fields, rank seals, logged hours, sign-off stamp, QR;
+      no sample record).
+    - Six-stage day, no clock times.
+    - Skeleton overlay removed from the reels.
+    - Closing line above "Confidence begins with a quiet hello.".
+  - **STPCI:**
+    - New `/stpci` "The Council" page under Chapter 16, with the medal turning continuously and the federation pathway.
+    - The footer seal and label link to it, as do the STPCI mentions on /cadets.
+  - `/passport` redirects to `/sovereign`, because the printed insert cards carry that address.
+  - **Flagged for the owner:** the print job sheet's rank names and 13-row matrix differ from the site; its figures need
+    confirming before print; the /cadets title card still shows the hooked-ear photo.
+  - **Checked:**
+    - lint (0 errors), typecheck, 399 unit tests, build, e2e 25/25.
+    - WCAG contrast audit (light and dark): 0 failures.
+    - Screenshots in `docs/screenshots/2026-11-29-act2/`.

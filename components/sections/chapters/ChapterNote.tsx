@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import { Headline } from "@/components/film/Headline";
 import { Cta, Label } from "@/components/film/Marks";
 import { Reveal } from "@/components/film/Reveal";
@@ -11,9 +13,20 @@ type Layout = "columns" | "split" | "ledger";
  * right), "ledger" (items as numbered rows, number and title left, line right).
  */
 export function ChapterNote({ note, layout = "columns" }: { note: ChapterNoteContent; layout?: Layout }) {
+  const RING = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
   const head = (
     <>
-      <Label>{note.label}</Label>
+      {note.badge ? (
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Label>{note.label}</Label>
+          <Link href={note.badge.href} className={`group inline-flex items-center gap-3 ${RING}`}>
+            <Image src={note.badge.image} alt={note.badge.alt} width={720} height={745} className="h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
+            <span className="label text-gold underline decoration-line underline-offset-4 group-hover:text-bone">{note.badge.label} →</span>
+          </Link>
+        </div>
+      ) : (
+        <Label>{note.label}</Label>
+      )}
       <Headline id={`${note.id}-h`} className="mt-4" inscription={note.inscription} voice={note.voice} />
       <p className="t-story mt-6 max-w-2xl text-lg leading-relaxed text-sand">{note.body}</p>
     </>
@@ -24,6 +37,14 @@ export function ChapterNote({ note, layout = "columns" }: { note: ChapterNoteCon
     </div>
   );
   const num = (i: number) => <span className="font-mono text-xs tracking-[0.14em] text-gold">{String(i + 1).padStart(2, "0")}</span>;
+  const title = (item: ChapterNoteContent["items"][number]) =>
+    item.href ? (
+      <Link href={item.href} className={`underline decoration-line underline-offset-4 hover:text-gold ${RING}`}>
+        {item.title} <span aria-hidden>→</span>
+      </Link>
+    ) : (
+      item.title
+    );
 
   if (layout === "split") {
     return (
@@ -34,7 +55,7 @@ export function ChapterNote({ note, layout = "columns" }: { note: ChapterNoteCon
             {note.items.map((item, i) => (
               <Reveal as="li" key={item.title} delay={i * 0.06} className="border-b border-line py-6">
                 {num(i)}
-                <h3 className="t-voice mt-2 text-2xl leading-tight text-bone">{item.title}</h3>
+                <h3 className="t-voice mt-2 text-2xl leading-tight text-bone">{title(item)}</h3>
                 <p className="mt-2 max-w-[46ch] text-sand">{item.line}</p>
               </Reveal>
             ))}
@@ -50,7 +71,7 @@ export function ChapterNote({ note, layout = "columns" }: { note: ChapterNoteCon
         <dl className="mt-12 border-t border-line">
           {note.items.map((item, i) => (
             <Reveal key={item.title} delay={i * 0.06} className="grid gap-2 border-b border-line py-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-10">
-              <dt className="flex items-baseline gap-4">{num(i)}<span className="t-voice text-2xl leading-tight text-bone">{item.title}</span></dt>
+              <dt className="flex items-baseline gap-4">{num(i)}<span className="t-voice text-2xl leading-tight text-bone">{title(item)}</span></dt>
               <dd className="text-sand md:pt-1">{item.line}</dd>
             </Reveal>
           ))}
@@ -66,7 +87,7 @@ export function ChapterNote({ note, layout = "columns" }: { note: ChapterNoteCon
         {note.items.map((item, i) => (
           <Reveal as="li" key={item.title} delay={i * 0.08}>
             {num(i)}
-            <h3 className="t-voice mt-3 text-2xl leading-tight text-bone">{item.title}</h3>
+            <h3 className="t-voice mt-3 text-2xl leading-tight text-bone">{title(item)}</h3>
             <p className="mt-3 max-w-[38ch] text-sand">{item.line}</p>
           </Reveal>
         ))}
