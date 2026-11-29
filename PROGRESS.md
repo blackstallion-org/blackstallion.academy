@@ -1671,3 +1671,38 @@ progress in another session. Not tested: Safari and a real phone.
   line each For cadets, For parents, For schools. Copy in `hero` in lib/content/home.ts (`quote`, `sub`, `audience`, `pillars`, `forWhom`; `stats` is kept because
   AcademyStats still reads it), markup in `components/sections/home/Hero.tsx`, styles in `Hero.module.css` (light and dark). Checked at 1440 and 390: no overflow, h1 unchanged.
   Claims to confirm before launch (owner's wording, kept as given): "Certified safety gear", "ex-cavalry supervision", "zero operational headache", "STPCI/EFI competitive pathways".
+- [x] **29 Nov 2026 · Owner's directives: Chapter 02 (/anatomy), Chapter 05 (Icons of Valour), Chapter 06 (Horses of India & The World) and the
+  18-chapter navigation.** Three PDFs from the Founder & Executive Chairman, applied as targeted fixes (nothing rebuilt; approved designs kept).
+  - **Navigation → 18 chapters, 3 acts** (`chapters` in lib/content/site.ts; Acts II/III mapping agreed with the owner's developer on 29 Nov):
+    I · The Lineage & The Horse: 01 The Marwari (/legend, /history/marwar), 02 The Instrument, 03 The 3D Monument, 04 The Traditional Lore,
+    05 Icons of Valour (Lakshmibai, Pratap & Chetak, Alexander & Bucephalus), 06 Horses of India & The World (India, World).
+    II · The Citadel: 07 Crisis & Cure, 08 The Matrix, 09 The Ledger (+ Motion Lab), 10 The Director, 11 The Studbook, 12 The Shield, 13 The Hall of Valour.
+    III · The Ledger: 14 The Guardian (+ The Command), 15 The Citadel, 16 The Circuit, 17 The Seal, 18 The Gate.
+    Every page takes its chapter's number; the header trigger reads CHAPTERS (drawer: acts → chapters, extra pages listed under their chapter
+    without numbers); the footer lists the 18 chapters once each; marks read "ACT I · THE LINEAGE & THE HORSE • CHAPTER 05: ICONS OF VALOUR"
+    (`ReelMark`, act taken from the chapter). Visible "reel" wording became "chapter" (404, error page, "Begin at chapter one", Marwar's next
+    link, Command, Matrix, Studbook labels); in-page slide counters read "SCENE 01…". Footer and drawer channels: contact@, parents@, partners@
+    (boards@ stays on the school forms); footer reads "Registered headquarters: Hyderabad, Telangana, India". No "Mokila" anywhere (test).
+    Redirects (308): /lakshmibai, /pratap-chetak, /alexander-bucephalus → their /story/… pages. CLAUDE.md navigation rules rewritten for chapters.
+  - **/anatomy:** hero anchor line ("Before a cadet guides five hundred kilograms…"); visible citations removed (movement-lab focus lines and
+    sources line, the Ears evidence cite, the Matrix plate cards; provenance kept in code comments, the Matrix "view the study" modal keeps its
+    references); Coat/Muscle/Skeleton pins retitled with the owner's headings plus an italic role line (e.g. "Ears & Poll · Attentive Focus"),
+    a new Coat pin "Hocks & Hindquarters", Skeleton now Skull & Jaw, 7 Cervical Vertebrae, Withers, 18 Ribs & Thoracic Spine, Lumbar & Pelvis,
+    Foreleg & Knee, Hind Limb & Hock; docked notes on phones keep a fixed floor (no layout jump); movement-lab cards cut to 2–3 sentences
+    and the stride scrubber seeks once per frame; ear stills fit 90% of the stage so the lyre tips never touch the frame, "To the rider",
+    "rotate up to ~180° independently"; new closing strip "Three lessons from the Instrument" above the footer.
+  - **Icons of Valour + Horses of India & World:** "Sources and notes" boxes and Alexander's per-room source lines no longer render (kept in
+    content as the record); "Continue the lineage" above "More painted histories" (Alexander's footer too); India/World scene titles in title case
+    (index and plates match by construction); stale link labels fixed ("Ten roads…", "twelve rooms"). New `CovenantBlock`
+    (components/history-scroll/CovenantBlock.tsx, copy verbatim in lib/content/history/covenants.ts): 4 px champagne-gold left rule, gold
+    uppercase kicker, serif heading, one CTA — The Jhansi Mandate, The Chetak Covenant, The Bucephalus Lesson, From Ancient Indian Trails to
+    the BSAH Arena, Global Horsemanship, Grounded in Cadet Discipline.
+  - **Not found in the code (reported, nothing to change):** "Vivid & Alive" and "albony" headings; "(Clayton, 2004)" / "(Clayton & Hobbs,
+    2017)"; the caption "overwatching a avenue" (the live caption reads "remembered in bronze"; the statue image has no printed text);
+    catalogue BSAH-002 (the page shows BSAH-0912, left as is). The plates' printed labels (e.g. "Ribcage & Flank", "Skull & Mandible") are
+    part of the artwork and differ slightly from the new pin titles.
+  - Claims to confirm before launch (owner's wording, kept as given): "ex-cavalry discipline", "the same four Sovereign ranks",
+    "STPCI and EFI championships", "certified arena safety".
+  - Checks: lint 0 errors, typecheck, `npm test` 379/379 (site-nav rewritten for chapters), build, e2e smoke 21/21; Playwright at 1440 and 390:
+    /anatomy (every Coat and Skeleton pin, ear, closing strip), the five legend/history pages (top and covenant), Alexander's rail at 1366 and
+    1536 (clear of the plates), the Chapters drawer, the footer; reduced motion; keyboard focus on pins and covenant links; redirects 308.

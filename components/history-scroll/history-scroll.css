@@ -46,6 +46,8 @@
   text-transform: uppercase;
   color: var(--hs-vermilion);
 }
+/* The covenant blocks' kicker is gold, not vermilion: it speaks for today's academy, not the painted past (29 Nov 2026). */
+.hs-label.hs-covenant-kicker { color: color-mix(in srgb, var(--hs-gold) 72%, var(--hs-ink)); }
 .hs-lede { font-family: var(--font-serif); font-size: var(--text-lede); line-height: 1.55; color: var(--hs-ink-soft); }
 .hs-h1 {
   font-family: var(--font-display);

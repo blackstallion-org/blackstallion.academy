@@ -11,7 +11,7 @@ import { Wordmark } from "@/components/brand/Wordmark";
 import { SoundToggle } from "@/components/site/SoundToggle";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { AnimatedMenuText } from "@/components/ui/animated-menu";
-import { acts, corridors, introFilm, isConsolePath, menuHolds, navCta, navMenus, reels, tools, type Act, type NavMenu } from "@/lib/content/site";
+import { acts, chapters, corridors, introFilm, isConsolePath, menuHolds, navCta, navMenus, reels, tools, type Act, type NavMenu } from "@/lib/content/site";
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
@@ -156,11 +156,11 @@ function PublicNav() {
               }}
               aria-expanded={open}
               aria-controls="site-menu"
-              aria-label="Reels: all pages"
+              aria-label="Chapters: all pages"
               className="label flex min-h-11 items-center gap-3 px-2 py-2.5 text-bone hover:text-gold"
             >
               {/* Phones show the menu mark only, so the full academy name fits beside the crest. */}
-              <span className="hidden sm:inline">Reels</span>
+              <span className="hidden sm:inline">Chapters</span>
               <span aria-hidden className="flex flex-col gap-[5px]">
                 <span className="block h-px w-6 bg-current" />
                 <span className="block h-px w-4 self-end bg-current" />
@@ -410,7 +410,10 @@ function Menu({ onClose }: { onClose: () => void }) {
     };
   }, [lenis, onClose]);
 
-  const byAct = (act: Act) => reels.filter((r) => r.act === act);
+  const byAct = (act: Act) => chapters.filter((c) => c.act === act);
+  const titleOf = (href: string) => reels.find((r) => r.href === href)?.title ?? tools.find((t) => t.href === href)?.title ?? href;
+  const badgeOf = (href: string) => (href === "/statue" ? "3D Model" : tools.find((t) => t.href === href)?.badge);
+  const isHere = (href: string) => pathname === href || pathname.startsWith(`${href}/`) || (href === "/statue" && pathname === "/lithos");
 
   return (
     <motion.div
@@ -418,7 +421,7 @@ function Menu({ onClose }: { onClose: () => void }) {
       ref={panel}
       role="dialog"
       aria-modal="true"
-      aria-label="All reels"
+      aria-label="All chapters"
       data-lenis-prevent
       className="tone-light no-print fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-umber"
       initial={{ clipPath: "inset(0 0 100% 0)" }}
@@ -464,7 +467,7 @@ function Menu({ onClose }: { onClose: () => void }) {
         </ul>
       </nav>
 
-      {/* The reels in their three acts, side by side (the original structure; the parchment ground and the colours are the 31 Oct ones). */}
+      {/* The eighteen chapters in their three acts, side by side (the original structure; the parchment ground and the colours are the 31 Oct ones). */}
       <div className="gutter grid gap-12 pb-12 pt-6 md:grid-cols-3 md:gap-10 md:pt-12">
         {(Object.keys(acts) as Act[]).map((act, col) => (
           <motion.div
@@ -477,31 +480,49 @@ function Menu({ onClose }: { onClose: () => void }) {
               Act {acts[act].numeral} · {acts[act].name}
             </p>
             <ul className="mt-4">
-              {byAct(act).map((r) => {
-                const isStatueLink = r.href === "/statue";
-                const active = pathname === r.href || pathname.startsWith(`${r.href}/`) || (isStatueLink && pathname === "/lithos");
+              {byAct(act).map((c) => {
+                const first = c.pages[0];
+                const badge = badgeOf(first);
+                // The chapter row already links its first page; list it again only when the chapter is titled differently.
+                const subPages = c.pages.filter((h, i) => !(i === 0 && titleOf(h) === c.title));
                 return (
-                  <li key={r.href}>
-                    <ReelLink href={r.href} onClose={onClose} active={active} n={r.n} title={r.title}>
-                      {isStatueLink && (
+                  <li key={c.n}>
+                    <ReelLink href={first} onClose={onClose} active={c.pages.some(isHere)} n={c.n} title={c.title}>
+                      {badge && (
                         // From 1280 px only: in the narrower three-column menu it ran into the next column.
                         <span className="hidden rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-widest text-gold transition-colors group-hover:bg-gold group-hover:text-night xl:inline-block">
-                          3D Model
+                          {badge}
                         </span>
                       )}
                     </ReelLink>
+                    {/* A chapter with several pages lists them under its title, without numbers (the chapter carries the number). */}
+                    {c.pages.length > 1 && subPages.length > 0 && (
+                      <ul className="border-b border-line pb-2 pl-9">
+                        {subPages.map((href) => {
+                          const sub = badgeOf(href);
+                          return (
+                            <li key={href}>
+                              <Link
+                                href={href}
+                                onClick={onClose}
+                                aria-current={isHere(href) ? "page" : undefined}
+                                className={cn(
+                                  "t-ui flex min-h-9 items-center gap-3 text-[0.95rem] transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
+                                  isHere(href) ? "text-gold" : "text-sand",
+                                )}
+                              >
+                                <span aria-hidden className="h-px w-3 bg-line" />
+                                {titleOf(href)}
+                                {sub && href !== first && <span className="font-mono text-[0.6rem] uppercase tracking-widest text-gold/80">{sub}</span>}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
                   </li>
                 );
               })}
-              {tools.filter((t) => t.act === act).map((t) => (
-                <li key={t.href}>
-                  <ReelLink href={t.href} onClose={onClose} active={pathname === t.href} n={t.n} title={t.title}>
-                    <span className="hidden rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-widest text-gold transition-colors group-hover:bg-gold group-hover:text-night xl:inline-block">
-                      {t.badge}
-                    </span>
-                  </ReelLink>
-                </li>
-              ))}
             </ul>
           </motion.div>
         ))}
@@ -536,7 +557,7 @@ function Menu({ onClose }: { onClose: () => void }) {
   );
 }
 
-/** One row of the reels menu: the title rolls letter by letter on hover and on keyboard focus. */
+/** One row of the chapters menu: the title rolls letter by letter on hover and on keyboard focus. */
 function ReelLink({ href, onClose, active, n, title, children }: { href: string; onClose: () => void; active: boolean; n: number; title: string; children?: React.ReactNode }) {
   const [hot, setHot] = useState(false);
   return (
@@ -555,7 +576,7 @@ function ReelLink({ href, onClose, active, n, title, children }: { href: string;
         <AnimatedMenuText
           center
           active={hot}
-          className={cn("t-voice text-[clamp(1.35rem,2.4vw,2rem)] transition-colors group-hover:text-gold group-focus-visible:text-gold", active ? "text-gold" : "text-bone")}
+          className={cn("t-voice text-[clamp(1.25rem,2vw,1.85rem)] transition-colors group-hover:text-gold group-focus-visible:text-gold", active ? "text-gold" : "text-bone")}
         >
           {title}
         </AnimatedMenuText>

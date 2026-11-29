@@ -373,12 +373,12 @@ function Credits() {
 }
 
 function Closing() {
-  const next = nextReel(REEL);
+  const next = nextReel("/history/marwar");
   return (
     <section className="mw-ch tone-dark bg-night" data-mw-outside aria-label="Where to go next">
       <div className="mw-wrap mw-next">
         <Link href={next.href} className="mw-next-reel">
-          <span className="label text-brass">Next reel · {String(next.n).padStart(2, "0")}</span>
+          <span className="label text-brass">Next · Chapter {String(next.n).padStart(2, "0")}</span>
           <span className="t-inscribe mt-4 block text-[clamp(1rem,0.8rem+0.8vw,1.4rem)] text-bone">{next.inscription}</span>
           <span className="t-voice block text-[clamp(2rem,1.2rem+3vw,4rem)] leading-tight text-gold">{next.voice}</span>
           <span className="mt-2 block text-sand">{next.title}: {next.blurb}</span>

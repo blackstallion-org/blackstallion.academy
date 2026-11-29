@@ -3,8 +3,10 @@ import { AlexanderExhibition } from "@/components/sections/story/AlexanderExhibi
 import { alexander } from "@/lib/content/history/alexander";
 import { exhibition, rooms } from "@/lib/content/history/alexander-exhibition";
 import { reelNo } from "@/lib/content/site";
+import { CovenantBlock } from "@/components/history-scroll/CovenantBlock";
+import { covenants } from "@/lib/content/history/covenants";
 
-/** Reel 23 (since 12 Nov 2026): Alexander and Bucephalus as a twelve-room mosaic exhibition. */
+/** Chapter 05 · Icons of Valour (since 29 Nov 2026): Alexander and Bucephalus as a twelve-room mosaic exhibition. */
 export const metadata: Metadata = {
   alternates: { canonical: exhibition.route },
   title: exhibition.title,
@@ -14,7 +16,13 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <AlexanderExhibition reel={{ n: reelNo("/story/alexander-bucephalus"), act: "ledger" }} intro={exhibition} rooms={rooms} related={alexander.related} />
+      <AlexanderExhibition
+        reel={{ n: reelNo("/story/alexander-bucephalus"), act: "legend" }}
+        intro={exhibition}
+        rooms={rooms}
+        related={alexander.related}
+        covenant={<CovenantBlock covenant={covenants.alexander} id="alexander-covenant" tone="film" />}
+      />
     </>
   );
 }

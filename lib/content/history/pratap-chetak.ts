@@ -1,4 +1,5 @@
 import type { HistoryPage, Placement, Scene } from "./types";
+import { covenants } from "./covenants";
 
 /**
  * Maharana Pratap and Chetak in the history-scroll format of the Rani Lakshmibai story (12 Nov 2026, owner's request).
@@ -157,6 +158,7 @@ export const pratapChetak: HistoryPage = {
       "For a young rider the lesson is not the war. It is the bond: a horse that stays with its rider when it is hard, and a rider who stays with the horse. That is the habit the academy builds in the saddle, one calm, trusting hour at a time.",
     ],
   },
+  covenant: covenants.pratap,
   related: [
     { href: "/story/rani-lakshmibai", label: "Rani Lakshmibai", blurb: "The queen who would not give up Jhansi." },
     { href: "/story/alexander-bucephalus", label: "Alexander & Bucephalus", blurb: "Twelve mosaic rooms, from Pella to the Hydaspes." },

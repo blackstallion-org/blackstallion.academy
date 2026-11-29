@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { CrestMark } from "@/components/brand/CrestMark";
+import { reelNo } from "@/lib/content/site";
 
 /* ================= Stallion Data Model ================= */
 interface StallionData {
@@ -475,7 +476,7 @@ export function StallionPortalHero() {
               BSAH Studbook Portal
             </span>
             <span className="font-mono text-[0.62rem] tracking-[0.16em] uppercase text-sand/70">
-              Reel 06 · Sovereign Fleet
+              Chapter {String(reelNo("/fleet")).padStart(2, "0")} · Sovereign Fleet
             </span>
           </div>
         </div>

@@ -461,7 +461,7 @@ export function Matrix({ initialPart }: { initialPart?: AnatomicalPart } = {}) {
   return (
     <section
       id="matrix-h"
-      aria-label={`Reel ${String(reelNo("/science")).padStart(2, "0")} · The Matrix`}
+      aria-label={`Chapter ${String(reelNo("/science")).padStart(2, "0")} · The Matrix`}
       ref={containerRef}
       className="relative w-full overflow-hidden bg-[#EBE5D7] text-[#3B291D] py-6 sm:py-10 transition-colors duration-300 font-sans"
     >
@@ -502,7 +502,7 @@ export function Matrix({ initialPart }: { initialPart?: AnatomicalPart } = {}) {
       {/* TOP EDITORIAL BAR */}
       <header className="w-full max-w-[1560px] mx-auto px-5 sm:px-9 lg:px-14 pb-3 flex items-center justify-between border-b border-[#D5CBB8]/70">
         <div className="flex items-center gap-2.5 text-[11px] bsah-font-mono tracking-[0.2em] uppercase text-[#6E5D4E]">
-          <span>REEL 03</span>
+          <span>CHAPTER {String(reelNo("/science")).padStart(2, "0")}</span>
           <span className="text-[#A89984]">•</span>
           <span>THE MATRIX</span>
         </div>
@@ -1233,7 +1233,7 @@ export function Matrix({ initialPart }: { initialPart?: AnatomicalPart } = {}) {
           <div className="bg-[#F3EFE6] border border-[#C5B9A5] max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-5 text-[#2F2016] max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[#D5CBB8] pb-3">
               <span className="text-[11px] bsah-font-mono uppercase tracking-[0.18em] text-[#6E5D4E]">
-                BSAH REEL 03 • PRODUCTION QA & REGISTRATION CONTROLS
+                BSAH CHAPTER {String(reelNo("/science")).padStart(2, "0")} • PRODUCTION QA & REGISTRATION CONTROLS
               </span>
               <button
                 type="button"

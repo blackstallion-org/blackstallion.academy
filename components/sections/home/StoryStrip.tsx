@@ -6,7 +6,7 @@ const STORY_SLIDES: ReelSlide[] = [
   {
     id: "origin",
     reelNum: "01",
-    subtitle: "REEL 01 · 1193 AD · THAR BASIN",
+    subtitle: "SCENE 01 · 1193 AD · THAR BASIN",
     titleLine1: "Eight Hundred",
     titleLine2: "Years",
     imageKey: "legendSand",
@@ -17,7 +17,7 @@ const STORY_SLIDES: ReelSlide[] = [
   {
     id: "terrain",
     reelNum: "02",
-    subtitle: "REEL 02 · 1350 AD · THE DESERT SHIELD",
+    subtitle: "SCENE 02 · 1350 AD · THE DESERT SHIELD",
     titleLine1: "Bred By",
     titleLine2: "Terrain",
     imageKey: "bgFort",
@@ -28,7 +28,7 @@ const STORY_SLIDES: ReelSlide[] = [
   {
     id: "covenant",
     reelNum: "03",
-    subtitle: "REEL 03 · 1576 AD · THE LIVING VOW",
+    subtitle: "SCENE 03 · 1576 AD · THE LIVING VOW",
     titleLine1: "The Art",
     titleLine2: "Of Life",
     imageKey: "legendCavalry",
@@ -42,7 +42,7 @@ export function StoryStrip() {
   return (
     <CinematicStoryReel
       sectionId="legend-reel-h"
-      sectionLabel="The Legend Reel"
+      sectionLabel="The Legend in Scenes"
       sectionSubLabel="800 Years of the Marwari"
       slides={STORY_SLIDES}
       exploreHref="/legend"

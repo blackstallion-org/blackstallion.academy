@@ -110,7 +110,7 @@ export function StallionGallery() {
     {
       id: "chetak",
       imageKey: "fleetChetak",
-      subtitle: "REEL 01 · MARWARI · CHIP #0104",
+      subtitle: "SCENE 01 · MARWARI · CHIP #0104",
       titleLine1: "CHETAK IX",
       titleLine2: "FLAGSHIP",
       alt: "Chetak IX flagship Marwari stallion with ancestral lyre ears",
@@ -120,7 +120,7 @@ export function StallionGallery() {
     {
       id: "veer",
       imageKey: "fleetVeer",
-      subtitle: "REEL 02 · KATHIAWARI · CHIP #0108",
+      subtitle: "SCENE 02 · KATHIAWARI · CHIP #0108",
       titleLine1: "VEER THE",
       titleLine2: "CHARGER",
       alt: "Veer chestnut gold Kathiawari stallion",
@@ -130,7 +130,7 @@ export function StallionGallery() {
     {
       id: "kesar",
       imageKey: "fleetKesar",
-      subtitle: "REEL 03 · MARWARI · CHIP #0112",
+      subtitle: "SCENE 03 · MARWARI · CHIP #0112",
       titleLine1: "KESAR THE",
       titleLine2: "WARRIOR",
       alt: "Kesar skewbald Marwari stallion in parade tack",
@@ -140,7 +140,7 @@ export function StallionGallery() {
     {
       id: "arbudh",
       imageKey: "fleetArbudh",
-      subtitle: "REEL 04 · MARWARI · CHIP #0119",
+      subtitle: "SCENE 04 · MARWARI · CHIP #0119",
       titleLine1: "ARBUDH THE",
       titleLine2: "PILLAR",
       alt: "Arbudh light bay Marwari with four white stockings",

@@ -235,11 +235,12 @@ export function HorseRiderStudy() {
         // Opaque, so the printed labels on the plate never show through the note.
         "plate pointer-events-auto relative bg-ember p-4 pr-11 sm:p-5 sm:pr-12",
         // Wider on desktop so a note stays short and clears the neighbouring points.
-        docked ? "mt-4 scroll-mb-6" : "absolute z-10 w-[19rem] max-w-[calc(100%-1rem)] lg:w-[22.5rem]",
+        docked ? "scroll-mb-6" : "absolute z-10 w-[19rem] max-w-[calc(100%-1rem)] lg:w-[22.5rem]",
       )}
       style={docked ? undefined : UNPLACED}
     >
       <p className="t-voice text-[1.3rem] leading-tight text-bone">{spot.title}</p>
+      {spot.role && <p className="t-story mt-0.5 text-[0.95rem] italic leading-snug text-gold">{spot.role}</p>}
       <p className="mt-2 text-[0.97rem] leading-[1.55] text-sand">{spot.note}</p>
       <button
         type="button"
@@ -389,12 +390,17 @@ export function HorseRiderStudy() {
               </AnimatePresence>
             </div>
 
-            {openSpot && !anchored && note(openSpot, true)}
+            {/* Docked notes keep a fixed floor, so choosing a point (or another) never pushes the page down (owner, 29 Nov 2026). */}
+            {!anchored && (
+              <div className="mt-4 min-h-[15.5rem]">
+                {openSpot ? note(openSpot, true) : <p className="t-ui pt-2 text-sm text-dust">Choose a point on the horse to read what it teaches.</p>}
+              </div>
+            )}
           </div>
 
           {/* Read the opened note aloud; the point keeps focus. */}
           <p className="sr-only" aria-live="polite">
-            {openSpot ? `${openSpot.title}. ${openSpot.note}` : ""}
+            {openSpot ? `${openSpot.title}${openSpot.role ? `, ${openSpot.role}` : ""}. ${openSpot.note}` : ""}
           </p>
         </div>
       </div>

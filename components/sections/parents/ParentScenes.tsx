@@ -49,7 +49,7 @@ export function ParentVantageGallery() {
       id: "rail",
       // 17 Nov 2026: the pavilion still, so the gallery no longer opens on the hero's own photograph (the phone section between them was removed).
       imageKey: "bgPavilion",
-      subtitle: "REEL 01 · PAVILION VANTAGE",
+      subtitle: "SCENE 01 · PAVILION VANTAGE",
       titleLine1: "ARENA",
       titleLine2: "RAIL",
       alt: "Families watch a riding lesson from a shaded pavilion beside a school arena",
@@ -60,7 +60,7 @@ export function ParentVantageGallery() {
     {
       id: "instruction",
       imageKey: "safetyInstructor",
-      subtitle: "REEL 02 · THE SESSION, WRITTEN UP",
+      subtitle: "SCENE 02 · THE SESSION, WRITTEN UP",
       titleLine1: "SAME-DAY",
       titleLine2: "NOTES",
       alt: "A former cavalry instructor fastening a cadet's helmet",
@@ -70,7 +70,7 @@ export function ParentVantageGallery() {
     {
       id: "reel",
       imageKey: "cadetRohan",
-      subtitle: "REEL 03 · PROGRESSION ARCHIVE",
+      subtitle: "SCENE 03 · PROGRESSION ARCHIVE",
       titleLine1: "TEN-SECOND",
       titleLine2: "REEL",
       alt: "Cadet in canter progression session with biomechanical markings",
@@ -80,7 +80,7 @@ export function ParentVantageGallery() {
     {
       id: "passport",
       imageKey: "bgPassport",
-      subtitle: "REEL 04 · SOVEREIGN LEDGER",
+      subtitle: "SCENE 04 · SOVEREIGN LEDGER",
       titleLine1: "SEALED",
       titleLine2: "PASSPORT",
       alt: "Sealed leather passport and brass seal on dark wood",
@@ -90,7 +90,7 @@ export function ParentVantageGallery() {
     {
       id: "safety",
       imageKey: "safetyKit",
-      subtitle: "REEL 05 · KIT BEFORE THE SADDLE",
+      subtitle: "SCENE 05 · KIT BEFORE THE SADDLE",
       titleLine1: "HELMET",
       titleLine2: "FIRST",
       alt: "A riding helmet and leather riding gloves on a wooden bench under a lantern",

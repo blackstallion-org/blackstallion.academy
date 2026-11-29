@@ -103,7 +103,7 @@ export function NodePanel({ node, position, total, surface, onClose, className }
 
           {node.evidence && (
             <p className="mt-3 text-[0.74rem] leading-snug text-dust">
-              {node.evidence.text} ({node.evidence.cite}.)
+              {node.evidence.text}
             </p>
           )}
         </motion.section>

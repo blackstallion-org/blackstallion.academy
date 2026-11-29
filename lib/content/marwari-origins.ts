@@ -26,7 +26,7 @@ export const film = {
 };
 
 export const origins = {
-  label: "Reel 01 · Act I · The Legend",
+  label: "Chapter 01 · Act I · The Lineage & The Horse",
   inscription: "The Marwari",
   voice: "made by the desert.",
   lede: "Eight centuries, from a lost kingdom on the Ganges to the dunes of the Thar: how Rajasthan bred the horse with the curving ears.",

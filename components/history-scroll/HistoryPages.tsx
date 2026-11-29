@@ -4,6 +4,7 @@ import { historyAsset, missingAssets } from "@/lib/content/history/assets";
 import type { HistoryPage, Scene } from "@/lib/content/history/types";
 import { HistoryArt } from "./HistoryArt";
 import { HistoryScrollRoot, ReadingToggle } from "./HistoryScrollRoot";
+import { CovenantBlock } from "./CovenantBlock";
 import { worldFor } from "@/lib/content/history/motion";
 import Image from "next/image";
 import type { Photo } from "@/lib/content/history/types";
@@ -128,7 +129,7 @@ function Related({ page }: { page: HistoryPage }) {
   return (
     <section aria-labelledby="hs-related-h" className="gutter border-t border-[var(--hs-rule)] py-[clamp(4rem,10vh,7rem)]">
       <div className="mx-auto max-w-6xl">
-        <p className="hs-label">Continue the scroll</p>
+        <p className="hs-label">Continue the lineage</p>
         <h2 id="hs-related-h" className="hs-h2 mt-3">More painted histories</h2>
         <ul className="mt-8 grid gap-x-10 gap-y-2 md:grid-cols-2">
           {page.related.map((r) => (
@@ -208,19 +209,12 @@ export function AnthologyPage({ page }: { page: HistoryPage }) {
                 ))}
               </div>
               {page.feature.qualification && <p className="hs-qual max-w-[38rem]">{page.feature.qualification}</p>}
-              <details className="hs-sources max-w-[38rem]">
-                <summary>Sources and notes</summary>
-                <ul>
-                  {page.feature.sources.map((src) => (
-                    <li key={src.label}>{src.label}</li>
-                  ))}
-                </ul>
-              </details>
             </div>
             <StatuePhoto photo={page.feature.photo} />
           </div>
         </section>
       )}
+      {page.covenant && <CovenantBlock covenant={page.covenant} id={`${page.route.split("/").pop()}-covenant`} />}
       <Related page={page} />
       <MissingNote page={page} />
     </HistoryScrollRoot>
@@ -309,6 +303,7 @@ export function PersonalStoryPage({ page }: { page: HistoryPage }) {
           </div>
         </section>
       )}
+      {page.covenant && <CovenantBlock covenant={page.covenant} id={`${page.route.split("/").pop()}-covenant`} />}
       <Related page={page} />
       <MissingNote page={page} />
     </HistoryScrollRoot>

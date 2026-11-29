@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Headline } from "@/components/film/Headline";
@@ -21,7 +21,7 @@ type Related = { href: string; label: string; blurb: string };
  * slim rail of numerals tracks the room you are in. Lenis smooths the scroll and already drives ScrollTrigger site-wide.
  * Reduced motion: no curtains, no rising text, no looping; each plate shows its first frame.
  */
-export function AlexanderExhibition({ reel, intro, rooms, related }: { reel: { n: number; act: Act }; intro: Intro; rooms: Room[]; related: Related[] }) {
+export function AlexanderExhibition({ reel, intro, rooms, related, covenant }: { reel: { n: number; act: Act }; intro: Intro; rooms: Room[]; related: Related[]; covenant?: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const [active, setActive] = useState(-1);
@@ -85,10 +85,14 @@ export function AlexanderExhibition({ reel, intro, rooms, related }: { reel: { n
 
       <RoomRail rooms={rooms} active={active} />
 
+      {covenant && <div className="lg:pr-20">{covenant}</div>}
+
       <footer className="gutter mx-auto max-w-[1500px] border-t border-line pb-[12svh] pt-12 lg:pr-20">
         <div className="grid gap-10 md:grid-cols-12">
           <p className="t-story text-[0.98rem] leading-relaxed text-dust md:col-span-6">{intro.colophon}</p>
-          <ul className="grid gap-5 md:col-span-5 md:col-start-8">
+          <div className="md:col-span-5 md:col-start-8">
+          <p className="label text-brass">Continue the lineage</p>
+          <ul className="mt-5 grid gap-5">
             {related.map((r) => (
               <li key={r.href}>
                 <Link href={r.href} className="group block focus-visible:outline-offset-4">
@@ -98,6 +102,7 @@ export function AlexanderExhibition({ reel, intro, rooms, related }: { reel: { n
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </footer>
     </div>
@@ -165,7 +170,6 @@ function WallCard({ room, total, className }: { room: Room; total: number; class
       <div className={`mt-6 border-t border-line pt-5 ${room.layout === "coda" ? "md:mx-auto md:max-w-[30rem]" : "max-w-[27rem]"}`}>
         <Rise className="t-story text-[1.06rem] leading-[1.6] text-sand">{room.text}</Rise>
         {room.note && <Rise className="t-story mt-3 text-[0.92rem] italic leading-snug text-dust">{room.note}</Rise>}
-        <Rise className="label mt-5 text-[0.6rem] text-brass">{room.source}</Rise>
       </div>
     </div>
   );
@@ -190,7 +194,6 @@ function BandCard({ room, total, className }: { room: Room; total: number; class
       <div className="md:col-span-5 md:col-start-8 md:border-l md:border-line md:pl-8">
         <Rise className="t-story text-[1.06rem] leading-[1.6] text-sand">{room.text}</Rise>
         {room.note && <Rise className="t-story mt-3 text-[0.92rem] italic leading-snug text-dust">{room.note}</Rise>}
-        <Rise className="label mt-5 text-[0.6rem] text-brass">{room.source}</Rise>
       </div>
     </div>
   );

@@ -23,7 +23,7 @@ export const hotspots: Hotspot[] = [
     id: "ears", name: "Ears", title: "180° of Attention", x: 71, y: 10, film: { x: 27.7, y: 6.3 }, metric: "180° Independent Acoustic Swivel",
     short: "The lyre-shaped ears swivel independently toward sound and movement. A horse that is listening is a horse that is paying attention, and its ears show it first.", trains: "Composure & Active Environmental Reading",
     layers: {
-      equine: "Lyre-shaped ears turn through 180° and track sound independently.",
+      equine: "Lyre-shaped ears rotate up to ~180° independently, each tracking its own sound.",
       rider: "Your breathing and tension are felt by the horse; they force the cadet into total physical stillness and emotional composure.",
       builds: "Emotional self-governance",
       legend: "Riders trusted the ears to point toward danger in the dark.",
@@ -110,14 +110,14 @@ export type InstrumentNode = {
   benefit: string;
   /** Folklore, told as such. */
   legend: string;
-  /** A cited finding, shown small under the rows. */
-  evidence?: { text: string; cite: string };
+  /** A finding, shown small under the rows. `cite` is kept for the record but not shown (owner, 29 Nov 2026: no raw citations on the page). */
+  evidence?: { text: string; cite?: string };
 };
 
 export const instrumentNodes: InstrumentNode[] = [
   {
     id: "ears", name: "Ears", title: "180° of Attention",
-    anatomy: "Lyre-shaped ears that curve inward until the tips touch, and rotate through 180°, each one on its own.",
+    anatomy: "Lyre-shaped ears that curve inward until the tips touch, and rotate up to ~180° independently.",
     teaches: "A horse reads its rider's breathing and tension and answers it. The cadet learns to settle their own breath first, because the ears show at once when it has not.",
     benefit: "Composure, and the habit of noticing before reacting.",
     legend: "Marwar riders are said to have watched the ears at night, trusting them to turn toward ambushers in the dark.",
@@ -166,10 +166,20 @@ export const nodeLabels = {
 export const breedStandard = [
   { k: "Origin", v: "Marwar, Rajasthan, India" },
   { k: "Height", v: "Stallions about 145–165 cm (roughly 14.1–16 hands); published averages vary" },
-  { k: "Ears", v: "Medium, curving inward until the tips touch; turn through 180°" },
+  { k: "Ears", v: "Medium, curving inward until the tips touch; each rotates up to ~180° independently" },
   { k: "Gait", v: "A natural ambling gait called the revaal" },
   { k: "Colours", v: "Most colours except white (white horses cannot be registered); grey is the most prized" },
   { k: "Temperament", v: "Brave, loyal, alert" },
   { k: "Registry", v: "Marwari Horse Society; government-authorised registration since 2009" },
   { k: "Status", v: "Not at risk" },
 ];
+
+/** The closing strip on /anatomy, above the footer (owner's copy, 29 Nov 2026, verbatim). */
+export const instrumentLessons = {
+  title: "Three lessons from the Instrument",
+  lessons: [
+    { n: "01", name: "Calm mind", text: "A horse mirrors your nervous system before you ever touch the reins—stillness always precedes command." },
+    { n: "02", name: "Balanced seat", text: "True stability comes from aligning ear, shoulder, hip, and heel with the horse’s motion—never from gripping or stiffness." },
+    { n: "03", name: "Respectful contact", text: "Force creates resistance; a soft hand and clear leg aid turn five hundred kilograms of power into a willing partner." },
+  ],
+} as const;

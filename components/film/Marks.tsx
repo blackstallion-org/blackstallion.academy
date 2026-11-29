@@ -1,30 +1,36 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { acts, TOTAL_REELS, type Act } from "@/lib/content/site";
+import { acts, chapters, type Act } from "@/lib/content/site";
 import { cn } from "@/lib/utils";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** "REEL 05 / 15 · ACT II · THE CITADEL" */
-export function ReelMark({ n, act, className }: { n: number; act: Act; className?: string }) {
+/**
+ * The chapter mark: "ACT I · THE LINEAGE & THE HORSE • CHAPTER 05: ICONS OF VALOUR" (owner, 29 Nov 2026). `n` is the page's
+ * chapter number (`reelNo(href)`); the act is taken from the chapter, so the two can never disagree.
+ */
+export function ReelMark({ n, act, className }: { n: number; act?: Act; className?: string }) {
+  const chapter = chapters.find((c) => c.n === n);
+  const a = acts[chapter?.act ?? act ?? "legend"];
   return (
     <p className={cn("label flex flex-wrap items-center gap-x-3 gap-y-1 text-brass", className)}>
-      <span className="font-mono text-[0.7rem] tracking-[0.12em] text-gold">
-        REEL {pad(n)} / {TOTAL_REELS}
+      <span>
+        Act {a.numeral} · {a.name}
       </span>
       <span aria-hidden className="h-px w-6 bg-line/60" />
-      <span>
-        Act {acts[act].numeral} · {acts[act].name}
+      <span className="text-gold">
+        <span className="font-mono text-[0.7rem] tracking-[0.12em]">Chapter {pad(n)}</span>
+        {chapter && <>: {chapter.title}</>}
       </span>
     </p>
   );
 }
 
-/** Small section label. With `reel`, prefixes "REEL 05 ·". */
+/** Small section label. With `reel` (a chapter number), prefixes "CHAPTER 05 ·". */
 export function Label({ children, reel, className }: { children: ReactNode; reel?: number; className?: string }) {
   return (
     <p className={cn("label text-brass", className)}>
-      {reel !== undefined && <span className="mr-2 font-mono tracking-[0.12em] text-gold/90">REEL {pad(reel)} ·</span>}
+      {reel !== undefined && <span className="mr-2 font-mono tracking-[0.12em] text-gold/90">CHAPTER {pad(reel)} ·</span>}
       {children}
     </p>
   );
