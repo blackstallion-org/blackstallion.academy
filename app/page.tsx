@@ -6,6 +6,7 @@ import { HomeChronicle, HomeCommand, Finale } from "@/components/sections/home/H
 import { HomeShield, HomeStandings, HomeVerifier } from "@/components/sections/home/HomeConvert";
 import { Instrument } from "@/components/sections/home/Instrument";
 import { LedgerAscent } from "@/components/sections/home/LedgerAscent";
+import { AppHighlight } from "@/components/sections/home/AppHighlight";
 import { StoryStrip } from "@/components/sections/home/StoryStrip";
 import { Studbook } from "@/components/sections/home/Studbook";
 import { HomeThresholds } from "@/components/sections/home/HomeThresholds";
@@ -47,6 +48,8 @@ export default function Home() {
       {/* Zone B · Proof. The Matrix (brain, spine, muscle, heart, the walk) lives on /science, in 3D; it no longer repeats here. */}
       <CrisisCure />
       <Doors />
+      {/* 29 Nov 2026 (founder's directive): the Sovereign App in brief, then Reel 25 */}
+      <AppHighlight />
       <LedgerAscent />
       <Studbook />
       {/* 15 Nov 2026 (owner): the Marwar Journey film, full screen, at the middle of the page */}

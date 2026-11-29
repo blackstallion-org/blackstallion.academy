@@ -11,7 +11,7 @@ const BASE = "https://blackstallion.academy";
  */
 const STATIC_ROUTES = [
   "/", "/legend", "/worlds", "/anatomy", "/director", "/statue", "/science", "/stride", "/why", "/curriculum", "/fleet", "/cadets",
-  "/parents", "/safety", "/equipment", "/schools", "/verify", "/tournaments", "/command", "/journal",
+  "/parents", "/safety", "/equipment", "/schools", "/app", "/verify", "/tournaments", "/command", "/journal",
   "/about", "/contact", "/privacy", "/film", "/gallery",
   "/story/pratap-chetak", "/story/rani-lakshmibai", "/story/alexander-bucephalus", "/history/marwar", "/history/india", "/history/world",
 ];

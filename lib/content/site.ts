@@ -56,6 +56,8 @@ export const reels: Reel[] = [
   { n: 22, href: "/history/india", act: "ledger", title: "Horses of India", inscription: "Eight centuries.", voice: "One lineage.", blurb: "From Shalihotra to Haifa: the horses that carried a subcontinent.", image: "duneSilhouette" },
   { n: 23, href: "/history/world", act: "ledger", title: "Horses of the World", inscription: "Silk roads.", voice: "Iron roads.", blurb: "Xenophon to the Western Front: the horse beside every civilisation.", image: "bgCharge" },
   { n: 24, href: "/story/alexander-bucephalus", act: "ledger", title: "Alexander & Bucephalus", inscription: "The shadow.", voice: "The boy.", blurb: "Twelve mosaic rooms: a boy, a horse no one could ride, and a city named for it on the Hydaspes.", image: "duneSilhouette" },
+  // 29 Nov 2026 (founder's launch directive, part 03): the Sovereign App & Portal showcase, at the end so no other reel renumbers.
+  { n: 25, href: "/app", act: "ledger", title: "The Sovereign App", inscription: "The Sovereign App", voice: "clarity in every session.", blurb: "Parents, cadets and the arena on one record, after every session.", image: "parentsRail" },
 ];
 
 /**
@@ -196,7 +198,7 @@ export const navMenus: NavMenu[] = [
     label: "Programs",
     lead: "For parents, for school boards, and for those who would serve with us.",
     columns: [
-      column("For Parents", ["/parents", "/command", { label: "Enrol a cadet", href: "/enroll" }]),
+      column("For Parents", ["/parents", "/app", "/command", { label: "Enrol a cadet", href: "/enroll" }]),
       column("For Schools", ["/schools", { label: "School Board & Partnership Brief", href: "/schools/access" }, { label: "Schools & institutions", href: "/schools/apply" }]),
       column("Serve with Us", ["/contact", { label: "Partners & sponsors", href: "/partners/apply" }, { label: "Instructors & staff", href: "/careers/apply" }]),
     ],
@@ -238,6 +240,7 @@ export const footerNav: NavMenuLink[] = links([
   "/journal",
   "/contact",
   "/history/india",
+  "/app",
 ]).sort((a, b) => (a.n ?? 0) - (b.n ?? 0));
 
 export const entity = {
