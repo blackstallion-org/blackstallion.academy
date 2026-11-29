@@ -35,7 +35,7 @@ export const credentials: Credential[] = [
   },
   {
     code: "BSAH-2026-HYD-017", name: "Cadet Bravo", rank: "knight", rankName: "Cavalier", hours: 36,
-    hub: "zone-01c-gachibowli", hubName: "Zone 01C · Gachibowli Academic Axis", efi: "SAMPLE-EFI-0002", issued: "2026-09-12",
+    hub: "zone-01b-begumpet", hubName: "Zone 01B · Begumpet, Jubilee Hills & Gachibowli Academic Axis", efi: "SAMPLE-EFI-0002", issued: "2026-09-12",
     seals: ["squire", "rider", "knight"],
     milestones: [
       { date: "2026-04-02", text: "Seal I · Squire" },
@@ -63,7 +63,7 @@ export const credentialByCode = (code: string) =>
 export const standings = [
   { pos: 1, hub: "01 · Financial District Hub", short: "Zone 01A", points: 1420, gold: 12, cup: "Qualified for national finals" },
   { pos: 2, hub: "02 · Golf Course Road Belt", short: "Zone 02A", points: 1280, gold: 9, cup: "Semi-finals qualified" },
-  { pos: 3, hub: "03 · BKC & South Mumbai Circuit", short: "Zone 03A", points: 1150, gold: 7, cup: "Regional contender" },
+  { pos: 3, hub: "04 · BKC & South Mumbai Circuit", short: "Zone 04A", points: 1150, gold: 7, cup: "Regional contender" },
 ];
 
 export type Tournament = {
@@ -96,7 +96,7 @@ export const tournaments: Tournament[] = [
   },
   {
     slug: "hyderabad-interschool-2026", name: "Hyderabad Interschool Tent Pegging", date: "2026-12-12", dateLabel: "12 DEC 2026",
-    venue: "Zone 01C Arena · Gachibowli", format: "League round", ages: "Under-16", status: "open", image: "schoolArenaNight",
+    venue: "Zone 01B Arena · Jubilee Hills", format: "League round", ages: "Under-16", status: "open", image: "schoolArenaNight",
     events: ["Tent pegging, lance", "Mounted target (pellet)", "Ring tilting"],
     schedule: [
       { time: "15:30", item: "Vet inspection" },
@@ -122,6 +122,6 @@ export const tournamentBySlug = (slug: string) => tournaments.find((t) => t.slug
 
 export const champions = [
   { title: "Governor's Cup 2025–26", who: "Zone 01A · Financial District Hub" },
-  { title: "Mounted archery", who: "Cadet Bravo · Zone 01C" },
+  { title: "Mounted archery", who: "Cadet Bravo · Zone 01B" },
   { title: "Best young rider", who: "Cadet Charlie · Zone 01B" },
 ];

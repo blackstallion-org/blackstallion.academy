@@ -63,7 +63,7 @@ test("MOU PDF: valid A4 PDF, draft banner, school, tier, no signatures, rupee ma
   assert.match(doc.getSubject(), /not a binding document/);
   assert.ok(pdfHas(bytes, "DRAFT FOR DISCUSSION - NOT A BINDING DOCUMENT"));
   assert.ok(pdfHas(bytes, "Synthetic"), "school name present");
-  assert.ok(pdfHas(bytes, "Signature Hub") || pdfHas(bytes, "Signature"), "tier present");
+  assert.ok(pdfHas(bytes, "6-Stall Citadel") || pdfHas(bytes, "Citadel"), "the 6-stall base is named");
   assert.equal(pdfSafe("₹15.00 L “quoted” – ok"), 'INR 15.00 L "quoted" - ok');
 });
 
@@ -72,8 +72,9 @@ test("MOU PDF uses exactly the same clauses as the on-page draft", async () => {
   const { mouTerms } = await loadTs("lib/content/board-terms.ts");
   const d = mouDraft(draft, mouTerms);
   assert.equal(d.paragraphs.length, 6);
-  assert.match(d.paragraphs[1].text, /Signature Hub specification/);
-  assert.match(d.paragraphs[2].text, /indicative cost ₹15\.00 L/, "clause 2 fills {capex}");
+  assert.match(d.paragraphs[1].text, /Standard 6-Stall Citadel specification/);
+  assert.match(d.paragraphs[2].text, /indicative cost ~₹8\.5–11\.5 Lakhs/, "clause 2 fills {capex} with the owner's estimate");
+  assert.doesNotMatch(d.paragraphs.map((p) => p.text).join(" "), /15\.50|20\.70/, "never the retired ₹15.50–20.70 L figure");
   assert.match(d.paragraphs[4].text, /expected 180 cadets/);
   assert.match(d.paragraphs[4].text, /25% .* up to 75 active cadets, and 30% from 76/);
   assert.doesNotMatch(d.paragraphs.map((p) => p.text).join(" "), /\{(capex|cadets)\}/, "no placeholder left");

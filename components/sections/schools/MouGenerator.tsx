@@ -4,7 +4,7 @@ import { useActionState, useEffect, useState, useTransition } from "react";
 import { submitLead, type LeadState } from "@/app/actions";
 import { clearLeadKey, LeadFormExtras } from "@/components/sections/shared/LeadFormExtras";
 import { SealStamp } from "@/components/motion/SealStamp";
-import { tiers, type TierId } from "@/lib/content/schools";
+import { sixStallBase, type TierId } from "@/lib/content/schools";
 import { mouDraft } from "@/lib/content/mou";
 import type { MouTerms } from "@/lib/content/board-terms";
 import { downloadMouPdf } from "@/app/schools/mou/actions";
@@ -30,10 +30,10 @@ type Draft = {
  * public JavaScript).
  */
 export function MouGenerator({ terms }: { terms: MouTerms }) {
-  const [d, setD] = useState<Draft>({ school: "", city: "Hyderabad", trustee: "", designation: "", email: "", phone: "", land: "", tier: "standard", cadets: "150" });
+  const [d, setD] = useState<Draft>({ school: "", city: "Hyderabad", trustee: "", designation: "", email: "", phone: "", land: "", tier: "standard", cadets: "100" });
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, null);
   useEffect(() => { if (state?.ok) clearLeadKey("mou"); }, [state]);
-  const tier = tiers.find((t) => t.id === d.tier)!;
+  const tier = sixStallBase;
   const [today, setToday] = useState("");
   useEffect(() => {
     const id = window.requestAnimationFrame(() => setToday(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })));
@@ -68,7 +68,7 @@ export function MouGenerator({ terms }: { terms: MouTerms }) {
     ["designation", "Designation", "text"],
     ["email", "Email", "email"],
     ["phone", "Phone", "tel"],
-    ["land", "Available land (acres)", "text"],
+    ["land", "Available land (acres; the base needs ~0.18–0.21)", "text"],
     ["cadets", "Expected cadets", "text"],
   ];
 
@@ -78,7 +78,7 @@ export function MouGenerator({ terms }: { terms: MouTerms }) {
         <input type="hidden" name="gate" value="mou" />
         <input type="hidden" name="name" value={d.trustee} />
         <input type="hidden" name="organisation" value={d.school} />
-        <input type="hidden" name="message" value={`Tier ${tier.name}; land ${d.land} acres; ${d.cadets} cadets; ${d.city}`} />
+        <input type="hidden" name="message" value={`Base ${tier.name}; land ${d.land} acres; ${d.cadets} cadets; ${d.city}`} />
         {/* The structured draft travels with the request so the office receives the same PDF the trustee saw. */}
         <input type="hidden" name="mou_city" value={d.city} />
         <input type="hidden" name="mou_designation" value={d.designation} />
@@ -95,18 +95,9 @@ export function MouGenerator({ terms }: { terms: MouTerms }) {
             </div>
           ))}
         </div>
-        <div className="flex flex-col gap-1">
-          <label htmlFor="mou-tier" className="label text-dust">
-            Tier
-          </label>
-          <select id="mou-tier" value={d.tier} onChange={set("tier")} className="field">
-            {tiers.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name} · {t.capexLabel}
-              </option>
-            ))}
-          </select>
-        </div>
+        <p className="t-ui text-sm text-dust">
+          Base: <span className="text-bone">{tier.name}</span> · indicative civil setup {tier.capexLabel} (site-dependent).
+        </p>
         {!state?.ok && <LeadFormExtras gate="mou" error={state?.errors?.consent} />}
         {state?.ok ? (
           <div className="flex items-center gap-6" role="status">
