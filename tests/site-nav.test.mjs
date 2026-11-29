@@ -40,6 +40,27 @@ test("the footer lists the same eighteen chapters", () => {
   assert.deepEqual(site.footerNav.map((l) => l.href), site.reels.map((r) => r.href));
 });
 
+test("no page mentions Mokila (owner, 29 Nov 2026)", async () => {
+  const hits = [];
+  async function walk(dir) {
+    for (const e of await readdir(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) await walk(p);
+      else if (/\.(tsx?|mjs|css|json|html|md)$/.test(e.name) && /mokila/i.test(await readFile(p, "utf8"))) hits.push(p);
+    }
+  }
+  for (const d of ["app", "components", "lib", "public/anatomy"]) await walk(path.join(root, d));
+  assert.deepEqual(hits, []);
+});
+
+test("PR #28's chapter helpers agree with the chapters", () => {
+  assert.equal(site.chapters.length, 18);
+  assert.equal(site.chapterOf("/story/pratap-chetak").n, site.reelNo("/icons-of-valour"));
+  assert.equal(site.chapterLabel("/legend"), "Chapter 01 · Act I · The Lineage & The Horse");
+  assert.equal(site.nextReel("/history/marwar").href, "/anatomy");
+  assert.equal(site.chapterFor("/journal/omens-of-the-stable")?.n, 4);
+});
+
 test("the inline wordmark always carries its second line", async () => {
   const dir = path.join(root, "components/brand");
   const file = (await readdir(dir)).find((f) => /^Wordmark\.tsx$/.test(f));

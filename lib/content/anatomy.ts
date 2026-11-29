@@ -25,10 +25,10 @@ export type Hotspot = {
  */
 export const hotspots: Hotspot[] = [
   {
-    id: "ears", name: "The Lyre Ears", title: "Alertness & Listening", x: 71, y: 10, film: { x: 27.7, y: 6.3 }, metric: "180° Independent Rotation",
-    short: "Signature inward-curving Marwari ears rotating 180° independently; teaches cadets to read subtle focus and emotional shifts before asking for movement.", trains: "Alertness & Listening",
+    id: "ears", name: "The Lyre Ears", title: "Alertness & Listening", x: 71, y: 10, film: { x: 27.7, y: 6.3 }, metric: "Up to ~180° Independent Rotation",
+    short: "Signature inward-curving Marwari ears rotating up to ~180° independently; teaches cadets to read subtle focus and emotional shifts before asking for movement.", trains: "Alertness & Listening",
     layers: {
-      equine: "Inward-curving lyre ears that rotate through 180°, each one on its own, toward sound and movement.",
+      equine: "Inward-curving lyre ears that rotate up to ~180° independently, each tracking its own sound.",
       rider: "The ears show where the horse's attention is. The cadet reads focus and emotional shifts before asking for anything.",
       builds: "Attention before action",
       legend: "Riders trusted the ears to point toward danger in the dark.",
@@ -125,14 +125,14 @@ export type InstrumentNode = {
   benefit: string;
   /** Folklore, told as such. */
   legend: string;
-  /** A cited finding, shown small under the rows. */
-  evidence?: { text: string; cite: string };
+  /** A finding, shown small under the rows. `cite` is kept for the record but not shown (owner, 29 Nov 2026: no raw citations on the page). */
+  evidence?: { text: string; cite?: string };
 };
 
 export const instrumentNodes: InstrumentNode[] = [
   {
     id: "ears", name: "The Lyre Ears", region: "Alertness & Listening", title: "Alertness & Listening",
-    anatomy: "Signature inward-curving Marwari ears rotating 180° independently.",
+    anatomy: "Signature inward-curving Marwari ears rotating up to ~180° independently.",
     teaches: "Teaches cadets to read subtle focus and emotional shifts before asking for movement.",
     benefit: "Composure, and the habit of noticing before reacting.",
     legend: "Marwar riders are said to have watched the ears at night, trusting them to turn toward ambushers in the dark.",
@@ -191,10 +191,20 @@ export const nodeLabels = {
 export const breedStandard = [
   { k: "Origin", v: "Marwar, Rajasthan, India" },
   { k: "Height", v: "Stallions about 145–165 cm (roughly 14.1–16 hands); published averages vary" },
-  { k: "Ears", v: "Medium, curving inward until the tips touch; turn through 180°" },
+  { k: "Ears", v: "Medium, curving inward until the tips touch; each rotates up to ~180° independently" },
   { k: "Gait", v: "A natural ambling gait called the revaal" },
   { k: "Colours", v: "Most colours except white (white horses cannot be registered); grey is the most prized" },
   { k: "Temperament", v: "Brave, loyal, alert" },
   { k: "Registry", v: "Marwari Horse Society; government-authorised registration since 2009" },
   { k: "Status", v: "Not at risk" },
 ];
+
+/** The closing strip on /anatomy, above the footer (owner's copy, 29 Nov 2026, verbatim). */
+export const instrumentLessons = {
+  title: "Three lessons from the Instrument",
+  lessons: [
+    { n: "01", name: "Calm mind", text: "A horse mirrors your nervous system before you ever touch the reins—stillness always precedes command." },
+    { n: "02", name: "Balanced seat", text: "True stability comes from aligning ear, shoulder, hip, and heel with the horse’s motion—never from gripping or stiffness." },
+    { n: "03", name: "Respectful contact", text: "Force creates resistance; a soft hand and clear leg aid turn five hundred kilograms of power into a willing partner." },
+  ],
+} as const;

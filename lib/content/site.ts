@@ -94,9 +94,45 @@ export function reelFor(pathname: string): Reel | undefined {
   return reels.find((r) => pathname === r.href || pathname.startsWith(`${r.href}/`));
 }
 
-export function nextReel(n: number): Reel {
+/** The chapter after this one: by chapter number, or by any address in a chapter (a page or one of its sub-pages). */
+export function nextReel(at: number | string): Reel {
+  const n = typeof at === "number" ? at : chapterOf(at).n;
   const i = reels.findIndex((r) => r.n === n);
   return reels[(i + 1) % reels.length];
+}
+
+/**
+ * Chapters as groups of pages (the shape PR #28 introduced, kept for its callers): each chapter's own page first, then its
+ * merged sub-pages. Derived from `reels` and `subpages`, so there is still one source.
+ */
+export type Chapter = { n: number; act: Act; title: string; pages: string[] };
+
+export const chapters: Chapter[] = reels.map((r) => ({
+  n: r.n,
+  act: r.act,
+  title: r.title,
+  pages: [r.href, ...subpages.filter((s) => s.chapter === r.href).map((s) => s.href)],
+}));
+
+export const TOTAL_CHAPTERS = chapters.length;
+
+/** The chapter a page or sub-page belongs to. */
+export function chapterOf(href: string): Chapter {
+  const c = chapters.find((x) => x.pages.includes(href === "/lithos" ? "/statue" : href));
+  if (!c) throw new Error(`${href} belongs to no chapter`);
+  return c;
+}
+
+/** "Chapter 01 · Act I · The Lineage & The Horse", derived, so a moved page never shows a stale label. */
+export function chapterLabel(href: string): string {
+  const c = chapterOf(href);
+  return `Chapter ${String(c.n).padStart(2, "0")} · Act ${acts[c.act].numeral} · ${acts[c.act].name}`;
+}
+
+/** The chapter of an address, if it is (or is below) one of the chapters' pages. */
+export function chapterFor(pathname: string): Chapter | undefined {
+  const p = pathname === "/lithos" ? "/statue" : pathname;
+  return chapters.find((c) => c.pages.some((h) => p === h || p.startsWith(`${h}/`)));
 }
 
 export function reelByHref(href: string): Reel {

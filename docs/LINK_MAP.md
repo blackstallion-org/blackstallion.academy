@@ -6,7 +6,7 @@ Locally, without Supabase keys, the sign-in-gated forms (`/enroll`, `/account`, 
 
 ## Result
 
-- Pages crawled: **62** (55 answer 200; redirects: `/account` → `/admin/login`, `/enroll` → `/admin/login`, `/enroll/status` → `/admin/login`, `/schools/apply` → `/admin/login`, `/partners/apply` → `/admin/login`, `/careers/apply` → `/admin/login`, `/traditional-lore` → `/journal`).
+- Pages crawled: **65** (55 answer 200; redirects: `/account` → `/admin/login`, `/enroll` → `/admin/login`, `/enroll/status` → `/admin/login`, `/schools/apply` → `/admin/login`, `/partners/apply` → `/admin/login`, `/careers/apply` → `/admin/login`, `/traditional-lore` → `/journal`, `/lakshmibai` → `/story/rani-lakshmibai`, `/pratap-chetak` → `/story/pratap-chetak`, `/alexander-bucephalus` → `/story/alexander-bucephalus`).
 - Broken internal links (404/500): **0**.
 - Links to a `#anchor` the target page does not have: **0**.
 

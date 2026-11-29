@@ -139,6 +139,10 @@ const nextConfig = {
       // 29 Nov 2026 (owner's directive names Chapter 04 "/traditional-lore"): the address leads to the lore page.
       { source: "/traditional-lore", destination: "/journal", permanent: false },
       { source: "/journal/ten-grams-of-rein", destination: "/curriculum", permanent: true },
+      // 29 Nov 2026: the owner's directives name the Icons of Valour legends by these short addresses.
+      { source: "/lakshmibai", destination: "/story/rani-lakshmibai", permanent: true },
+      { source: "/pratap-chetak", destination: "/story/pratap-chetak", permanent: true },
+      { source: "/alexander-bucephalus", destination: "/story/alexander-bucephalus", permanent: true },
     ];
   },
 };

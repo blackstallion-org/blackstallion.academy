@@ -166,6 +166,6 @@ export const alexander: HistoryPage = {
   related: [
     { href: "/story/rani-lakshmibai", label: "Rani Lakshmibai", blurb: "The queen who would not give up Jhansi." },
     { href: "/story/pratap-chetak", label: "Pratap & Chetak", blurb: "Six painted chapters from Mewar, 1576." },
-    { href: "/history/world", label: "Seven roads of the world's horse", blurb: "From Xenophon to the veterinary lines of 1914–18." },
+    { href: "/history/world", label: "Ten roads of the world's horse", blurb: "From Xenophon to the veterinary lines of 1914–18." },
   ],
 };

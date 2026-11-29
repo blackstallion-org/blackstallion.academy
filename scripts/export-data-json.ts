@@ -78,6 +78,7 @@ const exportData = {
   institution: sanitize({
     entity: site.entity,
     acts: site.acts,
+    chapters: site.chapters,
     reels: site.reels,
     corridors: site.corridors,
     navigation: {

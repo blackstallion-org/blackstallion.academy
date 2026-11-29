@@ -1,3 +1,4 @@
+import type { Covenant } from "./covenants";
 /**
  * Typed specifications for the illustrated history scrolls (/history/india, /history/world, /story/rani-lakshmibai,
  * /story/alexander-bucephalus). Plan and acceptance gates: docs/history-scrolls/PLAN.md.
@@ -74,6 +75,8 @@ export type HistoryPage = {
   statue?: Photo;
   /** A standalone section with a photograph (not a painted scene), shown after the scenes of an anthology. */
   feature?: { id: string; label: string; inscription: string; voice: string; paragraphs: string[]; qualification?: string; sources: SourceRef[]; photo: Photo };
+  /** The bridge to today's arena, shown after the history and before the related links (owner, 29 Nov 2026). */
+  covenant?: Covenant;
   related: RelatedLink[];
 };
 

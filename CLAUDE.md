@@ -15,7 +15,7 @@
 - **Stack:** Next.js 16 (App Router, `cacheComponents` + `partialPrefetching`), React 19, TypeScript strict, Tailwind CSS 4 (tokens in `app/globals.css`), `motion` (import from `motion/react`), Lenis, zod. React Three Fiber is installed for the optional 3D stallion. Supabase (staff auth, storage, lead intake) is coded; schema in `supabase/migrations/`, status in `PRODUCTION_READINESS.md`.
 - **Big idea:** "An 800-year lineage, handed to your child." Three acts: **Legend** (hook) → **Citadel** (proof) → **Ledger** (convert).
 
-## Direction: a film in fifteen reels
+## Direction: a film in eighteen chapters (formerly reels)
 
 - The home page `/` is an **eight-section executive lobby** (owner's blueprint, 28 Nov 2026): hero, the BSAH difference, the stallion, the three doors, the passport and ranks, the interschool circuit, the Command Terminal, the closing call to action. Do not add sections to it; new material goes on its chapter.
 - Every other page is one of **18 chapters** in the Chapters drawer (`lib/content/site.ts` → `reels`, owner's directive 29 Nov 2026; three acts of exactly six: The Lineage & The Horse, The Cadet & The Arena, The Citadel & Command). Pages merged into a chapter are listed in `subpages` and carry their chapter's number. Same grammar: **title card** (unique opening move) → **scenes** (each a different layout archetype, one signature moment) → **end card** (`components/film/EndCard.tsx`, hands off to the next reel).
@@ -63,6 +63,11 @@ Never publish the "No" rows of the claims ledger (Blueprint Part 9): no "40% cor
   `BLACK STALLION` with `ACADEMY OF HORSEMANSHIP` under it, as one link to `/`, rendered by `<Wordmark />`
   (`components/brand`). Never the top line alone, never typed by hand, never a second variant. If space is tight, shrink it;
   do not drop the second line.
+- **Eighteen chapters in three acts (owner's directive, 29 Nov 2026).** `reels` in `lib/content/site.ts` holds the 18
+  chapters, six per act: Act I · The Lineage & The Horse (01–06), Act II · The Cadet & The Arena (07–12), Act III · The Citadel
+  & Command (13–18). Pages merged into a chapter (e.g. the three painted legends in 05 Icons of Valour) are in `subpages` and
+  take its number; `chapters`, `chapterOf`, `chapterLabel` and `chapterFor` derive from both. The header trigger reads
+  **CHAPTERS** (never REELS). Footer channels: contact@, parents@, partners@. No "Mokila".
 - **One source of truth for every menu.** The primary bar, any dropdown or mega-menu (Academy, Cadets, Training, Programs,
   Heritage…), the Chapters drawer (the site directory: "Reels" until 28 Nov 2026, briefly "Index", "Chapters" since 29 Nov) and the footer all build from `lib/content/site.ts`. A page's title is the same everywhere.
   Numbers appear only where the film order is shown (the Chapters drawer, the footer, chapter marks and end cards) and are always

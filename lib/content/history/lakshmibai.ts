@@ -1,5 +1,6 @@
 import { asset } from "@/lib/content/asset";
 import type { HistoryPage, Placement, Scene } from "./types";
+import { covenants } from "./covenants";
 
 /** Subject on the side away from the reading area. */
 const away = (side: Scene["side"], w: string, b = "6%", m?: Placement): Scene["subject"] => ({
@@ -161,10 +162,11 @@ export const lakshmibai: HistoryPage = {
       "Damodar Rao survived the war and lived until 1906. In 1943 the Indian National Army named its women's regiment after her. For BSAH cadets the lesson is the one in her riding: composure, skill learned early, and the courage to keep going when the road is hard.",
     ],
   },
+  covenant: covenants.lakshmibai,
   related: [
     { href: "/story/pratap-chetak", label: "Pratap & Chetak", blurb: "Six painted chapters from Mewar, 1576." },
     { href: "/story/alexander-bucephalus", label: "Alexander & Bucephalus", blurb: "A horse nobody could settle, and the boy who did." },
-    { href: "/history/india", label: "Seven roads of the Indian horse", blurb: "From Marwar to Haifa." },
+    { href: "/history/india", label: "Ten roads of the Indian horse", blurb: "From Marwar to Haifa." },
     { href: "/history/marwar", label: "Marwar: the horse, the crown & the empire", blurb: "The 1818 treaty, the Jodhpur Lancers, and the horse that outlived the Empire." },
   ],
 };
