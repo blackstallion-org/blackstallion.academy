@@ -49,6 +49,32 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - [ ] **Payments** (`/pay`, Razorpay) and the parent app.
 - [ ] **Commissioned photography** replaces every placeholder one-for-one.
 
+## Session 29 Nov 2026 · Specimen Plate 02: zoom blur and dullness (PDF page 1), on the owner's 1080p clip
+
+- **Cause:** the plate played a 720p clip, and the earlier `stallion-plate-2911*` was only a 2× re-scale; no AI upscaler had credits. At the 1.5× zoom each source pixel was stretched about 2.7× on a 1440 px screen.
+- **New film:** the owner sent the real 1080p upscale (`Black_horse_loop_animation_3c64a204_1080p`, 1920×1080, 24 fps, 10 s). It is the same horse and the same motion, framed about 7% tighter and shifted (measured by image alignment).
+- **`stallion-plate-hd*`:**
+  - cropped to x 96–1692 (1596×1080, the same 1.478 proportions), which also drops the generator's sparkle mark at x 1704–1775, y 864–935
+  - the pale oval on the near foreleg (the "white speck") patched with `delogo` at x 759, y 733, 28×34; it was tracked across all 240 frames and drifts by only 6 px
+  - the rear and flank scanned at full size: clean
+  - a light grade (contrast 1.05, gamma 0.96, saturation 1.03, a touch warmer): the raw clip's shadows read cool and grey; the coat is now deep obsidian with warm highlights
+  - CRF 21, no sound, hard-cut loop (first and last frames match)
+  - files: desktop 2.97 MB, phone 1064×720 at 0.62 MB, poster WebP
+- **At the 1.5× cap** a 1440 px screen now stretches each film pixel about 1.2× (it was 2.7×). Fix 2 (GPU pan, 1.5× cap) was already in place.
+- **Hotspots re-measured:**
+  - ears 28/5.5
+  - neck 39/25
+  - chest 37/46
+  - saddle 56.4/33.5
+  - flank 67.5/50
+  - hindquarters 75/36
+  - hoof 43/94.5
+- `stallion-plate-2911*` removed. The /legend film poster (PR #27) now uses the HD poster.
+- **Checked:**
+  - typecheck and lint (one warning, from main's `schools.ts`); 387 unit tests; clean build with 0 board terms in `.next/static`; 23 e2e checks
+  - all 7 points zoomed on home and /anatomy at 1440 and 390: on the anatomy, left of the card, no page overflow
+  - 2×-density screenshots of the flank and hindquarters zoom: sharp coat, no speck
+
 ## Session 29 Nov 2026 · Review before merge: the board terms were in public JavaScript
 
 - **Problem.** The review found the brief's slab table in 6 public JS chunks, including those for `/schools`, `/contact`, `/parents`, `/fleet` and the locked pages.
