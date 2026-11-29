@@ -56,8 +56,9 @@ export const pegIntro = {
 
 
 /**
- * A cadet's session in four chapters (Parents, S68 Curtain day). Act II directive (29 Nov 2026): the times are minutes into
- * the session, not clock times, since each campus sets its own batch hours; no SAMPLE tag.
+ * A cadet's morning in four chapters (Parents, S68 Curtain day). Act II directive (29 Nov 2026): the times are minutes from
+ * arrival at the stable, not clock times, since each campus sets its own batch hours; they take in tack-up before and grooming
+ * after the 45-minute mounted session (/safety). No SAMPLE tag.
  */
 export const academyDay = [
   { image: "dayTack" as MediaKey, time: "00:14", title: "Tack up first.", line: "Every cadet saddles their own horse. Girth, stirrups, bridle: checked twice, then checked by an instructor." },

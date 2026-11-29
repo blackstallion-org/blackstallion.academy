@@ -30,11 +30,23 @@ export function GuardianWindows() {
   );
 }
 
-/** A window's opacity: full inside its share of the scroll, cross-fading at each edge (the first and last hold at the ends). */
-function useWindowOpacity(progress: MotionValue<number>, i: number) {
+/**
+ * A picture's opacity: it fades in over the one before (later windows sit on top) and stays fully opaque until the next one has
+ * covered it, so the frame never thins and the dark ground never shows through (review, 29 Nov 2026).
+ */
+function usePictureOpacity(progress: MotionValue<number>, i: number) {
   const a = i / N;
   const b = (i + 1) / N;
-  const input = i === 0 ? r(0, b - FADE, b + FADE) : i === N - 1 ? r(a - FADE, a + FADE, 1) : r(a - FADE, a + FADE, b - FADE, b + FADE);
+  const input = i === 0 ? r(0, b + FADE, b + FADE + 0.002) : i === N - 1 ? r(a - FADE, a + FADE, 1) : r(a - FADE, a + FADE, b + FADE, b + FADE + 0.002);
+  const output = i === 0 ? [1, 1, 0] : i === N - 1 ? [0, 1, 1] : [0, 1, 1, 0];
+  return useTransform(progress, input, output);
+}
+
+/** A caption's opacity: the outgoing one fades out before the incoming one fades in, so two captions never overlap. */
+function useCaptionOpacity(progress: MotionValue<number>, i: number) {
+  const a = i / N;
+  const b = (i + 1) / N;
+  const input = i === 0 ? r(0, b - FADE, b) : i === N - 1 ? r(a, a + FADE, 1) : r(a, a + FADE, b - FADE, b);
   const output = i === 0 ? [1, 1, 0] : i === N - 1 ? [0, 1, 1] : [0, 1, 1, 0];
   return useTransform(progress, input, output);
 }
@@ -53,7 +65,7 @@ function useBarStops() {
 }
 
 function Picture({ w, i, progress }: { w: GuardianWindow; i: number; progress: MotionValue<number> }) {
-  const opacity = useWindowOpacity(progress, i);
+  const opacity = usePictureOpacity(progress, i);
   const scale = useTransform(progress, r(i / N - FADE, (i + 1) / N + FADE), [1.04, 1]);
   return (
     <motion.div className="absolute inset-0 will-change-[opacity,transform]" style={{ opacity, scale }}>
@@ -63,12 +75,13 @@ function Picture({ w, i, progress }: { w: GuardianWindow; i: number; progress: M
 }
 
 function Caption({ w, i, progress }: { w: GuardianWindow; i: number; progress: MotionValue<number> }) {
-  const opacity = useWindowOpacity(progress, i);
+  const opacity = useCaptionOpacity(progress, i);
   return (
     <motion.div className="col-start-1 row-start-1" style={{ opacity }}>
       <p className="label text-brass">{w.scene}</p>
       <p className="t-voice mt-1 text-2xl text-bone lg:hidden">{w.title}</p>
-      <p className="mt-2 max-w-2xl text-sand">{w.caption}</p>
+      {/* On a short phone screen the caption keeps two lines so the picture keeps its room. */}
+      <p className="mt-2 max-w-2xl text-sand [@media(max-height:700px)]:line-clamp-2">{w.caption}</p>
     </motion.div>
   );
 }
@@ -96,8 +109,8 @@ function Stage({ progress }: { progress: MotionValue<number> }) {
     <div className="gutter flex h-full flex-col pb-[clamp(1.25rem,4vh,3rem)] pt-[clamp(5.5rem,11vh,7.5rem)]">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div>
-          <Label>{g.label}</Label>
-          <Headline id="guardian-windows-h" className="mt-3" inscription={g.inscription} voice={g.voice} size="3" />
+          <Label className="[@media(max-height:700px)]:hidden">{g.label}</Label>
+          <Headline id="guardian-windows-h" className="mt-3 [@media(max-height:700px)]:mt-0" inscription={g.inscription} voice={g.voice} size="3" />
         </div>
         <Cta href={g.portal.href} variant="link">
           {g.portal.label}
@@ -142,7 +155,7 @@ function Stage({ progress }: { progress: MotionValue<number> }) {
         </ol>
 
         <div className="flex min-h-0 flex-col">
-          <div className="tone-photo relative min-h-0 flex-1 overflow-hidden bg-night">
+          <div className="tone-photo relative min-h-[28svh] flex-1 overflow-hidden bg-night">
             {g.windows.map((w, i) => (
               <Picture key={w.id} w={w} i={i} progress={progress} />
             ))}

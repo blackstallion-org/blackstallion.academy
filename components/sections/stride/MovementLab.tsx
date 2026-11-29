@@ -581,7 +581,7 @@ export function MovementLab({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
                 <li key={h.code} className="border border-line px-1 py-2 text-center">
                   <p className="font-mono text-[0.7rem] font-semibold text-gold">0{i + 1} · {h.code}</p>
                   <p className="text-[0.72rem] text-bone">{h.name}</p>
-                  <p className="font-mono text-[0.6rem] text-caramel">+{i * 25}%</p>
+                  <p className="font-mono text-[0.6rem] text-brass">+{i * 25}%</p>
                 </li>
               ))}
             </ol>
@@ -625,7 +625,7 @@ function AngleCard({ name, note, children }: { name: string; note: string; child
   return (
     <div className="flex flex-col gap-1.5 border border-line p-2.5">
       <p className="font-mono text-[0.6rem] uppercase tracking-[0.08em] text-sand">{name}</p>
-      <p className="font-mono text-[0.6rem] text-caramel">{note}</p>
+      <p className="font-mono text-[0.6rem] text-brass">{note}</p>
       <div className="h-[5.5rem] border border-line/60">{children}</div>
     </div>
   );

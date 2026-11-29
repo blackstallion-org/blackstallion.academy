@@ -77,6 +77,9 @@ export function SafetyKitScroll() {
         </div>
         <div className="gutter relative flex flex-1 flex-col justify-center gap-6 pb-10 pt-4 lg:pb-0 lg:pr-14">
           <Label>The kit · {String(active + 1).padStart(2, "0")} / {String(KIT_PARTS.length).padStart(2, "0")}</Label>
+          {/* Announced from a stable live region: a live region inside the keyed block below is new on every change, and screen
+              readers do not announce a region's first content (review, 29 Nov 2026). */}
+          <p className="sr-only" aria-live="polite">{part.name}</p>
           {/* One piece at a time: transform and opacity only (GPU), the directive's curve; reduced motion fades without travel. */}
           <motion.div
             key={part.node}
@@ -85,7 +88,7 @@ export function SafetyKitScroll() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduced ? 0.25 : 0.6, ease: KIT_EASE }}
           >
-            <p className="t-inscribe text-display-2 text-bone" aria-live="polite">
+            <p className="t-inscribe text-display-2 text-bone" aria-hidden>
               {part.name}
             </p>
             <p className="t-story max-w-[38ch] text-sand">{part.note}</p>

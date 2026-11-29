@@ -15,6 +15,45 @@ export const spotlights: { name: string; rank: string; hub: string; hours: numbe
 /** The signature closing line on /cadets, above "Confidence begins with a quiet hello." (Act II directive, 29 Nov 2026), verbatim. */
 export const cadetsClosing = "True valour in the arena is not recklessness—it is steady hands, a clear head, and respect for the horse when every eye is watching.";
 
+/**
+ * The Sovereign Cadet Passport as printed (KGN Xerox job sheet 02), shown in the scroll-driven book on /cadets (PassportBook.tsx).
+ * Act II directive (29 Nov 2026): the print layout's real fields, blank as issued; ranks use the site's names.
+ */
+export const passportPrint = {
+  cover: {
+    title: ["Sovereign Cadet", "Passport"],
+    mottoLatin: "Dominus sui, dominus equi",
+    mottoEnglish: "Master of Oneself, Master of the Horse",
+    mark: "BSAH",
+    record: "Participant cadet record",
+  },
+  identity: {
+    title: "The Sovereign Cadet Passport",
+    sub: "The Black Stallion Academy of Horsemanship",
+    photo: "Paste cadet photo here",
+    idLabel: "Cadet ID no.",
+    idValue: "BSAH-2026-______",
+    nameLabel: "Cadet full name",
+    fields: [
+      ["Grade & section", ""],
+      ["Blood group", ""],
+      ["Partner school", ""],
+      ["Assigned stallion", ""],
+      ["Microchip", ""],
+      ["Date of issue", "___ / ___ / 2026"],
+      ["Valid until", "___ / ___ / 2029"],
+    ] as [string, string][],
+    signatory: "BSAH · Authorized signatory",
+  },
+  record: {
+    seals: "Rank seals",
+    ranks: ["Squire", "Outrider", "Cavalier", "Sovereign"],
+    hours: "Logged arena hours",
+    signOff: "Instructor sign-off stamp",
+    qr: "Cadet verification QR",
+  },
+};
+
 export const passport = {
   inscription: "The sovereign",
   voice: "passport.",

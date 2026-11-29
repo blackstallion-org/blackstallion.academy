@@ -60,10 +60,12 @@ export default function TraditionalLorePage() {
 
       {/* The opening manifesto (owner's directive, 29 Nov 2026): beneath the title, above the lore tabs. */}
       <section aria-labelledby="manifesto-h" className="gutter relative pb-[clamp(3rem,7vh,5rem)]">
+        {/* A paper document stays paper in the dark theme (.parchment), so its words use the document ink, not the theme's
+            light text colours (contrast audit, 29 Nov 2026). */}
         <div className="parchment max-w-4xl border-l-2 border-gold px-6 py-8 md:px-10 md:py-10">
-          <h2 id="manifesto-h" className="t-inscribe text-[clamp(1.25rem,2.2vw,1.75rem)] tracking-[0.08em] text-bone">{lore.manifesto.title.toUpperCase()}</h2>
+          <h2 id="manifesto-h" className="t-inscribe text-[clamp(1.25rem,2.2vw,1.75rem)] tracking-[0.08em] text-ink">{lore.manifesto.title.toUpperCase()}</h2>
           {lore.manifesto.paragraphs.map((p) => (
-            <p key={p.slice(0, 24)} className="t-story mt-5 text-lg leading-relaxed text-sand">{p}</p>
+            <p key={p.slice(0, 24)} className="t-story mt-5 text-lg leading-relaxed text-ink/85">{p}</p>
           ))}
         </div>
       </section>

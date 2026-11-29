@@ -49,3 +49,11 @@ plate uses the existing helmet-and-gloves still until a new image can be made (t
 - [x] lint (0 errors), typecheck, 387 unit tests, build, e2e 23/23.
 - [x] Before and after screenshots at 1440 and 390 px in `docs/screenshots/2026-11-29-safety/` (hero, eyebrow, shields, stable
   care with a step open, orders, curtain, kit, numbers, reduced-motion curtain). Keyboard: Tab moves step to step and opens it.
+
+## Review before merge (29 Nov 2026, PR #31)
+- [x] Independent coverage audit: every line above is done or adjusted on the owner's instruction. The one open item is §05's
+  documentary photography for the four frames (owner to supply).
+- [x] Reversing the curtain mid-transition now settles it cleanly instead of replaying it backwards.
+- [x] The kit's piece name is announced once per change to screen readers.
+- [x] WCAG contrast audit, light and dark: 0 failures on /safety and on all 48 sitemap pages. The audit now also reads Tailwind 4's
+  oklab() colours; see PROGRESS.md.

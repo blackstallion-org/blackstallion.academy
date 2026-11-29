@@ -100,11 +100,15 @@ test("/cadets: the closing line, the clean reels, the new uniform photo", async 
 
 test("/cadets passport: the print layout, no sample record", async () => {
   const book = await read("components/sections/cadets/PassportBook.tsx");
-  assert.doesNotMatch(book, /Sample record|Cadet Alpha|Financial District/);
+  assert.doesNotMatch(book, /Sample record|Cadet Alpha|Financial District|BSAH-2026-HYD/, "a blank page carries no sample code");
+  assert.match(book, /passportPrint/);
+  const p = academy.passportPrint;
+  const text = JSON.stringify(p);
   for (const s of ["Paste cadet photo here", "Cadet ID no.", "BSAH-2026-", "Assigned stallion", "Valid until", "Authorized signatory", "Rank seals", "Logged arena hours", "Instructor sign-off stamp", "Cadet verification QR", "Dominus sui, dominus equi", "Master of Oneself, Master of the Horse"]) {
-    assert.ok(book.includes(s), `passport shows "${s}"`);
+    assert.ok(text.includes(s), `passport shows "${s}"`);
   }
-  assert.match(book, /\["Squire", "Outrider", "Cavalier", "Sovereign"\]/);
+  assert.deepEqual(p.record.ranks, ["Squire", "Outrider", "Cavalier", "Sovereign"]);
+  assert.doesNotMatch(text, /Rider\b|Knight|Lancer/, "the print sheet's older rank names stay off the site");
 });
 
 test("/cadets text follows the theme: no fixed ink colour on the cards or the uniform collection", async () => {
@@ -138,4 +142,17 @@ test("the Monument's \"Open the seven-point study\" link lands on /anatomy#study
   const cta = chapters.statueStudy?.cta ?? Object.values(chapters).find((v) => v && typeof v === "object" && v.cta?.href === "/anatomy#study")?.cta;
   assert.equal(cta?.href, "/anatomy#study");
   assert.match(await read("app/anatomy/page.tsx"), /id="study"/);
+});
+
+test("the shared curtain settles a reversed transition at its start before retiring it (review, 29 Nov 2026)", async () => {
+  const src = await read("components/motion/fx/CurtainChapters.tsx");
+  assert.match(src, /if \(old\.reversed\(\)\) old\.progress\(0\);\s*else old\.progress\(1\);\s*old\.kill\(\);/);
+  assert.doesNotMatch(src, /tl\.current\?\.progress\(1\)/, "progress(1) on a reversed timeline restarts it backwards");
+});
+
+test("the five windows never show two captions at once and never thin the picture", async () => {
+  const src = await read("components/sections/parents/GuardianWindows.tsx");
+  assert.match(src, /function useCaptionOpacity/);
+  assert.match(src, /function usePictureOpacity/);
+  assert.doesNotMatch(src, /useWindowOpacity/);
 });

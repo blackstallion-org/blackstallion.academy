@@ -358,7 +358,7 @@ export function CinematicStoryReel({
             {sectionSubLabel && (
               <>
                 <span className="hidden sm:inline-block h-1 w-1 rounded-full bg-gold/40" />
-                <span className="hidden sm:inline-block font-mono text-[0.68rem] tracking-[0.2em] text-sand/60 uppercase">
+                <span className="hidden sm:inline-block font-mono text-[0.68rem] tracking-[0.2em] text-dust uppercase">
                   {sectionSubLabel}
                 </span>
               </>

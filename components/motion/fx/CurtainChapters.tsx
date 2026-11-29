@@ -179,7 +179,15 @@ function Stage({ chapters, progress, timeNote, transition = "curtain", drift = f
       running.reverse();
       return;
     }
-    tl.current?.progress(1);
+    // Settle the previous transition in the direction it was heading, then retire it. A reversed timeline must go to 0 (which
+    // applies its reverse end state); progress(1) on it would restart it backwards and its stale callback would later hide the
+    // current frame (review, 29 Nov 2026).
+    const old = tl.current;
+    if (old) {
+      if (old.reversed()) old.progress(0);
+      else old.progress(1);
+      old.kill();
+    }
     last.current = { from: prev, to: index };
     const t = gsap.timeline({ defaults: { duration: 1.1, ease: "power2.inOut" } });
     if (transition === "crossfade") {

@@ -136,14 +136,17 @@ function Flip({ text, delay = 0 }: { text: string; delay?: number }) {
 }
 
 /** §2 · S58 departure board. Signature: the letters flip like a station board before settling. */
+/** One grid for the header and every row, so the column labels sit over their columns; the status column fits "ENTRIES OPEN →". */
+const FIXTURE_COLS = "md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)_11rem]";
+
 export function FixtureBoard() {
   return (
     <section aria-labelledby="fixtures-h" className="tone-dark surface-leather relative py-[clamp(6rem,14vh,12rem)]">
       <div className="gutter">
         <Label>Fixtures</Label>
         <Headline id="fixtures-h" className="mt-4" inscription="Next" voice="on the circuit." />
-        <ol className="font-mono mt-12 border border-line bg-black/40">
-          <li className="hidden grid-cols-[9rem_1fr_1fr_8rem] gap-4 border-b border-line px-5 py-3 text-[0.65rem] uppercase tracking-[0.18em] text-dust md:grid">
+        <ol className="plate mt-12 font-mono">
+          <li className={cn("hidden gap-4 border-b border-line px-5 py-3 text-[0.65rem] uppercase tracking-[0.18em] text-dust md:grid", FIXTURE_COLS)}>
             <span>Date</span>
             <span>Fixture</span>
             <span>Venue</span>
@@ -151,7 +154,7 @@ export function FixtureBoard() {
           </li>
           {tournaments.map((t, i) => (
             <li key={t.slug}>
-              <Link href={`/tournaments/${t.slug}`} className="group grid gap-2 border-b border-line px-5 py-5 uppercase tracking-[0.08em] transition-colors hover:bg-umber/70 md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)_10rem] md:gap-4">
+              <Link href={`/tournaments/${t.slug}`} className={cn("group grid gap-2 border-b border-line px-5 py-5 uppercase tracking-[0.08em] transition-colors hover:bg-umber/70 md:gap-4", FIXTURE_COLS)}>
                 <span className="text-gold">
                   <Flip text={t.dateLabel} delay={i * 200} />
                 </span>
@@ -159,7 +162,7 @@ export function FixtureBoard() {
                   <Flip text={t.name.toUpperCase()} delay={i * 200 + 100} />
                 </span>
                 <span className="text-sand">{t.venue.toUpperCase()}</span>
-                <span className={cn("whitespace-nowrap", t.status === "open" ? "text-[#D9D5CD]" : "text-dust")}>
+                <span className={cn("whitespace-nowrap", t.status === "open" ? "font-semibold text-gold" : "text-dust")}>
                   {t.status === "open" ? "ENTRIES OPEN" : "SOON"} <Arrow className="ml-1 inline h-2 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>

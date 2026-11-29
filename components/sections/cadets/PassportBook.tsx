@@ -6,25 +6,12 @@ import { CrestMark } from "@/components/brand/CrestMark";
 import { QrSeal } from "@/components/brand/QrSeal";
 import { r } from "@/components/film/range";
 import { asset } from "@/lib/content/asset";
+import { passportPrint } from "@/lib/content/academy";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import styles from "./PassportBook.module.css";
 
-const SEALS = ["Squire", "Outrider", "Cavalier", "Sovereign"];
-
-/**
- * The identity page as printed (KGN Xerox job sheet 02, page 1): blank fields for the cadet, filled in by hand at issue.
- * Act II directive (29 Nov 2026): the real print layout replaces the sample record.
- */
-const ID_FIELDS: [string, string][] = [
-  ["Grade & section", ""],
-  ["Blood group", ""],
-  ["Partner school", ""],
-  ["Assigned stallion", ""],
-  ["Microchip", ""],
-  ["Date of issue", "___ / ___ / 2026"],
-  ["Valid until", "___ / ___ / 2029"],
-];
+const { cover: COVER, identity: ID, record: REC } = passportPrint;
 
 /**
  * The Sovereign Cadet Passport as a small 3D object (14 Nov 2026, owner's request: "a book model, animated in 3D").
@@ -62,9 +49,9 @@ export function PassportBook({ progress, open = false }: { progress: MotionValue
 
         {/* the first page under the cover: rank seals, logged hours, the instructor's sign-off and the verification QR */}
         <div className={cn("parchment", styles.page)}>
-          <p className="label text-[#6b5130]" style={{ fontSize: "3.6cqw" }}>Rank seals</p>
+          <p className="label text-[#6b5130]" style={{ fontSize: "3.6cqw" }}>{REC.seals}</p>
           <ul className={styles.seals}>
-            {SEALS.map((s, i) => (
+            {REC.ranks.map((s, i) => (
               <li key={s}>
                 <motion.span
                   className={cn(styles.seal, i < 3 ? styles.sealStruck : styles.sealEmpty)}
@@ -80,13 +67,14 @@ export function PassportBook({ progress, open = false }: { progress: MotionValue
           </ul>
           <div className={styles.pageFoot}>
             <div className={styles.footFields}>
-              <p className={styles.fieldLabel}>Logged arena hours</p>
+              <p className={styles.fieldLabel}>{REC.hours}</p>
               <span aria-hidden className={styles.blank} />
-              <p className={cn(styles.stampBox, styles.signOff)}>Instructor sign-off stamp</p>
+              <p className={cn(styles.stampBox, styles.signOff)}>{REC.signOff}</p>
             </div>
             <figure className={styles.qr}>
-              <QrSeal code="BSAH-2026-HYD-042" label="Cadet verification QR" className="w-full text-[#3b2a12] [&_figcaption]:sr-only" />
-              <figcaption className={styles.fieldLabel}>Cadet verification QR</figcaption>
+              {/* A blank page carries no cadet's code: the QR opens the public verification page (review, 29 Nov 2026). */}
+              <QrSeal label={REC.qr} className="w-full text-[#3b2a12] [&_figcaption]:sr-only" />
+              <figcaption className={styles.fieldLabel}>{REC.qr}</figcaption>
             </figure>
           </div>
         </div>
@@ -97,8 +85,8 @@ export function PassportBook({ progress, open = false }: { progress: MotionValue
           <div className={styles.front}>
             <span aria-hidden className={styles.border} />
             <p className={cn(styles.foil, styles.title)}>
-              Sovereign Cadet
-              <span>Passport</span>
+              {COVER.title[0]}
+              <span>{COVER.title[1]}</span>
             </p>
             <span
               aria-hidden
@@ -107,32 +95,32 @@ export function PassportBook({ progress, open = false }: { progress: MotionValue
             />
             {/* The bilingual motto as printed: bold Latin beside the English in italic. */}
             <p className={styles.motto}>
-              <span className={cn(styles.foil, styles.mottoLatin)} lang="la">Dominus sui, dominus equi</span>
+              <span className={cn(styles.foil, styles.mottoLatin)} lang="la">{COVER.mottoLatin}</span>
               <span aria-hidden className={styles.mottoBar} />
-              <span className={styles.mottoEnglish}>Master of Oneself, Master of the Horse</span>
+              <span className={styles.mottoEnglish}>{COVER.mottoEnglish}</span>
             </p>
             <span aria-hidden className={styles.rule}>
               <i />✦<i />
             </span>
-            <p className={cn(styles.foil, styles.bsah)}>BSAH</p>
-            <p className={cn(styles.foil, styles.record)}>Participant cadet record</p>
+            <p className={cn(styles.foil, styles.bsah)}>{COVER.mark}</p>
+            <p className={cn(styles.foil, styles.record)}>{COVER.record}</p>
           </div>
           <div className={cn("parchment", styles.lining)}>
-            <p className={styles.idTitle}>The Sovereign Cadet Passport</p>
-            <p className={styles.idSub}>The Black Stallion Academy of Horsemanship</p>
+            <p className={styles.idTitle}>{ID.title}</p>
+            <p className={styles.idSub}>{ID.sub}</p>
             <div className={styles.idTop}>
-              <p className={styles.photoBox}>Paste cadet photo here</p>
+              <p className={styles.photoBox}>{ID.photo}</p>
               <dl className={styles.fields}>
-                <div><dt className={styles.fieldLabel}>Cadet ID no.</dt><dd className={styles.blank}>BSAH-2026-______</dd></div>
-                <div><dt className={styles.fieldLabel}>Cadet full name</dt><dd className={styles.blank} /></div>
+                <div><dt className={styles.fieldLabel}>{ID.idLabel}</dt><dd className={styles.blank}>{ID.idValue}</dd></div>
+                <div><dt className={styles.fieldLabel}>{ID.nameLabel}</dt><dd className={styles.blank} /></div>
               </dl>
             </div>
             <dl className={cn(styles.fields, styles.fieldsWide)}>
-              {ID_FIELDS.map(([label, value]) => (
+              {ID.fields.map(([label, value]) => (
                 <div key={label}><dt className={styles.fieldLabel}>{label}</dt><dd className={styles.blank}>{value}</dd></div>
               ))}
             </dl>
-            <p className={cn(styles.stampBox, styles.signatory)}>BSAH · Authorized signatory</p>
+            <p className={cn(styles.stampBox, styles.signatory)}>{ID.signatory}</p>
           </div>
         </motion.div>
         </div>

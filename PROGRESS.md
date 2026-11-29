@@ -1940,3 +1940,42 @@ progress in another session. Not tested: Safari and a real phone.
     - lint (0 errors), typecheck, 399 unit tests, build, e2e 25/25.
     - WCAG contrast audit (light and dark): 0 failures.
     - Screenshots in `docs/screenshots/2026-11-29-act2/`.
+- [x] **29 Nov 2026 · PR #31 review before merge (independent code review + directive coverage audit).**
+  - **Fixed:**
+    - The shared curtain (`CurtainChapters`) replayed a reversed transition backwards when interrupted. It now settles a
+      reversed timeline at its start and a forward one at its end before retiring it.
+    - The kit name on /safety is read once per change: a stable live region sits outside the keyed motion block.
+    - The five windows on /parents never show two captions at once, and the picture is never thinned mid-change. Phones
+      under 700 px tall hide the label, clamp the caption and keep the picture at least 28svh.
+    - The passport QR opens /verify and prints no sample cadet code. The passport print copy moved to
+      `lib/content/academy.ts` (`passportPrint`).
+    - The morning-card times are described correctly as minutes from arrival at the stable.
+    - The /journal manifesto text is readable in dark mode (parchment ink).
+    - "ENTRIES OPEN" on /tournaments used a hard-coded light hex (1.10:1 on the light page). It now uses the gold role token.
+  - **The contrast audit had a blind spot, now closed.** It read only `rgb()` colours, but Tailwind 4 writes translucent fills as
+    `oklab()`, so those backgrounds were skipped. The audit now resolves every CSS colour through the browser and composites
+    translucent fills onto the ground beneath them. That surfaced 41 older failures on 10 pages, all fixed with role tokens
+    (`tests/contrast-tokens.test.mjs` pins them):
+    - /tournaments fixture board:
+      - It sat on `bg-black/40`, a leftover from the retired dark scenes that turned the light board grey (gold status 2.3:1).
+        It now uses the house `.plate`.
+      - The header and the rows share one grid, so the column labels sit over their columns, and the status column fits
+        "ENTRIES OPEN →".
+    - Covenant panel on /history/india, /history/world, /story/pratap-chetak and /story/rani-lakshmibai:
+      - It mixed in `--color-ember`, which turns to dark leather in the dark theme (body text 2.6:1). It now has its own fixed
+        `--hs-panel`.
+      - The kicker is a deeper gold (3.4:1 before, now AA).
+    - /stride and /anatomy movement-lab notes: `text-caramel`, the dark-theme brass, 2.85:1 on ivory, is now `text-brass`.
+    - The story-reel top-bar sub-label (/curriculum, /fleet, /tournaments): `text-sand/60` is now `text-dust`.
+  - **Coverage:** every line of the Shield directive, the Act II directive and the KGN Xerox job sheet is done or adjusted on the
+    owner's instruction. Owner items still open:
+    - documentary photography for the four safety frames;
+    - the clean-ear uniform photo and the /cadets title card;
+    - the saddle-room still;
+    - the job sheet's rank names and figures before print.
+  - **Link map** (`docs/LINK_MAP.md`): 65 pages crawled, 0 broken links, 0 missing anchors, every chapter and sub-page in the
+    sitemap.
+  - **Checked on the final build:**
+    - lint (0 errors), typecheck, 405 unit tests, build, e2e 25/25;
+    - WCAG contrast audit on all 48 sitemap pages, light and dark: 0 failures.
+    - Text over photographs relies on its gradient and is checked by eye in the screenshots.

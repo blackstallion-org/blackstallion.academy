@@ -11,6 +11,9 @@
   --hs-ivory: #f2e9d8;
   --hs-ink: #182329;
   --hs-ink-soft: color-mix(in srgb, var(--hs-ink) 78%, var(--hs-ivory));
+  /* The covenant panel: warm ivory lifted toward the raised-panel white. Fixed, like the rest of the scroll (it used to mix in
+     --color-ember, which turns to dark leather in the dark theme and left the scroll's dark ink unreadable). */
+  --hs-panel: color-mix(in srgb, var(--hs-ivory) 55%, #faf7f0);
   --hs-rule: color-mix(in srgb, var(--hs-gold) 55%, transparent);
   --hs-nav: clamp(5.5rem, 9vh, 7.5rem);
   --hs-controls: 6rem;
@@ -47,7 +50,7 @@
   color: var(--hs-vermilion);
 }
 /* The covenant blocks' kicker is gold, not vermilion: it speaks for today's academy, not the painted past (29 Nov 2026). */
-.hs-label.hs-covenant-kicker { color: color-mix(in srgb, var(--hs-gold) 72%, var(--hs-ink)); }
+.hs-label.hs-covenant-kicker { color: color-mix(in srgb, var(--hs-gold) 50%, var(--hs-ink)); } /* deep gold: AA (≥4.5:1) at label size */
 .hs-lede { font-family: var(--font-serif); font-size: var(--text-lede); line-height: 1.55; color: var(--hs-ink-soft); }
 .hs-h1 {
   font-family: var(--font-display);
