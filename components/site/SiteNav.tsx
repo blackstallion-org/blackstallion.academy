@@ -39,10 +39,14 @@ function PublicNav() {
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setHidden(y > 240 && y > prev && !open && mega === null);
+    // 29 Nov 2026 (owner, Fix 5): while a sticky bar sits under the header (the /journal lore tabs), the header stays put, so
+    // the bar never overlaps it and no strip of page shows above the bar.
+    const loreBar = document.querySelector(".lore-index");
+    const barStuck = loreBar ? loreBar.getBoundingClientRect().top <= 81 : false;
+    setHidden(y > 240 && y > prev && !open && mega === null && !barStuck);
   });
 
-  // Sticky bars below the nav (the /journal chapter index) follow it up when it hides: html[data-nav-hidden] (globals.css).
+  // Marks the document while the header is hidden (html[data-nav-hidden]), for anything that needs to follow it.
   useEffect(() => {
     document.documentElement.toggleAttribute("data-nav-hidden", hidden);
     return () => document.documentElement.removeAttribute("data-nav-hidden");
@@ -484,9 +488,11 @@ function Menu({ onClose }: { onClose: () => void }) {
               {indexFor(act).map((e) => {
                 // A merged sub-page (e.g. /story/pratap-chetak) lights its chapter (Icons of Valour).
                 const active = reelFor(pathname)?.href === e.href;
+                // The chapter itself is the "page"; on one of its merged sub-pages it is only the current location.
+                const current = active ? (pathname === e.href ? "page" : "location") : undefined;
                 return (
                   <li key={e.href}>
-                    <ReelLink href={e.href} onClose={onClose} active={active} n={e.n} title={e.title}>
+                    <ReelLink href={e.href} onClose={onClose} active={active} current={current} n={e.n} title={e.title}>
                       {e.badge && (
                         // One pill style for all three badges (3D MODEL, 3D POSE, BOARD BRIEF): mono caps, a gold hairline, gold fill on hover.
                         <span className="inline-block shrink-0 whitespace-nowrap rounded-full border border-gold/50 bg-gold/10 px-2.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-widest text-gold transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-night group-focus-visible:bg-gold group-focus-visible:text-night">
@@ -532,13 +538,13 @@ function Menu({ onClose }: { onClose: () => void }) {
 }
 
 /** One row of the Chapters drawer: the title rolls letter by letter on hover and on keyboard focus. */
-function ReelLink({ href, onClose, active, n, title, children }: { href: string; onClose: () => void; active: boolean; n: number; title: string; children?: React.ReactNode }) {
+function ReelLink({ href, onClose, active, current, n, title, children }: { href: string; onClose: () => void; active: boolean; current?: "page" | "location"; n: number; title: string; children?: React.ReactNode }) {
   const [hot, setHot] = useState(false);
   return (
     <Link
       href={href}
       onClick={onClose}
-      aria-current={active ? "page" : undefined}
+      aria-current={current}
       onMouseEnter={() => setHot(true)}
       onMouseLeave={() => setHot(false)}
       onFocus={() => setHot(true)}

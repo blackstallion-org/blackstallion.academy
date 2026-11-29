@@ -273,7 +273,7 @@ export const SCENES: JourneyScene[] = [
     kicker: "The bards",
     title: "The oral histories of Marwar were sung, not written.",
     body: [
-      "Folklore is kept in a reel of its own, apart from this history and from the science: Kaal the black horse, the hair whorls, the Nukra lineage and the horses born to dance.",
+      "Folklore is kept in a chapter of its own, The Traditional Lore, apart from this history and from the science: Kaal the black horse, the hair whorls, the Nukra lineage and the horses born to dance.",
     ],
     link: { href: "/journal", label: "Enter the traditional lore" },
     status: "folklore",

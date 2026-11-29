@@ -21,7 +21,7 @@ export default function TournamentsPage() {
       <HubMap />
       <FixtureBoard />
       {/* Chapter 16 (29 Nov 2026): Inaugural Assembly Showcases and Summer Leadership Bootcamps. */}
-      <ChapterNote note={circuitEvents} />
+      <ChapterNote note={circuitEvents} layout="split" />
       <PegRun />
       <TournamentActionGallery />
       <Podium />

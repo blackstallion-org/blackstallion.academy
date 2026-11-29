@@ -9,7 +9,7 @@ export default function NotFound() {
         <span className="t-inscribe block text-[0.5em]">This frame</span>
         <span className="t-voice block text-gold">was cut.</span>
       </h1>
-      <p className="t-story mt-6 max-w-xl text-sand">The page you were looking for isn&rsquo;t in the film. Pick up the story from any chapter in the Index.</p>
+      <p className="t-story mt-6 max-w-xl text-sand">The page you were looking for isn&rsquo;t in the film. Pick up the story from any of the eighteen chapters.</p>
       <ul className="mt-10 grid gap-x-8 gap-y-2 sm:grid-cols-3">
         {reels.map((r) => (
           <li key={r.href}>

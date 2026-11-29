@@ -25,7 +25,7 @@ export default function AnatomyPage() {
       {/* §1 · S03 full specimen plate with four layers */}
       <section id="study" data-parallax-skip aria-labelledby="plate-h" className="gutter relative scroll-mt-24 py-[clamp(6rem,14vh,12rem)]">
         <Label>Read it four ways</Label>
-        <Headline id="plate-h" technique="words" className="mt-4" inscription="Six points," voice="six lessons." />
+        <Headline id="plate-h" technique="words" className="mt-4" inscription="Seven points," voice="seven lessons." />
         <ScrollRevealText className="t-story mt-6 max-w-2xl text-sand">
           Choose a point on the plate. Each one shows the horse, what it asks of the rider, what it builds, and what the old stories say.
         </ScrollRevealText>

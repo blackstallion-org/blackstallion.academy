@@ -121,7 +121,7 @@ export const lore = {
   manifesto: {
     title: "The Unwritten Scripture of the Stable",
     paragraphs: [
-      "Before modern manuals or arena diagrams existed, the horsemen of Marwar passed down their knowledge through oral ballads, careful observation, and centuries of lived companionship in the desert. Every whorl on a coat, every curve of the ear, and every measured step carried meaning—teaching riders how to read a horse's spirit before asking for its strength.",
+      "Before modern manuals or arena diagrams existed, the horsemen of Marwar passed down their knowledge through oral ballads, careful observation, and centuries of lived companionship in the desert. Every whorl on a coat, every curve of the ear, and every measured step carried meaning—teaching riders how to read a horse’s spirit before asking for its strength.",
       "At The Black Stallion Academy of Horsemanship, we preserve this living heritage not as nostalgia, but as living discipline—where ancient cavalry wisdom shapes calm, observant, and accountable young leaders.",
     ],
   },

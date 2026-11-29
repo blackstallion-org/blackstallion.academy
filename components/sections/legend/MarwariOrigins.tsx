@@ -5,6 +5,7 @@ import { Reveal } from "@/components/film/Reveal";
 import { MarwariFilm } from "@/components/sections/legend/MarwariFilm";
 import { asset } from "@/lib/content/asset";
 import { film, origins } from "@/lib/content/marwari-origins";
+import { reelNo } from "@/lib/content/site";
 
 const POSTER = asset("/images/story/marwari/poster.webp");
 const POSTER_ALT =
@@ -26,7 +27,7 @@ export function MarwariOrigins() {
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/45 to-night/10" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-night/70 via-night/10 to-transparent" />
         <div className="gutter pb-[clamp(3.5rem,10vh,7rem)] pt-32">
-          <p className="label text-brass">{origins.label}</p>
+          <p className="label text-brass">Chapter {String(reelNo("/legend")).padStart(2, "0")} · {origins.label}</p>
           <Headline id="legend-title" as="h1" size="1" animate="mount" className="mt-5 max-w-[16ch]" inscription={origins.inscription} voice={origins.voice} />
           <p className="t-story mt-6 max-w-xl text-lg leading-relaxed text-sand md:text-xl">{origins.lede}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">

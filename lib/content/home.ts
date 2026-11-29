@@ -77,7 +77,7 @@ export const circuitBand = {
   voice: "to national interscholastic glory.",
   body: "BSAH transforms horsemanship into a varsity school sport aligned with the School Tent Pegging Council of India (STPCI) and Equestrian Federation of India (EFI). Cadets compete in intra-school mounted parades, regional flatwork qualifiers, and national interschool Tent Pegging championships—bringing trophies, visiting dignitaries, and flagship sporting prestige directly to partner campuses.",
   stages: ["Intra-school mounted parades", "Regional flatwork qualifiers", "National interschool Tent Pegging championships"],
-  cta: { label: "STPCI & Interschool Championships", href: "/tournaments" },
+  cta: { label: "The Circuit: STPCI & interschool championships", href: "/tournaments" },
 };
 
 export const schoolsTeaser = {

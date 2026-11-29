@@ -1718,3 +1718,14 @@ progress in another session. Not tested: Safari and a real phone.
   - Header: the five menu words get breathing room (smaller gap, padding before the controls; the word "Sound" hides at 1200–1365 px), checked at 1200–1536 px.
   - Checked: lint (0 errors), typecheck, 380 unit tests, build, 21/21 e2e; the /legend film decodes frames (no YouTube iframe).
   - Screenshots: `docs/screenshots/2026-11-29-chapters/` (drawer at 1366/1440/1536/390; every touched route at 1440/390).
+- [x] **29 Nov 2026 · Final review, link map, security pass (before merging PR #27).**
+  - Link map: `docs/LINK_MAP.md`, from a crawl of a production build (62 pages, 0 broken links, 0 missing anchors); sitemap now
+    lists /icons-of-valour, /horses-of-india-and-the-world, /sovereign-ledger and /motion-lab.
+  - Security (npm audit: 0 vulnerabilities; no critical/high findings): visitor text in the staff email subject is stripped of
+    control characters (tests/email-subject); youtube-nocookie left the CSP frame-src. Open, for the owner: `submit_lead_v2` is
+    executable by the Supabase `anon` role (a DB migration and a server-side key would close it; not changed here).
+  - Review fixes: footer act columns aligned; /anatomy says seven points; the header stays while the lore tab bar is stuck;
+    /legend act links in the foot bar below 1600 px (keyboard and screen readers); film sources line, contained studio poster,
+    source-error handling and aria-live caption; chapter numbers from `reelNo`; "Index"/"reel" leftovers; `aria-current="location"`
+    for a chapter on its sub-pages; `ChapterNote` has three layouts (columns, split, ledger) so none is used more than twice.
+  - Checked: lint (0 errors), typecheck, 382 unit tests, build, 21/21 e2e, focus rings on new pages, reduced motion.

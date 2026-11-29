@@ -645,7 +645,7 @@
 /* 29 Nov 2026: the eighteen chapters stack in three act columns; no separator dots inside a column. */
 .footer-meridian__acts ul { display: block; }
 .footer-meridian__acts li { display: block; padding-block: 2px; }
-.footer-meridian__acts li + li::before { content: none; }
+.footer-meridian__nav .footer-meridian__acts li + li::before { content: none; margin: 0; display: none; }
 
 .footer-meridian__nav li + li::before {
   content: "";

@@ -36,8 +36,14 @@ export function MarwariFilm({ desktop, mobile, poster, posterAlt, title, caption
     const v = video.current;
     if (!v) return;
     setStarted(true);
-    if (v.paused) v.play().catch(() => { v.muted = true; setMuted(true); v.play().catch(() => setFailed(true)); });
-    else v.pause();
+    if (!v.paused) { v.pause(); return; }
+    v.play().catch(() => {
+      // A missing or undecodable file is a failure; anything else (e.g. a browser blocking sound) is retried muted.
+      if (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) { setFailed(true); return; }
+      v.muted = true;
+      setMuted(true);
+      v.play().catch(() => setFailed(true));
+    });
   };
   const toggleSound = () => {
     const v = video.current;
@@ -61,26 +67,28 @@ export function MarwariFilm({ desktop, mobile, poster, posterAlt, title, caption
           onError={(e) => { const v = e.currentTarget; if (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) setFailed(true); }}
         >
           <source media="(max-width: 767px)" src={mobile} type="video/mp4" />
-          <source src={desktop} type="video/mp4" />
+          {/* A <source> error does not bubble to the <video>: the last source reporting one means nothing could play. */}
+          <source src={desktop} type="video/mp4" onError={() => setFailed(true)} />
         </video>
         {/* The studio poster until the film has its first frame. */}
         {!hasFrame && (
-          <Image src={poster} alt={posterAlt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" priority={false} />
+          // The studio still is 1064 x 720; contained, not cropped, so the curving ears and the hooves stay in the frame.
+          <Image src={poster} alt={posterAlt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-contain" priority={false} />
         )}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,rgb(var(--shade-rgb)/0.7),rgb(var(--shade-rgb)/0))]" />
         <div className="absolute bottom-4 left-4 flex items-center gap-3 md:bottom-6 md:left-6">
           <button type="button" onClick={toggle} disabled={failed} aria-label={playing ? `Pause the film: ${title}` : `Play the film: ${title}`} className={cn(CONTROL, RING, "h-14 w-14 disabled:opacity-40 md:h-16 md:w-16")}>
             {playing ? <Pause size={20} strokeWidth={1.4} aria-hidden /> : <Play size={20} strokeWidth={1.4} aria-hidden className="translate-x-[1px]" />}
           </button>
-          {started && (
+          {started && !failed && (
             <button type="button" onClick={toggleSound} aria-pressed={!muted} aria-label="Film sound" className={cn(CONTROL, RING, "h-12 w-12")}>
               {muted ? <VolumeX size={18} strokeWidth={1.4} aria-hidden /> : <Volume2 size={18} strokeWidth={1.4} aria-hidden />}
             </button>
           )}
-          {!started && <span className="label text-bone [text-shadow:0_1px_8px_rgba(0,0,0,0.7)]">Play the film</span>}
+          {!started && <span className="label text-bone [text-shadow:0_1px_8px_rgb(var(--shade-rgb)/0.7)]">Play the film</span>}
         </div>
       </div>
-      <figcaption className="t-ui mt-3 text-xs text-dust">
+      <figcaption aria-live="polite" className="t-ui mt-3 text-xs text-dust">
         {failed ? "The film could not be loaded. The story continues below." : caption}
       </figcaption>
     </figure>

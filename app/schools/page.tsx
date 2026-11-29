@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { reelNo } from "@/lib/content/site";
 import { Headline } from "@/components/film/Headline";
 import { Cta, Label } from "@/components/film/Marks";
 import { Reveal } from "@/components/film/Reveal";
@@ -28,7 +29,7 @@ export default function SchoolsPage() {
       <section aria-labelledby="brief-h" className="gutter relative py-[clamp(4rem,10vh,7rem)]">
         <Label>Board brief</Label>
         <Headline id="brief-h" className="mt-4" inscription="Run the numbers" voice="in the Sovereign Ledger." size="3" />
-        <p className="t-story mt-5 max-w-2xl text-sand">25% of the Net Monthly Tuition Pool up to 75 active cadets, 30% from 76, on ₹12,500 base tuition. The interactive yield calculator and the roll of honour are in Chapter 17.</p>
+        <p className="t-story mt-5 max-w-2xl text-sand">25% of the Net Monthly Tuition Pool up to 75 active cadets, 30% from 76, on ₹12,500 base tuition. {`The interactive yield calculator and the roll of honour are in Chapter ${reelNo("/sovereign-ledger")} · The Sovereign Ledger.`}</p>
         <div className="mt-8"><Cta href="/sovereign-ledger#calculator" variant="solid">Open the yield calculator</Cta></div>
       </section>
       <CampusExperience />

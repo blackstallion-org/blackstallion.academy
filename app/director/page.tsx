@@ -108,7 +108,7 @@ export default function DirectorPage() {
         </div>
       </section>
       {/* Chapter 15 (29 Nov 2026): the academy's ex-cavalry instructional leadership. */}
-      <ChapterNote note={directorLeadership} />
+      <ChapterNote note={directorLeadership} layout="ledger" />
     </>
   );
 }
