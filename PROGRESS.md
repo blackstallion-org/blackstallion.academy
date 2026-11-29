@@ -70,6 +70,11 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
   - The app tablist drops its fixed orientation, and its panel is focusable.
   - Reel 13 blurb updated. School forms fall back to boards@.
 - **Checked:** typecheck, lint (16 warnings, all in untouched files), 381 unit tests, a clean build, 23 e2e checks, and the production-server browser sweep (plate, terminal, brief locked and unlocked, MOU, /app, menus, reduced motion).
+- **Merged main (PR #28, the 18-chapter navigation).** Three conflicts resolved:
+  - `anatomy.ts` and `NodePanel.tsx` keep the founder's seven-point script with no evidence line. Main's "~180°" breed-standard wording and its "Three lessons" strip stay.
+  - `site.ts` takes main's chapter model and footer.
+  - /app is no longer reel 25: it joins **Chapter 14 · The Guardian** (Act III), beside /parents and /command. Its mark reads "Chapter 14: The Guardian". The footer lists chapters, so /app is reached through the menus.
+- **Re-checked after the merge:** 386 unit tests, a clean build with 0 terms in `.next/static`, 23 e2e checks, and the browser sweep including the phone menu.
 
 ## Session 29 Nov 2026 · Founder's two launch directives
 
