@@ -8,11 +8,11 @@ import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
 import { Hoof, Label } from "@/components/film/Marks";
 import { r } from "@/components/film/range";
-import { admissions, faq, fees } from "@/lib/content/academy";
+import { admissions, faq, fees, feesNote } from "@/lib/content/academy";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import { inr, total } from "@/lib/content/pricing";
-import { CinematicStoryReel, type ReelSlide } from "@/components/film/CinematicStoryReel";
+import { parentsHero } from "@/lib/content/parents";
 
 
 /** Title card · T9 rail view. Signature: the wooden rail in the foreground slides down as the arena opens up. */
@@ -37,79 +37,14 @@ export function ParentsTitle() {
       </div>
     </div>
 <div className="tone-light editorial-details gutter">
-<ScrollRevealText className="t-story max-w-xl text-sand">The BSAH Guardian App keeps you beside your child&rsquo;s training: progress, attendance, milestones and session notes, shared the same day, and a direct line to the academy.</ScrollRevealText></div>
+<ScrollRevealText className="t-story max-w-xl text-sand">{parentsHero.lead}</ScrollRevealText>
+      {/* Act II directive (29 Nov 2026): the anchor line, directly beneath the opening lead. */}
+      <p className="t-voice mt-4 max-w-2xl text-[clamp(1.25rem,2vw,1.6rem)] leading-snug text-gold">{parentsHero.anchor}</p></div>
 </section>
   );
 }
 
-/** §1b · Cinematic Forward-Zoom Guardian Vantage Gallery */
-export function ParentVantageGallery() {
-  const slides: ReelSlide[] = [
-    {
-      id: "rail",
-      // 17 Nov 2026: the pavilion still, so the gallery no longer opens on the hero's own photograph (the phone section between them was removed).
-      imageKey: "bgPavilion",
-      subtitle: "SCENE 01 · PAVILION VANTAGE",
-      titleLine1: "ARENA",
-      titleLine2: "RAIL",
-      alt: "Families watch a riding lesson from a shaded pavilion beside a school arena",
-      shade: true,
-      caption: "Direct viewing deck along the arena perimeter. Watch your cadet establish cadence under the instructor's direct eye.",
-      align: "left",
-    },
-    {
-      id: "instruction",
-      imageKey: "safetyInstructor",
-      subtitle: "SCENE 02 · THE SESSION, WRITTEN UP",
-      titleLine1: "SAME-DAY",
-      titleLine2: "NOTES",
-      alt: "A former cavalry instructor fastening a cadet's helmet",
-      caption: "Every session, safety observation and progress note is documented by the instructor and shared with you in the BSAH app the same day.",
-      align: "right",
-    },
-    {
-      id: "reel",
-      imageKey: "cadetRohan",
-      subtitle: "SCENE 03 · PROGRESSION ARCHIVE",
-      titleLine1: "TEN-SECOND",
-      titleLine2: "ARCHIVE",
-      alt: "Cadet in canter progression session with biomechanical markings",
-      caption: "Every canter without stirrups and lead transition logged with biomechanical overlays and delivered to your portal.",
-      align: "left",
-    },
-    {
-      id: "passport",
-      imageKey: "bgPassport",
-      subtitle: "SCENE 04 · SOVEREIGN LEDGER",
-      titleLine1: "SEALED",
-      titleLine2: "PASSPORT",
-      alt: "Sealed leather passport and brass seal on dark wood",
-      caption: "Full record of hours, discipline merits, and sealed rank stamps verified by former cavalry masters.",
-      align: "right",
-    },
-    {
-      id: "safety",
-      imageKey: "safetyKit",
-      subtitle: "SCENE 05 · KIT BEFORE THE SADDLE",
-      titleLine1: "HELMET",
-      titleLine2: "FIRST",
-      alt: "A riding helmet and leather riding gloves on a wooden bench under a lantern",
-      caption: "A certified, properly fitted helmet and riding gloves, checked by an instructor before every mount.",
-      align: "left",
-    },
-  ];
-
-  return (
-    <CinematicStoryReel
-      sectionId="vantage-gallery-h"
-      sectionLabel="Guardian Perspective"
-      sectionSubLabel="Five Windows Into Your Child's Day"
-      slides={slides}
-      exploreHref="/parents"
-      exploreLabel="Guardian portal"
-    />
-  );
-}
+/* §1b · The five windows moved to GuardianWindows.tsx (scroll-tied, Act II directive, 29 Nov 2026). */
 
 /** §2 · S48 hoofprint path. Signature: hoofprints walk the winding path to each step. */
 export function HoofPath() {
@@ -200,6 +135,8 @@ export function Receipt() {
               <span>Each month after · with 18% GST</span>
               <span>{inr(total.monthly)}</span>
             </p>
+            {/* Act II directive (29 Nov 2026): group discounts exist only inside a signed school partnership. */}
+            <p className="t-ui mt-5 border-t border-dashed border-[#8a6a2c]/60 pt-4 text-xs text-[#5a4526]">{feesNote}</p>
             <p className="font-mono mt-6 text-center text-[0.6rem] text-[#6b5130]">ONLINE PAYMENT NOT YET LIVE · NO PAYMENT IS TAKEN ON THIS SITE</p>
           </motion.div>
         </div>

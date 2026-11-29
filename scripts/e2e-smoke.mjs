@@ -390,6 +390,38 @@ try {
   });
 
   // ---- keyboard and mobile
+  await check("parents form: Step 01 → 02 → 03 with the summary; email-or-phone is asked for on Step 01 (Act II directive)", async () => {
+    const { page, context } = await newPage({ width: 390, height: 844 }, "reduce");
+    await page.goto(`${BASE}/parents`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: /Begin Application/i }).click();
+    const form = page.locator("#cadet-admissions form");
+    await form.locator('[name="name"]').fill("Test Parent");
+    await form.locator('[name="student"]').fill("Test Cadet, 11");
+    await form.getByRole("button", { name: /Continue/ }).click();
+    assert.match(await form.locator("h3").innerText(), /Tell us about your cadet/, "stays on step 01 without email or phone");
+    await form.locator('[name="email"]').fill("parent@example.com");
+    await form.getByRole("button", { name: /Continue/ }).click();
+    await form.getByText("Step 02 / 03").waitFor({ timeout: 5000 });
+    assert.match(await form.locator("h3").innerText(), /campus and riding experience/i);
+    await form.locator('[name="zone"]').selectOption({ index: 1 });
+    await form.locator('[name="experience"]').selectOption("Some lessons");
+    await form.getByRole("button", { name: /Continue/ }).click();
+    await form.getByText("Step 03 / 03").waitFor({ timeout: 5000 });
+    await form.locator('[name="batch"]').selectOption("Morning");
+    const review = await form.getByLabel("Application review").innerText();
+    assert.match(review, /Test Cadet, 11/);
+    assert.match(review, /Some lessons/);
+    assert.match(review, /Morning/, "the batch chosen on step 03 shows in the summary");
+    await context.close();
+  });
+  await check("council: /stpci answers and the footer council seal links to it (Act II directive)", async () => {
+    const { page, context } = await newPage();
+    const res = await page.goto(`${BASE}/stpci`, { waitUntil: "domcontentloaded" });
+    assert.equal(res?.status(), 200);
+    await page.goto(`${BASE}/cadets`, { waitUntil: "domcontentloaded" });
+    assert.equal(await page.locator('footer a[href="/stpci"]').count(), 1);
+    await context.close();
+  });
   await check("keyboard: first Tab stop is the skip link", async () => {
     const { page, context } = await newPage();
     await page.goto(`${BASE}/parents`, { waitUntil: "domcontentloaded" });

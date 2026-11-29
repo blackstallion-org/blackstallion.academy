@@ -146,6 +146,9 @@ const nextConfig = {
       { source: "/lakshmibai", destination: "/story/rani-lakshmibai", permanent: true },
       { source: "/pratap-chetak", destination: "/story/pratap-chetak", permanent: true },
       { source: "/alexander-bucephalus", destination: "/story/alexander-bucephalus", permanent: true },
+      // 29 Nov 2026: the printed weekly insert cards (KGN Xerox job sheet 02) say "blackstallion.academy/passport"; it opens the
+      // signed-in cadet dashboard with the passport code and QR. Temporary, so the target can change without cached redirects.
+      { source: "/passport", destination: "/sovereign", permanent: false },
     ];
   },
 };

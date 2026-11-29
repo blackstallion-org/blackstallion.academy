@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useLenis } from "lenis/react";
 import { submitLead, type LeadState } from "@/app/actions";
 import { SealStamp } from "@/components/motion/SealStamp";
 import { clearLeadKey, LeadFormExtras } from "@/components/sections/shared/LeadFormExtras";
@@ -29,7 +30,15 @@ type Props = {
   /** Address offered when online submission is unavailable. */
   fallbackEmail?: string;
   className?: string;
-  steps?: { title: string; description: string; fields: string[] }[];
+  steps?: Step[];
+};
+
+type Step = {
+  title: string;
+  description: string;
+  fields: string[];
+  /** Fields of which at least one must be filled before Continue (e.g. email or phone), and what to say if none is. */
+  anyOf?: { fields: string[]; message: string };
 };
 
 /**
@@ -54,6 +63,7 @@ export function LeadForm({ gate, fields, submitLabel = "Send", hidden, fallbackE
   const id = useId();
   const today = useToday();
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, null);
+  const lenis = useLenis();
   const formRef = useRef<HTMLFormElement>(null);
   const submitLock = useRef(false);
   const [step, setStep] = useState(0);
@@ -66,8 +76,20 @@ export function LeadForm({ gate, fields, submitLabel = "Send", hidden, fallbackE
     if (!steps) return;
     const firstError = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
     if (state?.status === "invalid" && firstError) firstError.focus({ preventScroll: true });
-    else if (step > 0) formRef.current?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
-  }, [step, steps, state]);
+    else if (step > 0) {
+      const heading = formRef.current?.querySelector<HTMLElement>("h3");
+      heading?.focus({ preventScroll: true });
+      // Act II directive (29 Nov 2026): on a phone the next step can start above or below the screen, so Continue looked as if it
+      // did nothing. Bring the step heading into view, clear of the fixed navigation.
+      const top = heading?.getBoundingClientRect().top;
+      if (heading && top !== undefined && (top < 96 || top > window.innerHeight * 0.6)) {
+        const y = Math.max(0, top + window.scrollY - 120);
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (lenis) lenis.scrollTo(y, { duration: reduced ? 0 : 0.8 });
+        else window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
+      }
+    }
+  }, [step, steps, state, lenis]);
 
   useEffect(() => {
     if (!steps || state?.status !== "invalid" || !state.errors) return;
@@ -86,6 +108,25 @@ export function LeadForm({ gate, fields, submitLabel = "Send", hidden, fallbackE
     for (const name of currentStep?.fields ?? []) {
       const input = form.elements.namedItem(name);
       if ((input instanceof HTMLInputElement || input instanceof HTMLSelectElement || input instanceof HTMLTextAreaElement) && !input.reportValidity()) return;
+    }
+    // "At least one of" (email or phone): checked here, so the server never has to send the parent back to this step.
+    const group = currentStep?.anyOf;
+    if (group) {
+      const filled = group.fields.some((name) => {
+        const input = form.elements.namedItem(name);
+        return input instanceof HTMLInputElement && input.value.trim() !== "";
+      });
+      const first = form.elements.namedItem(group.fields[0]);
+      if (!filled && first instanceof HTMLInputElement) {
+        first.setCustomValidity(group.message);
+        first.reportValidity();
+        const clear = () => first.setCustomValidity("");
+        for (const name of group.fields) {
+          const input = form.elements.namedItem(name);
+          if (input instanceof HTMLInputElement) input.addEventListener("input", clear, { once: true });
+        }
+        return;
+      }
     }
     setReview(Object.fromEntries(Array.from(new FormData(form).entries()).map(([name, value]) => [name, String(value)])));
     setStep((value) => Math.min(value + 1, steps.length - 1));
@@ -109,6 +150,11 @@ export function LeadForm({ gate, fields, submitLabel = "Send", hidden, fallbackE
       key={state ? `${state.status}:${JSON.stringify(v)}` : "fresh"}
       action={action}
       ref={formRef}
+      // On the last step the summary follows what is chosen there too (e.g. the preferred batch), not only the earlier steps.
+      onChange={(event) => {
+        if (!steps || !lastStep) return;
+        setReview(Object.fromEntries(Array.from(new FormData(event.currentTarget).entries()).map(([name, value]) => [name, String(value)])));
+      }}
       onSubmit={(event) => {
         if (!lastStep) { event.preventDefault(); advance(); return; }
         if (submitLock.current || pending) { event.preventDefault(); return; }

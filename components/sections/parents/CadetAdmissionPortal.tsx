@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
@@ -14,12 +15,19 @@ const zoneGroups = network.map((z) => ({
   options: z.subzones.map((s) => `${s.code} · ${s.name}`),
 }));
 
+/**
+ * The three steps (Act II directive, 29 Nov 2026): 01 the parent and the cadet; 02 preferred campus / school and prior riding
+ * experience; 03 preferred batch timing and the confirmation summary. The server accepts the same fields (app/actions.ts).
+ */
 const cadetFields: Field[] = [
   { name: "name", label: "Parent / Guardian Name", required: true, autoComplete: "name" },
   { name: "student", label: "Student Name & Age", required: true, hint: "e.g. Aarav, 11" },
-  { name: "zone", label: "Target Regional Zone", type: "select", groups: zoneGroups, required: true, wide: true },
   { name: "email", label: "Email", type: "email", autoComplete: "email", hint: "Email or phone required" },
   { name: "phone", label: "Phone", type: "tel", autoComplete: "tel" },
+  { name: "zone", label: "Preferred Campus", type: "select", groups: zoneGroups, required: true, wide: true },
+  { name: "school", label: "Child's School", hint: "The school your child attends now" },
+  { name: "experience", label: "Prior Riding Experience", type: "select", options: ["None yet", "Some lessons", "Rides regularly"] },
+  { name: "batch", label: "Preferred Batch Timing", type: "select", options: ["Morning", "Late afternoon", "Either"], hint: "Morning and late-afternoon batches are scheduled by campus and age group." },
   { name: "message", label: "Questions / Notes", type: "textarea" },
 ];
 
@@ -28,16 +36,17 @@ const cadetSteps = [
     title: "Tell us about your cadet.",
     description: "Help us understand your child and find the right starting point.",
     fields: ["name", "student", "email", "phone"],
+    anyOf: { fields: ["email", "phone"], message: "Leave an email or a phone number so we can reply" },
   },
   {
-    title: "Find your starting point.",
-    description: "Choose the regional zone nearest your child. Every cadet joins Core Cadets.",
-    fields: ["zone", "message"],
+    title: "Preferred campus and riding experience.",
+    description: "Choose the campus nearest your child and tell us how much riding they have done. Every cadet joins Core Cadets.",
+    fields: ["zone", "school", "experience"],
   },
   {
-    title: "Review your application.",
-    description: "Check your details before sending your enquiry to the academy.",
-    fields: [],
+    title: "Preferred batch and confirmation.",
+    description: "Choose a batch timing, then check your details before sending your enquiry to the academy.",
+    fields: ["batch", "message"],
   },
 ];
 
@@ -70,11 +79,17 @@ export function CadetAdmissionPortal() {
               Begin your child’s journey in the Sovereign Character Academy. Submit
               your application in three simple steps.
             </p>
+            {/* The "Find your campus" link from the former "Enrol a cadet." banner (Act II directive: one application path). */}
+            <Link href="/schools#hubs" className="label mt-3 inline-block text-gold underline decoration-line underline-offset-4 hover:text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+              Not sure which campus? Find your campus →
+            </Link>
           </div>
 
           {!isOpen && (
             <button
               type="button"
+              aria-expanded={isOpen}
+              aria-controls={portalId}
               onClick={() => setIsOpen(true)}
               className="group inline-flex items-center gap-3 shrink-0 rounded-sm bg-gold px-6 py-3.5 text-xs font-mono font-medium tracking-wider uppercase text-night transition-all hover:bg-bone hover:shadow-[0_0_24px_rgba(201,166,107,0.3)]"
             >
@@ -105,10 +120,11 @@ export function CadetAdmissionPortal() {
         </div>
 
         {/* Interactive Form Panel */}
+        <div id={portalId}>
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              id={portalId}
+              onAnimationComplete={() => document.getElementById(portalId)?.querySelector<HTMLElement>("input:not([type=hidden]):not([tabindex='-1'])")?.focus({ preventScroll: true })}
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
@@ -127,6 +143,7 @@ export function CadetAdmissionPortal() {
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
       </div>
     </section>
   );

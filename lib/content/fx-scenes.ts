@@ -17,7 +17,8 @@ export const cadetOpening = {
 
 export const morningCurtain = {
   label: "A morning at the academy",
-  note: "Sample timings, set on the Dawn Patrol batch (06:15–07:00); each hub publishes its own.",
+  // Act II directive (29 Nov 2026): the caption below frame 04, verbatim.
+  note: "Morning and late-afternoon batches scheduled by campus and age group.",
 };
 
 export const ribbon = {

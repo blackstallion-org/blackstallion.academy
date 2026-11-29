@@ -6,7 +6,6 @@ import { ScrollRevealText } from "@/components/motion/ScrollRevealText";
 
 import Link from "next/link";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useReducedMotion } from "@/lib/motion/reduced";
 import { useRef } from "react";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
@@ -14,7 +13,7 @@ import { Arrow, Label, ReelMark } from "@/components/film/Marks";
 import { PinnedScene } from "@/components/film/PinnedScene";
 import { r } from "@/components/film/range";
 import { Reveal } from "@/components/film/Reveal";
-import { creed, day, passport, reels, spotlights, uniform } from "@/lib/content/academy";
+import { cadetsClosing, creed, day, passport, reels, spotlights, uniform } from "@/lib/content/academy";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import { PassportBook } from "@/components/sections/cadets/PassportBook";
@@ -31,10 +30,11 @@ export function CadetsTitle() {
           <Headline id="cadets-h" as="h1" size="poster" animate="mount" className="mt-6" inscription="The hall" voice="of valour." />
           <p className="t-story mt-6 max-w-lg text-sand">Cadets earn their place: hour by hour, rank by rank, sealed in brass.</p>
         </div>
-        <motion.div className="relative h-[62svh] overflow-hidden lg:h-[min(76svh,52rem)]" initial={{ clipPath: "inset(100% 0 0 0)" }} animate={{ clipPath: "inset(0% 0 0 0)" }} transition={{ duration: 1.6, ease: ease.citadel, delay: 0.3 }}>
+        <motion.div className="tone-photo relative h-[62svh] overflow-hidden lg:h-[min(76svh,52rem)]" initial={{ clipPath: "inset(100% 0 0 0)" }} animate={{ clipPath: "inset(0% 0 0 0)" }} transition={{ duration: 1.6, ease: ease.citadel, delay: 0.3 }}>
           <Image src={asset("/images/academy-uniforms/ceremonial-reference.webp")} alt="A cadet in navy and gold ceremonial dress standing beside a black Marwari" fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_14%]" />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 shade-b" />
-          <p className="label absolute inset-x-4 bottom-4 text-ivory">Sample cadet · AI placeholder</p>
+          {/* Act II directive (29 Nov 2026): the label sits on a dark gradient in the photo scope, legible in both themes. */}
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/75 to-transparent" />
+          <p className="label absolute inset-x-4 bottom-4 text-bone">Sample cadet · AI placeholder</p>
         </motion.div>
       </div>
     </section>
@@ -57,7 +57,16 @@ export function Spotlights() {
             </div>
             <p className="label mt-5 text-brass">{s.rank} · {s.hours} HRS</p>
             <p className="t-voice mt-1 text-3xl text-bone">{s.name}</p>
-            <p className="mt-2 text-sand">{s.honour}</p>
+            <p className="mt-2 text-sand">
+              {/* Act II directive (29 Nov 2026): every STPCI mention on /cadets opens the council's page. */}
+              {s.honour.includes("STPCI") ? (
+                <Link href="/stpci" className="underline decoration-line underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+                  {s.honour}
+                </Link>
+              ) : (
+                s.honour
+              )}
+            </p>
             <p className="t-ui mt-1 text-sm text-dust">{s.hub}</p>
             <Link href={`/verify/${s.code}`} className="label mt-4 inline-flex items-center gap-3 text-gold hover:text-bone">
               Verify record <Arrow />
@@ -150,18 +159,20 @@ export function DayClock() {
     <section aria-labelledby="day-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
         <div className="lg:sticky motion-reduce:lg:static lg:top-28 lg:self-start">
-          <Label>A day</Label>
+          <Label>The daily cadence</Label>
           <Headline id="day-h" className="mt-4" inscription="A cadet's" voice="day." />
         </div>
         <div ref={ref} className="relative pl-10">
           <span aria-hidden className="absolute bottom-0 left-3 top-0 w-px bg-line/25" />
           <motion.span aria-hidden className="absolute left-3 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold" style={{ top }} />
           <ol className="flex flex-col gap-10">
+            {/* Act II directive (29 Nov 2026): six stages in sequence, no clock times (each campus sets its own hours). */}
             {day.map((d) => (
-              <Reveal as="li" key={d.time} className="grid gap-2 sm:grid-cols-[6rem_1fr] sm:gap-6">
-                <span className="font-mono text-xl text-gold">{d.time}</span>
+              <Reveal as="li" key={d.n} className="grid gap-2 sm:grid-cols-[6rem_1fr] sm:gap-6">
+                <span className="font-mono text-xl text-gold">{d.n}</span>
                 <span>
-                  <span className="t-voice block text-2xl text-bone">{d.title}</span>
+                  <span className="label block text-brass">{d.stage}</span>
+                  <span className="t-voice mt-1 block text-2xl text-bone">{d.title}</span>
                   <span className="mt-1 block text-sand">{d.text}</span>
                 </span>
               </Reveal>
@@ -195,9 +206,11 @@ export function CreedCard() {
   );
 }
 
-/** §5 · S02 film strip (second use, native horizontal scroll). Ten-second milestone reels with a posture overlay (not on the tent-peg card, `track: false`). */
+/**
+ * §5 · S02 film strip (second use, native horizontal scroll). Ten-second milestone reels. Act II directive (29 Nov 2026): the
+ * drawn gold posture skeleton over the photographs is gone, so the riding reads clean; captions sit in the photo scope.
+ */
 export function MilestoneReels() {
-  const reduced = useReducedMotion();
   return (
     <section aria-labelledby="reels-h" className="relative py-[clamp(6rem,14vh,12rem)]">
       <div className="gutter">
@@ -205,35 +218,13 @@ export function MilestoneReels() {
         <Headline id="reels-h" className="mt-4" inscription="Ten seconds" voice="that prove it." />
       </div>
       <ol tabIndex={0} aria-label="Cadet field reels" className="no-scrollbar mt-12 flex snap-x scroll-pl-[max(16px,4vw)] gap-0 overflow-x-auto bg-ember/60 py-5 pl-[max(16px,4vw)]">
-        {reels.map((rl, i) => (
+        {reels.map((rl) => (
           <li key={rl.title} className="relative w-[80vw] shrink-0 snap-start border-x-8 border-ember/80 sm:w-[46vw] lg:w-[30vw]">
-            <div className="relative aspect-[9/12] overflow-hidden">
+            <div className="tone-photo relative aspect-[9/12] overflow-hidden">
               <FilmImage name={rl.image} sizes="(min-width: 1024px) 30vw, 80vw" priority />
-              {rl.track !== false && <svg viewBox="0 0 100 133" className="absolute inset-0 h-full w-full" aria-hidden>
-                <motion.path
-                  d="M50 30 L50 62 M50 40 L40 56 M50 40 L60 54 M50 62 L42 86 M50 62 L58 84"
-                  fill="none"
-                  stroke="var(--color-gold)"
-                  strokeWidth="0.6"
-                  initial={{ pathLength: reduced ? 1 : 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.4, delay: i * 0.2 }}
-                />
-                {[
-                  [50, 30],
-                  [50, 40],
-                  [50, 62],
-                  [40, 56],
-                  [60, 54],
-                  [42, 86],
-                  [58, 84],
-                ].map(([x, y], k) => (
-                  <circle key={k} cx={x} cy={y} r="1.1" fill="var(--color-gold)" />
-                ))}
-              </svg>}
-              <span className="font-mono absolute right-3 top-3 text-[0.65rem] text-ivory/90 [text-shadow:0_1px_10px_rgb(23_21_19/0.55)]">0:10</span>
-              <div aria-hidden className="absolute inset-0 shade-b" />
+              <div aria-hidden className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-black/60 to-transparent" />
+              <span className="font-mono absolute right-3 top-3 text-[0.65rem] text-bone">0:10</span>
+              <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4">
                 <p className="t-voice text-xl text-bone">{rl.title}</p>
                 <p className="label mt-1 text-sand">{rl.who}</p>
@@ -252,10 +243,12 @@ export function UniformSpec() {
   return (
     <section aria-labelledby="uniform-h" className="relative bg-umber/40 py-[clamp(6rem,14vh,12rem)]">
       <div className="gutter grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
-        <div className="relative aspect-[3/4] w-full max-w-md overflow-hidden lg:order-2">
-          <Image src={asset("/images/academy-uniforms/ceremonial-reference.webp")} alt="Cadet wearing the academy’s navy bandhgala with gold embroidery, cream breeches, white gloves and black riding boots beside a Marwari" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover object-top" />
-          <div aria-hidden className="absolute inset-0 shade-b" />
-          <p className="font-mono absolute bottom-4 left-5 text-[0.6rem] tracking-[0.14em] text-dust">BSAH CADET UNIFORM · SPEC 2026</p>
+        <div className="tone-photo relative aspect-[3/4] w-full max-w-md overflow-hidden lg:order-2">
+          {/* Act II directive (29 Nov 2026): the same cadet from the same shoot, standing alone, replaces the portrait whose horse had
+              distorted ears (owner's choice until the clean-ear version is supplied). */}
+          <Image src={asset("/images/academy-uniforms/navy-standing.webp")} alt="Cadet standing in an archway in the academy’s navy bandhgala with gold embroidery, cream breeches, white gloves and black riding boots" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover object-top" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/70 to-transparent" />
+          <p className="font-mono absolute bottom-4 left-5 text-[0.6rem] tracking-[0.14em] text-bone">BSAH CADET UNIFORM · SPEC 2026</p>
         </div>
         <div className="lg:order-1">
           <Label>The uniform</Label>
@@ -274,6 +267,19 @@ export function UniformSpec() {
           <p className="t-ui mt-6 text-xs text-dust">Issued with the Cadet Welcome Kit; sizing at the assessment ride.</p>
         </div>
       </div>
+    </section>
+  );
+}
+
+/** The signature closing line (Act II directive, 29 Nov 2026), set as a quiet statement above the closing headline. */
+export function ValourLine() {
+  return (
+    <section aria-label="The signature line" className="gutter relative py-[clamp(4rem,10vh,7rem)]">
+      <Reveal className="mx-auto max-w-4xl">
+        <blockquote className="border-l-2 border-gold pl-6 md:pl-10">
+          <p className="t-voice text-[clamp(1.6rem,3vw,2.6rem)] leading-snug text-bone">{cadetsClosing}</p>
+        </blockquote>
+      </Reveal>
     </section>
   );
 }

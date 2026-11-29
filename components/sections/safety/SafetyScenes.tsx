@@ -8,7 +8,7 @@ import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
 import { Label, ReelMark } from "@/components/film/Marks";
 import { CountUp } from "@/components/motion/CountUp";
-import { kitLabels, orders, people, record, shields } from "@/lib/content/academy";
+import { kitLabels, orders, people, record, safetyHero, shields } from "@/lib/content/academy";
 import { ease } from "@/lib/motion/tokens";
 import { reelNo } from "@/lib/content/site";
 
@@ -26,8 +26,11 @@ export function SafetyTitle() {
         
       </div>
     </div>
-<div className="tone-light editorial-details gutter"><ReelMark n={reelNo("/safety")} act="citadel" />
-<ScrollRevealText className="t-story mt-6 max-w-xl text-sand">No lance is lowered until the basics are second nature.</ScrollRevealText>      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+<div className="tone-light editorial-details gutter"><ReelMark n={reelNo("/safety")} act="citadel" titled />
+<ScrollRevealText className="t-story mt-6 max-w-xl text-sand">{safetyHero.line}</ScrollRevealText>
+      {/* Founder's Chapter 10 directive (29 Nov 2026): the anchor line, between the opening line and the kit chips. */}
+      <p className="t-voice mt-4 max-w-2xl text-[clamp(1.25rem,2vw,1.6rem)] leading-snug text-gold">{safetyHero.anchor}</p>
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {kitLabels.map((k, i) => (
           <motion.li
             key={k.n}
@@ -119,10 +122,7 @@ export function NumberWall() {
             <dd className="t-inscribe whitespace-nowrap text-[clamp(2.2rem,10vw,5.5rem)] leading-none text-gold lg:text-[clamp(2.2rem,5.1vw,5.5rem)]">
               <CountUp value={n.value} prefix={n.prefix ?? ""} suffix={n.suffix} />
             </dd>
-            <dt className="label mt-4 text-sand">
-              {n.label}
-              {n.sample && <span className="ml-2 text-dust">· sample</span>}
-            </dt>
+            <dt className="label mt-4 text-sand">{n.label}</dt>
           </div>
         ))}
       </dl>

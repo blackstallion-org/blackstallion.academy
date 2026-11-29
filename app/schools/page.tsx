@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { reelNo } from "@/lib/content/site";
 import { Headline } from "@/components/film/Headline";
 import { Cta, Label } from "@/components/film/Marks";
 import { Reveal } from "@/components/film/Reveal";

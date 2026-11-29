@@ -10,8 +10,8 @@ export function SafetyKineticStage() {
       headline="Safety is never the absence of challenge. It is the presence of absolute composure in the saddle."
       /*
        * Plain wording, and nothing that is not already approved copy (Blueprint Part 9 and R09; the same lines are in
-       * "Orders of the day" on this page): "trains an upright, stacked posture" is the ledger's wording; the rest are
-       * orders 01-07. No figures and no equipment beyond the helmets and vests those orders name. The earlier
+       * "Orders of the day" on this page): "trains an upright, stacked posture" is the ledger's wording; the rest follow
+       * orders 01-07 as rewritten in the founder's Chapter 10 directive (29 Nov 2026). No figures and no equipment beyond the helmets and vests those orders name. The earlier
        * engineering-sounding text (45 km/h, 45 kN, "break-away springs", "80 px") was not in the blueprint or the ledger.
        */
       caption="Three rules sit under every session: the basics before speed, the fall before the canter, the horse before the cadet."
@@ -28,14 +28,14 @@ export function SafetyKineticStage() {
           label: "The fall",
           metric: "Taught before the canter",
           description:
-            "Helmets go on before the stable door. Vests are worn for jumping and lance work, and a spotter is with every mounted drill.",
+            "Helmets are fastened before the stable corridor. Body protector vests are worn for jumping, pole-work and lance drills, and a ground spotter stands at the arena gate.",
         },
         {
           id: "box3",
           label: "The horse",
           metric: "Checked before the cadet",
           description:
-            "Hooves, temperature and tack are checked first. In the heat, sessions move to cooler hours, with water every session, and every stallion gets rest days.",
+            "Hooves, temperature, girth and bit are checked and logged first. In peak heat, sessions move to cool morning and evening windows with water breaks, and every stallion gets weekly rest days.",
         },
       ]}
       tone="dark"

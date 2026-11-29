@@ -68,6 +68,10 @@ const schemas = {
       tier: opt(), // single plan since 16 Nov 2026; kept optional for older cached forms
       email: email.optional().or(z.literal("")),
       phone: phone.optional().or(z.literal("")),
+      // Act II directive (29 Nov 2026): step 02 asks for the child's school and riding experience, step 03 the preferred batch.
+      school: opt(),
+      experience: opt(),
+      batch: opt(),
       message: opt(),
     })
     .refine((d) => d.email || d.phone, { message: "Leave an email or a phone number so we can reply", path: ["email"] }),
