@@ -8,7 +8,7 @@ import { HomeHeadline as Headline } from "./HomeTypography";
  */
 export function HomeDifference() {
   return (
-    <section id="difference" aria-labelledby="difference-h" className="gutter relative scroll-mt-24 py-[clamp(5rem,12vh,10rem)]">
+    <section id="difference" tabIndex={-1} aria-labelledby="difference-h" className="gutter relative scroll-mt-24 outline-none py-[clamp(5rem,12vh,10rem)]">
       <Label>{difference.label}</Label>
       <Headline id="difference-h" className="mt-4 max-w-5xl" inscription={difference.inscription} voice={difference.voice} />
       <ol className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">

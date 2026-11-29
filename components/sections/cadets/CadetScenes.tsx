@@ -271,7 +271,7 @@ export function UniformSpec() {
               </div>
             ))}
           </dl>
-          <p className="t-ui mt-6 text-xs text-dust">Issued with the Sovereign Welcome Kit; sizing at the assessment ride.</p>
+          <p className="t-ui mt-6 text-xs text-dust">Uniform sized at the assessment ride; the Sovereign Welcome Kit adds the helmet, boots, gloves, whip and crest brooch.</p>
         </div>
       </div>
     </section>

@@ -54,7 +54,7 @@ export const reels: { title: string; who: string; image: MediaKey; track?: boole
   { title: "First canter", who: "Charlie, 13", image: "cadetRohan" },
   { title: "First peg carried", who: "Alpha, 15", image: "currTentpeg", track: false },
   { title: "Archery at the canter", who: "Bravo, 14", image: "currArchery" },
-  { title: "Riding without reins", who: "Knight squad", image: "currFormation" },
+  { title: "Riding without reins", who: "Cavalier squad", image: "currFormation" },
 ];
 
 /* ------------------------------------------------------------------ R08 · Parents */

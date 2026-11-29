@@ -153,7 +153,9 @@ export function MarwarStory() {
 
       {/* The Marwari desert journey film ("The Desert"), moved here from the home page (owner's blueprint, 28 Nov 2026): the bridge
           from the history to the living horse. */}
-      <JourneyFilm id="desert-journey" />
+      <div data-mw-outside>
+        <JourneyFilm id="desert-journey" />
+      </div>
 
       <Credits />
       <Closing />

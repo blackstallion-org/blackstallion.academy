@@ -125,7 +125,6 @@ export function JourneyFilm({ id = film.id, headingAs = "h2" }: { id?: string; h
         loop
         playsInline
         preload="metadata"
-        poster={film.poster}
         aria-label={`${film.label}: ${film.posterAlt}`}
         onPlaying={(e) => { setHasFrame(true); setState("playing"); checkFrames(e.currentTarget); }}
         onPause={() => setState((s) => (s === "failed" ? s : "paused"))}

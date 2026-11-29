@@ -249,7 +249,7 @@ export const pratapDates = [
 
 export const page = {
   route: "/history/marwar",
-  title: "Marwar: The Horse, the Crown & the Empire",
+  title: "Marwar Heritage",
   description:
     "Seven chapters from the Rathore horsemen of Marwar to the 1818 treaty, Sir Pratap Singh, the Jodhpur Lancers at Haifa, independence and the living Marwari horse. Painted reconstructions beside genuine archive photographs.",
   kicker: "A history in seven chapters",

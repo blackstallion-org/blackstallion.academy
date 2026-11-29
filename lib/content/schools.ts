@@ -25,7 +25,7 @@ export type Tier = {
   includes: string[];
 };
 
-/** Indicative infrastructure cost for the school to finance and build, to BSAH's specification (not BSAH's investment). */
+/** Indicative cost of the arena and stalls the school allocates, to BSAH's specification (not BSAH's investment). */
 export const tiers: Tier[] = [
   { id: "standard", name: "Standard Hub", stables: 4, acres: "0.5 acre", cadets: "100–150", capexLakh: 8.2, capexLabel: "₹8.20 L", includes: ["4 stables", "Sand arena", "Fencing", "Tack room"] },
   { id: "signature", name: "Signature Hub", stables: 8, acres: "1 acre", cadets: "200–300", capexLakh: 15, capexLabel: "₹15.00 L", includes: ["8 stables", "Full arena", "AC lounge", "Floodlights"] },
@@ -37,8 +37,6 @@ export const TUITION_PER_MONTH = price.core; // ₹ per cadet a month, base tuit
 /** The two-tier revenue share (owner's blueprint, 28 Nov 2026). */
 export const SHARE_TIERS = { threshold: 75, base: 25, upper: 30 } as const;
 
-/** The share rule in one line, for copy. */
-export const shareRule = `25% of the Net Monthly Tuition Pool up to ${SHARE_TIERS.threshold} active cadets, and 30% for ${SHARE_TIERS.threshold + 1}+ active cadets, calculated on base tuition excluding GST and the Welcome Kit`;
 export const shareRuleShort = `a two-tier share of net base tuition (25% up to ${SHARE_TIERS.threshold} active cadets, 30% from ${SHARE_TIERS.threshold + 1})`;
 
 /**
@@ -53,22 +51,9 @@ export function schoolShare(activeCadets: number) {
   return { cadets, pct, monthlyPool, schoolMonth, schoolYear: schoolMonth * 12, schoolFiveYear: schoolMonth * 60 };
 }
 
-/** School income at a given enrolment (before the school's own infrastructure cost), on the two-tier rule. */
-export function simulate(cadets: number) {
-  const r = schoolShare(cadets);
-  return { annualTuition: r.monthlyPool * 12, schoolYear: r.schoolYear, schoolMonth: r.schoolMonth, pct: r.pct };
-}
-
-/** ₹1,44,00,000 → "₹1.44 Cr"; ₹36,00,000 → "₹36.0 L" */
-export function formatINR(n: number) {
-  if (n >= 1e7) return `₹${(n / 1e7).toFixed(2)} Cr`;
-  if (n >= 1e5) return `₹${(n / 1e5).toFixed(1)} L`;
-  return `₹${new Intl.NumberFormat("en-IN").format(Math.round(n))}`;
-}
-
 export const model = [
-  { n: "01", title: "The school builds the arena", line: "The school finances, builds and provides the equestrian arena and its infrastructure (stables, fencing, utilities, access) to BSAH's specification." },
-  { n: "02", title: "BSAH runs the programme", line: "The equestrian programme, ex-cavalry training expertise, operational guidance and programme management, as set out in the partnership agreement." },
+  { n: "01", title: "The school allocates the arena", line: "The school allocates the earmarked campus riding arena, initial 6 modular stalls (scalable to 12–16 with enrolment), a tack/feed room and groom quarters, to BSAH's specification." },
+  { n: "02", title: "BSAH runs the programme", line: "Trained school-master horses, ex-cavalry and certified instructors, grooms, safety gear, 4-tier insurance and recurring stable utilities, as set out in the partnership agreement." },
   { n: "03", title: "The school earns 25% or 30%", line: "Of the Net Monthly Tuition Pool: 25% up to 75 active cadets, 30% from 76, on base tuition excluding GST and the Welcome Kit. Settled quarterly." },
 ];
 

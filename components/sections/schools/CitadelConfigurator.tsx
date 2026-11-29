@@ -106,10 +106,11 @@ export function CitadelConfigurator() {
                 onChange={(e) => setCadets(Number(e.target.value))}
                 className="w-full accent-gold min-h-11"
               />
-              <div className="flex justify-between text-[10px] text-dust mt-1">
-                <span>10</span>
-                <span>{SHARE_TIERS.threshold} | {SHARE_TIERS.threshold + 1}</span>
-                <span>400</span>
+              {/* The 75 | 76 mark sits where the tier changes on the 10–400 track, not in the middle. */}
+              <div className="relative h-4 text-[10px] text-dust mt-1">
+                <span className="absolute left-0">10</span>
+                <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${((SHARE_TIERS.threshold + 0.5 - 10) / 390) * 100}%` }}>{SHARE_TIERS.threshold} | {SHARE_TIERS.threshold + 1}</span>
+                <span className="absolute right-0">400</span>
               </div>
             </div>
 
@@ -137,7 +138,7 @@ export function CitadelConfigurator() {
                   <div className="t-voice text-xl text-bone">{hubInfo.name} · {hubInfo.landLabel.replace('SITE - ', '')}</div>
                 </div>
                 <span className="px-2.5 py-1 border border-line text-brass text-[10px] font-semibold tracking-widest uppercase">
-                  School-built arena
+                  School-allocated arena
                 </span>
               </div>
 
@@ -162,7 +163,7 @@ export function CitadelConfigurator() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase tracking-wider text-dust">School infrastructure (indicative)</div>
+                    <div className="text-[10px] uppercase tracking-wider text-dust">Arena &amp; stalls (indicative)</div>
                     <div className="font-display text-2xl text-brass mt-0.5">{hubInfo.price}</div>
                   </div>
                 </div>

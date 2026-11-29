@@ -35,6 +35,8 @@ export function AnimatedMenuText({ children, className, center = false, active }
   const controlled = active !== undefined;
   // Each word rolls inside its own clip, so a long title can wrap onto a second line (28 Nov 2026: the Index's longer
   // chapter titles ran into the next column when the whole title was one unbreakable row). Letter delays stay global.
+  // Each clip has 0.2em of room below the line so descenders (g, y, p) are not cut; the rows travel 125% so the hidden row
+  // stays fully below that room.
   const words: { text: string; start: number }[] = [];
   let at = 0;
   for (const word of children.split(" ")) {
@@ -66,9 +68,9 @@ export function AnimatedMenuText({ children, className, center = false, active }
         {words.map((w, wi) => (
           <span key={wi}>
             {wi > 0 && " "}
-            <span className="relative inline-block overflow-hidden whitespace-nowrap align-bottom">
-              <span className="block">{row(w, 0, "-100%")}</span>
-              <span className="absolute inset-0 block">{row(w, "100%", 0)}</span>
+            <span className="relative -mb-[0.2em] inline-block overflow-hidden whitespace-nowrap pb-[0.2em] align-bottom">
+              <span className="block">{row(w, 0, "-125%")}</span>
+              <span className="absolute inset-x-0 top-0 block">{row(w, "125%", 0)}</span>
             </span>
           </span>
         ))}
