@@ -49,6 +49,40 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - [ ] **Payments** (`/pay`, Razorpay) and the parent app.
 - [ ] **Commissioned photography** replaces every placeholder one-for-one.
 
+## Session 29 Nov 2026 · Founder's two launch directives
+
+- **Specimen Plate 02** ("3D Model Fixes & Conformation Study"):
+  - Seven points head to tail with the directive's exact copy. New: chest & shoulder at 38/45, hocks & hindquarters at 72/37. The reins point is gone, and so is the ears citation.
+  - Home and /anatomy share one plate. /anatomy now reads "Seven points, seven lessons."
+  - The film is `stallion-plate-2911*`: the same crop at 2× (lanczos plus a light unsharp, contrast +6%, gamma 0.97).
+    - The Higgsfield AI upscale was not possible: the account had 0.25 credits.
+    - No white speck exists in the new clip; the speck was in the old brown-horse film.
+  - Zoom is capped at 1.5× and uses translate3d. While the camera moves, only the chosen pin shows its label.
+  - From lg up, the chosen point is aimed left of the card, and pins that fall under the card are hidden.
+  - Quick-jump bar: Prev, n/7 pills, Next, and the arrow keys. The plate grid column no longer widens the page on a phone.
+- **Terminal and facts** (owner: the brief's facts are correct):
+  - ₹12,500 + GST tuition (₹14,750 a month; ₹20,650 for the first month with the kit).
+  - The mandatory Cadet Welcome Kit (₹5,000 + GST).
+  - Ages 6–17, also in the account age bands.
+  - The home desk shows 7 base questions plus the founder's 10, with an "All 17 questions" toggle.
+  - The Passport answer uses the 13 pillars. Q10 uses partners@ and contact@.
+  - **To confirm:** the "Inaugural Assembly Showcase" answer was written from the brief's one-line mention.
+- **School Board & Partnership Brief** (`/schools/access`):
+  - Locked: the board access code form and "Request Board Access Code" (lead gate `board_access`).
+  - Unlocked: the slab table, host vs BSAH obligations, the Yield Calculator (Slab I up to 75, Slab II from 76, on ₹12,500 net tuition), the plan and the MoU request.
+  - One shared code via `TRUSTEE_INVITATIONS_JSON`. Sessions last 30 days on path `/schools`. `/schools/mou` and its PDF action need the session too.
+  - The percentages are removed from all public copy. The public simulator and `public/schools-citadel.html` are deleted.
+  - **To do on Vercel:** set `TRUSTEE_SESSION_SECRET` (32+ chars) and `TRUSTEE_INVITATIONS_JSON` = `[{"id":"board","institution":"School Board","codeHash":"<sha256 of the code>","expiresAt":"2027-12-31T00:00:00Z"}]`. The code must be 16+ characters.
+  - **Still public:** the hub tiers' indicative build costs on /schools (campus configurator). Owner to decide whether those count as commercial terms.
+- **The Sovereign App** (`/app`, reel 25, Act III):
+  - Title card, three audience pillars, and an angled phone with gold rim and three tabs that cross-fade a SAMPLE screen.
+  - A home highlight sits after the Doors. /app is listed in the For Parents menu, the footer, the Reels index and the sitemap.
+- **Checked:**
+  - typecheck and lint (16 warnings, all in untouched files); 378 unit tests (new `tests/board-brief.test.mjs`); build.
+  - 22 e2e checks, including the new board-brief check with a per-run test code.
+  - Playwright at 1440 and 390: plate pins and card placement, terminal toggle, brief locked and unlocked plus the calculator at 75/76, /app tabs by keyboard, menus, no sideways scroll.
+  - Reduced motion: plate stays at scale 1, phone not tilted.
+
 ## Session 28 Nov 2026 · Intro starts on The Lineage; plate film loops on a hard cut
 
 - Owner: the 10 s black-horse preface hid the intro. Removed: `IntroFilm` is one video again (The Lineage from its first frame);
