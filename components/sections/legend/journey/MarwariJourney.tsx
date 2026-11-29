@@ -115,6 +115,7 @@ export function MarwariJourney({ afterPoster = false }: { afterPoster?: boolean 
             <Headline as="h1" size="1" animate="mount" inscription={INTRO.inscription} voice={INTRO.voice} className="mt-5 max-w-[18ch]" />
           </>
         )}
+        {afterPoster && <p className="label mb-4 text-brass">{INTRO.kicker}</p>}
         <p className={cn("t-story max-w-2xl text-lg text-sand", !afterPoster && "mt-6")}>{INTRO.sub}</p>
         <p className="t-ui mt-3 max-w-2xl text-sm text-dust">{INTRO.note}</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -165,6 +166,9 @@ export function MarwariJourney({ afterPoster = false }: { afterPoster?: boolean 
         <p className="label text-brass">The story continues</p>
         <p className="t-voice mt-3 max-w-2xl text-display-3 text-bone">The story stays with the horse.</p>
         <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/history/marwar" className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+            Marwar heritage →
+          </Link>
           <Link href="/journal" className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
             The traditional lore →
           </Link>
@@ -222,6 +226,7 @@ function SceneBlock({ scene, eager, still }: { scene: JourneyScene; eager?: bool
       data-layout={scene.layout}
       data-side={scene.side}
       data-place={scene.place ?? "bottom"}
+      data-focus={scene.focus}
       data-parchment={scene.parchment ? "" : undefined}
       data-live={moving && live ? "" : undefined}
       aria-labelledby={hid}
@@ -280,13 +285,15 @@ function SceneBlock({ scene, eager, still }: { scene: JourneyScene; eager?: bool
                   {scene.link.label} →
                 </Link>
               )}
-              <p className={s.status}>
-                <span className={cn(s.dot, scene.status === "folklore" && s.dotFolk, (scene.status === "reconstruction" || scene.status === "interpretive") && s.dotRecon)} aria-hidden />
-                <span>
-                  {STATUS_LABEL[scene.status]}
-                  {scene.caveat ? `. ${scene.caveat}` : "."}
-                </span>
-              </p>
+              {/* 29 Nov 2026 (owner, Fix 3): the cards read as a chronicle, without per-card source and caveat notes. The opening
+                  note says once that every painting is an illustration; a folklore scene keeps one quiet mark so legend is never
+                  presented as record (claims ledger). */}
+              {scene.status === "folklore" && (
+                <p className={s.status}>
+                  <span className={cn(s.dot, s.dotFolk)} aria-hidden />
+                  <span>{STATUS_LABEL.folklore}</span>
+                </p>
+              )}
             </div>
           </div>
         </div>

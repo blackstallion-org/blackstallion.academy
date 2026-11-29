@@ -34,7 +34,7 @@ export function SchoolsTitle() {
         <ScrollRevealText className="t-story text-sand">{`A turnkey on-campus equestrian academy: your school allocates the arena and stalls; BSAH brings the horses, the instructors, the insurance and the management, and returns ${shareRuleShort} to your institution.`}</ScrollRevealText>
         <div className="flex flex-wrap items-center gap-4">
           <Cta href="/schools/mou" variant="solid">Request a draft MOU</Cta>
-          <Cta href="#calculator">Run the numbers</Cta>
+          <Cta href="/sovereign-ledger#calculator">Run the numbers</Cta>
           <a href="#network" className="label inline-flex items-center gap-2 text-gold"><span>{network.length} circuits mapped</span><Arrow /></a>
         </div>
         <p className="label text-brass">Pan-India sovereign network · {network.length} target circuits · satellite map</p>

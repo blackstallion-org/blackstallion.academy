@@ -279,6 +279,16 @@ Treatments (not archetypes; may repeat): **FilmNoise** (projected-film grain/dus
 
 ## 5. Sitemap, navigation and reel order
 
+> **Superseded again 29 Nov 2026 (owner's "3-Act Navigation & Chapters Drawer Architecture Directive").** The trigger and drawer
+> read **CHAPTERS**. 18 chapters, six per act. **I · The Lineage & The Horse:** 01 The Marwari (/legend) · 02 The Instrument ·
+> 03 The 3D Monument (3D MODEL) · 04 The Traditional Lore (/journal; /traditional-lore redirects) · 05 Icons of Valour
+> (/icons-of-valour: Pratap & Chetak, Rani Lakshmibai, Alexander & Bucephalus) · 06 Horses of India & The World
+> (/horses-of-india-and-the-world). **II · The Cadet & The Arena:** 07 Crisis & Cure · 08 The Matrix (/curriculum) · 09 Motion
+> Lab (3D POSE) · 10 The Shield · 11 The Guardian · 12 The Hall of Valour. **III · The Citadel & Command:** 13 The Citadel
+> (/schools, with the Five Doors gallery) · 14 The Studbook · 15 The Director · 16 The Circuit · 17 The Sovereign Ledger
+> (/sovereign-ledger, BOARD BRIEF: roll of honour, two-tier yield model, calculator) · 18 The Gate & Command (/contact, with the
+> Command Terminal). No Mokila; Hyderabad registered headquarters only. Checklist: docs/CHAPTERS_DIRECTIVE_CHECKLIST.md.
+
 > **Superseded 28 Nov 2026 (owner's Site Architectural Cleanup blueprint).** The site directory is the **Index** (no longer
 > "Reels"); page marks read "CHAPTER nn / 24". Three non-overlapping acts: **I · The Horse & Lineage** (01 Marwar Heritage,
 > 02 The Lore, 03 The Studbook Registry + Equine Welfare & Ethics, 04–11 the Marwari, the Instrument, the Monument and the

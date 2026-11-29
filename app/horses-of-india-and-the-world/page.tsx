@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { ChapterHub } from "@/components/sections/chapters/ChapterHub";
+import { horsesOfIndiaAndTheWorld as page } from "@/lib/content/chapters";
+
+export const metadata: Metadata = {
+  alternates: { canonical: page.route },
+  title: page.title,
+  description: page.description,
+};
+
+/** Chapter 06 · Horses of India & The World (owner's directive, 29 Nov 2026): India's cavalry breeds beside the world's traditions. */
+export default function HorsesOfIndiaAndTheWorldPage() {
+  return (
+    <ChapterHub route={page.route} inscription={page.inscription} voice={page.voice} lede={page.lede} stories={page.stories}>
+      <section aria-labelledby="breeds-h" className="gutter relative pb-[clamp(4rem,9vh,7rem)]">
+        <h2 id="breeds-h" className="label text-brass">India&rsquo;s indigenous cavalry breeds</h2>
+        <dl className="mt-6 grid gap-px border border-line bg-line md:grid-cols-2">
+          {page.breeds.map((b) => (
+            <div key={b.name} className="bg-night p-6 md:p-8">
+              <dt className="t-voice text-3xl text-bone">{b.name}</dt>
+              <dd className="t-story mt-3 text-sand">{b.line}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </ChapterHub>
+  );
+}

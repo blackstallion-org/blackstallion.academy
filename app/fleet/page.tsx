@@ -7,12 +7,11 @@ import { CovenantFrames } from "@/components/sections/fleet/CovenantFrames";
 import { LightTheStable } from "@/components/sections/fleet/LightTheStable";
 import { PageCurtain } from "@/components/sections/shared/PageCurtain";
 import { EditorialGallery } from "@/components/film/EditorialGallery";
-import { HomeThresholds } from "@/components/sections/home/HomeThresholds";
 import { WelfareEthics } from "@/components/sections/fleet/WelfareEthics";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/fleet" },
-  title: "The Studbook Registry",
+  title: "The Studbook",
   description: "Twenty-one indigenous Marwari and Kathiawari stallions: microchipped, vet-checked daily and on camera around the clock, with the academy's equine welfare and ethics code.",
 };
 
@@ -25,8 +24,6 @@ export default function FleetPage() {
       <PageCurtain page="fleet" />
       <Registry />
       <StallionGallery />
-      {/* "Five doors, one horse at each": the heritage courtyard photographs, moved here from the home page (28 Nov 2026). */}
-      <HomeThresholds />
       <CoatRegistry />
 
       {/* The covenant: close shots, set in the middle of the page (it opened the page before, as a 3D scene). */}

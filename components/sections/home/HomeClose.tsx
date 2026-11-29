@@ -69,7 +69,7 @@ function FinaleFrame({ inline = false }: { inline?: boolean }) {
           {entity.motto}. {entity.mottoEn}.
         </p>
         <Link
-          href="/history/marwar"
+          href="/legend"
           className="mt-2 inline-flex min-h-6 items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.22em] text-gold hover:text-bone transition-colors"
         >
           <span>Begin at chapter one</span>

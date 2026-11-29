@@ -5,10 +5,12 @@ import { Cta, Label } from "@/components/film/Marks";
 import { Reveal } from "@/components/film/Reveal";
 import { letter, truths } from "@/lib/content/academy";
 import { director } from "@/lib/content/director";
+import { ChapterNote } from "@/components/sections/chapters/ChapterNote";
+import { directorLeadership } from "@/lib/content/chapters";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/director" },
-  title: "Director · Saef Ullah Khan",
+  title: "The Director · Saef Ullah Khan",
   description: "Saef Ullah Khan, Founder & Executive Chairman of the Black Stallion Academy of Horsemanship and Vicarius Infinitum Holdings: his role, his mandate and his letter to parents.",
 };
 
@@ -105,6 +107,8 @@ export default function DirectorPage() {
           <Cta href="/contact">Write to the academy</Cta>
         </div>
       </section>
+      {/* Chapter 15 (29 Nov 2026): the academy's ex-cavalry instructional leadership. */}
+      <ChapterNote note={directorLeadership} />
     </>
   );
 }

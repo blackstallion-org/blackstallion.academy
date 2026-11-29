@@ -11,7 +11,7 @@ import { Wordmark } from "@/components/brand/Wordmark";
 import { SoundToggle } from "@/components/site/SoundToggle";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { AnimatedMenuText } from "@/components/ui/animated-menu";
-import { acts, corridors, introFilm, isConsolePath, menuHolds, navCta, navMenus, indexFor, type Act, type NavMenu } from "@/lib/content/site";
+import { acts, corridors, introFilm, isConsolePath, menuHolds, navCta, navMenus, indexFor, reelFor, type Act, type NavMenu } from "@/lib/content/site";
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
@@ -22,7 +22,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Global navigation. Hides while scrolling down, returns on the way up.
  */
 export function SiteNav() {
-  // The staff console has its own header (app/admin/AdminShell.tsx); the film's bar and Index stay on the public site.
+  // The staff console has its own header (app/admin/AdminShell.tsx); the film's bar and the Chapters drawer stay on the public site.
   if (isConsolePath(usePathname())) return null;
   return <PublicNav />;
 }
@@ -84,7 +84,7 @@ function PublicNav() {
             <Wordmark layout="inline" className="hidden min-[340px]:inline-flex" />
           </Link>
 
-          <nav aria-label="Primary" className="hidden min-w-0 flex-1 items-center gap-[clamp(0.9rem,1.7vw,2rem)] pl-[clamp(0.75rem,2.2vw,2.5rem)] min-[75rem]:flex">
+          <nav aria-label="Primary" className="hidden min-w-0 flex-1 items-center gap-[clamp(0.7rem,1.2vw,2rem)] pl-[clamp(0.75rem,1.8vw,2.5rem)] min-[75rem]:flex">
             {navMenus.map((m, i) => {
               const here = menuHolds(m, pathname);
               const isOpen = mega === i;
@@ -131,7 +131,8 @@ function PublicNav() {
           </nav>
           <div className="min-w-0 flex-1 min-[75rem]:hidden" />
 
-          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+          {/* pl keeps the five words clear of the account button now that the trigger reads "Chapters" (29 Nov 2026). */}
+          <div className="flex shrink-0 items-center gap-1 pl-3 sm:gap-3">
             <Link
               href="/admin/login"
               aria-label="Staff sign-in"
@@ -156,11 +157,11 @@ function PublicNav() {
               }}
               aria-expanded={open}
               aria-controls="site-menu"
-              aria-label="Index: all pages"
+              aria-label="Chapters: all pages"
               className="label flex min-h-11 items-center gap-3 px-2 py-2.5 text-bone hover:text-gold"
             >
               {/* Phones show the menu mark only, so the full academy name fits beside the crest. */}
-              <span className="hidden sm:inline">Index</span>
+              <span className="hidden sm:inline">Chapters</span>
               <span aria-hidden className="flex flex-col gap-[5px]">
                 <span className="block h-px w-6 bg-current" />
                 <span className="block h-px w-4 self-end bg-current" />
@@ -180,7 +181,7 @@ function PublicNav() {
 /**
  * The header's full-screen editorial mega menu: the ivory page drawn down under the bar, the menu's title and one line, then
  * three columns of italic page titles under thin rules (no numbers: the menus group pages by subject, so reel numbers
- * would jump about; the numbers live in the Index, the footer and each page's chapter mark). The bar stays above it, so moving along the five words switches
+ * would jump about; the numbers live in the Chapters drawer, the footer and each page's chapter mark). The bar stays above it, so moving along the five words switches
  * menus in place. Escape closes and returns focus to the word; a keyboard opening moves focus to the first link; tabbing out
  * closes it. Reduced motion: a plain fade.
  */
@@ -416,7 +417,7 @@ function Menu({ onClose }: { onClose: () => void }) {
       ref={panel}
       role="dialog"
       aria-modal="true"
-      aria-label="Index of all pages"
+      aria-label="All chapters"
       data-lenis-prevent
       className="tone-light no-print fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-umber"
       initial={{ clipPath: "inset(0 0 100% 0)" }}
@@ -462,12 +463,13 @@ function Menu({ onClose }: { onClose: () => void }) {
         </ul>
       </nav>
 
-      {/* The Index: the numbered pages in their three acts, side by side (owner's blueprint, 28 Nov 2026), each act's anchors under their page. */}
+      {/* The eighteen chapters in their three acts, six each, side by side (owner's directive, 29 Nov 2026). Tighter gutter, a 28 px
+          column gap and clamp(1.05rem, 1.35vw, 1.35rem) titles keep all three columns inside 1366–1536 px laptop screens. */}
       <div className="gutter pt-8 md:pt-12">
-        <h2 className="t-inscribe text-[clamp(1.6rem,3vw,2.4rem)] tracking-[0.08em] text-bone">Index</h2>
-        <p className="t-story mt-2 max-w-xl text-sand">Three acts: the horse, the cadet, and the campus.</p>
+        <h2 className="t-inscribe text-[clamp(1.6rem,3vw,2.4rem)] tracking-[0.08em] text-bone">Chapters</h2>
+        <p className="t-story mt-2 max-w-xl text-sand">Eighteen chapters in three acts: the lineage and the horse, the cadet and the arena, the citadel and command.</p>
       </div>
-      <div className="gutter grid gap-12 pb-12 pt-6 md:grid-cols-3 md:gap-10 md:pt-8">
+      <div className="grid gap-12 px-[clamp(1rem,3.2vw,3rem)] pb-12 pt-6 md:grid-cols-3 md:gap-7 md:pt-8">
         {(Object.keys(acts) as Act[]).map((act, col) => (
           <motion.div
             key={act}
@@ -480,17 +482,15 @@ function Menu({ onClose }: { onClose: () => void }) {
             </p>
             <ul className="mt-4">
               {indexFor(act).map((e) => {
-                const base = e.href.split("#")[0];
-                const isAnchor = e.n === undefined;
-                const isStatueLink = e.href === "/statue";
-                const active = !isAnchor && (pathname === base || pathname.startsWith(`${base}/`) || (isStatueLink && pathname === "/lithos"));
+                // A merged sub-page (e.g. /story/pratap-chetak) lights its chapter (Icons of Valour).
+                const active = reelFor(pathname)?.href === e.href;
                 return (
                   <li key={e.href}>
                     <ReelLink href={e.href} onClose={onClose} active={active} n={e.n} title={e.title}>
-                      {(isStatueLink || e.badge) && (
-                        // From 1280 px only: in the narrower three-column menu it ran into the next column.
-                        <span className="hidden rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-widest text-gold transition-colors group-hover:bg-gold group-hover:text-night xl:inline-block">
-                          {e.badge ?? "3D Model"}
+                      {e.badge && (
+                        // One pill style for all three badges (3D MODEL, 3D POSE, BOARD BRIEF): mono caps, a gold hairline, gold fill on hover.
+                        <span className="inline-block shrink-0 whitespace-nowrap rounded-full border border-gold/50 bg-gold/10 px-2.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-widest text-gold transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-night group-focus-visible:bg-gold group-focus-visible:text-night">
+                          {e.badge}
                         </span>
                       )}
                     </ReelLink>
@@ -525,14 +525,14 @@ function Menu({ onClose }: { onClose: () => void }) {
       </div>
 
       <p aria-hidden className="t-inscribe mt-4 select-none overflow-hidden whitespace-nowrap px-[1vw] text-center text-[16.5vw] leading-[0.78] tracking-[-0.02em] text-bone">
-        Index
+        Chapters
       </p>
     </motion.div>
   );
 }
 
-/** One row of the Index: the title rolls letter by letter on hover and on keyboard focus. An anchor (no `n`) sits indented under its page. */
-function ReelLink({ href, onClose, active, n, title, children }: { href: string; onClose: () => void; active: boolean; n?: number; title: string; children?: React.ReactNode }) {
+/** One row of the Chapters drawer: the title rolls letter by letter on hover and on keyboard focus. */
+function ReelLink({ href, onClose, active, n, title, children }: { href: string; onClose: () => void; active: boolean; n: number; title: string; children?: React.ReactNode }) {
   const [hot, setHot] = useState(false);
   return (
     <Link
@@ -545,15 +545,15 @@ function ReelLink({ href, onClose, active, n, title, children }: { href: string;
       onBlur={() => setHot(false)}
       className="group flex items-center justify-between gap-4 border-b border-line py-3"
     >
-      <div className={cn("flex min-w-0 items-baseline gap-4", n === undefined && "pl-9")}>
-        {n !== undefined ? <span className="font-mono text-xs text-gold/80">{pad(n)}</span> : <span aria-hidden className="font-mono text-xs text-brass">↳</span>}
+      <div className="flex min-w-0 items-baseline gap-3">
+        <span className="font-mono text-xs text-gold/80">{pad(n)}</span>
         <AnimatedMenuText
           center
           active={hot}
           className={cn(
             "t-voice min-w-0 transition-colors group-hover:text-gold group-focus-visible:text-gold",
-            n === undefined ? "text-[clamp(1.05rem,1.6vw,1.35rem)]" : "text-[clamp(1.35rem,2.4vw,2rem)]",
-            active ? "text-gold" : n === undefined ? "text-sand" : "text-bone",
+            "text-[1.45rem] md:text-[clamp(1.05rem,1.35vw,1.35rem)]",
+            active ? "text-gold" : "text-bone",
           )}
         >
           {title}

@@ -1697,3 +1697,22 @@ progress in another session. Not tested: Safari and a real phone.
   - **Not done / to confirm:** Mokila HQ street address; the Supabase media bucket needs `node scripts/upload-media.mjs` for the v4 films if
     NEXT_PUBLIC_MEDIA_BASE_URL is set in production; the homepage stallion is a studio film with pins, not a 3D model (the copy no longer says "3D").
   - Before/after screenshots: `docs/screenshots/2026-11-28-cleanup/`.
+- [x] **29 Nov 2026 · 3-Act Chapters Directive + Act I & Traditional Lore Directive (two owner PDFs).** Checklist with every item:
+  `docs/CHAPTERS_DIRECTIVE_CHECKLIST.md`.
+  - **Chapters (supersedes the 28 Nov Index).** Trigger and drawer read CHAPTERS; 18 chapters, exactly six per act (I The Lineage &
+    The Horse · II The Cadet & The Arena · III The Citadel & Command). `lib/content/site.ts`: `reels` (18, with `badge`), `subpages`
+    (merged pages keep their address and show their chapter's number via `reelNo`/`reelFor`), menus accept sub-pages by address.
+    New pages: `/icons-of-valour`, `/horses-of-india-and-the-world` (`ChapterHub`), `/sovereign-ledger` (roll of honour, ModelFlow,
+    the yield calculator, which left /schools); `/traditional-lore` redirects to /journal. Drawer fits 1366–1536 px (28 px gap,
+    clamp(1.05rem,1.35vw,1.35rem) titles), identical 3D MODEL / 3D POSE / BOARD BRIEF pills; footer lists the 18 chapters by act.
+    Mokila removed (Hyderabad registered headquarters). Tests: six per act, 01–18, footer = chapters.
+  - **Chapter scenes** (`components/sections/chapters/ChapterNote`): Hall of Valour pathway (meets, varsity colours, STPCI/EFI),
+    Circuit showcases & bootcamps, Director's ex-cavalry leadership, Monument → seven-point study (a 7th pin, Fetlock & Hoof, on
+    /anatomy#study). Five Doors moved to /schools; the Command Terminal joined /contact; Studbook welfare adds workload caps.
+  - **Act I fixes.** /legend: YouTube embed removed; `MarwariFilm` plays the self-hosted Marwar Journey (v4) with a studio poster
+    and gold controls; pills HISTORICAL TIMELINE / ILLUSTRATED CHRONICLE; "The tips touch." plate top-anchored (`focus: "top"`);
+    per-card status/caveat notes removed (folklore scenes keep one mark); the act rail shows only from 1600 px (the foot bar below).
+    The desert film left /history/marwar (it now plays in Chapter 01). /journal: "The Unwritten Scripture of the Stable" manifesto
+    above the tabs; pillars V–VIII (Devman & Panchkalyan, The Loyalty Vow, The Revaal Gait, Neza Bazi) verbatim; the 28 Nov academy
+    lore kept as "From the saddle"; the tab bar always sits below the header on a solid ground.
+  - Screenshots: `docs/screenshots/2026-11-29-chapters/` (drawer at 1366/1440/1536/390; every touched route at 1440/390).

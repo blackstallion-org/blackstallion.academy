@@ -7,7 +7,7 @@ import { EditorialGallery } from "@/components/film/EditorialGallery";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/safety" },
-  title: "Safety & Ex-Cavalry Command",
+  title: "The Shield",
   description: "Ex-cavalry instructors, daily veterinary care and the protocol behind every BSAH session.",
 };
 

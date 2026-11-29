@@ -6,11 +6,10 @@ import { cn } from "@/lib/utils";
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
 /**
- * The eight-part index of The Lore (four parts of folklore, four of the academy's own lore, 28 Nov 2026). It sticks under the site bar while the chapters scroll past and marks the
+ * The eight-part index of The Traditional Lore (pillars I–VIII; V–VIII added 29 Nov 2026). It sticks under the site bar while the chapters scroll past and marks the
  * chapter in view. Plain anchor links, so it works without JavaScript; on phones it scrolls sideways instead of wrapping.
- * 17 Nov 2026 (owner: text showed around it on scroll): a solid ground; when the site bar hides it moves up to the top edge
- * (`.lore-index` in globals.css, keyed on html[data-nav-hidden]) so no strip of page shows above it; and app/journal/page.tsx
- * wraps it with the chapters, so it stops sticking after the last one instead of riding over the vow.
+ * 29 Nov 2026 (owner, Fix 5): it always sits just below the site header on a solid ground (`.lore-index` in globals.css), so the
+ * two bars never overlap; app/journal/page.tsx wraps it with the eight pillars, so it stops sticking after the last one.
  */
 export function LoreIndex({ chapters }: { chapters: { id: string; name: string }[] }) {
   const [active, setActive] = useState<string | null>(null);

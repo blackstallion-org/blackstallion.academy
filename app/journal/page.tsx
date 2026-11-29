@@ -12,31 +12,31 @@ import { reelNo } from "@/lib/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/journal" },
-  title: "The Lore",
+  title: "The Traditional Lore",
   description:
-    "Marwar's oral tradition, told as folklore (Kaal the black horse, the hair whorls, the Nukra lineage, the horses born to dance), and the academy's own lore: the curling ears, trust and release, arena stillness, and the Shalihotra and cavalry lineage.",
+    "Marwar's oral tradition in eight pillars, from Kaal the black horse and the hair whorls to Devman & Panchkalyan, the Loyalty Vow, the Revaal gait and Neza Bazi, each beside how BSAH reads it today, with the academy's own lore of the saddle.",
 };
 
-/** One plate per chapter: the photograph, its numeral and where to hold the crop. */
+/** One plate per pillar: the photograph, its numeral and where to hold the crop. */
 const plates: { image: MediaKey; numeral: string; position?: string }[] = [
   { image: "kalaPortrait", numeral: "I" },
   { image: "legendGrey", numeral: "II" },
   { image: "nukraPortrait", numeral: "III", position: "40% 40%" },
   { image: "legendNachni", numeral: "IV" },
   { image: "covenantEye", numeral: "V", position: "62% 45%" },
-  { image: "journalReins", numeral: "VI" },
-  { image: "bondField", numeral: "VII" },
-  { image: "legendCavalry", numeral: "VIII" },
+  { image: "legendCavalry", numeral: "VI" },
+  { image: "legendRevival", numeral: "VII" },
+  { image: "currTentpeg", numeral: "VIII" },
 ];
 
-/** Parts I–IV are the bards' folklore (two voices); parts V–VIII are the academy's own lore (one paragraph). */
+/** The eight lore pillars, each in two voices (as the bards told it / how we read it today): I–IV, then V–VIII (29 Nov 2026). */
 const chapters = [
-  ...lore.items.map((item) => ({ name: item.name, short: item.name.replace(/ — .*/, ""), tag: item.tag, told: item.lore, read: item.insight as string | undefined })),
-  ...lore.academy.map((item) => ({ name: item.name, short: item.short, tag: item.tag, told: item.text, read: undefined as string | undefined })),
+  ...lore.items.map((item) => ({ name: item.name, short: item.name.replace(/ — .*/, ""), tag: item.tag, told: item.lore, read: item.insight })),
+  ...lore.more.map((item) => ({ name: item.name, short: item.short, tag: item.tag, told: item.lore, read: item.insight })),
 ].map((item, i) => ({ ...item, id: `lore-${i + 1}`, plate: plates[i] }));
 
 /**
- * Chapter 02 (since 28 Nov 2026) · The Lore (16 Nov 2026, owner's brief). It replaces "The Chronicle" and absorbs /lore (which now
+ * Chapter 04 (since 29 Nov 2026) · The Traditional Lore (16 Nov 2026, owner's brief). It replaces "The Chronicle" and absorbs /lore (which now
  * redirects here): one page for Marwar's folklore, kept apart from the history (/legend) and the science (/anatomy, /science).
  * Every chapter separates what the bards said from how the academy reads it, and the page says plainly that none of it is a
  * scientific claim. The story index at the foot follows the editorial index the owner chose: a hairline, the title, a line in
@@ -57,11 +57,21 @@ export default function TraditionalLorePage() {
         </div>
       </header>
 
-      {/* The index sticks only while the eight chapters scroll past (its containing block ends with chapter VIII). */}
+      {/* The opening manifesto (owner's directive, 29 Nov 2026): beneath the title, above the lore tabs. */}
+      <section aria-labelledby="manifesto-h" className="gutter relative pb-[clamp(3rem,7vh,5rem)]">
+        <div className="parchment max-w-4xl border-l-2 border-gold px-6 py-8 md:px-10 md:py-10">
+          <h2 id="manifesto-h" className="t-inscribe text-[clamp(1.25rem,2.2vw,1.75rem)] tracking-[0.08em] text-bone">{lore.manifesto.title.toUpperCase()}</h2>
+          {lore.manifesto.paragraphs.map((p) => (
+            <p key={p.slice(0, 24)} className="t-story mt-5 text-lg leading-relaxed text-sand">{p}</p>
+          ))}
+        </div>
+      </section>
+
+      {/* The index sticks only while the eight pillars scroll past (its containing block ends with pillar VIII). */}
       <div>
       <LoreIndex chapters={chapters.map((c) => ({ id: c.id, name: c.short }))} />
 
-      {/* Eight chapters: I–IV the bards' folklore, V–VIII the academy's own lore */}
+      {/* Eight pillars, each in two voices */}
       {chapters.map((c, i) => {
         const flip = i % 2 === 1;
         return (
@@ -75,29 +85,35 @@ export default function TraditionalLorePage() {
               <div className={`md:col-span-6 ${flip ? "md:order-1 md:col-start-1" : "md:col-start-7"}`}>
                 <p className="font-mono text-[0.68rem] tracking-[0.18em] text-brass">PART {c.plate.numeral} · {c.tag.toUpperCase()}</p>
                 <h2 id={`${c.id}-h`} className="t-voice mt-4 text-[clamp(2.1rem,4.2vw,3.6rem)] leading-[1.05] text-bone">{c.name}</h2>
-                {c.read !== undefined ? (
-                  <>
-                    <Reveal className="mt-8 border-t border-line pt-6">
-                      <p className="label text-dust">As the bards told it</p>
-                      <p className="t-story mt-3 text-lg italic leading-relaxed text-sand">{c.told}</p>
-                    </Reveal>
-                    <Reveal delay={0.1} className="mt-7 border-t border-line pt-6">
-                      <p className="label text-gold">How we read it today</p>
-                      <p className="mt-3 leading-relaxed text-sand">{c.read}</p>
-                    </Reveal>
-                  </>
-                ) : (
-                  <Reveal className="mt-8 border-t border-line pt-6">
-                    <p className="label text-gold">The academy&rsquo;s lore</p>
-                    <p className="t-story mt-3 text-lg leading-relaxed text-sand">{c.told}</p>
-                  </Reveal>
-                )}
+                <Reveal className="mt-8 border-t border-line pt-6">
+                  <p className="label text-dust">As the bards told it</p>
+                  <p className="t-story mt-3 text-lg italic leading-relaxed text-sand">{c.told}</p>
+                </Reveal>
+                <Reveal delay={0.1} className="mt-7 border-t border-line pt-6">
+                  <p className="label text-gold">How we read it today</p>
+                  <p className="mt-3 leading-relaxed text-sand">{c.read}</p>
+                </Reveal>
               </div>
             </div>
           </section>
         );
       })}
       </div>
+
+      {/* From the saddle: the academy's own lore (owner's blueprint, 28 Nov 2026), kept beside the bards' eight pillars. */}
+      <section aria-labelledby="saddle-h" className="gutter relative py-[clamp(5rem,12vh,9rem)]">
+        <p className="label text-brass">From the saddle</p>
+        <h2 id="saddle-h" className="t-voice mt-3 text-display-3 text-bone">The academy&rsquo;s own lore.</h2>
+        <ol className="mt-12 grid gap-10 border-t border-line pt-10 md:grid-cols-2 lg:grid-cols-4">
+          {lore.academy.map((item, i) => (
+            <Reveal as="li" key={item.name} delay={(i % 4) * 0.06}>
+              <p className="font-mono text-xs tracking-[0.14em] text-gold">{String(i + 1).padStart(2, "0")} · {item.tag.toUpperCase()}</p>
+              <h3 className="t-voice mt-3 text-2xl leading-tight text-bone">{item.name}</h3>
+              <p className="t-story mt-3 text-sand">{item.text}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
 
       {/* The vow */}
       <section aria-labelledby="vow-h" className="tone-dark surface-leather relative py-[clamp(6rem,14vh,11rem)]">

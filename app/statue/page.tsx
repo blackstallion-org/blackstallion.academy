@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { CinematicStatueScroll } from "@/components/sections/statue/CinematicStatueScroll";
+import { ChapterNote } from "@/components/sections/chapters/ChapterNote";
+import { monumentStudy } from "@/lib/content/chapters";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/statue" },
@@ -9,5 +11,11 @@ export const metadata: Metadata = {
 };
 
 export default function StatuePage() {
-  return <CinematicStatueScroll editorial />;
+  return (
+    <>
+      <CinematicStatueScroll editorial />
+      {/* Chapter 03 (29 Nov 2026): the way to the seven-point Marwari conformation and horsemanship study. */}
+      <ChapterNote note={monumentStudy} />
+    </>
+  );
 }

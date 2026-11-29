@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useActionState, useEffect, useState, useRef } from "react";
 import { submitLead } from "@/app/actions";
 import { clearLeadKey, LeadFormExtras } from "@/components/sections/shared/LeadFormExtras";
@@ -206,12 +207,12 @@ export function CitadelConfigurator() {
           <p>
             <strong className="text-bone uppercase tracking-wider">Notice:</strong> Figures are illustrative, on base tuition excluding GST and the Welcome Kit; the signed MOU sets the final terms. Hub dimensions, prices and capacities are design concepts to be checked against approved BSAH specifications.
           </p>
-          <a
-            href="#citadel-hero"
+          <Link
+            href="/schools"
             className="text-gold font-semibold uppercase tracking-widest hover:underline shrink-0"
           >
-            Back to 3D Campus ↑
-          </a>
+            The Citadel: the campus model →
+          </Link>
         </div>
       </section>
 

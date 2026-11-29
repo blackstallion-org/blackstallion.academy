@@ -56,7 +56,7 @@ const DOORS: Door[] = [
     cta: "Enter as a school",
     paths: [
       { label: "The turnkey model, explained", href: "/schools" },
-      { label: "The interactive yield calculator", href: "/schools#calculator" },
+      { label: "The interactive yield calculator", href: "/sovereign-ledger#calculator" },
     ],
   },
 ];

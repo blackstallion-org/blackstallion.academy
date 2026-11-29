@@ -14,7 +14,6 @@ import { nextReel, reelNo } from "@/lib/content/site";
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { cn } from "@/lib/utils";
 import { ArchiveViewer } from "./ArchiveViewer";
-import { JourneyFilm } from "@/components/sections/home/JourneyFilm";
 import "./marwar.css";
 
 const REEL = reelNo("/history/marwar");
@@ -150,12 +149,6 @@ export function MarwarStory() {
       <Chapter id="legacy" dark after={<Bridge />}>
         <Stage scene={scenes.legacy} />
       </Chapter>
-
-      {/* The Marwari desert journey film ("The Desert"), moved here from the home page (owner's blueprint, 28 Nov 2026): the bridge
-          from the history to the living horse. */}
-      <div data-mw-outside>
-        <JourneyFilm id="desert-journey" />
-      </div>
 
       <Credits />
       <Closing />

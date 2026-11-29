@@ -21,17 +21,23 @@ test("every numbered page has one title and one address", () => {
   assert.equal(new Set(items.map((r) => r.title)).size, items.length, "two pages share a title");
 });
 
-test("the Index lists every numbered page exactly once, in its own act, with anchors only to real pages", () => {
-  const rows = Object.keys(site.acts).flatMap((act) => site.indexFor(act).map((e) => ({ ...e, act })));
-  const numbered = rows.filter((e) => e.n !== undefined);
-  assert.equal(numbered.length, site.TOTAL_REELS, "a numbered page is missing from the Index or listed twice");
-  assert.equal(new Set(numbered.map((e) => e.href)).size, numbered.length, "a page appears twice in the Index");
-  for (const a of site.indexAnchors) {
-    const base = a.href.split("#")[0];
-    assert.ok([...site.reels, ...site.tools].some((p) => p.href === base), `${a.href} anchors a page that is not numbered`);
-    assert.ok(rows.some((e) => e.href === a.href && e.n === undefined), `${a.href} is not in the Index`);
-  }
+test("the Chapters drawer holds eighteen chapters, exactly six per act, each once (owner's directive, 29 Nov 2026)", () => {
+  const rows = Object.keys(site.acts).map((act) => site.indexFor(act));
+  rows.forEach((r, i) => assert.equal(r.length, 6, `act ${i + 1} has ${r.length} chapters, not 6`));
+  const all = rows.flat();
+  assert.equal(all.length, 18);
+  assert.equal(site.TOTAL_REELS, 18);
+  assert.equal(new Set(all.map((e) => e.href)).size, 18, "a chapter appears twice");
+  assert.deepEqual(all.map((e) => e.n), Array.from({ length: 18 }, (_, i) => i + 1), "chapters are not numbered 01–18 in act order");
   assert.equal(new Set(Object.values(site.acts).map((a) => a.name)).size, 3, "two acts share a name");
+  for (const sub of site.subpages) {
+    assert.ok(site.reels.some((r) => r.href === sub.chapter), `${sub.href} belongs to an unknown chapter`);
+    assert.ok(!site.reels.some((r) => r.href === sub.href), `${sub.href} is both a chapter and a sub-page`);
+  }
+});
+
+test("the footer lists the same eighteen chapters", () => {
+  assert.deepEqual(site.footerNav.map((l) => l.href), site.reels.map((r) => r.href));
 });
 
 test("the inline wordmark always carries its second line", async () => {

@@ -23,7 +23,7 @@ export default function AnatomyPage() {
       <AnatomyTitle />
 
       {/* §1 · S03 full specimen plate with four layers */}
-      <section data-parallax-skip aria-labelledby="plate-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
+      <section id="study" data-parallax-skip aria-labelledby="plate-h" className="gutter relative scroll-mt-24 py-[clamp(6rem,14vh,12rem)]">
         <Label>Read it four ways</Label>
         <Headline id="plate-h" technique="words" className="mt-4" inscription="Six points," voice="six lessons." />
         <ScrollRevealText className="t-story mt-6 max-w-2xl text-sand">

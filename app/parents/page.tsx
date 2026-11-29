@@ -9,7 +9,7 @@ import { ParentRingVisit } from "@/components/sections/campaign/CampaignSections
 
 export const metadata: Metadata = {
   alternates: { canonical: "/parents" },
-  title: "Sovereign Parent Portal & Telemetry",
+  title: "The Guardian · Sovereign Parent Portal",
   description: "For parents and guardians: the BSAH Guardian App (progress, attendance, milestones and same-day session notes), safety, fees and admissions in five steps.",
 };
 

@@ -19,7 +19,8 @@ export type Hotspot = {
 };
 
 /**
- * The six pins (owner's blueprint, 28 Nov 2026): equine biomechanics blended with horsemanship discipline. `short` is the
+ * The six home pins (owner's blueprint, 28 Nov 2026) and a seventh, the fetlock and hoof, for the full seven-point study on
+ * /anatomy (owner's directive, 29 Nov 2026). Equine biomechanics blended with horsemanship discipline. `short` is the
  * owner's wording, verbatim. Film positions measured on the stallion-plate-2811 frame (horse facing left).
  */
 export const hotspots: Hotspot[] = [
@@ -81,6 +82,16 @@ export const hotspots: Hotspot[] = [
       rider: "Balanced transitions and square halts come from behind, and so does control at the tent-pegging gallop.",
       builds: "Collection and control",
       legend: "A cavalry horse wheels on its hocks.",
+    },
+  },
+  {
+    id: "hoof", name: "The Fetlock & Hoof", title: "Rhythm & the Desert Foot", x: 58, y: 89, film: { x: 40.2, y: 93.3 }, metric: "Desert-Bred Suspension",
+    short: "The fetlock flexes like a spring above a hard, upright hoof bred to lift clean out of sand: the rider keeps time with it, heels down and ankles soft.", trains: "Rhythm & Timing",
+    layers: {
+      equine: "The fetlock flexes like a spring; desert hooves are hard and upright.",
+      rider: "Heels down, ankles soft: the rider absorbs the stride through the leg.",
+      builds: "Rhythm and timing",
+      legend: "Marwar's horses crossed soft sand on bare hooves.",
     },
   },
 ];
@@ -160,6 +171,13 @@ export const instrumentNodes: InstrumentNode[] = [
     teaches: "Driving balanced transitions, square halts, and tent-pegging gallop control.",
     benefit: "Rhythm, collection and control, with low impact on knees and ankles.",
     legend: "Cavalry horsemen say a good horse turns on its hocks.",
+  },
+  {
+    id: "hoof", name: "The Fetlock & Hoof", region: "Rhythm & the Desert Foot", title: "Rhythm & the Desert Foot",
+    anatomy: "The fetlock joint flexes like a spring above a hard, upright hoof.",
+    teaches: "Heels down, ankles soft: the rider absorbs the stride through the leg and keeps time with the horse's rhythm.",
+    benefit: "Rhythm and timing, with low impact on knees and ankles.",
+    legend: "Stories from Marwar say the horses crossed soft sand with no iron shoes at all.",
   },
 ];
 

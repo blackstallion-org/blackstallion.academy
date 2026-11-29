@@ -136,6 +136,8 @@ const nextConfig = {
       { source: "/pay", destination: "/parents#fees", permanent: false },
       // 16 Nov 2026: the folklore page merged into The Traditional Lore; the pedagogy story left the lore.
       { source: "/lore", destination: "/journal", permanent: true },
+      // 29 Nov 2026 (owner's directive names Chapter 04 "/traditional-lore"): the address leads to the lore page.
+      { source: "/traditional-lore", destination: "/journal", permanent: false },
       { source: "/journal/ten-grams-of-rein", destination: "/curriculum", permanent: true },
     ];
   },

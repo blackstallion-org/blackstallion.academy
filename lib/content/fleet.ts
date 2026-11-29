@@ -131,7 +131,7 @@ export const welfare = {
   principles: [
     { n: "01", title: "Checked before cadets", text: "Hooves, temperature and tack are checked before any cadet mounts. A horse that is not right does not work." },
     { n: "02", title: "A vet every day", text: "A daily veterinary round: temperatures, eyes, gait and hooves, written into the stable log." },
-    { n: "03", title: "Rest and the heat", text: "Every stallion has rest days. In the heat, sessions move to cooler hours and water is given every session." },
+    { n: "03", title: "Workload caps and rest", text: "Every horse works within a daily session cap and has rest days. In the heat, sessions move to cooler hours and water is given every session." },
     { n: "04", title: "Trust and release", text: "No horse is dominated by force or shouting. Calm posture, clear aids, and pressure released the moment the horse tries." },
     { n: "05", title: "Temperament-tested school-masters", text: "Beginners ride calm, temperament-tested school-master horses, matched to the cadet's rank and size." },
     { n: "06", title: "Known by name", text: "Every horse is microchipped (ISO 11784), named in the studbook, and cared for by the cadets who ride it." },
