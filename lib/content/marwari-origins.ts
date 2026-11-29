@@ -23,7 +23,7 @@ export const film = {
   title: "The Marwar Journey",
   desktop: asset("/video/marwar-journey-v4.mp4"),
   mobile: asset("/video/marwar-journey-v4-mobile.mp4"),
-  poster: asset("/video/stallion-plate-2811-poster.webp"),
+  poster: asset("/video/stallion-plate-2911-poster.webp"),
   posterAlt: "A black Marwari stallion standing in a dark studio, its ears curving inward.",
   caption: "The Marwar Journey · the desert, the palace and the gate · about 31 seconds · BSAH.",
 };

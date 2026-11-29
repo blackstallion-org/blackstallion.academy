@@ -9,7 +9,7 @@ import { LeadForm, type Field } from "@/components/sections/shared/LeadForm";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import { inr, priceLabel, total } from "@/lib/content/pricing";
-import { network, shareRuleShort } from "@/lib/content/schools";
+import { network } from "@/lib/content/schools";
 import { reelNo } from "@/lib/content/site";
 
 /** Title card · T16 gate. Signature: two gate halves part to reveal the page. */
@@ -58,7 +58,7 @@ const gates: { id: GateId; title: string; header: string; sub: string; line: str
     header: "Enrol a Cadet",
     sub: "Sovereign Character Academy",
     line: "Cadet enrolment portal for parents and guardians.",
-    pricing: [`Core Cadets: ${priceLabel.core} per month (${inr(total.monthly)})`, `Sovereign Welcome Kit, paid once: ${priceLabel.kit} (${inr(total.kit)})`, `First month with kit: ${inr(total.firstMonth)}`],
+    pricing: [`Core Cadets: ${priceLabel.core} per month (${inr(total.monthly)})`, `Welcome Kit, paid once: ${priceLabel.kit} (${inr(total.kit)})`, `First month with kit: ${inr(total.firstMonth)}`],
     email: "parents@blackstallion.academy",
     submit: "SUBMIT CADET APPLICATION",
     fields: [
@@ -75,7 +75,7 @@ const gates: { id: GateId; title: string; header: string; sub: string; line: str
     title: "Partner your campus",
     header: "Partner Your Campus",
     sub: "Equestrian programme partnership",
-    line: `Campus partnership portal. The school allocates the arena and stalls; BSAH runs the programme; the school receives ${shareRuleShort} under a signed agreement.`,
+    line: "Campus partnership portal. Proposed model: the school finances and builds the arena; BSAH runs the programme; the school shares in the tuition under a signed agreement.",
     email: "partners@blackstallion.academy",
     submit: "REQUEST CAMPUS BLUEPRINT",
     fields: [

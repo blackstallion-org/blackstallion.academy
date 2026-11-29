@@ -5,7 +5,7 @@ import { SpecimenPlate } from "@/components/sections/anatomy/SpecimenPlate";
 import { instrument } from "@/lib/content/home";
 
 /**
- * §3 The Marwari stallion showcase (owner's blueprint, 28 Nov 2026): the homepage's visual centrepiece. Six pins that blend
+ * §3 The Marwari stallion showcase (owner's blueprint, 28 Nov 2026): the homepage's visual centrepiece. Seven points that blend
  * equine biomechanics with horsemanship discipline, on the studio film of a living stallion, and the way into the full-screen
  * anatomy explorer (/anatomy).
  */

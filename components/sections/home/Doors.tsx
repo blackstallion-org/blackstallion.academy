@@ -12,6 +12,8 @@ type Door = {
   image: MediaKey;
   href: string;
   cta: string;
+  /** A second button (the schools door: the gated board brief). */
+  brief?: { label: string; href: string };
   /** Where each door leads first: real pages only, one line each. */
   paths: { label: string; href: string }[];
 };
@@ -28,7 +30,7 @@ const DOORS: Door[] = [
     cta: "Enter as a parent",
     paths: [
       { label: "Safety & ex-cavalry command", href: "/safety" },
-      { label: "The Sovereign Parent Portal", href: "/parents" },
+      { label: "The Sovereign App & Parent Portal", href: "/app" },
     ],
   },
   {
@@ -50,13 +52,16 @@ const DOORS: Door[] = [
     who: "For schools",
     chip: "We are a school",
     title: "The Campus Partnership",
-    tagline: "Turnkey on-campus equestrian academy, zero operational overhead, campus prestige, and transparent institutional yield.",
+    // 29 Nov 2026 (founder's directive): prestige, turnkey operations, safety and the STPCI/EFI pathways in public; the commercial terms
+    // sit behind the "School Board & Partnership Brief" button.
+    tagline: "A turnkey equestrian programme on your campus: ex-cavalry instruction, safety first, and STPCI/EFI competitive pathways for your students.",
     image: "schoolPartnership",
     href: "/schools",
     cta: "Enter as a school",
+    brief: { label: "School Board & Partnership Brief", href: "/schools/access" },
     paths: [
       { label: "The turnkey model, explained", href: "/schools" },
-      { label: "The interactive yield calculator", href: "/sovereign-ledger#calculator" },
+      { label: "The Sovereign Ledger: roll of honour", href: "/sovereign-ledger" },
     ],
   },
 ];
@@ -115,10 +120,11 @@ export function Doors() {
                     </li>
                   ))}
                 </ul>
-                <div className="pt-8">
+                <div className="flex flex-wrap gap-3 pt-8">
                   <Cta href={d.href} variant="solid">
                     {d.cta}
                   </Cta>
+                  {d.brief && <Cta href={d.brief.href}>{d.brief.label}</Cta>}
                 </div>
                 </div>
               </article>

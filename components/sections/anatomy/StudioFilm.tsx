@@ -11,7 +11,12 @@ import { cn } from "@/lib/utils";
  * 26 Nov 2026 (owner): the plate film is now the owner's new black-stallion clip (marwari_stallion_loop_720p, 10 s), cropped to x 120–1184 of its
  * 1280 x 720 frame (1064 x 720, no sound), hotspots re-measured in lib/content/anatomy.ts.
  * 28 Nov 2026 (owner): no cross-fade at the loop point any more: the file is the whole 10 s clip and the loop is a straight cut back to its
- * first frame (the clip's first and last frames are almost the same pose). Files are named stallion-plate-2811* so no cache serves an older cut.
+ * first frame (the clip's first and last frames are almost the same pose).
+ * 29 Nov 2026 (founder's directive, "eliminate zoom blur & dullness"): the film is the same crop at 2x (2128 x 1440: lanczos plus a light
+ * unsharp, contrast +6%, gamma 0.97 so the obsidian coat stays deep when zoomed), named stallion-plate-2911*; the camera's zoom is capped
+ * at 1.5x (was 2.2x) and moves on the GPU (translate3d); while it moves only the chosen pin shows its label, so quick clicks never show
+ * two; and from lg up the chosen point is aimed at the middle of the free stage left of the card, letting the film slide past its own
+ * edge so the flank and hindquarters sit beside the card instead of under it.
  * The notes below describe the previous clip.
  *
  * The previous clip (17 Nov 2026, owner: the 5-second loop goes back on the plate; the 10 s studio film moved to the
@@ -28,13 +33,16 @@ import { cn } from "@/lib/utils";
 
 export type FilmPoint = { id: string; name: string; title: string; x: number; y: number };
 
-const SRC = asset("/video/stallion-plate-2811.mp4");
-const SRC_PHONE = asset("/video/stallion-plate-2811-mobile.mp4");
-const POSTER = asset("/video/stallion-plate-2811-poster.webp");
+const SRC = asset("/video/stallion-plate-2911.mp4");
+const SRC_PHONE = asset("/video/stallion-plate-2911-mobile.mp4");
+const POSTER = asset("/video/stallion-plate-2911-poster.webp");
 /** The film is shown whole (1064 x 720), so its box has the film's own proportions. */
 export const FILM_ASPECT = 1064 / 720;
 const ASPECT = FILM_ASPECT;
-const ZOOM = 2.2;
+/** The founder's cap (1.35–1.5x): never past the film's own pixels. */
+const ZOOM = 1.5;
+/** The card beside the film from lg up: its width (w-[21rem] / xl:w-[23rem]) plus its right inset and a gutter. */
+const cardSpace = (w: number) => (w >= 1280 ? 368 : 336) + 16 + 24;
 const MOVE = "transform 0.95s cubic-bezier(0.16, 1, 0.3, 1)";
 
 export function StudioFilm({
@@ -59,6 +67,13 @@ export function StudioFilm({
   const [paused, setPaused] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [wide, setWide] = useState(false);
+  /** the point the camera has settled on; while it differs from activeId the camera is moving, and only the chosen pin shows its label */
+  const [settledId, setSettledId] = useState(activeId);
+  useEffect(() => {
+    const t = window.setTimeout(() => setSettledId(activeId), reduced ? 0 : 950);
+    return () => window.clearTimeout(t);
+  }, [activeId, reduced]);
+  const moving = settledId !== activeId;
 
   useEffect(() => {
     const el = box.current;
@@ -117,15 +132,18 @@ export function StudioFilm({
   const s = zoomed ? ZOOM : 1;
   let tx = 0;
   let ty = 0;
+  /** the card sits beside the film (lg up, not full screen) */
+  const beside = detail !== undefined && wide && !fullscreen;
   if (zoomed && active) {
-    // aim the point at the middle of the free part of the stage (left of the detail panel on wide screens)
-    const aimX = detail !== undefined && wide && !fullscreen ? W * 0.36 : W / 2;
+    // aim the point at the middle of the free part of the stage: left of the card on wide screens
+    const aimX = beside ? Math.max(W * 0.25, (W - cardSpace(W)) / 2) : W / 2;
     const fx = (active.x / 100) * fw;
     const fy = (active.y / 100) * fh;
     tx = aimX - left0 - s * fx;
     ty = H * 0.48 - top0 - s * fy;
     const fit = (t: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, t)));
-    tx = fit(tx, W - left0 - s * fw, -left0);
+    // beside the card the film may slide past its edge sideways (the black stage shows), so no point is left under the card
+    if (!beside) tx = fit(tx, W - left0 - s * fw, -left0);
     ty = fit(ty, H - top0 - s * fh, -top0);
   }
   // The buttons sit in the top-right corner. On a small stage a point near the top of the horse (the ears) lands under them
@@ -138,7 +156,9 @@ export function StudioFilm({
   const controlsLow = zoomed && activeY < band + 8 && activeX > W - controlsW;
   /** A point that is not the chosen one and would show from behind the buttons while the camera is in. */
   const underControls = (x: number, y: number) => zoomed && x > W - controlsW && (controlsLow ? y > H - band : y < band);
-  const feather = fw < W - 1 && !zoomed;
+  // feather the film's side edges whenever one of them is on the stage (at rest on a wide stage, or slid aside beside the card)
+  const filmLeft = left0 + tx;
+  const feather = filmLeft > 0.5 || filmLeft + s * fw < W - 0.5;
   const mask = feather ? "linear-gradient(90deg, transparent 0, black 7%, black 93%, transparent 100%)" : "none";
   const transition = reduced ? "none" : MOVE;
 
@@ -157,7 +177,7 @@ export function StudioFilm({
         style={{
           width: fw,
           height: fh,
-          transform: `translate(${left0 + tx}px, ${top0 + ty}px) scale(${s})`,
+          transform: `translate3d(${left0 + tx}px, ${top0 + ty}px, 0) scale(${s})`,
           transformOrigin: "0 0",
           transition,
           WebkitMaskImage: mask,
@@ -190,9 +210,11 @@ export function StudioFilm({
             const x = left0 + tx + s * (p.x / 100) * fw;
             const y = top0 + ty + s * (p.y / 100) * fh;
             const on = p.id === activeId;
-            const hidden = x < 0 || x > W || y < 0 || y > H || (!on && underControls(x, y));
+            // a point that lands under the card (beside the film, lg up) is hidden rather than showing through it
+            const underCard = zoomed && beside && !on && x > W - cardSpace(W) + 24;
+            const hidden = x < 0 || x > W || y < 0 || y > H || underCard || (!on && underControls(x, y));
             return (
-              <li key={p.id} className="absolute left-0 top-0" style={{ transform: `translate(${x}px, ${y}px)`, transition, visibility: hidden ? "hidden" : undefined }}>
+              <li key={p.id} className="absolute left-0 top-0" style={{ transform: `translate3d(${x}px, ${y}px, 0)`, transition, visibility: hidden ? "hidden" : undefined }}>
                 <button
                   type="button"
                   onClick={(e) => { e.stopPropagation(); onSelect(on ? "overview" : p.id); }}
@@ -200,13 +222,13 @@ export function StudioFilm({
                   aria-label={`${p.name}: ${p.title}`}
                   className="group pointer-events-auto absolute -ml-5 -mt-5 grid h-10 w-10 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
-                  <span className={cn("absolute h-4 w-4 rounded-full border border-gold animate-pulse-ring", on ? "opacity-100" : "opacity-60")} style={{ animationDuration: "1.4s" }} />
+                  <span className={cn("absolute h-4 w-4 rounded-full border border-gold animate-pulse-ring", on ? "opacity-100" : moving ? "opacity-0" : "opacity-60")} style={{ animationDuration: "1.4s" }} />
                   {on && <span aria-hidden className="absolute h-8 w-8 rounded-full border border-gold/80" />}
                   <span className={cn("relative h-2.5 w-2.5 rounded-full transition-colors", on ? "bg-gold" : "bg-bone/80 group-hover:bg-gold")} />
                   <span
                     className={cn(
                       "label pointer-events-none absolute top-9 whitespace-nowrap text-[0.62rem] transition-opacity [text-shadow:0_0_6px_black,0_0_2px_black]",
-                      on ? "text-gold opacity-100" : "text-bone opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 md:opacity-75",
+                      on ? "text-gold opacity-100" : moving ? "text-bone opacity-0" : "text-bone opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 md:opacity-75",
                     )}
                   >
                     {p.name}

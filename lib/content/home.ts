@@ -23,7 +23,7 @@ export const hero = {
     { label: "Watch the Legend", href: "/legend" },
     { label: "Find Your Campus", href: "/schools#hubs" },
   ],
-  /** The three pillars under the buttons (owner's hero copy, 27 Nov 2026). The stats strip (and its 25–30% figure) was removed on 28 Nov 2026. */
+  /** The three pillars under the buttons (owner's hero copy, 27 Nov 2026). The stats strip (and its revenue-share figure) was removed on 28 Nov 2026. */
   pillars: [
     { n: "01", title: "The Horse", text: "Trained school-masters, Marwari heritage, and ethical welfare at every step." },
     { n: "02", title: "The Riding", text: "Four progressive cadet ranks from first balance to interscholastic tent pegging." },
@@ -43,8 +43,9 @@ export const instrument = {
   label: "The Marwari stallion",
   inscription: "Equine biomechanics.",
   voice: "Horsemanship discipline.",
-  body: "Six points on a living Marwari, each one a lesson in the saddle. Choose a pin to look closer, or open the full-screen anatomy explorer.",
-  points: ["ears", "poll", "withers", "chest", "flank", "hocks"],
+  body: "Seven points on a living Marwari, head to hoof, each one a lesson in the saddle. Choose a point to look closer, or open the full-screen anatomy explorer.",
+  /** 29 Nov 2026 (founder's "3D Model Fixes & Conformation Study" directive): the seven points, shared with /anatomy. */
+  points: ["ears", "neck", "chest", "saddle", "flank", "hindquarters", "hoof"],
   cta: { label: "Open the full-screen anatomy explorer", href: "/anatomy" },
 };
 
@@ -83,13 +84,15 @@ export const circuitBand = {
 export const schoolsTeaser = {
   inscription: "Your campus",
   voice: "becomes a citadel.",
-  body: "The school allocates the arena and stalls; BSAH brings the horses, the instructors and the management, and returns 25% of net base tuition up to 75 active cadets, 30% from 76.",
+  // 29 Nov 2026 (founder's launch directive): no revenue-share figures in public; the terms are in the gated board brief.
+  body: "The school builds the arena; BSAH brings the programme, the training and the management, and shares the tuition with the school.",
 };
 
 export const command = {
   inscription: "Ask the",
   voice: "command terminal.",
-  /** The home terminal's chips are the owner's seven questions (lib/content/command.ts → homeQuestions). */
+  /** How many of the home desk's questions show before "All questions" (the list is `homeQuestions` in command.ts). */
+  visibleChips: 7,
 };
 
 export const finale = {

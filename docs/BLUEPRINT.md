@@ -881,19 +881,19 @@ Content: `lib/content/parents.ts`.
 
 _Updated 16 Nov 2026 (owner): one plan only; the ₹8,500 plan and the "Sovereign Elite" name are retired. Source of truth: `lib/content/pricing.ts`._
 
-- Core Cadets (monthly) · ₹12,000 + 18% GST (₹2,160) = **₹14,160 / month**
-- Onboarding kit (one-time) · ₹5,000 + 18% GST = **₹5,900** — tunic, helmet, boots, Sovereign Passport (not a tier)
-- First month with kit · **₹20,060**; each month after · ₹14,160
+- Core Cadets (monthly) · ₹12,500 + 18% GST (₹2,250) = **₹14,750 / month** (29 Nov 2026; was ₹12,000)
+- Cadet Welcome Kit (one-time, mandatory; was "Onboarding kit") · ₹5,000 + 18% GST = **₹5,900** — tunic, helmet, boots, Sovereign Passport (not a tier)
+- First month with kit · **₹20,650**; each month after · ₹14,750
 
 **§4 Standing orders (FAQ)** · S50
 
-- *What age can my child start?* From 8, in the Junior batch. Everyone starts at Cadet Squire, on the ground. (SAMPLE: confirm minimum age)
+- *What age can my child start?* From 6 to 17 (founder, 29 Nov 2026). Everyone starts at Cadet Squire, on the ground.
 - *Does my child need riding experience?* No. Experience moves a cadet faster, never past the rules.
 - *Is it safe?* Safety is the first promise. See the Shield.
 - *Will it clash with school?* Sessions run on your child's own campus, before or after school hours.
 - *What if my child falls?* Falls are part of riding. Cadets wear certified helmets and learn how to fall before they canter. Accident-insurance terms are being confirmed.
 - *Can I watch?* From the rail during sessions; session notes and progress reach parents through the BSAH app the same day (no stall-cam, owner 16 Nov 2026).
-- *How do I pay?* Monthly; the onboarding kit is paid once, with the first month.
+- *How do I pay?* Monthly; the mandatory Cadet Welcome Kit is paid once, with the first month.
 - *Can we pause?* Yes, with 30 days' notice. (SAMPLE)
 
 **§5 CTA** · `ENROL / a cadet.` → `/contact?gate=parents`
@@ -946,7 +946,7 @@ Content: `lib/content/schools.ts`. Audience: principals, trustees, chairmen. Ton
 - `YOU BUILD. / We run. You share.`
 - 1 **The school funds the arena** — construction is a campus asset that stays yours.
 - 2 **BSAH designs, builds and operates** — horses, faculty, vets, insurance, admissions and billing are ours.
-- 3 **The school earns 25–30%** — of gross tuition, every month, as enrolment grows.
+- 3 **The school shares in the tuition** (29 Nov 2026: the slabs, 25% up to 75 active cadets and 30% from 76, are shown only in the gated School Board & Partnership Brief, `lib/content/board-terms.ts`).
 
 **§2 Three tiers** · S09 full blueprint configurator · `bgPavilion`
 
@@ -990,7 +990,7 @@ Template sections: hero (school name + image) → "At this hub" plate (tier, sta
 
 #### `/schools/mou` — Draft MOU generator
 
-Form (school name, city, trustee name, designation, email, phone, available land in acres, tier, expected cadets) on the left; a live parchment draft on the right that fills as you type; **Print / save as PDF** uses print CSS. Draft text: parties (school and BSAH Pvt Ltd), scope (design, build supervision, operation), school obligations (fund construction, provide land and access), BSAH obligations (horses, faculty, vet care, insurance, admissions, billing), revenue share (25–30% of gross tuition, monthly), term (5 years, SAMPLE), governance (STPCI rules), signatures. Banner: *Draft for discussion. Not a binding document.*
+Form (school name, city, trustee name, designation, email, phone, available land in acres, tier, expected cadets) on the left; a live parchment draft on the right that fills as you type; **Print / save as PDF** uses print CSS. Draft text: parties (school and BSAH Pvt Ltd), scope (design, build supervision, operation), school obligations (fund construction, provide land and access), BSAH obligations (horses, faculty, vet care, insurance, admissions, billing), revenue share (29 Nov 2026: the slabs on net base tuition, supplied by the server only to a board session), term (5 years, SAMPLE), governance (STPCI rules), signatures. Banner: *Draft for discussion. Not a binding document.*
 
 ---
 
@@ -1296,7 +1296,7 @@ All images are AI placeholders and must be replaced with commissioned photograph
 
 ## 10. Conflicts and open questions for the client
 
-1. **Who funds the arena?** RESOLVED 16 Nov 2026 (owner): the partner school finances, builds and provides the arena and its infrastructure; BSAH provides the programme, training expertise, operational guidance and programme management; the school receives 25–30%. Every page now says so.
+1. **Who funds the arena?** RESOLVED 16 Nov 2026 (owner): the partner school finances, builds and provides the arena and its infrastructure; BSAH provides the programme, training expertise, operational guidance and programme management; the school receives a revenue share. 29 Nov 2026: the slabs (25% up to 75 active cadets, 30% from 76) are shown only behind the board access code.
 2. **Revenue share base.** The client's tier table computes the share on ₹9,440 (GST-inclusive). GST is not revenue, so the simulator uses ₹8,000. Confirm.
 3. **Payback.** The directive quotes 6–8 months; the formula gives ~2.7 months for 150 cadets on a Standard Hub at full enrolment. Either enrolment ramp or costs are missing from the model. The simulator shows the formula and a ramp-up footnote until confirmed.
 4. **Real schools.** DPS Hyderabad, Oakridge and HPS are used as written in the client docs. Confirm signed partnerships before launch, or the names must be replaced.

@@ -29,11 +29,14 @@ Directive" (Saef Ullah Khan, for Raj). These supersede the 28 Nov "Index" arrang
 - [x] 03: the 7-point stallion study (adds Fetlock & Hoof) is linked from the Monument; `/anatomy` shows all seven points.
 - [x] 08 The Matrix: the 4-rank syllabus and the 15-pillar scorecard (`/curriculum`).
 - [x] 12 The Hall of Valour: intra-school mounted meets, varsity colours, STPCI/EFI pathway section.
+- [x] The Sovereign App (`/app`, from PR #29) is a sub-page of 11 The Guardian, so there are still exactly 18 chapters.
 - [x] 13 The Citadel: turnkey architecture, 6 stalls scalable to 12–16, tack/feed rooms, Five Doors gallery (moved from /fleet).
 - [x] 14 The Studbook: 21-stallion registry, school-master profiles, daily workload caps and vet standards.
 - [x] 15 The Director: retired Indian Army Cavalry / RVC instructional leadership.
 - [x] 16 The Circuit: metropolitan hubs, Inaugural Assembly Showcases, Summer Leadership Bootcamps.
-- [x] 17 The Sovereign Ledger: roll of honour + partnership brief (25%/30% model, school vs BSAH, ROI calculator).
+- [x] 17 The Sovereign Ledger: roll of honour + partnership brief. Superseded in part (29 Nov 2026, owner's choice when merging
+  PR #29, the founder's launch directive): the 25%/30% figures, the school vs BSAH obligations and the yield calculator are shown
+  only inside the gated School Board & Partnership Brief (`/schools/access`); chapter 17 links to it.
 - [x] 18 The Gate & Command: enrolment gateway, partnership desk, Q&A Command Terminal on one page.
 
 ## Act I fixes (`/legend`, `/journal`)

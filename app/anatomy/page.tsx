@@ -22,14 +22,14 @@ export default function AnatomyPage() {
       <EditorialScrollSync />
       <AnatomyTitle />
 
-      {/* §1 · S03 full specimen plate with four layers */}
-      <section id="study" data-parallax-skip aria-labelledby="plate-h" className="gutter relative scroll-mt-24 py-[clamp(6rem,14vh,12rem)]">
+      {/* §1 · Specimen Plate 02: the seven-point conformation study (29 Nov 2026: the same plate and card as the home page) */}
+      <section data-parallax-skip aria-labelledby="plate-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
         <Label>Read it four ways</Label>
         <Headline id="plate-h" technique="words" className="mt-4" inscription="Seven points," voice="seven lessons." />
         <ScrollRevealText className="t-story mt-6 max-w-2xl text-sand">
           Choose a point on the plate. Each one shows the horse, what it asks of the rider, what it builds, and what the old stories say.
         </ScrollRevealText>
-        <SpecimenPlate mode="full" className="mt-12" />
+        <SpecimenPlate className="mt-12" />
       </section>
 
       {/* Explore the horse and rider together, followed by their movement through a stride. */}

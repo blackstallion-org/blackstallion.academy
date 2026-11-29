@@ -1,8 +1,9 @@
 /**
  * Single source of truth for fees (Master Refinement §9.1). Every page, form, receipt and
  * Terminal answer reads from here. Amounts are before GST.
- * 28 Nov 2026 (owner's blueprint): monthly cadet tuition is ₹12,500 + 18% GST (₹14,750), billed in advance at the start of each
- * month; the one-time, mandatory Sovereign Welcome Kit (formerly "onboarding kit") is ₹5,000 + GST (₹5,900). One plan only.
+ * 16 Nov 2026 (owner): one plan only; the former ₹8,500 plan and the "Sovereign Elite" name are retired.
+ * 29 Nov 2026 (founder's launch directive): "Core Cadets" is ₹12,500 + 18% GST a month (₹14,750), collected in advance by the 5th of
+ * each month; the mandatory Cadet Welcome Kit is a one-time ₹5,000 + GST (₹5,900), not a tier.
  * STATUS: supplied by the Chairman's directive; mark "pending business confirmation" if terms change.
  */
 export const GST_RATE = 0.18;

@@ -124,7 +124,7 @@ const exportData = {
   }),
   anatomy_and_specimen: sanitize({
     hotspots: anatomy.hotspots,
-    layerNames: anatomy.layerNames,
+    points: anatomy.instrumentNodes,
     breedStandard: anatomy.breedStandard,
   }),
   science_and_crucible: sanitize({
@@ -172,7 +172,7 @@ const exportData = {
   }),
   schools_and_citadel: sanitize({
     tiers: schools.tiers,
-    tuition_basis: schools.TUITION_PER_MONTH,
+    tuition_basis: pricing.price.core,
     partnership_model: schools.model,
     seals: schools.seals,
     pan_india_regional_network: schools.network,

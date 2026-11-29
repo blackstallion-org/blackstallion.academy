@@ -22,7 +22,7 @@ export type Field = {
 };
 
 type Props = {
-  gate: "parents" | "schools" | "audit" | "partners" | "hub" | "mou";
+  gate: "parents" | "schools" | "audit" | "partners" | "hub" | "mou" | "board_access";
   fields: Field[];
   submitLabel?: string;
   hidden?: Record<string, string>;

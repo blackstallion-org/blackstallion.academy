@@ -32,14 +32,14 @@ const NEXT_STEPS: Record<MemberKind, { title: string; steps: readonly { text: st
     steps: [
       { text: "Read how the programme fits a school week.", href: "/curriculum", link: "Curriculum" },
       { text: "Learn how a school partnership works.", href: "/schools", link: "Schools" },
-      { text: "Tell your head of school; they can request the agreement.", href: "/schools/mou", link: "School agreement" },
+      { text: "Tell your head of school; they can request the agreement.", href: "/schools/access", link: "School Board & Partnership Brief" },
     ],
   },
   school: {
     title: "For your school",
     steps: [
       { text: "Read how the partnership works for a school.", href: "/schools", link: "Schools" },
-      { text: "Request the school agreement draft.", href: "/schools/mou", link: "School agreement" },
+      { text: "Request the school agreement draft.", href: "/schools/access", link: "School Board & Partnership Brief" },
       { text: "Book a conversation with the academy team.", href: "/contact", link: "Contact" },
     ],
   },

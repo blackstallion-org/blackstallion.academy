@@ -32,7 +32,7 @@ export default function Home() {
       <Hero />
       {/* 2 · The BSAH difference */}
       <HomeDifference />
-      {/* 3 · The Marwari stallion: six pins and the full-screen anatomy explorer */}
+      {/* 3 · The Marwari stallion: seven points and the full-screen anatomy explorer */}
       <Instrument />
       {/* 4 · Through the Gate: three dedicated doors */}
       <Doors />

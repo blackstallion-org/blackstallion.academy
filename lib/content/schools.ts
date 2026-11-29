@@ -6,9 +6,9 @@ import { price } from "./pricing";
  * Reel 10 · The Citadel (school boards). Blueprint R10, revised per the
  * Pan-India Regional Architecture Directive. Funding model corrected by the owner on 16 Nov 2026:
  * the SCHOOL finances, builds and provides the arena and its infrastructure; BSAH provides the equestrian programme,
- * training expertise, operational guidance and programme management under the partnership agreement. Revenue share (owner's
- * blueprint, 28 Nov 2026): 25% of the Net Monthly Tuition Pool up to 75 active cadets, 30% from 76 active cadets, on base
- * tuition only (excluding GST and the ₹5,000 Welcome Kit). `schoolShare()` below is the one place that rule is computed.
+ * training expertise, operational guidance and programme management under the partnership agreement; the school shares in the tuition.
+ * 29 Nov 2026 (founder's launch directive): the exact revenue-share slabs, the host-school vs BSAH obligations and the yield calculator are
+ * kept out of the public pages; they live in `boardBrief` in ./board-terms.ts (server only), shown only inside the gated School Board & Partnership Brief (/schools/access).
  * No claims of signed contracts with named schools anywhere in this file.
  */
 
@@ -32,29 +32,10 @@ export const tiers: Tier[] = [
   { id: "royal", name: "Royal Pavilion", stables: 12, acres: "1.5+ acres", cadets: "300+", capexLakh: 25, capexLabel: "₹25.00 L+", includes: ["12 stables", "Cavalry arena", "VIP deck", "STPCI host venue"] },
 ];
 
-export const TUITION_PER_MONTH = price.core; // ₹ per cadet a month, base tuition before GST (the kit is not part of the pool)
-
-/** The two-tier revenue share (owner's blueprint, 28 Nov 2026). */
-export const SHARE_TIERS = { threshold: 75, base: 25, upper: 30 } as const;
-
-export const shareRuleShort = `a two-tier share of net base tuition (25% up to ${SHARE_TIERS.threshold} active cadets, 30% from ${SHARE_TIERS.threshold + 1})`;
-
-/**
- * The partner school's share at a given number of active cadets: the whole pool is shared at one rate, 25% up to 75 active
- * cadets and 30% from 76. Base tuition only (₹ before GST; the Welcome Kit is excluded).
- */
-export function schoolShare(activeCadets: number) {
-  const cadets = Math.max(0, Math.floor(activeCadets));
-  const pct: number = cadets > SHARE_TIERS.threshold ? SHARE_TIERS.upper : SHARE_TIERS.base;
-  const monthlyPool = cadets * TUITION_PER_MONTH;
-  const schoolMonth = monthlyPool * (pct / 100);
-  return { cadets, pct, monthlyPool, schoolMonth, schoolYear: schoolMonth * 12, schoolFiveYear: schoolMonth * 60 };
-}
-
 export const model = [
-  { n: "01", title: "The school allocates the arena", line: "The school allocates the earmarked campus riding arena, initial 6 modular stalls (scalable to 12–16 with enrolment), a tack/feed room and groom quarters, to BSAH's specification." },
-  { n: "02", title: "BSAH runs the programme", line: "Trained school-master horses, ex-cavalry and certified instructors, grooms, safety gear, 4-tier insurance and recurring stable utilities, as set out in the partnership agreement." },
-  { n: "03", title: "The school earns 25% or 30%", line: "Of the Net Monthly Tuition Pool: 25% up to 75 active cadets, 30% from 76, on base tuition excluding GST and the Welcome Kit. Settled quarterly." },
+  { n: "01", title: "The school builds the arena", line: "The school finances, builds and provides the equestrian arena and its infrastructure (stables, fencing, utilities, access) to BSAH's specification." },
+  { n: "02", title: "BSAH runs the programme", line: "The equestrian programme, ex-cavalry training expertise, operational guidance and programme management, as set out in the partnership agreement." },
+  { n: "03", title: "The school shares in the tuition", line: "A volume-linked share of net tuition, returned to the institution. The terms are set out in the School Board & Partnership Brief." },
 ];
 
 export const seals = [
@@ -194,3 +175,6 @@ export const hubs: Hub[] = [
 
 export const tierById = (id: TierId) => tiers.find((t) => t.id === id)!;
 export const hubBySlug = (slug: string) => hubs.find((h) => h.slug === slug);
+
+// The School Board & Partnership Brief's terms live in ./board-terms.ts (server only): this module is imported by public client
+// components, so anything here ships to every visitor.

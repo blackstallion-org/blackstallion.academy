@@ -9,7 +9,7 @@ import dynamic from "next/dynamic";
 import { useLenis } from "lenis/react";
 import { Headline } from "@/components/film/Headline";
 import { Arrow, Cta, Label, ReelMark } from "@/components/film/Marks";
-import { benchmark, hubs, hubStatusLabel, model, network, shareRuleShort, tierById } from "@/lib/content/schools";
+import { benchmark, hubs, hubStatusLabel, model, network, tierById } from "@/lib/content/schools";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import { StaticImageReel, type StaticImageReelItem } from "@/components/sections/shared/StaticImageReel";
@@ -31,10 +31,9 @@ export function SchoolsTitle() {
       <div className="tone-light editorial-details gutter">
         <ReelMark n={reelNo("/schools")} act="ledger" />
         <Headline id="schools-title" as="h1" size="1" animate="mount" inscription="Your campus" voice="becomes a citadel." />
-        <ScrollRevealText className="t-story text-sand">{`A turnkey on-campus equestrian academy: your school allocates the arena and stalls; BSAH brings the horses, the instructors, the insurance and the management, and returns ${shareRuleShort} to your institution.`}</ScrollRevealText>
+        <ScrollRevealText className="t-story text-sand">Your school builds the arena; BSAH brings the programme, the training and the management, and shares the tuition with your institution.</ScrollRevealText>
         <div className="flex flex-wrap items-center gap-4">
-          <Cta href="/schools/mou" variant="solid">Request a draft MOU</Cta>
-          <Cta href="/sovereign-ledger#calculator">Run the numbers</Cta>
+          <Cta href="/schools/access" variant="solid">School Board &amp; Partnership Brief</Cta>
           <a href="#network" className="label inline-flex items-center gap-2 text-gold"><span>{network.length} circuits mapped</span><Arrow /></a>
         </div>
         <p className="label text-brass">Pan-India sovereign network · {network.length} target circuits · satellite map</p>
@@ -75,7 +74,7 @@ export function SchoolArenaShowcase() {
       title: "Campus Master Plan",
       copy: "A 1.5–3.0 acre layout to BSAH's specification: built by the school, run by BSAH.",
       cta: "Campus specifications",
-      href: "/schools/mou",
+      href: "/schools/access",
     },
     {
       image: "schoolArenaNight",

@@ -37,6 +37,6 @@ export function CommandTeaser() {
       <Link href="/command">Find an answer <ArrowRight size={20} strokeWidth={1} /></Link>
       <div className={styles.folio}><span>{String(reelNo("/command")).padStart(2, "0")}</span><p>Discipline<br />Character<br />Leadership</p></div>
     </div>
-    <Terminal variant="editorial" titleAs="h3" chips={homeQuestions.map((entry) => entry.ask)} className={styles.teaserTerminal} />
+    <Terminal variant="editorial" titleAs="h3" chips={homeQuestions} visibleChips={command.visibleChips} className={styles.teaserTerminal} />
   </section>;
 }

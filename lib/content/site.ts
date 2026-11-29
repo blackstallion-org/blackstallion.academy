@@ -42,7 +42,7 @@ export const reels: Reel[] = [
   { n: 7, href: "/why", act: "citadel", title: "Crisis & Cure", inscription: "Digital fragility", voice: "is a choice.", blurb: "Screen fragility against equestrian composure, breath regulation and posture.", image: "whyCure" },
   { n: 8, href: "/curriculum", act: "citadel", title: "The Matrix", inscription: "Four ranks.", voice: "Fifteen pillars.", blurb: "The 4-rank syllabus (Squire → Outrider → Cavalier → Sovereign Cadet) and the 15-pillar character scorecard.", image: "currLedger" },
   { n: 9, href: "/motion-lab", act: "citadel", title: "Motion Lab", inscription: "Motion", voice: "lab.", blurb: "Rider biomechanics, the Ear–Shoulder–Hip–Heel plumb line, and posture telemetry.", image: "scienceRider", badge: "3D Pose" },
-  { n: 10, href: "/safety", act: "citadel", title: "The Shield", inscription: "Safety", voice: "before speed.", blurb: "The safety SOP, ASTM/SEI-certified gear, school-master mounts, ex-cavalry supervision and 4-tier insurance.", image: "safetyKit" },
+  { n: 10, href: "/safety", act: "citadel", title: "The Shield", inscription: "Safety", voice: "before speed.", blurb: "The safety SOP, ASTM/SEI-certified gear, school-master mounts, ex-cavalry supervision and 4-tier institutional insurance.", image: "safetyKit" },
   { n: 11, href: "/parents", act: "citadel", title: "The Guardian", inscription: "The guardian", voice: "sees every stride.", blurb: "The Sovereign Parent Portal, session logs, the 32-page passport and the ₹5,000 Welcome Kit.", image: "parentsRail" },
   { n: 12, href: "/cadets", act: "citadel", title: "The Hall of Valour", inscription: "The hall", voice: "of valour.", blurb: "Intra-school mounted meets, varsity colours, and the STPCI and EFI interscholastic pathway.", image: "cadetZayd" },
   // Act III · The Citadel & Command
@@ -69,6 +69,8 @@ export const subpages: { href: string; title: string; chapter: string }[] = [
   { href: "/history/india", title: "Horses of India", chapter: "/horses-of-india-and-the-world" },
   { href: "/history/world", title: "Horses of the World", chapter: "/horses-of-india-and-the-world" },
   { href: "/science", title: "What the Saddle Does", chapter: "/curriculum" },
+  // 29 Nov 2026 (founder's launch directive, part 03): the Sovereign App & Portal showcase, in The Guardian's chapter.
+  { href: "/app", title: "The Sovereign App", chapter: "/parents" },
   { href: "/command", title: "The Command Terminal", chapter: "/contact" },
   { href: "/verify", title: "The Seal · Verify a Passport", chapter: "/contact" },
 ];
@@ -216,7 +218,7 @@ const column = (heading: string, entries: MenuEntry[]): NavMenuColumn => ({ head
  * title (from `reels` / `tools`), the same as in the Chapters drawer and the footer; the menus never number their links 01, 02,
  * 03 themselves. Every public page appears at least once. Left out on purpose: /worlds (The Opening film page; owner, 17 Nov
  * 2026: out of the menus, the film itself stays on the home page), /stills and /worlds/credits (production pages,
- * noindex), /schools/access (a private invitation), /sovereign (the school dashboard behind sign-in), /login, /lithos (the
+ * noindex), /schools/mou (inside the board brief, 29 Nov 2026), /sovereign (the school dashboard behind sign-in), /login, /lithos (the
  * same monument as /statue, its canonical address), /lore (merged into /journal, 16 Nov 2026, and redirected there), and the
  * detail pages under /journal, /schools, /tournaments and /verify.
  */
@@ -256,8 +258,8 @@ export const navMenus: NavMenu[] = [
     label: "Programs",
     lead: "For parents, for school boards, and for those who would serve with us.",
     columns: [
-      column("For Parents", ["/parents", "/command", { label: "Enrol a cadet", href: "/enroll" }]),
-      column("For Schools", ["/schools", "/sovereign-ledger", { label: "Draft MOU", href: "/schools/mou" }, { label: "Schools & institutions", href: "/schools/apply" }]),
+      column("For Parents", ["/parents", "/app", "/command", { label: "Enrol a cadet", href: "/enroll" }]),
+      column("For Schools", ["/schools", "/sovereign-ledger", { label: "School Board & Partnership Brief", href: "/schools/access" }, { label: "Schools & institutions", href: "/schools/apply" }]),
       column("Serve with Us", ["/contact", { label: "Partners & sponsors", href: "/partners/apply" }, { label: "Instructors & staff", href: "/careers/apply" }]),
     ],
   },

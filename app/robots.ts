@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: [{ userAgent: "*", disallow: "/" }] };
   }
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/schools/access", "/verify/", "/admin", "/auth/"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/schools/access", "/schools/mou", "/verify/", "/admin", "/auth/"] }],
     sitemap: "https://blackstallion.academy/sitemap.xml",
     host: "https://blackstallion.academy",
   };

@@ -70,7 +70,7 @@ export const admissions = [
 /** Institutional pricing (Master Refinement §9.1). GST added at billing. */
 export const fees = [
   { item: "Core Cadets (monthly)", detail: `Three sessions a week + skill-at-arms + STPCI registration · ${priceLabel.core.replace("+ GST", "+ 18% GST")} (${inr(total.monthly)}), billed monthly (online payment not yet live)`, amount: price.core },
-  { item: "Sovereign Welcome Kit (one-time, mandatory)", detail: `${welcomeKit.join(", ")} · ${priceLabel.kit.replace("+ GST", "+ 18% GST")} (${inr(total.kit)}), paid once`, amount: price.kit },
+  { item: "Cadet Welcome Kit (one-time, mandatory)", detail: `${welcomeKit.join(", ")} · ${priceLabel.kit.replace("+ GST", "+ 18% GST")} (${inr(total.kit)}), paid once`, amount: price.kit },
 ];
 
 export const faq = [
@@ -80,7 +80,7 @@ export const faq = [
   { q: "Will it clash with school?", a: "Sessions run on your child's own campus, before or after school hours." },
   { q: "What if my child falls?", a: "Falls are part of riding. Cadets start on calm, temperament-tested school-master horses, wear certified helmets and learn how to fall before they canter, backed by 4-tier institutional insurance." },
   { q: "Can I watch?", a: "From the rail during sessions. After every session, the BSAH app shares what was ridden and how your child is progressing, the same day." },
-  { q: "How do I pay?", a: `Monthly. Core Cadets is ${priceLabel.core.replace("+ GST", "+ 18% GST")} (${inr(total.monthly)}) a month, billed in advance at the start of each month; the Sovereign Welcome Kit is ${priceLabel.kit} (${inr(total.kit)}), paid once with the first month (${inr(total.firstMonth)} in all). Online payment (including UPI Autopay) is being set up; no payment is taken on this website yet.` },
+  { q: "How do I pay?", a: `Monthly. Core Cadets is ${priceLabel.core.replace("+ GST", "+ 18% GST")} (${inr(total.monthly)}) a month; the Cadet Welcome Kit is ${priceLabel.kit} (${inr(total.kit)}), paid once with the first month (${inr(total.firstMonth)} in all). Online payment (including UPI Autopay) is being set up; no payment is taken on this website yet.` },
   { q: "Can we pause?", a: "Yes, with 30 days' notice. (Sample policy; final terms at enrolment.)" },
 ];
 

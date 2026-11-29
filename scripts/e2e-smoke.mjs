@@ -10,6 +10,7 @@ import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { createHash, randomBytes } from "node:crypto";
 
 const require = createRequire(import.meta.url);
 async function loadPlaywright() {
@@ -26,6 +27,12 @@ const BASE = `http://127.0.0.1:${PORT}`;
 
 // ---- loopback lead receiver
 const leads = [];
+// 29 Nov 2026: the School Board & Partnership Brief (and the draft MOU) open with a board access code; the test server gets its own
+const BOARD_CODE = `qa-board-${randomBytes(12).toString("hex")}`;
+const BOARD_ENV = {
+  TRUSTEE_SESSION_SECRET: randomBytes(32).toString("hex"),
+  TRUSTEE_INVITATIONS_JSON: JSON.stringify([{ id: "board", institution: "School Board", codeHash: createHash("sha256").update(BOARD_CODE).digest("hex"), expiresAt: "2099-01-01T00:00:00Z" }]),
+};
 const receiver = createServer(async (req, res) => {
   let body = "";
   for await (const c of req) body += c;
@@ -40,7 +47,7 @@ const hookUrl = `http://127.0.0.1:${receiver.address().port}/lead`;
 try { await fetch(`${BASE}/robots.txt`); throw new Error(`port ${PORT} is already in use; stop that server first`); } catch (e) { if (String(e.message).includes("already in use")) throw e; }
 const server = spawn("npx", ["next", "start", "-p", String(PORT), "-H", "127.0.0.1"], {
   detached: true, // own process group, so the whole tree (npx → next-server) is stopped at the end
-  env: { ...process.env, LEAD_WEBHOOK_URL: hookUrl, SUPABASE_URL: "", SUPABASE_PUBLISHABLE_KEY: "", NEXT_PUBLIC_ALLOW_INDEXING: "", NODE_ENV: "production" },
+  env: { ...process.env, ...BOARD_ENV, LEAD_WEBHOOK_URL: hookUrl, SUPABASE_URL: "", SUPABASE_PUBLISHABLE_KEY: "", NEXT_PUBLIC_ALLOW_INDEXING: "", NODE_ENV: "production" },
   stdio: ["ignore", "pipe", "pipe"],
 });
 let serverLog = "";
@@ -52,6 +59,13 @@ for (let i = 0; i < 120; i++) {
 }
 
 const results = [];
+/** Opens the board brief in this page's context (the session cookie then covers /schools/mou). */
+const unlockBoard = async (page) => {
+  await page.goto(`${BASE}/schools/access`, { waitUntil: "domcontentloaded" });
+  await page.fill("#institutional-passcode", BOARD_CODE);
+  await page.getByRole("button", { name: "Open the brief" }).click();
+  await page.getByRole("heading", { name: "The partnership terms" }).waitFor({ timeout: 20000 });
+};
 const record = (name, pass, detail = "") => { results.push({ name, pass, detail }); console.log(`${pass ? "PASS" : "FAIL"}  ${name}${detail ? `  [${detail}]` : ""}`); };
 const check = async (name, fn) => { try { const d = await fn(); record(name, true, typeof d === "string" ? d : ""); } catch (e) { record(name, false, e.message.split("\n")[0]); } };
 
@@ -140,9 +154,51 @@ try {
     await context.close();
   });
 
+  // ---- 29 Nov 2026: the board brief is locked without the code, shows the slabs with it; public pages carry no revenue-share figures
+  // 29 Nov 2026 review: the first version passed the HTML check below while the slab table sat in public JS chunks, because client
+  // components imported the module that held it. So the terms are now looked for in everything a visitor without the code can load:
+  // the HTML, the RSC payload, every script those pages link, and every file of the build's public static output.
+  const BOARD_TERMS = /25–30%|Slab I\b|Slab II|net monthly tuition pool|groom quarters|4-tier insurance|from 76 active cadets|OpEx & fleet/i;
+  await check("board terms: absent from every public page, its RSC payload, its scripts and the whole .next/static output", async () => {
+    const scripts = new Set();
+    for (const path of ["/", "/schools", "/schools/access", "/schools/mou", "/contact", "/parents", "/fleet", "/command"]) {
+      const html = await (await fetch(BASE + path)).text();
+      assert.doesNotMatch(html, BOARD_TERMS, `${path} HTML leaks the terms`);
+      const rsc = await (await fetch(BASE + path, { headers: { RSC: "1" } })).text();
+      assert.doesNotMatch(rsc, BOARD_TERMS, `${path} RSC payload leaks the terms`);
+      for (const m of html.matchAll(/<script[^>]+src="([^"]+\.js[^"]*)"/g)) scripts.add(m[1]);
+    }
+    for (const src of scripts) {
+      const js = await (await fetch(new URL(src, BASE))).text();
+      assert.doesNotMatch(js, BOARD_TERMS, `${src} leaks the terms`);
+    }
+    const { readdir, readFile } = await import("node:fs/promises");
+    const files = (await readdir(".next/static", { recursive: true })).filter((f) => /\.(js|json|txt|rsc)$/.test(f));
+    for (const f of files) assert.doesNotMatch(await readFile(`.next/static/${f}`, "utf8"), BOARD_TERMS, `.next/static/${f} leaks the terms`);
+    return `${scripts.size} linked scripts, ${files.length} static files clean`;
+  });
+
+  await check("board brief: locked without the code, open with it; the calculator steps from 25% to 30% at 76 cadets", async () => {
+    const { page, context } = await newPage();
+    await page.goto(`${BASE}/schools/access`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { name: "Request a board access code" }).waitFor({ timeout: 15000 });
+    await unlockBoard(page);
+    await page.getByText("Slab II — Flagship").waitFor();
+    const slider = page.getByRole("slider", { name: "Active monthly cadets" });
+    await slider.fill("75");
+    assert.match(await page.locator("dl[aria-live]").innerText(), /share \(25%\)/);
+    await slider.fill("76");
+    assert.match(await page.locator("dl[aria-live]").innerText(), /share \(30%\)/);
+    // the live MOU draft gets its commercial clauses from the server only in a board session
+    await page.goto(`${BASE}/schools/mou`, { waitUntil: "domcontentloaded" });
+    await page.getByText(/30% from 76 active cadets/).first().waitFor({ timeout: 15000 });
+    await context.close();
+  });
+
   // ---- lead form on the MOU generator: consent required, delivered once, attribution recorded
   await check("MOU form: refused without consent, nothing delivered", async () => {
     const { page, context } = await newPage();
+    await unlockBoard(page);
     await page.goto(`${BASE}/schools/mou?utm_source=qa_flyer&utm_medium=qr`, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(1500);
     await page.fill("#mou-school", "Synthetic QA School");
@@ -159,6 +215,7 @@ try {
   });
   await check("MOU form: consented submission delivered exactly once (double click) with attribution", async () => {
     const { page, context } = await newPage();
+    await unlockBoard(page);
     await page.goto(`${BASE}/schools/mou?utm_source=qa_flyer&utm_medium=qr`, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(1500);
     await page.fill("#mou-school", "Synthetic QA School");
@@ -302,6 +359,7 @@ try {
 
   await check("MOU: Download PDF returns a real PDF built from the draft", async () => {
     const { page, context } = await newPage();
+    await unlockBoard(page);
     await page.goto(`${BASE}/schools/mou`, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(1200);
     await page.fill("#mou-school", "Synthetic QA School");
