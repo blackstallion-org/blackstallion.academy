@@ -1,33 +1,34 @@
 import type { MediaKey } from "./media";
 
-/** Reel 05 · The Ledger. Blueprint Part 6, R05; pillars and ranks revised per Directive 04 (the 13-Pillar Sovereign Ledger). */
+/** The 4-Level Syllabus (/curriculum). Ranks renamed and the ledger widened to fifteen pillars on 28 Nov 2026 (owner's blueprint):
+ * Squire → Outrider → Cavalier → Sovereign Cadet. Rank ids stay as they were (they are stored in the database). */
 
 export type RankId = "squire" | "rider" | "knight" | "lancer";
 
 export const ranks: { id: RankId; numeral: string; name: string; short: string; detail: string; insignia: string; pillars: number[] }[] = [
   {
-    id: "squire", numeral: "I", name: "Cadet Squire", short: "Ground care and trot",
-    detail: "Stable care, grooming, tack assembly, equine psychology, basic walk and trot.",
+    id: "squire", numeral: "I", name: "Squire", short: "Safety, grooming and the balanced walk",
+    detail: "Equine psychology, safety laws, grooming, quick-release knots, balanced walk, and rising trot.",
     insignia: "Bronze rank pin · soft-bound blue passport logbook",
     pillars: [1, 2, 3],
   },
   {
-    id: "rider", numeral: "II", name: "Cadet Rider", short: "Independent canter",
-    detail: "Independent canter transitions, 3D pelvic alignment, obstacle trotting.",
+    id: "rider", numeral: "II", name: "Outrider", short: "Independent tacking and arena geometry",
+    detail: "Independent tacking, rising trot diagonals, 20m circles, diagonal rein changes (K-X-M), and square halts.",
     insignia: "Silver rank pin · leather passport sleeve",
     pillars: [4, 5, 6],
   },
   {
-    id: "knight", numeral: "III", name: "Cadet Knight", short: "Lance and bow",
-    detail: "Advanced equestrian drills, introductory lance grip, mounted archery posture, jump courses.",
+    id: "knight", numeral: "III", name: "Cavalier", short: "Sitting trot, serpentines and the canter",
+    detail: "Sitting trot, 3-loop serpentines, balanced canter on both leads, and single-handed cavalry lane control.",
     insignia: "Gold rank pin · brass belt buckle · official STPCI registration",
     pillars: [7, 8, 9],
   },
   {
-    id: "lancer", numeral: "IV", name: "Sovereign Lancer", short: "National competition",
-    detail: "Full-speed tent pegging, mounted archery runs, barrel racing, the national Governor's Cup circuit.",
+    id: "lancer", numeral: "IV", name: "Sovereign Cadet", short: "Collection, tent pegging and team selection",
+    detail: "Collected transitions, introductory Tent Pegging drills, peer mentorship, and STPCI interschool team selection.",
     insignia: "Sovereign brass epaulettes · sealed brass Sovereign Passport",
-    pillars: [10, 11, 12, 13],
+    pillars: [10, 11, 12, 13, 14, 15],
   },
 ];
 
@@ -36,7 +37,7 @@ export type Phase = { numeral: string; name: string; line: string; pillars: numb
 export const phases: Phase[] = [
   { numeral: "I", name: "The Foundation", line: "Authority is earned on the ground.", pillars: [1, 2, 3] },
   { numeral: "II", name: "The Crucible", line: "Poise is proven in motion.", pillars: [4, 5, 6, 7, 8, 9] },
-  { numeral: "III", name: "Sovereign Command", line: "Mastery becomes a discipline.", pillars: [10, 11, 12, 13] },
+  { numeral: "III", name: "Sovereign Command", line: "Mastery becomes a discipline.", pillars: [10, 11, 12, 13, 14, 15] },
 ];
 
 export type Pillar = {
@@ -48,7 +49,7 @@ export type Pillar = {
   discipline?: boolean;
 };
 
-/** The 13-Pillar Sovereign Ledger (Directive 04 §1). Pillars 10–13 are the BSAH tactical disciplines. */
+/** The 15-Pillar Character Map (Directive 04 §1; pillars 14–15 added 28 Nov 2026). Pillars 10–13 are the BSAH tactical disciplines; 14–15 are the character pillars every session evaluates. */
 export const pillars: Pillar[] = [
   {
     n: 1, name: "Grooming & feeding", skill: "Responsibility, attention to detail", trait: "Reliability, conscientiousness",
@@ -102,6 +103,14 @@ export const pillars: Pillar[] = [
     n: 13, name: "Cavalry squad formation & parade command", skill: "Strategic synchronization, collective discipline", trait: "Institutional loyalty, executive leadership presence", discipline: true,
     sub: "Individual mastery unified into squadron discipline: responsibility for the tactical precision and honour of the entire unit.",
   },
+  {
+    n: 14, name: "Stoic composure & breath regulation", skill: "Breath control (the 4–4–6 rhythm), emotional regulation", trait: "Calm under pressure, self-command",
+    sub: "A horse senses the rider's breathing through the barrel. Cadets learn to slow their breath when a mount spooks, so composure becomes a habit they carry into exams, contests and adulthood.",
+  },
+  {
+    n: 15, name: "Equine stewardship", skill: "Care, observation, duty to a living partner", trait: "Accountability, service, ethical responsibility",
+    sub: "Checking tack before mounting, caring for the horse after every session, and owning every unclear signal without excuses: the cadet answers for another life before their own.",
+  },
 ];
 
 export const phaseOf = (n: number): Phase => phases.find((p) => p.pillars.includes(n))!;
@@ -118,7 +127,7 @@ export const classSegments = [
 export const batches = [
   { name: "Dawn Patrol", time: "06:15 AM–07:00 AM", days: "Mon · Wed · Fri", who: "High School / Senior Squad", focus: "High-intensity drills, zero class conflict" },
   { name: "Twilight Batch", time: "03:45 PM–04:30 PM", days: "Tue · Thu · Fri", who: "Primary & Middle School", focus: "Post-school transition before bus departures" },
-  { name: "Sunset Command", time: "04:45 PM–05:30 PM", days: "Mon–Thu", who: "Advanced Lancer Squad", focus: "Skill-at-arms, lance runs, barrel racing" },
+  { name: "Sunset Command", time: "04:45 PM–05:30 PM", days: "Mon–Thu", who: "Sovereign Cadet Squad", focus: "Skill-at-arms, lance runs, barrel racing" },
   { name: "Weekend Circuit", time: "07:00 AM–07:45 AM · 08:00 AM–08:45 AM", days: "Sat & Sun", who: "Open / Parent-Cadet Batches", focus: "Skill-at-arms, family attendance, monthly trials" },
 ];
 

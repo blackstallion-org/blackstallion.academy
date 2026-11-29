@@ -1,32 +1,28 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { acts, chapters, type Act } from "@/lib/content/site";
+import { acts, reels, tools, TOTAL_REELS, type Act } from "@/lib/content/site";
 import { cn } from "@/lib/utils";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/**
- * The chapter mark: "ACT I · THE LINEAGE & THE HORSE • CHAPTER 05: ICONS OF VALOUR" (owner, 29 Nov 2026). `n` is the page's
- * chapter number (`reelNo(href)`); the act is taken from the chapter, so the two can never disagree.
- */
-export function ReelMark({ n, act, className }: { n: number; act?: Act; className?: string }) {
-  const chapter = chapters.find((c) => c.n === n);
-  const a = acts[chapter?.act ?? act ?? "legend"];
+/** "CHAPTER 05 / 24 · ACT II · THE CADET & THE ARENA" */
+export function ReelMark({ n, act: fallbackAct, className }: { n: number; act?: Act; className?: string }) {
+  // The act always comes from site.ts by the page's number, so moving a page between acts is one edit (28 Nov 2026).
+  const act = [...reels, ...tools].find((p) => p.n === n)?.act ?? fallbackAct ?? "legend";
   return (
     <p className={cn("label flex flex-wrap items-center gap-x-3 gap-y-1 text-brass", className)}>
-      <span>
-        Act {a.numeral} · {a.name}
+      <span className="font-mono text-[0.7rem] tracking-[0.12em] text-gold">
+        CHAPTER {pad(n)} / {TOTAL_REELS}
       </span>
       <span aria-hidden className="h-px w-6 bg-line/60" />
-      <span className="text-gold">
-        <span className="font-mono text-[0.7rem] tracking-[0.12em]">Chapter {pad(n)}</span>
-        {chapter && <>: {chapter.title}</>}
+      <span>
+        Act {acts[act].numeral} · {acts[act].name}
       </span>
     </p>
   );
 }
 
-/** Small section label. With `reel` (a chapter number), prefixes "CHAPTER 05 ·". */
+/** Small section label. With `reel`, prefixes "CHAPTER 05 ·". */
 export function Label({ children, reel, className }: { children: ReactNode; reel?: number; className?: string }) {
   return (
     <p className={cn("label text-brass", className)}>

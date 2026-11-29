@@ -24,13 +24,13 @@ const DOORS: Door[] = [
     who: "For parents",
     chip: "I am a parent",
     title: "The Guardian",
-    tagline: "Watch your cadet's journey from the rail, and follow progress, attendance and milestones in the BSAH app, the same day.",
+    tagline: "Safety-first protocols, certified gear, trained school-masters, and live attendance/posture visibility via the Sovereign Parent Portal.",
     image: "parentsRail",
     href: "/parents",
     cta: "Enter as a parent",
     paths: [
-      { label: "How safety is taught", href: "/safety" },
-      { label: "What a session looks like", href: "/curriculum" },
+      { label: "Safety & ex-cavalry command", href: "/safety" },
+      { label: "The Sovereign App & Parent Portal", href: "/app" },
     ],
   },
   {
@@ -38,13 +38,13 @@ const DOORS: Door[] = [
     who: "For cadets",
     chip: "I am a cadet",
     title: "The Hall of Valour",
-    tagline: "A sealed leather passport, your own Marwari stallion, and the national circuit.",
+    tagline: "Earn your ranks, master the three gaits, earn weekly Sovereign Passport stamps, and qualify for interschool championships.",
     image: "cadetZayd",
     href: "/cadets",
     cta: "Enter as a cadet",
     paths: [
-      { label: "The curriculum, phase by phase", href: "/curriculum" },
-      { label: "The circuit and tournaments", href: "/tournaments" },
+      { label: "The 4-level syllabus", href: "/curriculum" },
+      { label: "STPCI & interschool championships", href: "/tournaments" },
     ],
   },
   {
@@ -60,14 +60,14 @@ const DOORS: Door[] = [
     cta: "Enter as a school",
     brief: { label: "School Board & Partnership Brief", href: "/schools/access" },
     paths: [
-      { label: "The campus arena, explained", href: "/schools" },
-      { label: "Start the conversation", href: "/contact" },
+      { label: "The turnkey model, explained", href: "/schools" },
+      { label: "The Sovereign Ledger: roll of honour", href: "/sovereign-ledger" },
     ],
   },
 ];
 
 /**
- * Reel 04 · Three doors. One choice, made quickly: a chip row to jump to your door, then three portrait doors, each with its
+ * §4 Through the Gate · three dedicated doors (copy: owner's blueprint, 28 Nov 2026). One choice, made quickly: a chip row to jump to your door, then three portrait doors, each with its
  * photograph, one line, two next steps and one solid call to action. Photographs sit alone; words sit below them.
  */
 export function Doors() {
@@ -103,7 +103,7 @@ export function Doors() {
                   <FilmImage name={d.image} sizes="(min-width: 768px) 30vw, 92vw" grade="none" />
                 </Link>
                 <p className="label mt-6 text-brass">
-                  <span className="font-mono text-gold">{String(i + 1).padStart(2, "0")}</span> · {d.who}
+                  Door <span className="font-mono text-gold">{String(i + 1).padStart(2, "0")}</span> · {d.who}
                 </p>
                 <h3 id={`${d.id}-h`} className="t-voice mt-2 text-[clamp(1.75rem,2.6vw,2.5rem)] leading-tight text-bone">
                   {d.title}

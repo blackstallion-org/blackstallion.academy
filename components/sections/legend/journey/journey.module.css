@@ -40,6 +40,8 @@
 .layer { position: absolute; inset: 0; will-change: transform; }
 .gait { position: absolute; inset: 0; }
 .img { object-fit: cover; }
+/* A scene whose subject sits at the top of the painting (the ears) keeps its top edge when the stage crops it. */
+.scene[data-focus="top"] .img { object-position: 50% 0%; }
 
 .read { position: relative; min-width: 0; }
 .panel {
@@ -487,8 +489,10 @@
 }
 
 /* ------------------------------------------------------------------ wayfinding */
+/* 29 Nov 2026 (owner, Fix 4): the side rail only from 1600 px, where the margin is wide enough that it never overlaps a reading
+   card; 1366–1536 px laptops (and anything narrower) get the bar at the foot instead. */
 .rail { display: none; }
-@media (min-width: 1024px) {
+@media (min-width: 100rem) {
   .rail {
     display: flex;
     gap: 0.75rem;
@@ -548,7 +552,7 @@
   transition: transform 0.3s ease;
 }
 .phoneBar.railShown { transform: none; }
-@media (min-width: 1024px) { .phoneBar { display: none; } }
+@media (min-width: 100rem) { .phoneBar { display: none; } }
 .phoneTrack { height: 2px; background: color-mix(in srgb, var(--color-brass) 25%, transparent); position: relative; overflow: hidden; }
 .phoneFill { position: absolute; inset: 0; background: var(--color-gold); transform-origin: left; transition: transform 0.2s linear; }
 

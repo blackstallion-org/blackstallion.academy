@@ -1,5 +1,4 @@
 import { asset } from "./asset";
-import { chapterLabel } from "./site";
 
 /**
  * Reel 01 · The Marwari as one painted journey (docs/marwari-scroll/CLAUDE_IMPLEMENTATION_PROMPT.md, 14 Nov 2026).
@@ -71,6 +70,8 @@ export type JourneyScene = {
   side: "left" | "right";
   /** where the reading panel sits on the sticky stage (wide screens); "top" when the subject fills the lower frame */
   place?: "top" | "bottom";
+  /** Where the painting is anchored when the stage crops it: "top" keeps the top edge (the ears) in view. */
+  focus?: "top";
   title: string;
   kicker?: string;
   body: string[];
@@ -103,7 +104,7 @@ export const ACTS: { id: ActId; numeral: string; name: string; line: string }[] 
 ];
 
 export const INTRO = {
-  kicker: chapterLabel("/legend"),
+  kicker: "Illustrated Chronicle · four acts",
   inscription: "The Marwari",
   voice: "would not leave the field.",
   sub: "Marwar is often translated as “the land of death”. It gave India a horse that would not die easily, and would not leave the field.",
@@ -236,7 +237,10 @@ export const SCENES: JourneyScene[] = [
     ],
     status: "illustration",
     alt: "Portrait of a black Marwari's head in a jewelled bridle, its ears curving inward until the tips meet.",
-    motion: { push: { scale: [1, 1.06], origin: "64% 12%" }, f: { y: [0, 4] } },
+    // 29 Nov 2026 (owner, Fix 2): the crop cut the head above the eyes; anchored to the top and pushed in only slightly from the top
+    // edge, so the whole head and both ear tips stay in view.
+    focus: "top",
+    motion: { push: { scale: [1, 1.02], origin: "64% 0%" }, f: { y: [0, 4] } },
     idle: { head: { at: [60, 45], r: [24, 44] }, pivot: [91, 98], deg: 0.9 },
     ambient: "palace",
   },
@@ -269,7 +273,7 @@ export const SCENES: JourneyScene[] = [
     kicker: "The bards",
     title: "The oral histories of Marwar were sung, not written.",
     body: [
-      "Folklore is kept in a chapter of its own, apart from this history and from the science: Kaal the black horse, the hair whorls, the Nukra lineage and the horses born to dance.",
+      "Folklore is kept in a chapter of its own, The Traditional Lore, apart from this history and from the science: Kaal the black horse, the hair whorls, the Nukra lineage and the horses born to dance.",
     ],
     link: { href: "/journal", label: "Enter the traditional lore" },
     status: "folklore",
@@ -411,4 +415,4 @@ export const SCENES: JourneyScene[] = [
 ];
 
 export const SOURCES =
-  "Breed history from the Marwari horse literature and breed-society records; the revival from Wikipedia, “Marwari horse”, and the FEI, “Discover… the Marwari” (2020), checked 2 November 2026. Stories marked folklore are told in Marwar; details vary between sources.";
+  "Breed history from the Marwari horse literature, breed-society records and the FEI. Stories marked folklore are told in Marwar; details vary between tellings.";

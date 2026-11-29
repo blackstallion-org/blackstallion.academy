@@ -12,15 +12,15 @@ import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 
 /**
- * §2 · S35 the Sovereign Codex vault. Thirteen copper-rimmed tiles in a staggered
+ * §2 · S35 the Sovereign Codex vault. Fifteen copper-rimmed tiles in a staggered
  * two-column vault; opening one ignites its rim and reveals skill, trait and the
- * ledger line. One tile open at a time. Directive 04 §1 (the 13-Pillar Sovereign Ledger).
+ * ledger line. One tile open at a time. Directive 04 §1 (the 15-Pillar Character Map).
  * Phase tabs (All / Foundation / Crucible / Sovereign Command) filter the vault; no WebGL.
  */
 export function CodexVault() {
   const [open, setOpen] = useState<number | null>(1);
   const reduced = useReducedMotion();
-  const [phaseIx, setPhaseIx] = useState<number | null>(null); // null = all thirteen
+  const [phaseIx, setPhaseIx] = useState<number | null>(null); // null = all fifteen
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const visible = phaseIx === null ? pillars : pillars.filter((p) => phases[phaseIx].pillars.includes(p.n));
@@ -29,7 +29,7 @@ export function CodexVault() {
   const colB = visible.filter((_, i) => i % 2 === 1);
 
   const tabs: { label: string; sub: string; ix: number | null }[] = [
-    { label: "All thirteen", sub: "01–13", ix: null },
+    { label: "All fifteen", sub: `01–${String(pillars.length).padStart(2, "0")}`, ix: null },
     ...phases.map((ph, i) => ({ label: `${ph.numeral} · ${ph.name}`, sub: `${String(ph.pillars[0]).padStart(2, "0")}–${String(ph.pillars[ph.pillars.length - 1]).padStart(2, "0")}`, ix: i })),
   ];
   const choose = (ix: number | null) => {
@@ -124,7 +124,7 @@ export function CodexVault() {
                   </dl>
                   <ScrollRevealText className="t-story mt-4 text-sand">{p.sub}</ScrollRevealText>
                   <p className="font-mono mt-4 text-[0.68rem] text-dust">
-                    LEDGER {String(p.n).padStart(2, "0")}/13 · DRILLED AT {rank.name.toUpperCase()}
+                    LEDGER {String(p.n).padStart(2, "0")}/{pillars.length} · DRILLED AT {rank.name.toUpperCase()}
                   </p>
                 </div>
               </motion.div>
@@ -136,12 +136,12 @@ export function CodexVault() {
   };
 
   return (
-    <section aria-labelledby="codex-h" className="relative bg-umber/40 py-[clamp(6rem,14vh,12rem)]">
+    <section id="pillars" aria-labelledby="codex-h" className="relative scroll-mt-24 bg-umber/40 py-[clamp(6rem,14vh,12rem)]">
       <div className="gutter">
         <Label>The Sovereign Codex</Label>
-        <Headline id="codex-h" className="mt-4" inscription="Thirteen pillars," voice="one sovereign ledger." />
+        <Headline id="codex-h" className="mt-4" inscription="Fifteen pillars," voice="one character map." />
         <ScrollRevealText className="t-story mt-6 max-w-2xl text-sand">
-          Nine foundations every rider on earth has learned the hard way, and four tactical disciplines that belong to BSAH. Open a tile.
+          Nine foundations every rider on earth has learned the hard way, four tactical disciplines that belong to BSAH, and two character pillars evaluated in every session. Open a tile.
         </ScrollRevealText>
         <div role="tablist" aria-label="Filter the pillars by phase" className="no-scrollbar mt-10 flex gap-2 overflow-x-auto">
           {tabs.map((t, i) => {

@@ -23,3 +23,14 @@ export const priceLabel = {
   core: `${inr(price.core)} + GST`,
   kit: `${inr(price.kit)} + GST`,
 } as const;
+
+/** What the ₹5,000 Sovereign Welcome Kit contains (owner's blueprint, 28 Nov 2026). */
+export const welcomeKit = [
+  "ASTM/SEI-certified safety helmet",
+  "Heeled riding boots",
+  "Reinforced riding gloves",
+  "Schooling whip",
+  "Blazer crest brooch",
+  "32-page Sovereign Cadet Passport",
+  "64-page Sovereign Cadet Handbook",
+] as const;

@@ -1,6 +1,7 @@
-import { chapterLabel } from "./site";
+import { asset } from "./asset";
 /**
- * /legend opening (16 Nov 2026, owner's brief): how the Marwari was made, built around the film "The Marwari Horse, Pride of
+ * /legend opening (16 Nov 2026, owner's brief; since 29 Nov 2026 the film shown is the academy's own Marwar Journey, and the
+ * YouTube documentary below survives only as the research reference): how the Marwari was made, researched from the film "The Marwari Horse, Pride of
  * India" (Absurd & Fantastical, YouTube krzoNYH1Xbk, 2020, 11 min). The film's transcript is the primary reference; every
  * claim below was checked against the record before it was written, and where the film and the record differ the record wins:
  *  - Rathores driven from Kannauj in 1193 into the Thar; strict selective breeding from the 12th century; origins otherwise
@@ -17,22 +18,23 @@ import { chapterLabel } from "./site";
  *  - Status today: "not at risk" (FAO 2007; DAD-IS 2020). The film's "only five thousand remain" is not repeated.
  * Not used: "national horse of India" (not an official designation), the film's "50,000 horsemen" figure, exact heights.
  */
+/** The film on /legend (owner's directive, 29 Nov 2026): the academy's own Marwar Journey, self-hosted; the YouTube film is gone. */
 export const film = {
-  id: "krzoNYH1Xbk",
-  title: "The Marwari Horse, Pride of India",
-  channel: "Absurd & Fantastical",
-  year: 2020,
-  minutes: 11,
-  url: "https://www.youtube.com/watch?v=krzoNYH1Xbk",
+  title: "The Marwar Journey",
+  desktop: asset("/video/marwar-journey-v4.mp4"),
+  mobile: asset("/video/marwar-journey-v4-mobile.mp4"),
+  poster: asset("/video/stallion-plate-2911-poster.webp"),
+  posterAlt: "A black Marwari stallion standing in a dark studio, its ears curving inward.",
+  caption: "The Marwar Journey · the desert, the palace and the gate · about 31 seconds · BSAH.",
 };
 
 export const origins = {
-  label: chapterLabel("/legend"),
+  label: "Act I · The Lineage & The Horse",
   inscription: "The Marwari",
   voice: "made by the desert.",
   lede: "Eight centuries, from a lost kingdom on the Ganges to the dunes of the Thar: how Rajasthan bred the horse with the curving ears.",
   filmIntro:
-    "The film retells the breed's story, from its legends to its revival. Below, the same story in five moments, checked against the historical record. Where the bards speak, we say so.",
+    "A black Marwari crosses the Thar, passes the palace and reaches the academy's gate. Below, the breed's story in five dated moments (the Historical Timeline), then the same story painted in four acts (the Illustrated Chronicle).",
   beats: [
     {
       when: "1193",
@@ -83,5 +85,5 @@ export const origins = {
     commitments: ["Preserve the Marwari's heritage", "Develop disciplined riders", "Carry India's equestrian legacy forward"],
   },
   sources:
-    "Sources: the film above; Wikipedia, “Marwari horse” (FAO 2007 and DAD-IS 2020 conservation status). Where the film and the record differ, the record is used.",
+    "Sources: the Marwari horse literature and breed-society records; conservation status from the FAO (2007) and DAD-IS (2020).",
 };

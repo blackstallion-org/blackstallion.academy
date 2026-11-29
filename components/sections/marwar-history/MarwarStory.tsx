@@ -48,7 +48,7 @@ const RELATED = [
 type Open = (chapterId: ChapterId, id: string) => void;
 
 /**
- * Chapter 01 · Marwar: the horse, the crown & the empire (/history/marwar). Seven chapters, from the Rathore horsemen before
+ * Reel 24 · Marwar: the horse, the crown & the empire (/history/marwar). Seven chapters, from the Rathore horsemen before
  * 1818 to the living Marwari. Painted reconstructions (layered plates: the horse breathes, the layers drift a little with the
  * scroll) stand beside genuine archive photographs in ivory mounts; every picture says which it is, and every photograph
  * opens in the viewer with its full record. Copy and provenance: lib/content/history/marwar.ts and marwar-archive.ts.
@@ -373,12 +373,12 @@ function Credits() {
 }
 
 function Closing() {
-  const next = nextReel("/history/marwar");
+  const next = nextReel(REEL);
   return (
     <section className="mw-ch tone-dark bg-night" data-mw-outside aria-label="Where to go next">
       <div className="mw-wrap mw-next">
         <Link href={next.href} className="mw-next-reel">
-          <span className="label text-brass">Next · Chapter {String(next.n).padStart(2, "0")}</span>
+          <span className="label text-brass">Next chapter · {String(next.n).padStart(2, "0")}</span>
           <span className="t-inscribe mt-4 block text-[clamp(1rem,0.8rem+0.8vw,1.4rem)] text-bone">{next.inscription}</span>
           <span className="t-voice block text-[clamp(2rem,1.2rem+3vw,4rem)] leading-tight text-gold">{next.voice}</span>
           <span className="mt-2 block text-sand">{next.title}: {next.blurb}</span>

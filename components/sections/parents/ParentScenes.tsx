@@ -72,7 +72,7 @@ export function ParentVantageGallery() {
       imageKey: "cadetRohan",
       subtitle: "SCENE 03 · PROGRESSION ARCHIVE",
       titleLine1: "TEN-SECOND",
-      titleLine2: "REEL",
+      titleLine2: "ARCHIVE",
       alt: "Cadet in canter progression session with biomechanical markings",
       caption: "Every canter without stirrups and lead transition logged with biomechanical overlays and delivered to your portal.",
       align: "left",

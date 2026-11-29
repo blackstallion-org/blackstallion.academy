@@ -7,15 +7,11 @@ import { motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useLenis } from "lenis/react";
-import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
 import { Arrow, Cta, Label, ReelMark } from "@/components/film/Marks";
-import { schoolsTeaser } from "@/lib/content/home";
-import { benchmark, formatINR, hubs, hubStatusLabel, model, network, simulate, tierById, tiers, TUITION_PER_MONTH, type TierId } from "@/lib/content/schools";
+import { benchmark, hubs, hubStatusLabel, model, network, tierById } from "@/lib/content/schools";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
-import { BlueprintPlan } from "./BlueprintPlan";
-import { r3 } from "@/lib/round";
 import { StaticImageReel, type StaticImageReelItem } from "@/components/sections/shared/StaticImageReel";
 import { useNearViewport } from "@/lib/motion/use-near-viewport";
 import { hubCoordinates, type HubId } from "@/lib/content/satellite-map";
@@ -70,141 +66,6 @@ export function ModelFlow() {
   );
 }
 
-/** §2 · S09 full blueprint configurator + §3 · S54 instrument panel, sharing the chosen tier. */
-export function ConfiguratorAndSimulator() {
-  const [tierId, setTierId] = useState<TierId>("standard");
-  const [cadets, setCadets] = useState(150);
-  const [share, setShare] = useState(25);
-  const tier = tierById(tierId);
-  const sim = simulate(cadets, share);
-  const maxShare = simulate(500, 30).schoolYear;
-  const gauge = Math.min(1, sim.schoolYear / maxShare);
-
-  return (
-    <>
-      <section aria-labelledby="tiers-h" className="relative overflow-hidden py-[clamp(6rem,14vh,12rem)]">
-        <div className="relative h-[55svh] min-h-[300px] mb-12"><FilmImage name="bgPavilion" grade="deep" className="opacity-100" /></div>
-
-        <div className="gutter relative grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] lg:items-center">
-          <div>
-            <Label reel={reelNo("/schools")}>For school boards</Label>
-            <Headline id="tiers-h" className="mt-4" inscription={schoolsTeaser.inscription} voice={schoolsTeaser.voice} />
-            <p className="mt-6 max-w-md text-sand">{schoolsTeaser.body}</p>
-
-            <div className="mt-10 flex flex-col border-t border-line" role="radiogroup" aria-label="Hub tier">
-              {tiers.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={tierId === t.id}
-                  onClick={() => setTierId(t.id)}
-                  className="group grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-line py-4 text-left transition-colors cursor-pointer"
-                >
-                  <span>
-                    <span className={cn("t-voice block text-2xl transition-colors", tierId === t.id ? "text-gold" : "text-sand group-hover:text-bone")}>{t.name}</span>
-                    <span className="t-ui mt-1 block text-sm text-dust">
-                      {t.stables} stables · {t.acres} · {t.cadets} cadets
-                    </span>
-                  </span>
-                  <span className={cn("font-mono text-sm", tierId === t.id ? "text-gold" : "text-dust")}>{t.capexLabel}</span>
-                </button>
-              ))}
-            </div>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Cta href="/schools/mou" variant="solid">
-                Request a draft MOU
-              </Cta>
-              <Cta href="#simulator">
-                Run the numbers
-              </Cta>
-            </div>
-          </div>
-
-          <div className="plate relative aspect-[800/460] w-full p-2">
-            <BlueprintPlan tier={tier} />
-            <p className="font-mono absolute bottom-3 right-4 text-[0.6rem] text-dust">DRAWING {tier.id.toUpperCase()} · NOT TO SCALE</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="simulator" aria-labelledby="sim-h" className="gutter relative scroll-mt-20 py-[clamp(6rem,14vh,12rem)]">
-        <Label>Return simulator</Label>
-        <Headline id="sim-h" className="mt-4" inscription="The arena pays you" voice="from month one." />
-        <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
-          <div className="flex flex-col gap-10">
-            <div>
-              <label htmlFor="sim-cadets" className="label flex justify-between text-dust">
-                <span>Enrolled cadets</span>
-                <span className="font-mono text-lg text-gold">{cadets}</span>
-              </label>
-              <input id="sim-cadets" type="range" min={100} max={500} step={10} value={cadets} onChange={(e) => setCadets(Number(e.target.value))} className="range-brass mt-4 w-full" />
-            </div>
-            <div>
-              <p className="label text-dust">School revenue share</p>
-              <div className="mt-3 flex gap-2" role="radiogroup" aria-label="Revenue share">
-                {[25, 30].map((s) => (
-                  <button key={s} type="button" role="radio" aria-checked={share === s} onClick={() => setShare(s)} className={cn("font-mono border px-5 py-3", share === s ? "border-gold text-gold" : "border-line text-sand")}>
-                    {s}%
-                  </button>
-                ))}
-              </div>
-            </div>
-            <p className="t-ui text-sm text-dust">
-              Tier: <span className="text-sand">{tier.name}</span> (indicative build cost {tier.capexLabel}, financed by the school) · change it above.
-            </p>
-            <dl className="grid grid-cols-2 gap-6 border-t border-line pt-8">
-              <div>
-                <dt className="label text-dust">Annual tuition</dt>
-                <dd className="font-mono mt-2 text-2xl text-bone">{formatINR(sim.annualTuition)}</dd>
-              </div>
-              <div>
-                <dt className="label text-dust">To the school / year</dt>
-                <dd className="font-mono mt-2 text-2xl text-gold">{formatINR(sim.schoolYear)}</dd>
-              </div>
-              <div>
-                <dt className="label text-dust">To the school / month</dt>
-                <dd className="font-mono mt-2 text-xl text-sand">{formatINR(sim.schoolMonth)}</dd>
-              </div>
-              <div>
-                <dt className="label text-dust">Arena build</dt>
-                <dd className="font-mono mt-2 text-xl text-sand">{tier.capexLabel} · school-funded</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div className="relative mx-auto aspect-[2/1.25] w-full max-w-lg" aria-live="polite">
-            <svg viewBox="0 0 400 250" className="h-full w-full" aria-hidden>
-              <path d="M40 210 A160 160 0 0 1 360 210" fill="none" stroke="color-mix(in srgb, var(--color-brass) 20%, transparent)" strokeWidth="14" />
-              <motion.path d="M40 210 A160 160 0 0 1 360 210" fill="none" stroke="var(--color-gold)" strokeWidth="14" initial={false} animate={{ pathLength: Math.max(0.02, gauge) }} transition={{ duration: 0.8, ease: ease.citadel }} />
-              {[0, 25, 50, 75, 100].map((m) => {
-                const a = Math.PI - (m / 100) * Math.PI;
-                return (
-                  <text key={m} x={r3(200 + Math.cos(a) * 185)} y={r3(214 - Math.sin(a) * 185)} textAnchor="middle" className="font-mono" fontSize="11" fill="var(--color-dust)">
-                    {m === 0 ? "0" : ""}
-                  </text>
-                );
-              })}
-            </svg>
-            <div className="absolute inset-x-0 bottom-[8%] text-center">
-              <p className="font-mono text-5xl text-gold">{formatINR(sim.schoolYear)}</p>
-              <p className="label mt-1 text-sand">to the school, per year</p>
-            </div>
-          </div>
-        </div>
-        <p className="t-ui mt-10 max-w-3xl text-xs leading-relaxed text-dust">
-          Estimate at ₹{TUITION_PER_MONTH.toLocaleString("en-IN")} monthly Core tuition per cadet before GST, at full enrolment. The school carries no construction capital; enrolment ramps up over the first terms and final terms are set in the MOU.
-        </p>
-        <div className="mt-8">
-          <Cta href="/schools/mou" variant="solid">
-            Unlock the full model &amp; draft MOU
-          </Cta>
-        </div>
-      </section>
-    </>
-  );
-}
-
 /** §3b · Six architectural studies, kept static and fully framed (16 Nov 2026: the campus set in output/imagegen/school-campus-v2; the circuit hub, stables and training ground have keys of their own so /tournaments, /fleet and /curriculum keep theirs). */
 export function SchoolArenaShowcase() {
   const arenaImages: StaticImageReelItem[] = [
@@ -243,7 +104,7 @@ export function SchoolArenaShowcase() {
   return (
     <StaticImageReel
       id="arena-showcase"
-      label="CAMPUS ARCHITECTURAL REEL"
+      label="CAMPUS ARCHITECTURAL PLATES"
       title="Campus, in six views."
       intro="Six existing Higgsfield studies, shown as undistorted stills with their captions kept clear of the image."
       items={arenaImages}

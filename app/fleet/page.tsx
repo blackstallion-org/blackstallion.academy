@@ -7,11 +7,12 @@ import { CovenantFrames } from "@/components/sections/fleet/CovenantFrames";
 import { LightTheStable } from "@/components/sections/fleet/LightTheStable";
 import { PageCurtain } from "@/components/sections/shared/PageCurtain";
 import { EditorialGallery } from "@/components/film/EditorialGallery";
+import { WelfareEthics } from "@/components/sections/fleet/WelfareEthics";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/fleet" },
   title: "The Studbook",
-  description: "Twenty-one indigenous Marwari and Kathiawari stallions: microchipped, vet-checked daily and on camera around the clock.",
+  description: "Twenty-one indigenous Marwari and Kathiawari stallions: microchipped, vet-checked daily and on camera around the clock, with the academy's equine welfare and ethics code.",
 };
 
 export default function FleetPage() {
@@ -32,6 +33,7 @@ export default function FleetPage() {
       <LightTheStable />
       <CctvGrid />
       <CareLog />
+      <WelfareEthics />
       <ReplayHeadline typeface="elegant" id="fleet-replay" label="Beyond the registry" text="No two horses tell the same story." tone="dark" defaultMode="lines" />
     </>
   );

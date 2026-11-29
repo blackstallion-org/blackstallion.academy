@@ -7,7 +7,7 @@ import { inr, priceLabel, total } from "./pricing";
  *
  * 29 Nov 2026 (founder's "48-hour launch sprint" directive): the seven base questions (tuition, the Welcome Kit, the two-tier school
  * share, ages 6–17, safety, STPCI/EFI pathways, Inaugural Assembly Showcases) come first, then the directive's ten high-intent
- * questions, verbatim except that the Passport answer uses the site's 13 pillars. Exact revenue-share slabs, host-school obligations
+ * questions, verbatim except that the Passport answer uses the site's 15 pillars. Exact revenue-share slabs, host-school obligations
  * and build costs are no longer answered in public: they live in the School Board & Partnership Brief (/schools/access).
  */
 
@@ -41,12 +41,12 @@ export const knowledge: Entry[] = [
     ask: "What age groups do you take?",
     keywords: ["age", "ages", "old", "year", "years", "young", "start", "join", "enrol", "enroll", "admission"],
     answer:
-      "Cadets from 6 to 17. They are grouped by riding readiness alongside age and school batch, and every cadet starts as a Cadet Squire on the ground, with or without riding experience.",
+      "Cadets from 6 to 17. They are grouped by riding readiness alongside age and school batch, and every cadet starts as a Squire on the ground, with or without riding experience.",
   },
   {
     id: "insurance",
     ask: "Insurance & safety record",
-    query: "What is the safety record for Cadet Lancer drills?",
+    query: "What is the safety record for mounted lance drills?",
     keywords: ["insurance", "insured", "cover", "accident", "liability", "safety", "safe", "injury", "injuries", "helmet", "fall", "record", "lancer"],
     answer:
       "BSAH describes certified helmets for every mounted minute, impact-reduction vests for jumping and lance work, and an ex-cavalry supervisor on every mounted drill. Training-hour totals, injury records and insurance cover are not published yet: the figures and the policy documents are being confirmed, and nothing is shown until they are.",
@@ -106,7 +106,7 @@ export const knowledge: Entry[] = [
     ask: "How does the Sovereign Cadet Passport work?",
     keywords: ["passport", "sovereign passport", "record", "progress", "feedback", "milestone", "milestones"],
     answer:
-      "Each cadet's Sovereign Passport tracks ranks, session milestones, instructor feedback, and the 13 pillars, giving cadets a physical record of growth and parents clear visibility into their progress.",
+      "Each cadet's Sovereign Passport tracks ranks, session milestones, instructor feedback, and the 15 pillars, giving cadets a physical record of growth and parents clear visibility into their progress.",
   },
   {
     id: "host",
@@ -154,9 +154,9 @@ export const knowledge: Entry[] = [
   {
     id: "curriculum",
     ask: "How does the curriculum work?",
-    keywords: ["curriculum", "rank", "ranks", "pillar", "pillars", "squire", "rider", "knight", "session"],
+    keywords: ["curriculum", "rank", "ranks", "pillar", "pillars", "squire", "outrider", "cavalier", "sovereign", "session", "syllabus"],
     answer:
-      "Four ranks (Cadet Squire, Cadet Rider, Cadet Knight, Sovereign Lancer) and the 13-Pillar Sovereign Ledger: nine foundations of horsemanship and four BSAH tactical disciplines. A session is 45 minutes — ground protocol, core riding, a tactical skill-at-arms module, then care and digital logging — and every session is graded and entered in the ledger the same day.",
+      "Four ranks (Squire, Outrider, Cavalier, Sovereign Cadet) and the 15-Pillar Character Map: nine foundations of horsemanship, four BSAH tactical disciplines, and two character pillars (stoic composure and breath regulation; equine stewardship). A session is 45 minutes, and every session evaluates the 15 leadership traits, recorded in the Sovereign Cadet Passport.",
   },
   {
     id: "horses",

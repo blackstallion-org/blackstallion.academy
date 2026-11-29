@@ -10,7 +10,6 @@ export interface HubInfo {
   siteplanTitle: string;
   capacityLabel: string;
   defaultCadets: number;
-  defaultShare: number;
   dimText: string;
   stablesSpec: string;
   tackSpec: string;
@@ -49,8 +48,7 @@ export const HUB_DATA: Record<string, HubInfo> = {
     layoutSub: 'STANDARD HUB LAYOUT',
     siteplanTitle: 'SITE PLAN - 0.5 ACRE (STANDARD HUB)',
     capacityLabel: '100–150',
-    defaultCadets: 140,
-    defaultShare: 25.0,
+    defaultCadets: 120,
     dimText: '40m × 25m All-Weather Sand',
     stablesSpec: '4 Timber-Louvred Loose Boxes',
     tackSpec: 'East Tack Room & Grooming Bay',
@@ -68,7 +66,6 @@ export const HUB_DATA: Record<string, HubInfo> = {
     siteplanTitle: 'SITE PLAN - 1.0 ACRE (SIGNATURE HUB)',
     capacityLabel: '200–300',
     defaultCadets: 250,
-    defaultShare: 27.5,
     dimText: '50m × 30m Covered Canopy Arena',
     stablesSpec: '8 Stables (South & North Wings)',
     tackSpec: 'Expanded Tack + VIP Viewing Deck',
@@ -86,7 +83,6 @@ export const HUB_DATA: Record<string, HubInfo> = {
     siteplanTitle: 'SITE PLAN - 1.5+ ACRES (ROYAL PAVILION)',
     capacityLabel: '300+',
     defaultCadets: 360,
-    defaultShare: 30.0,
     dimText: '60m × 35m Colonnaded Championship Arena',
     stablesSpec: '12 Stables + Veterinary Isolation Suite',
     tackSpec: 'Two-Story Royal Viewing Pavilion & Gallery',

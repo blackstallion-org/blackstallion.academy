@@ -1732,6 +1732,64 @@ progress in another session. Not tested: Safari and a real phone.
   line each For cadets, For parents, For schools. Copy in `hero` in lib/content/home.ts (`quote`, `sub`, `audience`, `pillars`, `forWhom`; `stats` is kept because
   AcademyStats still reads it), markup in `components/sections/home/Hero.tsx`, styles in `Hero.module.css` (light and dark). Checked at 1440 and 390: no overflow, h1 unchanged.
   Claims to confirm before launch (owner's wording, kept as given): "Certified safety gear", "ex-cavalry supervision", "zero operational headache", "STPCI/EFI competitive pathways".
+- [x] **28 Nov 2026 · Site Architectural Cleanup (owner's blueprint PDF, pre-boardroom consolidation).** Owner's decisions: adopt the PDF ranks and fifteen
+  pillars site-wide; ₹12,500 + GST everywhere (payments included); publish the PDF claims as written; Equine Welfare and Mokila HQ as sections, not routes.
+  - **Index (was "Reels").** Acts renamed: I The Horse & Lineage, II The Cadet & the Arena, III Campus Partnership & Command (no more duplicate "Citadel").
+    Pages renumbered 1–24 in the PDF's order (Marwar Heritage is 01); `indexAnchors` + `indexFor()` in `lib/content/site.ts` add the unnumbered entries (Equine
+    Welfare & Ethics, the 15-Pillar Character Map, the Interactive Yield Calculator, The Citadel · Mokila HQ). Page marks read "CHAPTER nn / 24"; `ReelMark` takes
+    the act from site.ts by number. Stale hard-coded reel numbers removed (Matrix, fleet portal, legend labels); in-page "REEL 0n" slide labels are "SCENE 0n".
+    `tests/site-nav.test.mjs` asserts each page appears once in the Index; `scripts/e2e-smoke.mjs` clicks "Index".
+  - **Emails.** Three public inboxes: contact@ (General & Press), partners@ (School Trustees & Principals), parents@ (Parents & Cadet Admissions). boards@
+    replaced everywhere; privacy@ stays on /privacy only.
+  - **Home = eight sections** (`app/page.tsx`): Hero (stats strip and its 25–30% removed) · NEW `HomeDifference` · the stallion with six new pins (`lib/content/anatomy.ts`:
+    Lyre Ears, Poll & Crest, Withers & Back, Chest & Shoulder, Flank & Barrel, Hocks & Hindquarters; measured on the plate film) and an "Open the full-screen
+    anatomy explorer" CTA; the Full screen button now shows wherever the browser supports it · Doors (PDF copy) · NEW `HomePassport` (four ranks, passport,
+    Welcome Kit) · NEW `HomeCircuit` (STPCI/EFI band) · Command Terminal seeded with the seven-question bank (`homeQuestions`) · Finale (Enrol a Cadet / Partner
+    Your Campus / Schedule an Inaugural Showcase). Removed from home and deleted: StoryStrip, CrisisCure, LedgerAscent, Studbook, HorseFirst, HomeConvert
+    (verifier, standings, shield), HomeChronicle, AcademyStats; intermissions, FirstRide, the home gallery and curtain left the page.
+  - **Moves.** Desert film → /history/marwar (after the legacy chapter). Root cause of the black box: `marwar-journey-v3*` were H.264 High 4:4:4 (yuv444p);
+    re-encoded as `marwar-journey-v4*` (yuv420p, CRF 20/23, faststart), `poster` on the <video>, frame watchdog, intro-aware hold. "Five doors" → /fleet; NEW
+    `WelfareEthics` on /fleet (#welfare); hub map → /tournaments; Mokila HQ block + the three inboxes on /contact (#hq; address marked SAMPLE, to be confirmed).
+  - **Calculator** (/schools#calculator): one active-cadets slider (step 1); `schoolShare()` in `lib/content/schools.ts` applies 25% up to 75 active cadets,
+    30% from 76, on ₹12,500 base tuition (GST and kit excluded); tier cards light up; every "25–30% of gross tuition" line rewritten. `tests/school-share.test.mjs`.
+  - **Content.** Ranks Squire / Outrider / Cavalier / Sovereign Cadet (ids unchanged for the database); pillars 14 Stoic composure & breath regulation and
+    15 Equine stewardship; Welcome Kit contents in `pricing.ts`; four academy lore chapters (V–VIII) on /journal; seven PDF Q&As first in `command.ts`;
+    claims ledger rows added (Blueprint Part 9); page titles aligned with the Index.
+  - **Not done / to confirm:** Mokila HQ street address; the Supabase media bucket needs `node scripts/upload-media.mjs` for the v4 films if
+    NEXT_PUBLIC_MEDIA_BASE_URL is set in production; the homepage stallion is a studio film with pins, not a 3D model (the copy no longer says "3D").
+  - Before/after screenshots: `docs/screenshots/2026-11-28-cleanup/`.
+- [x] **29 Nov 2026 · 3-Act Chapters Directive + Act I & Traditional Lore Directive (two owner PDFs).** Checklist with every item:
+  `docs/CHAPTERS_DIRECTIVE_CHECKLIST.md`.
+  - **Chapters (supersedes the 28 Nov Index).** Trigger and drawer read CHAPTERS; 18 chapters, exactly six per act (I The Lineage &
+    The Horse · II The Cadet & The Arena · III The Citadel & Command). `lib/content/site.ts`: `reels` (18, with `badge`), `subpages`
+    (merged pages keep their address and show their chapter's number via `reelNo`/`reelFor`), menus accept sub-pages by address.
+    New pages: `/icons-of-valour`, `/horses-of-india-and-the-world` (`ChapterHub`), `/sovereign-ledger` (roll of honour, ModelFlow,
+    the yield calculator, which left /schools); `/traditional-lore` redirects to /journal. Drawer fits 1366–1536 px (28 px gap,
+    clamp(1.05rem,1.35vw,1.35rem) titles), identical 3D MODEL / 3D POSE / BOARD BRIEF pills; footer lists the 18 chapters by act.
+    Mokila removed (Hyderabad registered headquarters). Tests: six per act, 01–18, footer = chapters.
+  - **Chapter scenes** (`components/sections/chapters/ChapterNote`): Hall of Valour pathway (meets, varsity colours, STPCI/EFI),
+    Circuit showcases & bootcamps, Director's ex-cavalry leadership, Monument → seven-point study (a 7th pin, Fetlock & Hoof, on
+    /anatomy#study). Five Doors moved to /schools; the Command Terminal joined /contact; Studbook welfare adds workload caps.
+  - **Act I fixes.** /legend: YouTube embed removed; `MarwariFilm` plays the self-hosted Marwar Journey (v4) with a studio poster
+    and gold controls; pills HISTORICAL TIMELINE / ILLUSTRATED CHRONICLE; "The tips touch." plate top-anchored (`focus: "top"`);
+    per-card status/caveat notes removed (folklore scenes keep one mark); the act rail shows only from 1600 px (the foot bar below).
+    The desert film left /history/marwar (it now plays in Chapter 01). /journal: "The Unwritten Scripture of the Stable" manifesto
+    above the tabs; pillars V–VIII (Devman & Panchkalyan, The Loyalty Vow, The Revaal Gait, Neza Bazi) verbatim; the 28 Nov academy
+    lore kept as "From the saddle"; the tab bar always sits below the header on a solid ground.
+  - Header: the five menu words get breathing room (smaller gap, padding before the controls; the word "Sound" hides at 1200–1365 px), checked at 1200–1536 px.
+  - Checked: lint (0 errors), typecheck, 380 unit tests, build, 21/21 e2e; the /legend film decodes frames (no YouTube iframe).
+  - Screenshots: `docs/screenshots/2026-11-29-chapters/` (drawer at 1366/1440/1536/390; every touched route at 1440/390).
+- [x] **29 Nov 2026 · Final review, link map, security pass (before merging PR #27).**
+  - Link map: `docs/LINK_MAP.md`, from a crawl of a production build (62 pages, 0 broken links, 0 missing anchors); sitemap now
+    lists /icons-of-valour, /horses-of-india-and-the-world, /sovereign-ledger and /motion-lab.
+  - Security (npm audit: 0 vulnerabilities; no critical/high findings): visitor text in the staff email subject is stripped of
+    control characters (tests/email-subject); youtube-nocookie left the CSP frame-src. Open, for the owner: `submit_lead_v2` is
+    executable by the Supabase `anon` role (a DB migration and a server-side key would close it; not changed here).
+  - Review fixes: footer act columns aligned; /anatomy says seven points; the header stays while the lore tab bar is stuck;
+    /legend act links in the foot bar below 1600 px (keyboard and screen readers); film sources line, contained studio poster,
+    source-error handling and aria-live caption; chapter numbers from `reelNo`; "Index"/"reel" leftovers; `aria-current="location"`
+    for a chapter on its sub-pages; `ChapterNote` has three layouts (columns, split, ledger) so none is used more than twice.
+  - Checked: lint (0 errors), typecheck, 382 unit tests, build, 21/21 e2e, focus rings on new pages, reduced motion.
 - [x] **29 Nov 2026 · Owner's directives: Chapter 02 (/anatomy), Chapter 05 (Icons of Valour), Chapter 06 (Horses of India & The World) and the
   18-chapter navigation.** Three PDFs from the Founder & Executive Chairman, applied as targeted fixes (nothing rebuilt; approved designs kept).
   - **Navigation → 18 chapters, 3 acts** (`chapters` in lib/content/site.ts; Acts II/III mapping agreed with the owner's developer on 29 Nov):
@@ -1788,3 +1846,22 @@ progress in another session. Not tested: Safari and a real phone.
   - Checks: lint 0 errors, typecheck, `npm test` 379/379 (site-nav rewritten for chapters), build, e2e smoke 21/21; Playwright at 1440 and 390:
     /anatomy (every Coat and Skeleton pin, ear, closing strip), the five legend/history pages (top and covenant), Alexander's rail at 1366 and
     1536 (clear of the plates), the Chapters drawer, the footer; reduced motion; keyboard focus on pins and covenant links; redirects 308.
+- [x] **29 Nov 2026 · Merge of main (PR #28) into PR #27.** Both built the 18-chapter navigation; the owner chose the directive PDF's
+  structure (six per act: II · The Cadet & The Arena, III · The Citadel & Command), so `reels`/`subpages` from PR #27 stay the source and
+  PR #28's `chapters`, `chapterOf`, `chapterLabel`, `chapterFor` and `nextReel(href)` are derived from them for its callers. Everything
+  else from PR #28 is kept: /anatomy (anchor line, ~180° ear wording, pins, Hocks, three-lessons strip), the covenant blocks and
+  "Continue the lineage" on the legends and histories, story title casing, short-route redirects. Ear rotation reads "up to ~180°"
+  in the stallion pins too.
+- [x] **29 Nov 2026 · Merge of main (PR #29, the founder's launch directives) into PR #27.** 23 conflicts resolved:
+  - **Revenue-share figures are gated (owner's choice).** The 25%/30% slabs, the school vs BSAH obligations and the yield calculator show
+    only inside the School Board & Partnership Brief (`/schools/access`, `lib/content/board-terms.ts`, server only). Chapter 17 · The
+    Sovereign Ledger keeps the roll of honour and the partnership outline, and links to the brief and to "Request a board access code".
+    The public `CitadelConfigurator`, `schoolShare()` and its test are removed. PR #29's leak guards (unit test + e2e bundle scan) pass.
+  - **Still 18 chapters.** `/app` (The Sovereign App) is a sub-page of 11 · The Guardian; the parents door on the home page links to it
+    (no new home section). For Schools menu: The Citadel, The Sovereign Ledger, the board brief, Schools & institutions.
+  - **Taken from PR #29:** the seven-point plate copy (ears, neck, chest, saddle, flank, hindquarters, hoof) on home and /anatomy, the
+    sharper 2911 plate film (the /legend film poster now uses it), the 17-question terminal (seven shown, "All questions"), ages 6–17,
+    "Cadet Welcome Kit", payment by the 5th.
+  - **Kept from PR #27:** the 8-section home, ranks Squire → Outrider → Cavalier → Sovereign Cadet and 15 pillars (PR #29's new copy said
+    13 pillars and the old rank names; corrected), only contact@ / parents@ / partners@ (the new board forms used boards@; now partners@).
+  - Checked: typecheck, lint (0 errors), 387 unit tests, build, e2e 23/23; screenshots in `docs/screenshots/2026-11-29-merge2/`.

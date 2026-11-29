@@ -1,83 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
 import { FilmImage } from "@/components/film/FilmImage";
-import { HomeHeadline as Headline } from "./HomeTypography";
-import { Arrow, Cta, Label } from "@/components/film/Marks";
+import { Arrow } from "@/components/film/Marks";
 import { CommandTeaser } from "@/components/sections/command/CommandExperience";
-import { chronicle, finale } from "@/lib/content/home";
-import { posts } from "@/lib/content/journal";
-import { entity, reelNo } from "@/lib/content/site";
-import { ease } from "@/lib/motion/tokens";
+import { finale } from "@/lib/content/home";
+import { entity } from "@/lib/content/site";
 import { cn } from "@/lib/utils";
 import { BrassBorder } from "@/components/motion/fx/BrassBorder";
 
-/** §13 Command AI · S13 terminal. Signature: the question types itself, the answer streams in. */
+/** §7 The Command Terminal (owner's blueprint): seeded with the seven-question Q&A bank. */
 export function HomeCommand() {
   return <CommandTeaser />;
 }
 
-/** §14 The Traditional Lore · S14 editorial index. Signature: the cover swaps as you move down the headlines. */
-export function HomeChronicle() {
-  const list = posts.slice(0, 4);
-  const [i, setI] = useState(0);
-  const p = list[i];
-
-  return (
-    <section aria-labelledby="chronicle-h" className="relative py-[clamp(6rem,14vh,12rem)]">
-      <div className="gutter">
-        <Label reel={reelNo("/journal")}>The Traditional Lore</Label>
-        <Headline id="chronicle-h" className="mt-4" inscription={chronicle.inscription} voice={chronicle.voice} />
-      </div>
-      <div className="gutter mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <Link href={`/journal/${p.slug}`} className="group relative block">
-          <div className="relative aspect-[4/3] overflow-hidden">
-          <AnimatePresence mode="popLayout">
-            <motion.div key={p.slug} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8, ease: ease.citadel }}>
-              <FilmImage name={p.cover} sizes="(min-width: 1024px) 55vw, 100vw" />
-            </motion.div>
-          </AnimatePresence>
-          </div>
-          <div className="relative py-6">
-            <p className="label text-brass">
-              {p.meta} · {p.minutes} min read
-            </p>
-            <p className="t-voice mt-2 text-display-3 text-bone">{p.title.join(" ")}</p>
-          </div>
-        </Link>
-        <ol className="border-t border-line">
-          {list.map((post, k) => (
-            <li data-home-detail key={post.slug}>
-              <Link
-                href={`/journal/${post.slug}`}
-                onMouseEnter={() => setI(k)}
-                onFocus={() => setI(k)}
-                className="group grid grid-cols-[2rem_1fr] gap-3 border-b border-line py-6"
-              >
-                <span className="font-mono pt-1 text-xs text-dust">{String(k + 1).padStart(2, "0")}</span>
-                <span>
-                  <span className={cn("t-voice block text-xl transition-colors md:text-2xl", i === k ? "text-gold" : "text-bone group-hover:text-gold")}>
-                    {post.title.join(" ")}
-                  </span>
-                  <span className="mt-2 block text-sm text-sand/80">{post.dek}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-          <li className="pt-8">
-            <Cta href="/journal" variant="link">
-              Read the lore
-            </Cta>
-          </li>
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/** §15 Finale · S15 The Arena is Open · Stealth Bomber & Snow Gallop Finale */
+/** §8 Finale · S15 The Arena is Open · Stealth Bomber & Snow Gallop Finale */
 export function Finale() {
   return (
     <section aria-label="The arena is open" className="relative tone-photo surface-leather min-h-[100svh] overflow-hidden bg-night">
@@ -127,7 +64,7 @@ function FinaleFrame({ inline = false }: { inline?: boolean }) {
           )}
         </div>
 
-        {/* Motto & Reel One Link */}
+        {/* Motto & chapter one link */}
         <p className="mt-5 font-serif italic text-xs sm:text-sm text-sand/80 [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">
           {entity.motto}. {entity.mottoEn}.
         </p>

@@ -279,6 +279,26 @@ Treatments (not archetypes; may repeat): **FilmNoise** (projected-film grain/dus
 
 ## 5. Sitemap, navigation and reel order
 
+> **Superseded again 29 Nov 2026 (owner's "3-Act Navigation & Chapters Drawer Architecture Directive").** The trigger and drawer
+> read **CHAPTERS**. 18 chapters, six per act. **I · The Lineage & The Horse:** 01 The Marwari (/legend) · 02 The Instrument ·
+> 03 The 3D Monument (3D MODEL) · 04 The Traditional Lore (/journal; /traditional-lore redirects) · 05 Icons of Valour
+> (/icons-of-valour: Pratap & Chetak, Rani Lakshmibai, Alexander & Bucephalus) · 06 Horses of India & The World
+> (/horses-of-india-and-the-world). **II · The Cadet & The Arena:** 07 Crisis & Cure · 08 The Matrix (/curriculum) · 09 Motion
+> Lab (3D POSE) · 10 The Shield · 11 The Guardian · 12 The Hall of Valour. **III · The Citadel & Command:** 13 The Citadel
+> (/schools, with the Five Doors gallery) · 14 The Studbook · 15 The Director · 16 The Circuit · 17 The Sovereign Ledger
+> (/sovereign-ledger, BOARD BRIEF: roll of honour, two-tier yield model, calculator) · 18 The Gate & Command (/contact, with the
+> Command Terminal). No Mokila; Hyderabad registered headquarters only. Checklist: docs/CHAPTERS_DIRECTIVE_CHECKLIST.md.
+
+> **Superseded 28 Nov 2026 (owner's Site Architectural Cleanup blueprint).** The site directory is the **Index** (no longer
+> "Reels"); page marks read "CHAPTER nn / 24". Three non-overlapping acts: **I · The Horse & Lineage** (01 Marwar Heritage,
+> 02 The Lore, 03 The Studbook Registry + Equine Welfare & Ethics, 04–11 the Marwari, the Instrument, the Monument and the
+> histories), **II · The Cadet & the Arena** (12 The 4-Level Syllabus + the 15-Pillar Character Map, 13 The Sovereign Passport &
+> Welcome Kit, 14 Safety & Ex-Cavalry Command, 15 STPCI & Interschool Championships, 16 Crisis & Cure, 17 The Matrix, 18 Motion
+> Lab, 19 The Seal), **III · Campus Partnership & Command** (20 School Infrastructure & Turnkey Model + the Interactive Yield
+> Calculator, 21 Sovereign Parent Portal & Telemetry + The Citadel · Mokila HQ, 22 Contact & Command Desk, 23 The Command, 24
+> The Director). Ranks: Squire → Outrider → Cavalier → Sovereign Cadet; fifteen pillars. Public inboxes: contact@, partners@,
+> parents@. The live order is `lib/content/site.ts` (`reels`, `tools`, `indexAnchors`); the tree below is the earlier plan.
+
 ```
 /                         Trailer (home, 15 sections)
 ├── /legend               01 The Marwari
@@ -314,6 +334,14 @@ Old routes in the client PDFs map as: `/admissions` → `/parents`, `/hubs` → 
 Format for every section: **archetype · signature moment · image key(s)**, then copy. Labels are set in `.label`; headlines are written `INSCRIPTION / war voice`. Mobile notes only where behaviour differs from "stack and fade".
 
 ### R00 · Home `/` — The Trailer
+
+> **Superseded 28 Nov 2026.** The home page is an eight-section executive lobby: 1 Hero & audience bridge · 2 The BSAH
+> difference ("Not a recreational riding club. A character crucible.") · 3 The Marwari stallion, six pins (Lyre Ears, Poll &
+> Crest, Withers & Back, Chest & Shoulder, Flank & Barrel, Hocks & Hindquarters) + the full-screen anatomy explorer · 4 Through
+> the Gate · 5 The Sovereign Cadet Passport & four ranks + the ₹5,000 Welcome Kit · 6 Interschool competitions & the STPCI/EFI
+> pathway · 7 The Command Terminal (seven-question bank) · 8 "The arena is open" (Enrol a Cadet / Partner Your Campus /
+> Schedule an Inaugural Showcase). The desert film moved to /history/marwar, the crisis slider stays on /why, the studbook and
+> "Five doors" moved to /fleet, the standings and hub map to /tournaments, the yield calculator stays on /schools.
 
 Fifteen sections in three zones, separated by two intermission cards. Each section is a teaser with one CTA to its reel. Content: `lib/content/home.ts`.
 
@@ -1255,6 +1283,14 @@ All images are AI placeholders and must be replaced with commissioned photograph
 | "110 pelvic impulses per minute" | Approximate | Use "about a hundred" | See above |
 | Tent pegging originated in the 3rd century BC in north-west India | Unverified | No | Use "an old cavalry skill" |
 | 1,480 hours, 342 canter transitions, 0 major injuries | SAMPLE | Only with SAMPLE flag until real | Client to supply live figures |
+| Instruction led by retired Indian Army Cavalry / RVC veterans and certified coaches | Owner-confirmed (28 Nov 2026) | Yes | Owner's Site Architectural Cleanup blueprint |
+| ASTM/SEI-certified safety helmets in the Welcome Kit; 1-inch heeled boots and gloves mandatory | Owner-confirmed (28 Nov 2026) | Yes | Same |
+| 4-tier institutional insurance | Owner-confirmed (28 Nov 2026) | Yes | Same |
+| 32-page Sovereign Cadet Passport; 64-page Sovereign Cadet Handbook | Owner-confirmed (28 Nov 2026) | Yes | Same |
+| Competitive pathway aligned with STPCI and EFI; interschool Tent Pegging championships | Owner-confirmed (28 Nov 2026) | Yes | Same |
+| Ages 6–17 (Grades 1–12), batches of 4–6 cadets per arena session | Owner-confirmed (28 Nov 2026) | Yes | Same |
+| Tuition ₹12,500 + GST a month, billed in advance; ₹5,000 Welcome Kit; school share 25% of net base tuition up to 75 active cadets, 30% from 76 | Owner-confirmed (28 Nov 2026) | Yes | Same; computed in `lib/content/pricing.ts` and `schoolShare()` in `lib/content/schools.ts` |
+| Mokila HQ street address | Not supplied | Only as "to be confirmed" | Owner to supply |
 
 ---
 

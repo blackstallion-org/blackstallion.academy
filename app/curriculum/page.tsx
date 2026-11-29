@@ -11,8 +11,8 @@ import { EditorialGallery } from "@/components/film/EditorialGallery";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/curriculum" },
-  title: "The Ledger",
-  description: "Four ranks, thirteen pillars, a 45-minute military session protocol and batches on your child's own campus: the BSAH curriculum.",
+  title: "The Matrix · The 4-Level Syllabus",
+  description: "Four ranks (Squire, Outrider, Cavalier, Sovereign Cadet), fifteen pillars, a 45-minute military session protocol and batches on your child's own campus: the BSAH curriculum.",
 };
 
 export default function CurriculumPage() {

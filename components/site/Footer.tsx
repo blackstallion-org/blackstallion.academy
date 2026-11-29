@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { Wordmark } from "@/components/brand/Wordmark";
-import { corridors, entity, footerNav, hidesFooter, legalNav, LOGO } from "@/lib/content/site";
+import { acts, corridors, entity, footerNav, hidesFooter, legalNav, LOGO, reels, type Act } from "@/lib/content/site";
 import { MUSIC } from "@/lib/audio/mixer";
 import { illustratedFilm, introFilm } from "@/lib/content/intro-film";
 import { journeyFilm } from "@/lib/content/journey-film";
@@ -51,18 +51,25 @@ function PublicFooter() {
           The interscholastic equestrian leadership academy and national circuit.
         </p>
 
-        {/* The eighteen chapters with their numbers and titles (lib/content/site.ts → footerNav), the same as the Chapters menu. */}
+        {/* The eighteen chapters in their three acts, with the same numbers and titles as every menu (lib/content/site.ts). */}
         <nav className="footer-meridian__nav" aria-label="Footer Navigation">
-          <ul>
-            {footerNav.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href}>
-                  <span className="mr-1.5 font-mono text-[0.72em] text-gold/80">{String(link.n).padStart(2, "0")}</span>
-                  {link.label}
-                </Link>
-              </li>
+          <div className="footer-meridian__acts mx-auto grid max-w-5xl gap-x-10 gap-y-6 text-left sm:grid-cols-3">
+            {(Object.keys(acts) as Act[]).map((act) => (
+              <div key={act}>
+                <p className="label mb-2 text-brass">Act {acts[act].numeral} · {acts[act].name}</p>
+                <ul>
+                  {footerNav.filter((link) => reels.find((r) => r.href === link.href)?.act === act).map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href}>
+                        <span className="mr-1.5 font-mono text-[0.72em] text-gold/80">{String(link.n).padStart(2, "0")}</span>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </nav>
 
         {/* Tri-Corridor Direct Contacts */}
@@ -81,7 +88,7 @@ function PublicFooter() {
         {/* Institutional copyright, regulatory authority & legal directory */}
         <div className="footer-meridian__copy">
           <p>
-            © {COPYRIGHT_YEAR} {entity.parent} · Operating arm: {entity.operator} (BSAH) · Sanctioned by the {entity.council} ({entity.councilShort}) · {entity.hq}.
+            © {COPYRIGHT_YEAR} {entity.parent} · Operating arm: {entity.operator} (BSAH) · Sanctioned by the {entity.council} ({entity.councilShort}) · {entity.city}.
           </p>
           {/* Music credit (public/audio/LICENSES.md). */}
           <p className="mt-2 opacity-80">

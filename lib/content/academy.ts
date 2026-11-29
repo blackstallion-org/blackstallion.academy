@@ -1,5 +1,5 @@
 import type { MediaKey } from "./media";
-import { inr, price, priceLabel, total } from "./pricing";
+import { inr, price, priceLabel, total, welcomeKit } from "./pricing";
 
 /** Reels 07–09 and the credits page. Blueprint Part 6 (R07 Cadets, R08 Parents, R09 Safety, About). */
 
@@ -7,9 +7,9 @@ import { inr, price, priceLabel, total } from "./pricing";
 
 /** SAMPLE spotlights, names from the client docs. */
 export const spotlights: { name: string; rank: string; hub: string; hours: number; honour: string; image: MediaKey; code: string }[] = [
-  { name: "Cadet Alpha", rank: "Cadet Knight", hub: "Zone 01A · Financial District Hub", hours: 48, honour: "National STPCI qualifier", image: "cadetZayd", code: "BSAH-2026-HYD-042" },
-  { name: "Cadet Bravo", rank: "Cadet Knight", hub: "Zone 01C · Gachibowli Academic Axis", hours: 36, honour: "Mounted archery champion", image: "cadetAnanya", code: "BSAH-2026-HYD-017" },
-  { name: "Cadet Charlie", rank: "Cadet Rider", hub: "Zone 01B · Begumpet Heritage Belt", hours: 24, honour: "Perfect canter score", image: "cadetRohan", code: "BSAH-2026-HYD-088" },
+  { name: "Cadet Alpha", rank: "Cavalier", hub: "Zone 01A · Financial District Hub", hours: 48, honour: "National STPCI qualifier", image: "cadetZayd", code: "BSAH-2026-HYD-042" },
+  { name: "Cadet Bravo", rank: "Cavalier", hub: "Zone 01C · Gachibowli Academic Axis", hours: 36, honour: "Mounted archery champion", image: "cadetAnanya", code: "BSAH-2026-HYD-017" },
+  { name: "Cadet Charlie", rank: "Outrider", hub: "Zone 01B · Begumpet Heritage Belt", hours: 24, honour: "Perfect canter score", image: "cadetRohan", code: "BSAH-2026-HYD-088" },
 ];
 
 export const passport = {
@@ -54,7 +54,7 @@ export const reels: { title: string; who: string; image: MediaKey; track?: boole
   { title: "First canter", who: "Charlie, 13", image: "cadetRohan" },
   { title: "First peg carried", who: "Alpha, 15", image: "currTentpeg", track: false },
   { title: "Archery at the canter", who: "Bravo, 14", image: "currArchery" },
-  { title: "Riding without reins", who: "Knight squad", image: "currFormation" },
+  { title: "Riding without reins", who: "Cavalier squad", image: "currFormation" },
 ];
 
 /* ------------------------------------------------------------------ R08 · Parents */
@@ -63,22 +63,22 @@ export const admissions = [
   { title: "Enquire", text: "Fill the form, or scan the flyer at your school." },
   { title: "Visit the hub", text: "Meet the instructor and the stallions." },
   { title: "Assessment ride", text: "Twenty minutes to place your child in the right batch." },
-  { title: "Onboarding", text: "Passport stamped, uniform sized, welcome box." },
+  { title: "Onboarding", text: "Passport stamped, uniform sized, Welcome Kit issued." },
   { title: "First session", text: "Passport scanned at the gate; you get the first alert." },
 ];
 
 /** Institutional pricing (Master Refinement §9.1). GST added at billing. */
 export const fees = [
   { item: "Core Cadets (monthly)", detail: `Three sessions a week + skill-at-arms + STPCI registration · ${priceLabel.core.replace("+ GST", "+ 18% GST")} (${inr(total.monthly)}), billed monthly (online payment not yet live)`, amount: price.core },
-  { item: "Cadet Welcome Kit (one-time, mandatory)", detail: `Bandhgala tunic, helmet, boots, handcrafted Sovereign Passport · ${priceLabel.kit.replace("+ GST", "+ 18% GST")} (${inr(total.kit)}), paid once`, amount: price.kit },
+  { item: "Cadet Welcome Kit (one-time, mandatory)", detail: `${welcomeKit.join(", ")} · ${priceLabel.kit.replace("+ GST", "+ 18% GST")} (${inr(total.kit)}), paid once`, amount: price.kit },
 ];
 
 export const faq = [
-  { q: "What age can my child start?", a: "From 6 to 17. Cadets are grouped by riding readiness alongside age and school batch, and everyone starts at Cadet Squire, on the ground." },
+  { q: "What age can my child start?", a: "The 4-Level Cadet Syllabus is structured for school students aged 6 to 17 (Grades 1 through 12), grouped into age- and skill-appropriate batches of 4 to 6 cadets per arena session. Everyone starts at Squire, on the ground." },
   { q: "Does my child need riding experience?", a: "No. Experience moves a cadet faster, never past the rules." },
-  { q: "Is it safe?", a: "Safety is the first promise: ex-cavalry instructors, a spotter on every mounted drill, certified helmets, daily vet checks. Accident-insurance terms are being confirmed. See the Shield for the full protocol." },
+  { q: "Is it safe?", a: "Safety is the first promise: ex-cavalry instructors, a spotter on every mounted drill, ASTM/SEI-certified helmets, 1-inch heeled boots and gloves, daily vet checks, and 4-tier institutional insurance. See the Shield for the full protocol." },
   { q: "Will it clash with school?", a: "Sessions run on your child's own campus, before or after school hours." },
-  { q: "What if my child falls?", a: "Falls are part of riding. Cadets wear certified helmets and learn how to fall before they canter. Accident-insurance terms are being confirmed and will be published." },
+  { q: "What if my child falls?", a: "Falls are part of riding. Cadets start on calm, temperament-tested school-master horses, wear certified helmets and learn how to fall before they canter, backed by 4-tier institutional insurance." },
   { q: "Can I watch?", a: "From the rail during sessions. After every session, the BSAH app shares what was ridden and how your child is progressing, the same day." },
   { q: "How do I pay?", a: `Monthly. Core Cadets is ${priceLabel.core.replace("+ GST", "+ 18% GST")} (${inr(total.monthly)}) a month; the Cadet Welcome Kit is ${priceLabel.kit} (${inr(total.kit)}), paid once with the first month (${inr(total.firstMonth)} in all). Online payment (including UPI Autopay) is being set up; no payment is taken on this website yet.` },
   { q: "Can we pause?", a: "Yes, with 30 days' notice. (Sample policy; final terms at enrolment.)" },
@@ -92,9 +92,9 @@ export const kitLabels = [
 ];
 
 export const shields = [
-  { big: "Ex-military", title: "Instructors", line: "Recruited from retired Indian Army RVC, 61st Cavalry JCOs/NCOs and NCC Equestrian Wings." },
+  { big: "Ex-military", title: "Instructors", line: "Led by retired Indian Army Cavalry / RVC veterans and certified coaches who enforce punctuality, turnout, and zero-ego accountability." },
   { big: "Daily", title: "Veterinary & livestock care", line: "On-campus equine vet protocols; strict hydration and feeding logs." },
-  { big: "Cover", title: "Insurance", line: "Accident-insurance terms are being confirmed and will be published here." },
+  { big: "Cover", title: "Insurance", line: "4-tier institutional insurance behind every cadet, every session." },
 ];
 
 export const orders = [

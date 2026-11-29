@@ -33,38 +33,46 @@ export function AnimatedMenuText({ children, className, center = false, active }
   const letters = children.split("");
   const delay = (i: number) => (center ? STAGGER * Math.abs(i - (letters.length - 1) / 2) : STAGGER * i);
   const controlled = active !== undefined;
+  // Each word rolls inside its own clip, so a long title can wrap onto a second line (28 Nov 2026: the Index's longer
+  // chapter titles ran into the next column when the whole title was one unbreakable row). Letter delays stay global.
+  // Each clip has 0.2em of room below the line so descenders (g, y, p) are not cut; the rows travel 125% so the hidden row
+  // stays fully below that room.
+  const words: { text: string; start: number }[] = [];
+  let at = 0;
+  for (const word of children.split(" ")) {
+    words.push({ text: word, start: at });
+    at += word.length + 1;
+  }
+  const row = (word: { text: string; start: number }, from: string | number, to: string | number) =>
+    word.text.split("").map((l, i) => (
+      <motion.span
+        key={i}
+        className="inline-block"
+        variants={{ initial: { y: from }, hovered: { y: to } }}
+        transition={{ ease: [0.65, 0, 0.35, 1], duration: 0.45, delay: delay(word.start + i) }}
+      >
+        {l}
+      </motion.span>
+    ));
 
   return (
     <motion.span
       initial="initial"
       animate={controlled ? (active ? "hovered" : "initial") : undefined}
       whileHover={controlled ? undefined : "hovered"}
-      className={cn("relative block overflow-hidden", className)}
+      className={cn("relative block", className)}
       style={{ lineHeight: 0.98 }}
     >
       <span className="sr-only">{children}</span>
-      <span aria-hidden className="block whitespace-pre">
-        {letters.map((l, i) => (
-          <motion.span
-            key={i}
-            className="inline-block"
-            variants={{ initial: { y: 0 }, hovered: { y: "-100%" } }}
-            transition={{ ease: [0.65, 0, 0.35, 1], duration: 0.45, delay: delay(i) }}
-          >
-            {l === " " ? " " : l}
-          </motion.span>
-        ))}
-      </span>
-      <span aria-hidden className="absolute inset-0 block whitespace-pre">
-        {letters.map((l, i) => (
-          <motion.span
-            key={i}
-            className="inline-block"
-            variants={{ initial: { y: "100%" }, hovered: { y: 0 } }}
-            transition={{ ease: [0.65, 0, 0.35, 1], duration: 0.45, delay: delay(i) }}
-          >
-            {l === " " ? " " : l}
-          </motion.span>
+      <span aria-hidden className="block">
+        {words.map((w, wi) => (
+          <span key={wi}>
+            {wi > 0 && " "}
+            <span className="relative -mb-[0.2em] inline-block overflow-hidden whitespace-nowrap pb-[0.2em] align-bottom">
+              <span className="block">{row(w, 0, "-125%")}</span>
+              <span className="absolute inset-x-0 top-0 block">{row(w, "125%", 0)}</span>
+            </span>
+          </span>
         ))}
       </span>
     </motion.span>

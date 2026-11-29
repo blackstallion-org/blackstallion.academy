@@ -197,7 +197,7 @@ export function WebGLTransitionSlider({
   className,
   heightClass = "h-[540px] md:h-[680px]",
   title = "WebGL Image Transition",
-  kicker = "Reel 06 · Liquid Displacement",
+  kicker = "Liquid Displacement",
   showCaption = true,
   onSlideChange,
 }: WebGLTransitionSliderProps) {

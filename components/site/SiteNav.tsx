@@ -11,7 +11,7 @@ import { Wordmark } from "@/components/brand/Wordmark";
 import { SoundToggle } from "@/components/site/SoundToggle";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { AnimatedMenuText } from "@/components/ui/animated-menu";
-import { acts, chapters, corridors, introFilm, isConsolePath, menuHolds, navCta, navMenus, reels, tools, type Act, type NavMenu } from "@/lib/content/site";
+import { acts, corridors, introFilm, isConsolePath, menuHolds, navCta, navMenus, indexFor, reelFor, type Act, type NavMenu } from "@/lib/content/site";
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
@@ -22,7 +22,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Global navigation. Hides while scrolling down, returns on the way up.
  */
 export function SiteNav() {
-  // The staff console has its own header (app/admin/AdminShell.tsx); the film's bar and reels menu stay on the public site.
+  // The staff console has its own header (app/admin/AdminShell.tsx); the film's bar and the Chapters drawer stay on the public site.
   if (isConsolePath(usePathname())) return null;
   return <PublicNav />;
 }
@@ -39,10 +39,14 @@ function PublicNav() {
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setHidden(y > 240 && y > prev && !open && mega === null);
+    // 29 Nov 2026 (owner, Fix 5): while a sticky bar sits under the header (the /journal lore tabs), the header stays put, so
+    // the bar never overlaps it and no strip of page shows above the bar.
+    const loreBar = document.querySelector(".lore-index");
+    const barStuck = loreBar ? loreBar.getBoundingClientRect().top <= 81 : false;
+    setHidden(y > 240 && y > prev && !open && mega === null && !barStuck);
   });
 
-  // Sticky bars below the nav (the /journal chapter index) follow it up when it hides: html[data-nav-hidden] (globals.css).
+  // Marks the document while the header is hidden (html[data-nav-hidden]), for anything that needs to follow it.
   useEffect(() => {
     document.documentElement.toggleAttribute("data-nav-hidden", hidden);
     return () => document.documentElement.removeAttribute("data-nav-hidden");
@@ -84,7 +88,7 @@ function PublicNav() {
             <Wordmark layout="inline" className="hidden min-[340px]:inline-flex" />
           </Link>
 
-          <nav aria-label="Primary" className="hidden min-w-0 flex-1 items-center gap-[clamp(0.9rem,1.7vw,2rem)] pl-[clamp(0.75rem,2.2vw,2.5rem)] min-[75rem]:flex">
+          <nav aria-label="Primary" className="hidden min-w-0 flex-1 items-center gap-[clamp(0.7rem,1.2vw,2rem)] pl-[clamp(0.75rem,1.8vw,2.5rem)] min-[75rem]:flex">
             {navMenus.map((m, i) => {
               const here = menuHolds(m, pathname);
               const isOpen = mega === i;
@@ -131,7 +135,8 @@ function PublicNav() {
           </nav>
           <div className="min-w-0 flex-1 min-[75rem]:hidden" />
 
-          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+          {/* pl keeps the five words clear of the account button now that the trigger reads "Chapters" (29 Nov 2026). */}
+          <div className="flex shrink-0 items-center gap-1 pl-3 sm:gap-3">
             <Link
               href="/admin/login"
               aria-label="Staff sign-in"
@@ -180,7 +185,7 @@ function PublicNav() {
 /**
  * The header's full-screen editorial mega menu: the ivory page drawn down under the bar, the menu's title and one line, then
  * three columns of italic page titles under thin rules (no numbers: the menus group pages by subject, so reel numbers
- * would jump about; the numbers live in the Reels menu, the footer and each page's reel mark). The bar stays above it, so moving along the five words switches
+ * would jump about; the numbers live in the Chapters drawer, the footer and each page's chapter mark). The bar stays above it, so moving along the five words switches
  * menus in place. Escape closes and returns focus to the word; a keyboard opening moves focus to the first link; tabbing out
  * closes it. Reduced motion: a plain fade.
  */
@@ -410,11 +415,6 @@ function Menu({ onClose }: { onClose: () => void }) {
     };
   }, [lenis, onClose]);
 
-  const byAct = (act: Act) => chapters.filter((c) => c.act === act);
-  const titleOf = (href: string) => reels.find((r) => r.href === href)?.title ?? tools.find((t) => t.href === href)?.title ?? href;
-  const badgeOf = (href: string) => (href === "/statue" ? "3D Model" : tools.find((t) => t.href === href)?.badge);
-  const isHere = (href: string) => pathname === href || pathname.startsWith(`${href}/`) || (href === "/statue" && pathname === "/lithos");
-
   return (
     <motion.div
       id="site-menu"
@@ -467,8 +467,13 @@ function Menu({ onClose }: { onClose: () => void }) {
         </ul>
       </nav>
 
-      {/* The eighteen chapters in their three acts, side by side (the original structure; the parchment ground and the colours are the 31 Oct ones). */}
-      <div className="gutter grid gap-12 pb-12 pt-6 md:grid-cols-3 md:gap-10 md:pt-12">
+      {/* The eighteen chapters in their three acts, six each, side by side (owner's directive, 29 Nov 2026). Tighter gutter, a 28 px
+          column gap and clamp(1.05rem, 1.35vw, 1.35rem) titles keep all three columns inside 1366–1536 px laptop screens. */}
+      <div className="gutter pt-8 md:pt-12">
+        <h2 className="t-inscribe text-[clamp(1.6rem,3vw,2.4rem)] tracking-[0.08em] text-bone">Chapters</h2>
+        <p className="t-story mt-2 max-w-xl text-sand">Eighteen chapters in three acts: the lineage and the horse, the cadet and the arena, the citadel and command.</p>
+      </div>
+      <div className="grid gap-12 px-[clamp(1rem,3.2vw,3rem)] pb-12 pt-6 md:grid-cols-3 md:gap-7 md:pt-8">
         {(Object.keys(acts) as Act[]).map((act, col) => (
           <motion.div
             key={act}
@@ -480,46 +485,21 @@ function Menu({ onClose }: { onClose: () => void }) {
               Act {acts[act].numeral} · {acts[act].name}
             </p>
             <ul className="mt-4">
-              {byAct(act).map((c) => {
-                const first = c.pages[0];
-                const badge = badgeOf(first);
-                // The chapter row already links its first page; list it again only when the chapter is titled differently.
-                const subPages = c.pages.filter((h, i) => !(i === 0 && titleOf(h) === c.title));
+              {indexFor(act).map((e) => {
+                // A merged sub-page (e.g. /story/pratap-chetak) lights its chapter (Icons of Valour).
+                const active = reelFor(pathname)?.href === e.href;
+                // The chapter itself is the "page"; on one of its merged sub-pages it is only the current location.
+                const current = active ? (pathname === e.href ? "page" : "location") : undefined;
                 return (
-                  <li key={c.n}>
-                    <ReelLink href={first} onClose={onClose} active={c.pages.some(isHere)} current={isHere(first)} n={c.n} title={c.title}>
-                      {badge && (
-                        // From 1280 px only: in the narrower three-column menu it ran into the next column.
-                        <span className="hidden rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-widest text-gold transition-colors group-hover:bg-gold group-hover:text-night xl:inline-block">
-                          {badge}
+                  <li key={e.href}>
+                    <ReelLink href={e.href} onClose={onClose} active={active} current={current} n={e.n} title={e.title}>
+                      {e.badge && (
+                        // One pill style for all three badges (3D MODEL, 3D POSE, BOARD BRIEF): mono caps, a gold hairline, gold fill on hover.
+                        <span className="inline-block shrink-0 whitespace-nowrap rounded-full border border-gold/50 bg-gold/10 px-2.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-widest text-gold transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-night group-focus-visible:bg-gold group-focus-visible:text-night">
+                          {e.badge}
                         </span>
                       )}
                     </ReelLink>
-                    {/* A chapter with several pages lists them under its title, without numbers (the chapter carries the number). */}
-                    {c.pages.length > 1 && subPages.length > 0 && (
-                      <ul className="border-b border-line pb-2 pl-9">
-                        {subPages.map((href) => {
-                          const sub = badgeOf(href);
-                          return (
-                            <li key={href}>
-                              <Link
-                                href={href}
-                                onClick={onClose}
-                                aria-current={isHere(href) ? "page" : undefined}
-                                className={cn(
-                                  "t-ui flex min-h-11 items-center gap-3 text-[0.95rem] transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
-                                  isHere(href) ? "text-gold" : "text-sand",
-                                )}
-                              >
-                                <span aria-hidden className="h-px w-3 bg-line" />
-                                {titleOf(href)}
-                                {sub && href !== first && <span className="font-mono text-[0.6rem] uppercase tracking-widest text-gold/80">{sub}</span>}
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
                   </li>
                 );
               })}
@@ -557,27 +537,30 @@ function Menu({ onClose }: { onClose: () => void }) {
   );
 }
 
-/** One row of the chapters menu: the title rolls letter by letter on hover and on keyboard focus. */
-/** `active` colours the row when the visitor is anywhere in the chapter; `current` (the row's own page) alone sets aria-current. */
-function ReelLink({ href, onClose, active, current = active, n, title, children }: { href: string; onClose: () => void; active: boolean; current?: boolean; n: number; title: string; children?: React.ReactNode }) {
+/** One row of the Chapters drawer: the title rolls letter by letter on hover and on keyboard focus. */
+function ReelLink({ href, onClose, active, current, n, title, children }: { href: string; onClose: () => void; active: boolean; current?: "page" | "location"; n: number; title: string; children?: React.ReactNode }) {
   const [hot, setHot] = useState(false);
   return (
     <Link
       href={href}
       onClick={onClose}
-      aria-current={current ? "page" : undefined}
+      aria-current={current}
       onMouseEnter={() => setHot(true)}
       onMouseLeave={() => setHot(false)}
       onFocus={() => setHot(true)}
       onBlur={() => setHot(false)}
       className="group flex items-center justify-between gap-4 border-b border-line py-3"
     >
-      <div className="flex items-baseline gap-4">
+      <div className="flex min-w-0 items-baseline gap-3">
         <span className="font-mono text-xs text-gold/80">{pad(n)}</span>
         <AnimatedMenuText
           center
           active={hot}
-          className={cn("t-voice text-[clamp(1.25rem,2vw,1.85rem)] transition-colors group-hover:text-gold group-focus-visible:text-gold", active ? "text-gold" : "text-bone")}
+          className={cn(
+            "t-voice min-w-0 transition-colors group-hover:text-gold group-focus-visible:text-gold",
+            "text-[1.45rem] md:text-[clamp(1.05rem,1.35vw,1.35rem)]",
+            active ? "text-gold" : "text-bone",
+          )}
         >
           {title}
         </AnimatedMenuText>

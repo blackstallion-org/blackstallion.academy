@@ -15,6 +15,11 @@ export type Hotspot = {
   film: { x: number; y: number };
 };
 
+/**
+ * The six home pins (owner's blueprint, 28 Nov 2026) and a seventh, the fetlock and hoof, for the full seven-point study on
+ * /anatomy (owner's directive, 29 Nov 2026). Equine biomechanics blended with horsemanship discipline. `short` is the
+ * owner's wording, verbatim. Film positions measured on the stallion-plate-2811 frame (horse facing left).
+ */
 export const hotspots: Hotspot[] = [
   { id: "ears", film: { x: 27.7, y: 6.3 } },
   { id: "neck", film: { x: 39.9, y: 25.0 } },
@@ -49,10 +54,10 @@ export const instrumentNodes: InstrumentNode[] = [
     legend: "Marwar riders are said to have watched the ears at night, trusting them to turn toward ambushers in the dark.",
   },
   {
-    id: "neck", name: "Neck", region: "Cervical crest", title: "The Crest",
-    anatomy: "The high, arched crest of the neck, carried on the cervical vertebrae. The horse uses it as a counterweight to stay balanced when it turns or changes pace.",
-    teaches: "A soft, level neck asks for a level rider: head stacked over the spine, not pushed forward. The cadet learns to shift balance with small movements, not force.",
-    benefit: "Trains an upright, stacked posture: head over shoulders over hips, held lightly rather than rigidly.",
+    id: "poll", name: "The Poll & Crest", region: "Balance & Softness", title: "Balance & Softness",
+    anatomy: "The sensitive nerve junction behind the ears, and the arched crest of the neck.",
+    teaches: "Responds to soft, elastic rein contact—never pulling or force.",
+    benefit: "Soft hands and an upright, stacked carriage.",
     legend: "Stablemen in Marwar are said to have judged a horse's readiness by how it carried its neck.",
   },
   {

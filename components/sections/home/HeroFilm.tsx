@@ -168,7 +168,7 @@ export function HeroFilm({ film = OPENING_FILM }: { film?: HeroFilmSpec } = {}) 
     if (endTitle) { finished.current = true; if (video) holdLastFrame(video); }
     setState("skipped");
     // Skipping lands on the story that follows the film.
-    const target = document.querySelector<HTMLElement>("[data-home-story]") ?? document.getElementById("doctrine");
+    const target = document.getElementById("difference") ?? document.getElementById("doctrine");
     if (!target) return;
     if (lenis && !reduced) lenis.scrollTo(target, { immediate: true });
     else target.scrollIntoView({ behavior: "instant" });

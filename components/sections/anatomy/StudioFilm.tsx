@@ -109,6 +109,9 @@ export function StudioFilm({
     if (v.paused) { setPaused(false); v.play().catch(() => setPaused(true)); }
     else { setPaused(true); v.pause(); }
   };
+  // Full screen is offered wherever the browser supports it on an element (iPhone Safari does not; there the explorer link serves).
+  const [canFullscreen, setCanFullscreen] = useState(false);
+  useEffect(() => { setCanFullscreen(Boolean(document.fullscreenEnabled && box.current?.requestFullscreen)); }, []);
   const toggleFullscreen = useCallback(() => {
     const el = box.current;
     if (!el) return;
@@ -147,10 +150,12 @@ export function StudioFilm({
   // when the camera is in, so they move to the bottom-right for that view.
   const activeX = active ? left0 + tx + s * (active.x / 100) * fw : 0;
   const activeY = active ? top0 + ty + s * (active.y / 100) * fh : 0;
-  const controlsW = W >= 600 ? 420 : 280; // three buttons from sm up, two on a phone
-  const controlsLow = zoomed && activeY < 96 && activeX > W - controlsW;
+  // From sm up the buttons sit in one row; on a phone the Full screen button (where supported) makes three, which can wrap.
+  const controlsW = W >= 600 ? 420 : canFullscreen ? 400 : 280;
+  const band = W < 600 && canFullscreen ? 112 : 88;
+  const controlsLow = zoomed && activeY < band + 8 && activeX > W - controlsW;
   /** A point that is not the chosen one and would show from behind the buttons while the camera is in. */
-  const underControls = (x: number, y: number) => zoomed && x > W - controlsW && (controlsLow ? y > H - 88 : y < 88);
+  const underControls = (x: number, y: number) => zoomed && x > W - controlsW && (controlsLow ? y > H - band : y < band);
   // feather the film's side edges whenever one of them is on the stage (at rest on a wide stage, or slid aside beside the card)
   const filmLeft = left0 + tx;
   const feather = filmLeft > 0.5 || filmLeft + s * fw < W - 0.5;
@@ -256,9 +261,11 @@ export function StudioFilm({
             {paused ? "Play film" : "Pause film"}
           </button>
         )}
-        <button type="button" onClick={toggleFullscreen} aria-pressed={fullscreen} className="label hidden min-h-11 rounded-full border border-line bg-black/60 px-4 text-[0.62rem] text-sand backdrop-blur-sm transition-colors hover:text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:inline-flex sm:items-center">
-          {fullscreen ? "Exit full screen" : "Full screen"}
-        </button>
+        {canFullscreen && (
+          <button type="button" onClick={toggleFullscreen} aria-pressed={fullscreen} className="label inline-flex min-h-11 items-center rounded-full border border-line bg-black/60 px-4 text-[0.62rem] text-sand backdrop-blur-sm transition-colors hover:text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+            {fullscreen ? "Exit full screen" : "Full screen"}
+          </button>
+        )}
       </div>
 
       {/* detail slot: a side panel from lg up, a bottom sheet in full screen on small screens; below lg the caller shows it under the plate */}

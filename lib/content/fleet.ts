@@ -118,3 +118,22 @@ export const fleetWorlds: { id: FleetWorldId; label: string; title: string; line
   { id: "village", label: "Village", title: "In the lane.", line: "Water carried home, goats driven out, an elder on his charpai. In Marwar the horse has always been part of the day.", image: "fleetWorldVillage", sound: "A village afternoon, herders whistling" },
   { id: "field", label: "Field", title: "At the rack.", line: "Hay at the rack under the neem, and a tent-pegging lane marked out beyond the shamiana: where the horses spend their day.", image: "fleetWorldField", sound: "A horse eating, a far-off cheer" },
 ];
+
+/**
+ * Equine Welfare & Ethics (/fleet#welfare; owner's blueprint, 28 Nov 2026: Act I of the Index). Every line restates a practice
+ * the site already publishes elsewhere (the safety orders, the stable log, the lore of trust and release); nothing new is claimed.
+ */
+export const welfare = {
+  label: "Equine Welfare & Ethics",
+  inscription: "The horse",
+  voice: "comes first.",
+  lede: "A cadet's first duty is to the horse. These are the standing rules every hub keeps.",
+  principles: [
+    { n: "01", title: "Checked before cadets", text: "Hooves, temperature and tack are checked before any cadet mounts. A horse that is not right does not work." },
+    { n: "02", title: "A vet every day", text: "A daily veterinary round: temperatures, eyes, gait and hooves, written into the stable log." },
+    { n: "03", title: "Workload caps and rest", text: "Every horse works within a daily session cap and has rest days. In the heat, sessions move to cooler hours and water is given every session." },
+    { n: "04", title: "Trust and release", text: "No horse is dominated by force or shouting. Calm posture, clear aids, and pressure released the moment the horse tries." },
+    { n: "05", title: "Temperament-tested school-masters", text: "Beginners ride calm, temperament-tested school-master horses, matched to the cadet's rank and size." },
+    { n: "06", title: "Known by name", text: "Every horse is microchipped (ISO 11784), named in the studbook, and cared for by the cadets who ride it." },
+  ],
+} as const;

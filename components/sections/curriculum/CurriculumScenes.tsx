@@ -35,7 +35,7 @@ export function Staircase() {
   return (
     <section aria-labelledby="ranks-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
       <Label>Four ranks</Label>
-      <Headline id="ranks-h" className="mt-4" inscription="Squire to" voice="Sovereign Lancer." />
+      <Headline id="ranks-h" className="mt-4" inscription="Squire to" voice="Sovereign Cadet." />
       <div ref={ref} className="mt-16 grid gap-4 md:h-[62svh] md:grid-cols-4 md:items-end md:gap-2" role="tablist" aria-label="Cadet ranks">
         {ranks.map((r_, i) => (
           <motion.button

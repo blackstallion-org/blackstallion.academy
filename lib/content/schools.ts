@@ -25,29 +25,12 @@ export type Tier = {
   includes: string[];
 };
 
-/** Indicative infrastructure cost for the school to finance and build, to BSAH's specification (not BSAH's investment). */
+/** Indicative cost of the arena and stalls the school allocates, to BSAH's specification (not BSAH's investment). */
 export const tiers: Tier[] = [
   { id: "standard", name: "Standard Hub", stables: 4, acres: "0.5 acre", cadets: "100–150", capexLakh: 8.2, capexLabel: "₹8.20 L", includes: ["4 stables", "Sand arena", "Fencing", "Tack room"] },
   { id: "signature", name: "Signature Hub", stables: 8, acres: "1 acre", cadets: "200–300", capexLakh: 15, capexLabel: "₹15.00 L", includes: ["8 stables", "Full arena", "AC lounge", "Floodlights"] },
   { id: "royal", name: "Royal Pavilion", stables: 12, acres: "1.5+ acres", cadets: "300+", capexLakh: 25, capexLabel: "₹25.00 L+", includes: ["12 stables", "Cavalry arena", "VIP deck", "STPCI host venue"] },
 ];
-
-export const TUITION_PER_MONTH = price.core; // ₹ per cadet (Core tier), before GST
-
-/** School income at a given enrolment and revenue share (before the school's own infrastructure cost). */
-export function simulate(cadets: number, sharePct: number) {
-  const annualTuition = cadets * TUITION_PER_MONTH * 12;
-  const schoolYear = annualTuition * (sharePct / 100);
-  const schoolMonth = schoolYear / 12;
-  return { annualTuition, schoolYear, schoolMonth };
-}
-
-/** ₹1,44,00,000 → "₹1.44 Cr"; ₹36,00,000 → "₹36.0 L" */
-export function formatINR(n: number) {
-  if (n >= 1e7) return `₹${(n / 1e7).toFixed(2)} Cr`;
-  if (n >= 1e5) return `₹${(n / 1e5).toFixed(1)} L`;
-  return `₹${new Intl.NumberFormat("en-IN").format(Math.round(n))}`;
-}
 
 export const model = [
   { n: "01", title: "The school builds the arena", line: "The school finances, builds and provides the equestrian arena and its infrastructure (stables, fencing, utilities, access) to BSAH's specification." },

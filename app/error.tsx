@@ -22,14 +22,14 @@ export default function RouteError({ error, retry }: { error: unknown; retry: ()
       </h1>
       <p className="t-story mt-6 max-w-xl text-sand">
         Something went wrong while showing this page. Nothing you entered has been sent. Try again, or continue from the
-        opening chapter.
+        first chapter.
       </p>
       <div className="mt-10 flex flex-wrap gap-4">
         <button type="button" onClick={() => retry()} className="label bg-gold px-6 py-4 text-night hover:bg-bone">
           Try again
         </button>
         <Link href="/" className="label border border-line px-6 py-4 text-bone hover:border-gold hover:text-gold">
-          Back to the opening chapter
+          Back to the home page
         </Link>
       </div>
       {digest && <p className="font-mono mt-8 text-xs text-dust">Reference {digest}</p>}

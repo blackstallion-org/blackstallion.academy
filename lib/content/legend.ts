@@ -117,6 +117,75 @@ export const lore = {
       insight: "We view the Nachni tradition through the lens of neuromuscular coordination and collection. The Marwari possesses an innate cadence; certain legendary lines exhibit a natural affinity for rhythmic footfall — a living reminder that physical discipline, core strength and grace can be cultivated in horse and rider alike.",
     },
   ],
+  /** The opening manifesto (owner's directive, 29 Nov 2026): set beneath the title, above the tab bar. */
+  manifesto: {
+    title: "The Unwritten Scripture of the Stable",
+    paragraphs: [
+      "Before modern manuals or arena diagrams existed, the horsemen of Marwar passed down their knowledge through oral ballads, careful observation, and centuries of lived companionship in the desert. Every whorl on a coat, every curve of the ear, and every measured step carried meaning—teaching riders how to read a horse’s spirit before asking for its strength.",
+      "At The Black Stallion Academy of Horsemanship, we preserve this living heritage not as nostalgia, but as living discipline—where ancient cavalry wisdom shapes calm, observant, and accountable young leaders.",
+    ],
+  },
+  /** Lore pillars V–VIII (owner's directive, 29 Nov 2026), verbatim, in the same two voices as I–IV. */
+  more: [
+    {
+      name: "Devman & Panchkalyan — The Marks of Fortune",
+      short: "Devman & Panchkalyan",
+      tag: "Auspicious markings & Shalihotra reading",
+      lore: "In the classical Shalihotra treatises and royal stables of Rajasthan, a warhorse was read like a living scripture before entering service. A forward-pointing hair whorl along the windpipe—known as the Devman—was revered as a mark of divine protection for the rider, while four white stockings paired with a clean white facial blaze—Panchkalyan—signified a mount of rare fortune, courage, and steady temperament.",
+      insight: "Superstition never replaces sound horsemanship, yet the habit behind these traditions remains vital: learning to inspect every detail of a horse's body, coat, and expression with quiet attentiveness before stepping into the stirrup.",
+    },
+    {
+      name: "The Loyalty Vow — The Horse That Brings You Home",
+      short: "The Loyalty Vow",
+      tag: "Battlefield instinct & mutual covenant",
+      lore: "Across centuries of Rajput and Maratha cavalry campaigns, Marwari warhorses became legendary not for blind aggression, but for unbreakable loyalty—carrying wounded riders safely out of battle and navigating blinding Thar sandstorms back to camp even when the reins fell slack in the rider's hands.",
+      insight: "Loyalty of that order is never commanded through fear or harshness; it is earned through calm consistency, fair boundaries, and daily care. Every BSAH cadet learns this same covenant: govern your own temper first, and the horse will lend you its courage.",
+    },
+    {
+      name: "The Revaal Gait — Cadence Across Endless Sand",
+      short: "The Revaal Gait",
+      tag: "Desert endurance & rhythm",
+      lore: "When cavalry columns marched for days across shifting dunes where ordinary mounts exhausted themselves, the Marwari glided forward in the Revaal—a natural, four-beat ambling gait so smooth and ground-covering that a rider could carry a lance steady or drink water from a brass cup without spilling a drop.",
+      insight: "True efficiency in riding—and in leadership—looks effortless because nothing is wasted. Cadets learn to replace stiff, noisy effort with rhythmic balance, soft joints, and sustained endurance.",
+    },
+    {
+      name: "Neza Bazi — The Lance & The Quiet Hand",
+      short: "Neza Bazi",
+      tag: "Martial craft & single-handed control",
+      lore: "In royal courtyards and frontier training grounds, horsemen practiced Neza Bazi (tent pegging)—galloping at full speed to lift a wooden peg from the earth on the point of a steel-tipped lance, steering a 500-kilogram stallion solely through seat weight and subtle thigh pressure while the right hand held the weapon.",
+      insight: "Today, that martial heritage lives on in our STPCI competitive pathway—proving that ultimate speed and precision require a quiet hand, an independent seat, and absolute composure under pressure.",
+    },
+  ],
+  /**
+   * The academy's own lore (owner's blueprint, 28 Nov 2026, Section 4A): parts V–VIII. Not folklore, so each is one
+   * paragraph in the academy's voice rather than "as the bards told it / how we read it".
+   */
+  academy: [
+    {
+      name: "Why the Marwari Ear Curls",
+      short: "The Curling Ears",
+      tag: "The lyre of the Thar",
+      text: "Bred over centuries in the arid Thar frontier of Marwar, the horse's signature inward-curving lyre ears rotate 180 degrees independently—funneling distant sound while shielding the inner ear from desert wind, sand, and thorn scrub.",
+    },
+    {
+      name: "Trust and Release Over Brute Force",
+      short: "Trust & Release",
+      tag: "The classical cavalry way",
+      text: "A 500 kg warhorse can never be dominated by muscle or shouting. Classical cavalry horsemanship relies on calm posture, unmistakable aids, and releasing pressure the exact microsecond the horse tries.",
+    },
+    {
+      name: "From Arena Stillness to Life Command",
+      short: "Stillness to Command",
+      tag: "Habits forged in the saddle",
+      text: "Every habit forged in the saddle—checking tack before mounting, controlling breath when a mount spooks, and owning every unclear signal without excuses—builds quiet authority that carries straight into academics and adulthood.",
+    },
+    {
+      name: "The Shalihotra & Cavalry Lineage",
+      short: "The Cavalry Lineage",
+      tag: "A living discipline",
+      text: "Rooted in ancient Indian equine treatises and tested across centuries of Rajput and Maratha cavalry campaigns, BSAH preserves classical horsemanship as a living discipline for modern students.",
+    },
+  ],
   vow: {
     inscription: "They called the black horse an omen.",
     voice: "We call it a vow.",

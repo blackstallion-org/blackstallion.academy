@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const ROMAN = ["I", "II", "III", "IV", "V"];
 
 /**
- * Home · "Five doors." (14 Nov 2026). Five heritage photographs, shown big: two to a row on a wide screen at roughly half the
+ * /fleet · "Five doors." (14 Nov 2026; on the home page until 28 Nov 2026, now in the studbook, owner's blueprint). Five heritage photographs, shown big: two to a row on a wide screen at roughly half the
  * page width each (the second of every pair dropped, like facing pages), the fifth beside the closing line, one column on a
  * phone. Photographs keep their natural proportions and the photographers' marks; they are never cropped. Each settles from a
  * slight push-in as it enters; reduced motion shows them still.

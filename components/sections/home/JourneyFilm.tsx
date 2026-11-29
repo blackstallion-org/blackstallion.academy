@@ -14,7 +14,8 @@ const RING = "focus-visible:outline focus-visible:outline-2 focus-visible:outlin
 const DARK = "border border-gold/35 bg-[rgb(var(--shade-rgb)/0.55)] text-bone backdrop-blur-[3px] transition-colors duration-500 hover:border-gold hover:text-gold";
 
 /**
- * §1b The Marwar Journey (15 Nov 2026): the owner's film, full screen, looping, in place of the real-time 3D stallion film.
+ * The Marwar Journey ("The Desert", 15 Nov 2026): the owner's film, full screen, looping. Since 28 Nov 2026 it plays on
+ * /history/marwar (and /worlds), no longer on the home page.
  *
  * Plays muted (browsers block sound without a gesture) as soon as the loader has gone and the frame is on screen; pauses off screen
  * and in a hidden tab. A dark Play/Pause button and a Sound toggle (nothing else, owner 15 Nov 2026) and a hairline progress sit on
@@ -41,7 +42,7 @@ export function JourneyFilm({ id = film.id, headingAs = "h2" }: { id?: string; h
     if (!video || !section) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const saveData = saveDataMode();
-    const holding = () => !!document.querySelector(".bsah-loader");
+    const holding = () => !!document.querySelector(".bsah-loader") || document.documentElement.dataset.bsahIntro === "1";
     const sync = () => {
       const autoplayAllowed = !preference.matches && !saveData;
       const wanted = !document.hidden && inView.current && !userPaused.current && (autoplayAllowed || userStarted.current) && !holding();
@@ -91,6 +92,14 @@ export function JourneyFilm({ id = film.id, headingAs = "h2" }: { id?: string; h
     // Turning the sound on is a request to watch: start it if it was waiting on its poster.
     if (!video.muted && video.paused) play();
   };
+  // Watchdog (28 Nov 2026): a browser that reports "playing" but decodes no frames would show a black box; the poster stays instead.
+  const checkFrames = (video: HTMLVideoElement) => {
+    window.setTimeout(() => {
+      const quality = typeof video.getVideoPlaybackQuality === "function" ? video.getVideoPlaybackQuality() : null;
+      const noFrames = video.videoWidth === 0 || (quality !== null && quality.totalVideoFrames === 0 && video.currentTime > 1);
+      if (!video.paused && noFrames) setHasFrame(false);
+    }, 2500);
+  };
   const playing = state === "playing";
   const current = film.chapters[chapter];
 
@@ -106,7 +115,7 @@ export function JourneyFilm({ id = film.id, headingAs = "h2" }: { id?: string; h
     >
       <picture className="absolute inset-0">
         <source media="(max-width: 767px)" srcSet={film.posterMobile} />
-        {/* Above the fold on /worlds (the h1): fetched at once there; lazily under the home page's opening screens. */}
+        {/* Above the fold on /worlds (the h1): fetched at once there; lazily further down /history/marwar. */}
         <img src={film.poster} alt="" loading={headingAs === "h1" ? "eager" : "lazy"} fetchPriority={headingAs === "h1" ? "high" : "auto"} className="h-full w-full object-cover" />
       </picture>
       <video
@@ -117,7 +126,7 @@ export function JourneyFilm({ id = film.id, headingAs = "h2" }: { id?: string; h
         playsInline
         preload="metadata"
         aria-label={`${film.label}: ${film.posterAlt}`}
-        onPlaying={() => { setHasFrame(true); setState("playing"); }}
+        onPlaying={(e) => { setHasFrame(true); setState("playing"); checkFrames(e.currentTarget); }}
         onPause={() => setState((s) => (s === "failed" ? s : "paused"))}
         // React also reports a <source> whose media query does not match as an error on the video: only a real failure counts.
         onError={(e) => { const v = e.currentTarget; if (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) setState("failed"); }}

@@ -10,7 +10,7 @@ import { EditorialGallery } from "@/components/film/EditorialGallery";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/science" },
-  title: "The Matrix",
+  title: "What the Saddle Does",
   description: "What twenty minutes in the saddle asks of a child's brain, spine, muscles and heart, and how sure we are of each claim.",
 };
 

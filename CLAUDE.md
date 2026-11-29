@@ -17,8 +17,8 @@
 
 ## Direction: a film in eighteen chapters (formerly reels)
 
-- The home page `/` is the **trailer**: 15 sections in three zones (Hook / Proof / Convert), each teasing one page.
-- Every other page is a **reel** (`lib/content/site.ts` → `reels`), with the same grammar: **title card** (unique opening move) → **scenes** (each a different layout archetype, one signature moment) → **end card** (`components/film/EndCard.tsx`, hands off to the next reel).
+- The home page `/` is an **eight-section executive lobby** (owner's blueprint, 28 Nov 2026): hero, the BSAH difference, the stallion, the three doors, the passport and ranks, the interschool circuit, the Command Terminal, the closing call to action. Do not add sections to it; new material goes on its chapter.
+- Every other page is one of **18 chapters** in the Chapters drawer (`lib/content/site.ts` → `reels`, owner's directive 29 Nov 2026; three acts of exactly six: The Lineage & The Horse, The Cadet & The Arena, The Citadel & Command). Pages merged into a chapter are listed in `subpages` and carry their chapter's number. Same grammar: **title card** (unique opening move) → **scenes** (each a different layout archetype, one signature moment) → **end card** (`components/film/EndCard.tsx`, hands off to the next reel).
 - Two-voice headlines via `components/film/Headline.tsx`: INSCRIPTION (Noto Serif Display upright caps) + voice (Noto Serif Display italic, gold).
 - Archetypes may appear once per page and at most twice across the site (Blueprint Part 4).
 
@@ -63,21 +63,19 @@ Never publish the "No" rows of the claims ledger (Blueprint Part 9): no "40% cor
   `BLACK STALLION` with `ACADEMY OF HORSEMANSHIP` under it, as one link to `/`, rendered by `<Wordmark />`
   (`components/brand`). Never the top line alone, never typed by hand, never a second variant. If space is tight, shrink it;
   do not drop the second line.
-- **Eighteen chapters in three acts (owner, 29 Nov 2026).** The film is organised as `chapters` in `lib/content/site.ts`:
-  Act I · The Lineage & The Horse (01–06), Act II · The Citadel (07–13), Act III · The Ledger (14–18). A chapter holds one
-  page or several (05 Icons of Valour holds the three painted legends); every numbered page belongs to exactly one chapter
-  and takes its number from it. The header trigger reads **CHAPTERS** (never REELS); marks read
-  "ACT I · THE LINEAGE & THE HORSE • CHAPTER 05: ICONS OF VALOUR". Footer channels: contact@, parents@, partners@. No "Mokila".
+- **Eighteen chapters in three acts (owner's directive, 29 Nov 2026).** `reels` in `lib/content/site.ts` holds the 18
+  chapters, six per act: Act I · The Lineage & The Horse (01–06), Act II · The Cadet & The Arena (07–12), Act III · The Citadel
+  & Command (13–18). Pages merged into a chapter (e.g. the three painted legends in 05 Icons of Valour) are in `subpages` and
+  take its number; `chapters`, `chapterOf`, `chapterLabel` and `chapterFor` derive from both. The header trigger reads
+  **CHAPTERS** (never REELS). Footer channels: contact@, parents@, partners@. No "Mokila".
 - **One source of truth for every menu.** The primary bar, any dropdown or mega-menu (Academy, Cadets, Training, Programs,
-  Heritage…), the Chapters index and the footer all build from `lib/content/site.ts`. A page's title is the same everywhere.
-  Numbers appear only where the film order is shown (the Chapters index, the footer, chapter marks) and are always the
-  chapter's number (`chapters[].n`, mirrored on `reels[].n` / `tools[].n`). The subject menus (mega menus and phone groups)
-  list titles only, since grouping by subject makes numbers jump (owner, 15 Nov 2026). No menu numbers its own group 01, 02,
-  03 or retitles a page.
-- **Change pages in one place.** Adding, renaming, moving or removing a page means editing `site.ts` only (`pages` and
-  `chapters`); then open every menu (bar, each dropdown, Chapters, footer) at 1440 and 390 px and check the page appears once,
-  with the same title in each (and the same number wherever numbers show). `tests/site-nav.test.mjs` fails if chapter
-  numbers repeat or skip, or a page sits in no chapter or two.
+  Heritage…), the Chapters drawer (the site directory: "Reels" until 28 Nov 2026, briefly "Index", "Chapters" since 29 Nov) and the footer all build from `lib/content/site.ts`. A page's title is the same everywhere.
+  Numbers appear only where the film order is shown (the Chapters drawer, the footer, chapter marks and end cards) and are always
+  the page's `reels[].n` / `tools[].n`. The subject menus (mega menus and phone groups) list titles only, since grouping by
+  subject makes reel numbers jump (owner, 15 Nov 2026). No menu numbers its own group 01, 02, 03 or retitles a page.
+- **Change pages in one place.** Adding, renaming, moving or removing a page means editing `site.ts` only; then open every
+  menu (bar, each dropdown, Chapters drawer, footer) at 1366, 1440 and 390 px and check the page appears once, with the same title in each
+  (and the same number wherever numbers show). `tests/site-nav.test.mjs` fails if chapter numbers repeat or skip, or an act does not hold exactly six.
 
 ## Code conventions
 

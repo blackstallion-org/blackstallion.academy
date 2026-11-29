@@ -125,7 +125,7 @@ export function MouGenerator({ terms }: { terms: MouTerms }) {
               Print
             </button>
             {pdfError && <p role="alert" className="t-ui w-full text-sm text-blood">{pdfError}</p>}
-            {state && !state.ok && <div role="alert" className="t-ui w-full text-sm text-blood"><p>{state.message}</p>{state.errors && <ul className="mt-2">{Object.values(state.errors).map((error) => <li key={error}>{error}</li>)}</ul>}<a className="mt-3 inline-block underline" href="mailto:boards@blackstallion.academy">Email the board office</a></div>}
+            {state && !state.ok && <div role="alert" className="t-ui w-full text-sm text-blood"><p>{state.message}</p>{state.errors && <ul className="mt-2">{Object.values(state.errors).map((error) => <li key={error}>{error}</li>)}</ul>}<a className="mt-3 inline-block underline" href="mailto:partners@blackstallion.academy">Email the board office</a></div>}
           </div>
         )}
       </form>

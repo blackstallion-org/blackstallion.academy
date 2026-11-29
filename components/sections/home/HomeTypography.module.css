@@ -25,13 +25,9 @@
 .home [data-home-final-copy] ul a { color: var(--color-offwhite); }
 .home [data-home-final-copy] ul a:hover, .home [data-home-final-copy] ul a:focus-visible { color: var(--color-gold); }
 .home [data-home-detail] { text-wrap: pretty; }
-.home [data-home-story] :global(.slide-title) { font-size: clamp(2.6rem, 6.5vw, 6.8rem); font-family: var(--font-newsreader), Georgia, serif; letter-spacing: -0.025em; text-transform: none; }
-.home [data-home-story] :global(.slide-subtitle) { letter-spacing: 0.16em; }
 .home :global(#doors-h) { max-inline-size: 12ch; }
-.home :global(#chronicle-h) { max-inline-size: 14ch; }
 @media (min-width: 1024px) {
   .home :global(#instrument-h) { font-size: clamp(3rem, 4.5vw, 5.4rem); }
-  .home :global(#studbook-h) { max-inline-size: 18ch; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home [data-home-figure], .home [data-home-drift] { transform: none !important; }

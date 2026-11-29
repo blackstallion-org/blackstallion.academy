@@ -1,8 +1,8 @@
 import { classSegments, pillars, ranks } from "./curriculum";
 
 /**
- * The Sovereign App & Portal · Chapter 14, The Guardian (founder's launch directive, part 03, 29 Nov 2026). The copy is the directive's, with the site's
- * own facts where they differ (four ranks, Cadet Squire to Sovereign Lancer; the 13 pillars). The phone screens are SAMPLE DATA: the
+ * The Sovereign App & Portal · Chapter 11, The Guardian (founder's launch directive, part 03, 29 Nov 2026). The copy is the directive's, with the site's
+ * own facts where they differ (four ranks, Squire to Sovereign Cadet; the 15 pillars). The phone screens are SAMPLE DATA: the
  * app is being built, and no real cadet, parent or session appears here.
  */
 export const app = {
@@ -18,7 +18,7 @@ export const app = {
   },
   pillars: [
     { n: "01", who: "For Parents", title: "Live Visibility & Peace of Mind", body: "Session attendance, schedule updates, safety milestones, and clear visibility into your child's steady progression rather than guesswork." },
-    { n: "02", who: "For Cadets", title: "Ranks, Passport & Milestones", body: "Track rank advancement (Cadet Squire to Sovereign Lancer), skill check-offs, and character growth alongside the physical Sovereign Passport." },
+    { n: "02", who: "For Cadets", title: "Ranks, Passport & Milestones", body: "Track rank advancement (Squire to Sovereign Cadet), skill check-offs, and character growth alongside the physical Sovereign Passport." },
     { n: "03", who: "For Arena & Ops", title: "Structured Discipline", body: "Organized batch scheduling, horse care and rest tracking (strictly capped daily workloads), and consistent evaluation across every session." },
   ],
   status: "The app is being built. Every screen below is sample data.",

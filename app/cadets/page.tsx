@@ -3,6 +3,8 @@ import { UniformGallery } from "@/components/sections/cadets/UniformGallery";
 import { UniformViewer } from "@/components/sections/cadets/UniformViewer";
 import { TrainerUniformGallery } from "@/components/sections/campaign/CampaignSections";
 import type { Metadata } from "next";
+import { ChapterNote } from "@/components/sections/chapters/ChapterNote";
+import { hallPathway } from "@/lib/content/chapters";
 import { CadetsTitle, CadetDrillShowcase, CreedCard, DayClock, MilestoneReels, PassportObject, Spotlights, UniformSpec } from "@/components/sections/cadets/CadetScenes";
 import { ReplayHeadline } from "@/components/motion/ReplayHeadline";
 import { PageCurtain } from "@/components/sections/shared/PageCurtain";
@@ -27,6 +29,8 @@ export default function CadetsPage() {
       {/* 14 Nov 2026: the proposed instructor uniform, same editorial series as the cadets' (AI illustrations). */}
       <TrainerUniformGallery />
       <Spotlights />
+      {/* Chapter 12 (29 Nov 2026): intra-school meets, varsity colours and the STPCI/EFI pathway. */}
+      <ChapterNote note={hallPathway} />
       <DayClock />
       <CreedCard />
       <MilestoneReels />

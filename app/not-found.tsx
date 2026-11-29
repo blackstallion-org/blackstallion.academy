@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { chapters } from "@/lib/content/site";
+import { reels } from "@/lib/content/site";
 
 export default function NotFound() {
   return (
@@ -9,13 +9,13 @@ export default function NotFound() {
         <span className="t-inscribe block text-[0.5em]">This frame</span>
         <span className="t-voice block text-gold">was cut.</span>
       </h1>
-      <p className="t-story mt-6 max-w-xl text-sand">The page you were looking for isn&rsquo;t in the film. Pick up the story from any chapter.</p>
+      <p className="t-story mt-6 max-w-xl text-sand">The page you were looking for isn&rsquo;t in the film. Pick up the story from any of the eighteen chapters.</p>
       <ul className="mt-10 grid gap-x-8 gap-y-2 sm:grid-cols-3">
-        {chapters.map((c) => (
-          <li key={c.n}>
-            <Link href={c.pages[0]} className="t-ui flex gap-3 py-1 text-sand hover:text-gold">
-              <span className="font-mono text-xs text-dust">{String(c.n).padStart(2, "0")}</span>
-              {c.title}
+        {reels.map((r) => (
+          <li key={r.href}>
+            <Link href={r.href} className="t-ui flex gap-3 py-1 text-sand hover:text-gold">
+              <span className="font-mono text-xs text-dust">{String(r.n).padStart(2, "0")}</span>
+              {r.title}
             </Link>
           </li>
         ))}

@@ -560,14 +560,11 @@
 }
 
 /* /journal chapter index (17 Nov 2026): follows the site bar to the top edge while the bar is hidden on scroll. */
+/* 29 Nov 2026 (owner, Fix 5): the lore tab bar always sits just below the site header (64 px / 80 px) on a solid ground, so the
+   two bars never overlap while the header slides back in. It no longer moves up when the header hides. */
 .lore-index {
-  transition: top 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-html[data-nav-hidden] .lore-index {
-  top: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .lore-index { transition: none; }
+  background: var(--color-night);
+  box-shadow: 0 -1px 0 var(--color-night);
 }
 
 .footer-meridian__content {
@@ -644,6 +641,11 @@ html[data-nav-hidden] .lore-index {
   display: flex;
   align-items: center;
 }
+
+/* 29 Nov 2026: the eighteen chapters stack in three act columns; no separator dots inside a column. */
+.footer-meridian__acts ul { display: block; }
+.footer-meridian__acts li { display: block; padding-block: 2px; }
+.footer-meridian__nav .footer-meridian__acts li + li::before { content: none; margin: 0; display: none; }
 
 .footer-meridian__nav li + li::before {
   content: "";

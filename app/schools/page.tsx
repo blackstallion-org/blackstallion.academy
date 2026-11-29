@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { reelNo } from "@/lib/content/site";
 import { Headline } from "@/components/film/Headline";
 import { Cta, Label } from "@/components/film/Marks";
 import { Reveal } from "@/components/film/Reveal";
 import { HubMap, ModelFlow, PanIndiaNetwork, SchoolArenaShowcase, SchoolsTitle } from "@/components/sections/schools/SchoolScenes";
+import { HomeThresholds } from "@/components/sections/home/HomeThresholds";
 import { CampusExperience } from "@/components/sections/schools/campus/CampusExperience";
 import { SovereignCouncil } from "@/components/sections/schools/SovereignCouncil";
 import { SealedInvitation } from "@/components/sections/schools/SealedInvitation";
@@ -26,6 +28,8 @@ export default function SchoolsPage() {
       {/* 29 Nov 2026: the tuition-return simulator moved into the gated School Board & Partnership Brief (/schools/access). */}
       <CampusExperience />
       <SchoolArenaShowcase />
+      {/* The Five Doors architectural gallery (owner's directive, 29 Nov 2026: part of Chapter 13 · The Citadel). */}
+      <HomeThresholds />
       <PageCurtain page="schools" />
       <HubMap />
       <PanIndiaNetwork />
@@ -59,7 +63,7 @@ export default function SchoolsPage() {
           <Cta href="/schools/access" variant="solid">
             School Board & Partnership Brief
           </Cta>
-          <Cta href="/contact?gate=audit">Schedule a board audit</Cta>
+          <Cta href="/contact?gate=audit">Schedule an inaugural showcase</Cta>
           <Cta href="/command">The Command</Cta>
         </div>
       </section>

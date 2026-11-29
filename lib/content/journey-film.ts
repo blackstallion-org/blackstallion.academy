@@ -1,7 +1,9 @@
 import { asset } from "./asset";
 
 /**
- * The Marwar Journey: the second film on the home page (and the whole of /worlds). 17 Nov 2026 (owner): the village opening is gone;
+ * The Marwar Journey ("The Desert"): since 28 Nov 2026 it plays on /history/marwar (Chapter 01, Marwar Heritage) and is the whole of
+ * /worlds; it left the home page (owner's blueprint). v4 (28 Nov 2026): re-encoded from v3 to H.264 High 4:2:0 (yuv420p). v3 was
+ * High 4:4:4 Predictive (yuv444p), which Safari/iOS, most Android hardware decoders and Firefox cannot play: the black, stalled box. 17 Nov 2026 (owner): the village opening is gone;
  * the film is now the owner's three Google Flow clips in this order: I the desert (a black Marwari across the Thar), II the palace,
  * III the BSAH gate. Each source is 10 s (desert and palace 1920 x 1080, gate 1280 x 720, upscaled).
  *
@@ -23,10 +25,10 @@ export const journeyFilm = {
   id: "stallion",
   label: "The Marwar Journey",
   music: { title: "India Epic Cinematic Music", author: "u_hlhpc1qr1p", licence: "Pixabay Content License" },
-  desktop: asset("/video/marwar-journey-v3.mp4"),
-  mobile: asset("/video/marwar-journey-v3-mobile.mp4"),
-  poster: asset("/video/marwar-journey-v3-poster.jpg"),
-  posterMobile: asset("/video/marwar-journey-v3-poster-mobile.jpg"),
+  desktop: asset("/video/marwar-journey-v4.mp4"),
+  mobile: asset("/video/marwar-journey-v4-mobile.mp4"),
+  poster: asset("/video/marwar-journey-v4-poster.jpg"),
+  posterMobile: asset("/video/marwar-journey-v4-poster-mobile.jpg"),
   posterAlt: "A black Marwari canters across the dunes of the Thar, sand lifting at its hooves.",
   inscription: "From the desert",
   voice: "to the citadel gate.",

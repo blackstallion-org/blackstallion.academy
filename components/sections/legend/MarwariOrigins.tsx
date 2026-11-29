@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Headline } from "@/components/film/Headline";
 import { Reveal } from "@/components/film/Reveal";
-import { YouTubeFacade } from "@/components/sections/legend/YouTubeFacade";
+import { MarwariFilm } from "@/components/sections/legend/MarwariFilm";
 import { asset } from "@/lib/content/asset";
 import { film, origins } from "@/lib/content/marwari-origins";
+import { reelNo } from "@/lib/content/site";
 
 const POSTER = asset("/images/story/marwari/poster.webp");
 const POSTER_ALT =
@@ -26,15 +27,19 @@ export function MarwariOrigins() {
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/45 to-night/10" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-night/70 via-night/10 to-transparent" />
         <div className="gutter pb-[clamp(3.5rem,10vh,7rem)] pt-32">
-          <p className="label text-brass">{origins.label}</p>
+          <p className="label text-brass">Chapter {String(reelNo("/legend")).padStart(2, "0")} · {origins.label}</p>
           <Headline id="legend-title" as="h1" size="1" animate="mount" className="mt-5 max-w-[16ch]" inscription={origins.inscription} voice={origins.voice} />
           <p className="t-story mt-6 max-w-xl text-lg leading-relaxed text-sand md:text-xl">{origins.lede}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#origins-film" className="label inline-flex min-h-11 items-center rounded-full bg-gold px-5 text-night hover:bg-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
-              Watch the film
+            {/* Two clear modes (owner's directive, 29 Nov 2026, Fix 4): the dated timeline, and the four-act painted chronicle. */}
+            <a href="#origins" className="label inline-flex min-h-11 items-center rounded-full bg-gold px-5 text-night hover:bg-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+              Historical Timeline
             </a>
-            <a href="#origins" className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
-              Read the story
+            <a href="#journey-start" className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+              Illustrated Chronicle
+            </a>
+            <a href="#origins-film" className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+              Watch the film
             </a>
           </div>
         </div>
@@ -44,18 +49,12 @@ export function MarwariOrigins() {
       <section id="origins-film" aria-labelledby="film-h" className="gutter relative scroll-mt-24 py-[clamp(5rem,12vh,9rem)]">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-14">
           <div className="lg:col-span-8">
-            <YouTubeFacade
-              id={film.id}
-              title={film.title}
-              poster={POSTER}
-              posterAlt={POSTER_ALT}
-              caption={`${film.title} · ${film.channel}, ${film.year} · ${film.minutes} min. The still is ours; the film plays from YouTube.`}
-            />
+            <MarwariFilm desktop={film.desktop} mobile={film.mobile} poster={film.poster} posterAlt={film.posterAlt} title={film.title} caption={film.caption} />
           </div>
           <div className="lg:col-span-4">
             <p className="label text-brass">The film</p>
             <h2 id="film-h" className="t-voice mt-3 text-display-3 leading-[1.05] text-bone">
-              How the Marwari came to be.
+              The Marwar Journey.
             </h2>
             <p className="t-story mt-5 text-lg leading-relaxed text-sand">{origins.filmIntro}</p>
           </div>
@@ -63,7 +62,8 @@ export function MarwariOrigins() {
       </section>
 
       {/* 3 · Five moments */}
-      <section id="origins" aria-label="How the Marwari was made, in five moments" className="gutter relative scroll-mt-24 pb-[clamp(5rem,12vh,9rem)]">
+      <section id="origins" aria-labelledby="timeline-h" className="gutter relative scroll-mt-24 pb-[clamp(5rem,12vh,9rem)]">
+        <p id="timeline-h" className="label mb-6 text-brass">Historical Timeline · 1193 to today</p>
         <ol className="border-t border-line">
           {origins.beats.map((b, i) => (
             <li key={b.when} className="grid gap-6 border-b border-line py-[clamp(3rem,7vh,5rem)] md:grid-cols-12 md:gap-10">

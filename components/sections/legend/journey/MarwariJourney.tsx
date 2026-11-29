@@ -115,6 +115,7 @@ export function MarwariJourney({ afterPoster = false }: { afterPoster?: boolean 
             <Headline as="h1" size="1" animate="mount" inscription={INTRO.inscription} voice={INTRO.voice} className="mt-5 max-w-[18ch]" />
           </>
         )}
+        {afterPoster && <p className="label mb-4 text-brass">{INTRO.kicker}</p>}
         <p className={cn("t-story max-w-2xl text-lg text-sand", !afterPoster && "mt-6")}>{INTRO.sub}</p>
         <p className="t-ui mt-3 max-w-2xl text-sm text-dust">{INTRO.note}</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -141,10 +142,28 @@ export function MarwariJourney({ afterPoster = false }: { afterPoster?: boolean 
           <span className={s.railFill} style={{ transform: `scaleY(${progress / 100})` }} />
         </div>
       </nav>
-      <div className={cn(s.phoneBar, inStory && s.railShown)} aria-hidden>
-        <span className="label text-brass">{ACTS.find((a) => a.id === act)?.numeral} · {actName}</span>
-        <span className={s.phoneTrack}><span className={s.phoneFill} style={{ transform: `scaleX(${progress / 100})` }} /></span>
-      </div>
+      {/* Below 1600 px the act links live in this bar at the foot (29 Nov 2026: the side rail moved to wide screens only), so
+          keyboard and screen-reader users keep them at every width. */}
+      <nav aria-label="Acts of the Marwari story" className={cn(s.phoneBar, inStory && s.railShown)}>
+        <div className="flex items-center justify-between gap-3">
+          <span className="label text-brass">{ACTS.find((a) => a.id === act)?.numeral} · {actName}</span>
+          <ol className="flex items-center gap-1">
+            {ACTS.map((a) => (
+              <li key={a.id}>
+                <a
+                  href={`#act-${a.id}`}
+                  aria-label={`Act ${a.numeral}: ${a.name}`}
+                  aria-current={act === a.id ? "true" : undefined}
+                  className={cn("font-mono inline-grid min-h-11 min-w-11 place-items-center rounded-full text-[0.7rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-gold", act === a.id ? "text-gold" : "text-dust hover:text-bone")}
+                >
+                  {a.numeral}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <span aria-hidden className={s.phoneTrack}><span className={s.phoneFill} style={{ transform: `scaleX(${progress / 100})` }} /></span>
+      </nav>
 
       <div data-mj-story>
         {ACTS.map((a) => (
@@ -165,6 +184,9 @@ export function MarwariJourney({ afterPoster = false }: { afterPoster?: boolean 
         <p className="label text-brass">The story continues</p>
         <p className="t-voice mt-3 max-w-2xl text-display-3 text-bone">The story stays with the horse.</p>
         <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/history/marwar" className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+            Marwar heritage →
+          </Link>
           <Link href="/journal" className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
             The traditional lore →
           </Link>
@@ -222,6 +244,7 @@ function SceneBlock({ scene, eager, still }: { scene: JourneyScene; eager?: bool
       data-layout={scene.layout}
       data-side={scene.side}
       data-place={scene.place ?? "bottom"}
+      data-focus={scene.focus}
       data-parchment={scene.parchment ? "" : undefined}
       data-live={moving && live ? "" : undefined}
       aria-labelledby={hid}
@@ -280,13 +303,15 @@ function SceneBlock({ scene, eager, still }: { scene: JourneyScene; eager?: bool
                   {scene.link.label} →
                 </Link>
               )}
-              <p className={s.status}>
-                <span className={cn(s.dot, scene.status === "folklore" && s.dotFolk, (scene.status === "reconstruction" || scene.status === "interpretive") && s.dotRecon)} aria-hidden />
-                <span>
-                  {STATUS_LABEL[scene.status]}
-                  {scene.caveat ? `. ${scene.caveat}` : "."}
-                </span>
-              </p>
+              {/* 29 Nov 2026 (owner, Fix 3): the cards read as a chronicle, without per-card source and caveat notes. The opening
+                  note says once that every painting is an illustration; a folklore scene keeps one quiet mark so legend is never
+                  presented as record (claims ledger). */}
+              {scene.status === "folklore" && (
+                <p className={s.status}>
+                  <span className={cn(s.dot, s.dotFolk)} aria-hidden />
+                  <span>{STATUS_LABEL.folklore}</span>
+                </p>
+              )}
             </div>
           </div>
         </div>
