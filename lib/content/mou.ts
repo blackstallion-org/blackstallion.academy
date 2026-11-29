@@ -1,17 +1,23 @@
 import { tiers, type TierId } from "@/lib/content/schools";
+import type { MouTerms } from "@/lib/content/board-terms";
 
 /**
  * The draft MOU text, used by BOTH the on-page live draft and the downloadable PDF so they can never differ.
  * This is the published discussion draft; no clauses, figures or signatures are added beyond it.
+ *
+ * 29 Nov 2026: the commercial clauses (2–4) are not in this file, because the live draft (MouGenerator) is a client component and
+ * everything it imports is public JavaScript. They come in as `terms`, from lib/content/board-terms.ts (server only): the PDF action
+ * reads them on the server, and the page hands them to the live draft only inside a board access session.
  */
 export type MouDraftInput = { school: string; city: string; trustee: string; designation: string; email: string; phone: string; land: string; tier: TierId; cadets: string };
 export type MouParagraph = { lead?: string; text: string; strong?: string[] };
 
 const blank = (v: string, fallback: string) => (v.trim() ? v.trim() : fallback);
 
-export function mouDraft(d: MouDraftInput) {
+export function mouDraft(d: MouDraftInput, terms: MouTerms) {
   const tier = tiers.find((t) => t.id === d.tier) ?? tiers[0];
   const school = blank(d.school, "[School name]");
+  const fill = (text: string) => text.replace("{capex}", tier.capexLabel).replace("{cadets}", blank(d.cadets, "[ ]"));
   return {
     banner: "Draft for discussion · not a binding document",
     title: "Memorandum of Understanding",
@@ -22,9 +28,9 @@ export function mouDraft(d: MouDraftInput) {
         strong: [school],
       },
       { lead: "1. Scope.", text: `The School will finance and build an equestrian hub to the ${tier.name} specification (${tier.includes.join(", ")}) on approximately ${blank(d.land, "[ ]")} acres of School land. BSAH will provide the specification and run the equestrian programme in it.`, strong: [tier.name] },
-      { lead: "2. The School.", text: `Finances, builds and maintains the arena and the infrastructure it needs (indicative cost ${tier.capexLabel}), provides land, access and utilities, and promotes the programme to its students.` },
-      { lead: "3. BSAH.", text: "Provides stallions, ex-cavalry faculty, veterinary care, group accident insurance for every active cadet, admissions, billing and the parent app." },
-      { lead: "4. Revenue share.", text: `BSAH pays the School 25–30% of gross tuition each month, for an expected ${blank(d.cadets, "[ ]")} cadets at full enrolment.` },
+      { lead: "2. The School.", text: fill(terms.school) },
+      { lead: "3. BSAH.", text: fill(terms.bsah) },
+      { lead: "4. Revenue share.", text: fill(terms.revenue) },
       { lead: "5. Term and governance.", text: "Five years, renewable (sample term). The hub follows the rules of the School Tent Pegging Council of India and may host STPCI fixtures." },
     ] as MouParagraph[],
     signatories: [

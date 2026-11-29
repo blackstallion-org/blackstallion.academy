@@ -83,6 +83,8 @@
 .deskChoices button { display: block; width: 100%; padding: .8rem 0; color: inherit; cursor: pointer; text-align: left; transition: color .2s; }
 .deskChoices button:hover { color: var(--color-gold); }
 .deskChoices button:disabled { opacity: .5; cursor: default; }
+.deskMore { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; padding: 0 .25rem; font: 600 .7rem/1.4 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--color-gold); cursor: pointer; border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 50%, transparent); }
+.deskMore:hover { color: var(--color-bone); }
 .deskThread { margin-top: clamp(2.5rem, 6vh, 4rem); border-top: 1px solid var(--color-line); text-align: left; }
 .deskThreadHead { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; font: 600 .7rem/1.4 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--color-brass); }
 .deskThreadHead button { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .2rem; font: inherit; letter-spacing: inherit; color: var(--color-sand); cursor: pointer; }

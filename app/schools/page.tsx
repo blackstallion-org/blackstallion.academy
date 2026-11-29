@@ -3,7 +3,6 @@ import { Headline } from "@/components/film/Headline";
 import { Cta, Label } from "@/components/film/Marks";
 import { Reveal } from "@/components/film/Reveal";
 import { HubMap, ModelFlow, PanIndiaNetwork, SchoolArenaShowcase, SchoolsTitle } from "@/components/sections/schools/SchoolScenes";
-import { CitadelConfigurator } from "@/components/sections/schools/CitadelConfigurator";
 import { CampusExperience } from "@/components/sections/schools/campus/CampusExperience";
 import { SovereignCouncil } from "@/components/sections/schools/SovereignCouncil";
 import { SealedInvitation } from "@/components/sections/schools/SealedInvitation";
@@ -14,7 +13,7 @@ import { SchoolRingProgramme } from "@/components/sections/campaign/CampaignSect
 export const metadata: Metadata = {
   alternates: { canonical: "/schools" },
   title: "The Citadel · For school boards",
-  description: "An equestrian programme on your campus: your school builds the arena, BSAH runs the programme, and your school earns 25–30% of tuition. Three tiers, the Pan-India network and a draft MOU.",
+  description: "An equestrian programme on your campus: your school builds the arena and BSAH runs the programme: ex-cavalry training, safety and STPCI/EFI pathways. Three tiers, the Pan-India network and the School Board & Partnership Brief.",
 };
 
 export default function SchoolsPage() {
@@ -24,7 +23,7 @@ export default function SchoolsPage() {
       <ModelFlow />
       {/* 14 Nov 2026: the riding ring on campus, the programme's main image (AI illustrations of the concept). */}
       <SchoolRingProgramme />
-      <CitadelConfigurator />
+      {/* 29 Nov 2026: the tuition-return simulator moved into the gated School Board & Partnership Brief (/schools/access). */}
       <CampusExperience />
       <SchoolArenaShowcase />
       <PageCurtain page="schools" />
@@ -57,8 +56,8 @@ export default function SchoolsPage() {
       <section aria-labelledby="board-h" className="gutter relative pb-[clamp(6rem,14vh,12rem)] text-center">
         <Headline id="board-h" size="1" className="mx-auto" inscription="Bring it" voice="to your board." />
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Cta href="/schools/mou" variant="solid">
-            Request a draft MOU
+          <Cta href="/schools/access" variant="solid">
+            School Board & Partnership Brief
           </Cta>
           <Cta href="/contact?gate=audit">Schedule a board audit</Cta>
           <Cta href="/command">The Command</Cta>

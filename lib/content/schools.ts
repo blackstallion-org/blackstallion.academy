@@ -6,7 +6,9 @@ import { price } from "./pricing";
  * Reel 10 · The Citadel (school boards). Blueprint R10, revised per the
  * Pan-India Regional Architecture Directive. Funding model corrected by the owner on 16 Nov 2026:
  * the SCHOOL finances, builds and provides the arena and its infrastructure; BSAH provides the equestrian programme,
- * training expertise, operational guidance and programme management under the partnership agreement; the school earns 25–30%.
+ * training expertise, operational guidance and programme management under the partnership agreement; the school shares in the tuition.
+ * 29 Nov 2026 (founder's launch directive): the exact revenue-share slabs, the host-school vs BSAH obligations and the yield calculator are
+ * kept out of the public pages; they live in `boardBrief` in ./board-terms.ts (server only), shown only inside the gated School Board & Partnership Brief (/schools/access).
  * No claims of signed contracts with named schools anywhere in this file.
  */
 
@@ -50,7 +52,7 @@ export function formatINR(n: number) {
 export const model = [
   { n: "01", title: "The school builds the arena", line: "The school finances, builds and provides the equestrian arena and its infrastructure (stables, fencing, utilities, access) to BSAH's specification." },
   { n: "02", title: "BSAH runs the programme", line: "The equestrian programme, ex-cavalry training expertise, operational guidance and programme management, as set out in the partnership agreement." },
-  { n: "03", title: "The school earns 25–30%", line: "Of gross cadet tuition, returned directly to the institution, settled quarterly." },
+  { n: "03", title: "The school shares in the tuition", line: "A volume-linked share of net tuition, returned to the institution. The terms are set out in the School Board & Partnership Brief." },
 ];
 
 export const seals = [
@@ -190,3 +192,6 @@ export const hubs: Hub[] = [
 
 export const tierById = (id: TierId) => tiers.find((t) => t.id === id)!;
 export const hubBySlug = (slug: string) => hubs.find((h) => h.slug === slug);
+
+// The School Board & Partnership Brief's terms live in ./board-terms.ts (server only): this module is imported by public client
+// components, so anything here ships to every visitor.

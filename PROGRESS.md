@@ -49,6 +49,67 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - [ ] **Payments** (`/pay`, Razorpay) and the parent app.
 - [ ] **Commissioned photography** replaces every placeholder one-for-one.
 
+## Session 29 Nov 2026 · Review before merge: the board terms were in public JavaScript
+
+- **Problem.** The review found the brief's slab table in 6 public JS chunks, including those for `/schools`, `/contact`, `/parents`, `/fleet` and the locked pages.
+  - Cause: client components imported `lib/content/schools.ts` (which held `boardBrief`) and `lib/content/mou.ts` (which held the commercial clauses).
+  - The HTML-only e2e check missed it.
+- **Fix: the terms now live in `lib/content/board-terms.ts`, imported only by server files.**
+  - The brief passes the calculator its numbers as props.
+  - The MOU page hands `MouGenerator` the clauses as a prop, only inside a board session.
+  - The PDF action reads the clauses on the server.
+- **Guards:**
+  - `tests/board-brief.test.mjs`: no client file imports board-terms, and the phrases appear nowhere else in source.
+  - New e2e check: HTML, RSC payload, every linked script and all of `.next/static` are free of the terms. Result: 38 scripts and 117 static files clean; before the fix, 6 chunks had them.
+- **Also fixed:**
+  - The brief's MoU request asks for "School and city"; with a shared code it otherwise always said "School Board".
+  - The `capex` answer no longer mirrors "OpEx & fleet".
+  - Account age bands restored, so saved profiles stay valid.
+  - The calculator's 75|76 tick sits at its real position.
+  - Plate arrow keys ignore modifier keys and form fields.
+  - The app tablist drops its fixed orientation, and its panel is focusable.
+  - Reel 13 blurb updated. School forms fall back to boards@.
+- **Checked:** typecheck, lint (16 warnings, all in untouched files), 381 unit tests, a clean build, 23 e2e checks, and the production-server browser sweep (plate, terminal, brief locked and unlocked, MOU, /app, menus, reduced motion).
+- **Merged main (PR #28, the 18-chapter navigation).** Three conflicts resolved:
+  - `anatomy.ts` and `NodePanel.tsx` keep the founder's seven-point script with no evidence line. Main's "~180°" breed-standard wording and its "Three lessons" strip stay.
+  - `site.ts` takes main's chapter model and footer.
+  - /app is no longer reel 25: it joins **Chapter 14 · The Guardian** (Act III), beside /parents and /command. Its mark reads "Chapter 14: The Guardian". The footer lists chapters, so /app is reached through the menus.
+- **Re-checked after the merge:** 386 unit tests, a clean build with 0 terms in `.next/static`, 23 e2e checks, and the browser sweep including the phone menu.
+
+## Session 29 Nov 2026 · Founder's two launch directives
+
+- **Specimen Plate 02** ("3D Model Fixes & Conformation Study"):
+  - Seven points head to tail with the directive's exact copy. New: chest & shoulder at 38/45, hocks & hindquarters at 72/37. The reins point is gone, and so is the ears citation.
+  - Home and /anatomy share one plate. /anatomy now reads "Seven points, seven lessons."
+  - The film is `stallion-plate-2911*`: the same crop at 2× (lanczos plus a light unsharp, contrast +6%, gamma 0.97).
+    - The Higgsfield AI upscale was not possible: the account had 0.25 credits.
+    - No white speck exists in the new clip; the speck was in the old brown-horse film.
+  - Zoom is capped at 1.5× and uses translate3d. While the camera moves, only the chosen pin shows its label.
+  - From lg up, the chosen point is aimed left of the card, and pins that fall under the card are hidden.
+  - Quick-jump bar: Prev, n/7 pills, Next, and the arrow keys. The plate grid column no longer widens the page on a phone.
+- **Terminal and facts** (owner: the brief's facts are correct):
+  - ₹12,500 + GST tuition (₹14,750 a month; ₹20,650 for the first month with the kit).
+  - The mandatory Cadet Welcome Kit (₹5,000 + GST).
+  - Ages 6–17, also in the account age bands.
+  - The home desk shows 7 base questions plus the founder's 10, with an "All 17 questions" toggle.
+  - The Passport answer uses the 13 pillars. Q10 uses partners@ and contact@.
+  - **To confirm:** the "Inaugural Assembly Showcase" answer was written from the brief's one-line mention.
+- **School Board & Partnership Brief** (`/schools/access`):
+  - Locked: the board access code form and "Request Board Access Code" (lead gate `board_access`).
+  - Unlocked: the slab table, host vs BSAH obligations, the Yield Calculator (Slab I up to 75, Slab II from 76, on ₹12,500 net tuition), the plan and the MoU request.
+  - One shared code via `TRUSTEE_INVITATIONS_JSON`. Sessions last 30 days on path `/schools`. `/schools/mou` and its PDF action need the session too.
+  - The percentages are removed from all public copy. The public simulator and `public/schools-citadel.html` are deleted.
+  - **To do on Vercel:** set `TRUSTEE_SESSION_SECRET` (32+ chars) and `TRUSTEE_INVITATIONS_JSON` = `[{"id":"board","institution":"School Board","codeHash":"<sha256 of the code>","expiresAt":"2027-12-31T00:00:00Z"}]`. The code must be 16+ characters.
+  - **Still public:** the hub tiers' indicative build costs on /schools (campus configurator). Owner to decide whether those count as commercial terms.
+- **The Sovereign App** (`/app`, reel 25, Act III):
+  - Title card, three audience pillars, and an angled phone with gold rim and three tabs that cross-fade a SAMPLE screen.
+  - A home highlight sits after the Doors. /app is listed in the For Parents menu, the footer, the Reels index and the sitemap.
+- **Checked:**
+  - typecheck and lint (16 warnings, all in untouched files); 378 unit tests (new `tests/board-brief.test.mjs`); build.
+  - 22 e2e checks, including the new board-brief check with a per-run test code.
+  - Playwright at 1440 and 390: plate pins and card placement, terminal toggle, brief locked and unlocked plus the calculator at 75/76, /app tabs by keyboard, menus, no sideways scroll.
+  - Reduced motion: plate stays at scale 1, phone not tilted.
+
 ## Session 28 Nov 2026 · Intro starts on The Lineage; plate film loops on a hard cut
 
 - Owner: the 10 s black-horse preface hid the intro. Removed: `IntroFilm` is one video again (The Lineage from its first frame);

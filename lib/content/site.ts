@@ -35,7 +35,7 @@ export const chapters: Chapter[] = [
   { n: 11, act: "citadel", title: "The Studbook", pages: ["/fleet"] },
   { n: 12, act: "citadel", title: "The Shield", pages: ["/safety"] },
   { n: 13, act: "citadel", title: "The Hall of Valour", pages: ["/cadets"] },
-  { n: 14, act: "ledger", title: "The Guardian", pages: ["/parents", "/command"] },
+  { n: 14, act: "ledger", title: "The Guardian", pages: ["/parents", "/command", "/app"] },
   { n: 15, act: "ledger", title: "The Citadel", pages: ["/schools"] },
   { n: 16, act: "ledger", title: "The Circuit", pages: ["/tournaments"] },
   { n: 17, act: "ledger", title: "The Seal", pages: ["/verify"] },
@@ -97,7 +97,9 @@ const pages: Page[] = [
   { href: "/cadets", title: "The Hall of Valour", inscription: "The hall", voice: "of valour.", blurb: "Hour by hour, rank by rank, sealed in brass.", image: "cadetZayd" },
   { href: "/parents", title: "The Guardian", inscription: "The guardian", voice: "sees every stride.", blurb: "The Guardian App, admissions and fees.", image: "parentsRail" },
   { href: "/command", title: "The Command", inscription: "Questions,", voice: "answered.", blurb: "Fees, safety, curriculum and campus information.", image: "bgArena" },
-  { href: "/schools", title: "The Citadel", inscription: "Your campus", voice: "becomes a citadel.", blurb: "Tiers, returns and the draft MOU for school boards.", image: "schoolAerial" },
+  // 29 Nov 2026 (founder's launch directive, part 03): the Sovereign App & Portal showcase, in The Guardian's chapter (Act III).
+  { href: "/app", title: "The Sovereign App", inscription: "The Sovereign App", voice: "clarity in every session.", blurb: "Parents, cadets and the arena on one record, after every session.", image: "parentsRail" },
+  { href: "/schools", title: "The Citadel", inscription: "Your campus", voice: "becomes a citadel.", blurb: "Tiers, the campus arena and the School Board & Partnership Brief.", image: "schoolAerial" },
   { href: "/tournaments", title: "The Circuit", inscription: "Lances down.", voice: "Zones on the circuit.", blurb: "STPCI standings and fixtures.", image: "bgCharge" },
   { href: "/verify", title: "The Seal", inscription: "Every hour", voice: "sealed in brass.", blurb: "Verify a cadet's passport.", image: "bgPassport" },
   { href: "/contact", title: "The Gate", inscription: "The arena", voice: "is open.", blurb: "Enrol, partner, or book a board audit.", image: "contactGate" },
@@ -208,7 +210,7 @@ const column = (heading: string, entries: MenuEntry[]): NavMenuColumn => ({ head
  * title (from `reels` / `tools`), the same as in the Reels menu and the footer; the menus never number their links 01, 02,
  * 03 themselves. Every public page appears at least once. Left out on purpose: /worlds (The Opening film page; owner, 17 Nov
  * 2026: out of the menus, the film itself stays on the home page), /stills and /worlds/credits (production pages,
- * noindex), /schools/access (a private invitation), /sovereign (the school dashboard behind sign-in), /login, /lithos (the
+ * noindex), /schools/mou (inside the board brief, 29 Nov 2026), /sovereign (the school dashboard behind sign-in), /login, /lithos (the
  * same monument as /statue, its canonical address), /lore (merged into /journal, 16 Nov 2026, and redirected there), and the
  * detail pages under /journal, /schools, /tournaments and /verify.
  */
@@ -248,8 +250,8 @@ export const navMenus: NavMenu[] = [
     label: "Programs",
     lead: "For parents, for school boards, and for those who would serve with us.",
     columns: [
-      column("For Parents", ["/parents", "/command", { label: "Enrol a cadet", href: "/enroll" }]),
-      column("For Schools", ["/schools", { label: "Draft MOU", href: "/schools/mou" }, { label: "Schools & institutions", href: "/schools/apply" }]),
+      column("For Parents", ["/parents", "/app", "/command", { label: "Enrol a cadet", href: "/enroll" }]),
+      column("For Schools", ["/schools", { label: "School Board & Partnership Brief", href: "/schools/access" }, { label: "Schools & institutions", href: "/schools/apply" }]),
       column("Serve with Us", ["/contact", { label: "Partners & sponsors", href: "/partners/apply" }, { label: "Instructors & staff", href: "/careers/apply" }]),
     ],
   },

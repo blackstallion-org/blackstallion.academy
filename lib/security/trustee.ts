@@ -1,7 +1,13 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 export const TRUSTEE_COOKIE = "bsah-trustee";
-export const SESSION_SECONDS = 60 * 60;
+/**
+ * 29 Nov 2026 (founder's launch directive): the gate also guards the School Board & Partnership Brief, opened with one shared board
+ * access code (an invitation entry like { id: "board", institution: "School Board", codeHash, expiresAt }). A session lasts 30 days in
+ * that browser (was one hour) and covers every /schools page, so the draft MOU sits behind the same code.
+ */
+export const SESSION_SECONDS = 30 * 24 * 60 * 60;
+export const TRUSTEE_COOKIE_PATH = "/schools";
 type Invitation = { id: string; institution: string; codeHash: string; expiresAt: string };
 
 // Codes stay out of client bundles and logs. Only SHA-256 hashes are provisioned.

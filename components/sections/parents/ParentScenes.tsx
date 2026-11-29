@@ -168,7 +168,7 @@ export function Receipt() {
         <div>
           <Label>Fees</Label>
           <Headline id="fees-h" className="mt-4" inscription="Fees," voice="plainly." />
-          <p className="mt-6 max-w-sm text-sand">No hidden costs. One plan, Core Cadets, billed monthly; the onboarding kit is paid once. Online payment is being set up; no payment is taken on this website yet.</p>
+          <p className="mt-6 max-w-sm text-sand">No hidden costs. One plan, Core Cadets, billed monthly; the Cadet Welcome Kit is paid once. Online payment is being set up; no payment is taken on this website yet.</p>
         </div>
         <div ref={ref} className="overflow-hidden">
           <motion.div

@@ -70,17 +70,17 @@ export const admissions = [
 /** Institutional pricing (Master Refinement §9.1). GST added at billing. */
 export const fees = [
   { item: "Core Cadets (monthly)", detail: `Three sessions a week + skill-at-arms + STPCI registration · ${priceLabel.core.replace("+ GST", "+ 18% GST")} (${inr(total.monthly)}), billed monthly (online payment not yet live)`, amount: price.core },
-  { item: "Onboarding kit (one-time)", detail: `Bandhgala tunic, helmet, boots, handcrafted Sovereign Passport · ${priceLabel.kit.replace("+ GST", "+ 18% GST")} (${inr(total.kit)}), paid once`, amount: price.kit },
+  { item: "Cadet Welcome Kit (one-time, mandatory)", detail: `Bandhgala tunic, helmet, boots, handcrafted Sovereign Passport · ${priceLabel.kit.replace("+ GST", "+ 18% GST")} (${inr(total.kit)}), paid once`, amount: price.kit },
 ];
 
 export const faq = [
-  { q: "What age can my child start?", a: "From 8, in the Junior batch. Everyone starts at Cadet Squire, on the ground. (Minimum age to be confirmed per hub.)" },
+  { q: "What age can my child start?", a: "From 6 to 17. Cadets are grouped by riding readiness alongside age and school batch, and everyone starts at Cadet Squire, on the ground." },
   { q: "Does my child need riding experience?", a: "No. Experience moves a cadet faster, never past the rules." },
   { q: "Is it safe?", a: "Safety is the first promise: ex-cavalry instructors, a spotter on every mounted drill, certified helmets, daily vet checks. Accident-insurance terms are being confirmed. See the Shield for the full protocol." },
   { q: "Will it clash with school?", a: "Sessions run on your child's own campus, before or after school hours." },
   { q: "What if my child falls?", a: "Falls are part of riding. Cadets wear certified helmets and learn how to fall before they canter. Accident-insurance terms are being confirmed and will be published." },
   { q: "Can I watch?", a: "From the rail during sessions. After every session, the BSAH app shares what was ridden and how your child is progressing, the same day." },
-  { q: "How do I pay?", a: `Monthly. Core Cadets is ${priceLabel.core.replace("+ GST", "+ 18% GST")} (${inr(total.monthly)}) a month; the onboarding kit is ${priceLabel.kit} (${inr(total.kit)}), paid once with the first month (${inr(total.firstMonth)} in all). Online payment (including UPI Autopay) is being set up; no payment is taken on this website yet.` },
+  { q: "How do I pay?", a: `Monthly. Core Cadets is ${priceLabel.core.replace("+ GST", "+ 18% GST")} (${inr(total.monthly)}) a month; the Cadet Welcome Kit is ${priceLabel.kit} (${inr(total.kit)}), paid once with the first month (${inr(total.firstMonth)} in all). Online payment (including UPI Autopay) is being set up; no payment is taken on this website yet.` },
   { q: "Can we pause?", a: "Yes, with 30 days' notice. (Sample policy; final terms at enrolment.)" },
 ];
 

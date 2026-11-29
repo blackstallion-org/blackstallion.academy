@@ -14,6 +14,8 @@ type Line = { who: "sys" | "you" | "ai"; text: string; entryId?: string };
 type Props = {
   /** Questions offered as chips. Defaults to the first three. */
   chips?: string[];
+  /** Editorial desk: how many chips show before an "All questions" button reveals the rest (all, if unset). */
+  visibleChips?: number;
   /** Question typed automatically when the terminal comes into view. */
   opening?: string;
   tall?: boolean;
@@ -35,7 +37,7 @@ const BOOT: Line[] = [
  * S13 terminal. Questions type themselves out; answers stream in character by character.
  * Scripted knowledge today (lib/content/command.ts).
  */
-export function Terminal({ chips, opening, tall = false, className, variant = "editorial", titleAs = "h2", titleId, onStatus }: Props) {
+export function Terminal({ chips, visibleChips, opening, tall = false, className, variant = "editorial", titleAs = "h2", titleId, onStatus }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
@@ -49,6 +51,10 @@ export function Terminal({ chips, opening, tall = false, className, variant = "e
   const busyRef = useRef(false);
   const inputId = useId();
   const chipList = chips ?? knowledge.slice(0, 4).map((k) => k.ask);
+  const [allChips, setAllChips] = useState(false);
+  const chipsId = useId();
+  const folded = visibleChips !== undefined && visibleChips < chipList.length;
+  const shownChips = folded && !allChips ? chipList.slice(0, visibleChips) : chipList;
   useEffect(() => () => { request.current += 1; busyRef.current = false; }, []);
   const [focused, setFocused] = useState(false);
   const [greeted, setGreeted] = useState(false);
@@ -127,13 +133,18 @@ export function Terminal({ chips, opening, tall = false, className, variant = "e
           <button type="submit" disabled={busy || !input.trim()} aria-label="Send question"><ArrowUp size={21} strokeWidth={1.3} /></button>
         </form>
 
-        <ul className={styles.deskChoices} aria-label="Suggested questions">
-          {chipList.map((question) => (
+        <ul id={chipsId} className={styles.deskChoices} aria-label="Suggested questions">
+          {shownChips.map((question) => (
             <li key={question}>
               <button type="button" disabled={busy} onClick={() => pick(question)}>{question}</button>
             </li>
           ))}
         </ul>
+        {folded && (
+          <button type="button" className={styles.deskMore} aria-expanded={allChips} aria-controls={chipsId} onClick={() => setAllChips((v) => !v)}>
+            {allChips ? "Fewer questions" : `All ${chipList.length} questions`}
+          </button>
+        )}
 
         {started && (
           <div className={styles.deskThread}>
@@ -149,7 +160,7 @@ export function Terminal({ chips, opening, tall = false, className, variant = "e
                   <span className={styles.deskSpeaker}>{line.who === "you" ? "You asked" : "The academy"}</span>
                   {line.entryId === "fees" && (
                     <dl className={styles.fees}>
-                      {[["Core Cadets", `${priceLabel.core} / month (${inr(total.monthly)})`], ["Onboarding kit, once", `${priceLabel.kit} (${inr(total.kit)})`], ["First month with kit", inr(total.firstMonth)]].map(([label, amount]) => (
+                      {[["Core Cadets", `${priceLabel.core} / month (${inr(total.monthly)})`], ["Welcome Kit, once", `${priceLabel.kit} (${inr(total.kit)})`], ["First month with kit", inr(total.firstMonth)]].map(([label, amount]) => (
                         <div key={label}><dt>{label}</dt><dd>{amount}</dd></div>
                       ))}
                     </dl>

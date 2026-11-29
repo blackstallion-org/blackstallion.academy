@@ -6,12 +6,12 @@ import { hubs } from "@/lib/content/schools";
 const BASE = "https://blackstallion.academy";
 
 /**
- * Public, indexable pages only. Excluded on purpose: /schools/access (private, noindex) and /verify/<code> (sample
+ * Public, indexable pages only. Excluded on purpose: /schools/access and /schools/mou (behind the board access code, noindex) and /verify/<code> (sample
  * records, noindex). Hub and tournament pages are included because they are public, but they carry SAMPLE data.
  */
 const STATIC_ROUTES = [
   "/", "/legend", "/worlds", "/anatomy", "/director", "/statue", "/science", "/stride", "/why", "/curriculum", "/fleet", "/cadets",
-  "/parents", "/safety", "/equipment", "/schools", "/schools/mou", "/verify", "/tournaments", "/command", "/journal",
+  "/parents", "/safety", "/equipment", "/schools", "/app", "/verify", "/tournaments", "/command", "/journal",
   "/about", "/contact", "/privacy", "/film", "/gallery",
   "/story/pratap-chetak", "/story/rani-lakshmibai", "/story/alexander-bucephalus", "/history/marwar", "/history/india", "/history/world",
 ];

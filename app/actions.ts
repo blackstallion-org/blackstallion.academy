@@ -98,6 +98,14 @@ const schemas = {
       message: opt(),
     })
     .refine((d) => d.email || d.phone, { message: "Leave an email or a phone number so we can reply", path: ["email"] }),
+  /** "Request Board Access Code" (29 Nov 2026): a principal or trustee asks for the code to the School Board & Partnership Brief. */
+  board_access: z.object({
+    name: req("Enter your name"),
+    designation: req("Enter your role (principal, trustee, board member)"),
+    organisation: req("Enter the school's name and city", 240),
+    email,
+    phone: phone.optional().or(z.literal("")),
+  }),
   mou: z.object({
     name: req("Enter the trustee or principal's name"),
     organisation: req("Enter the institution's name", 240),
@@ -110,7 +118,7 @@ const schemas = {
 /** Bump when app/privacy/page.tsx changes; stored with every lead. */
 const PRIVACY_NOTICE_VERSION = "2026-10-draft";
 
-const gateSchema = z.enum(["parents", "schools", "audit", "partners", "hub", "mou"]);
+const gateSchema = z.enum(["parents", "schools", "audit", "partners", "hub", "mou", "board_access"]);
 
 /** Idempotency keys already delivered by this instance (webhook-only mode has no database to dedupe for us). */
 const deliveredKeys = new Map<string, number>();
@@ -142,7 +150,7 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
   // Echo only what the person typed back to the form (not the bookkeeping fields).
   const values = Object.fromEntries(Object.entries(raw).filter(([k]) => !k.startsWith("attr_") && !["idem", "cf-turnstile-response", "website"].includes(k)));
 
-  const schema = gate.data === "parents" ? schemas.parents : gate.data === "schools" || gate.data === "partners" ? schemas.schools : gate.data === "audit" ? schemas.audit : gate.data === "mou" ? schemas.mou : schemas.generic;
+  const schema = gate.data === "parents" ? schemas.parents : gate.data === "schools" || gate.data === "partners" ? schemas.schools : gate.data === "audit" ? schemas.audit : gate.data === "mou" ? schemas.mou : gate.data === "board_access" ? schemas.board_access : schemas.generic;
   const parsed = schema.safeParse(raw);
   const errors: Record<string, string> = {};
   if (!parsed.success) for (const issue of parsed.error.issues) errors[String(issue.path[0])] ??= issue.message;
