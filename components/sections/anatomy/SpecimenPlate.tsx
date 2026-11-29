@@ -78,7 +78,7 @@ export function SpecimenPlate({ only, className }: Props) {
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         {/* The stage has the film's own shape on a phone (so the film fills it) and is 16:9 from sm, with the film centred and its edges feathered. */}
-        <div className="tone-photo relative aspect-[1064/720] w-full overflow-hidden border border-line bg-black sm:aspect-[16/9]">
+        <div className="tone-photo relative aspect-[1596/1080] w-full overflow-hidden border border-line bg-black sm:aspect-[16/9]">
           {nearViewport ? (
             <StudioFilm
               activeId={armed ? activeId : "overview"}

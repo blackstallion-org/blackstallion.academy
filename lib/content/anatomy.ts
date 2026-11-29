@@ -8,26 +8,26 @@
  * "low impact on knees and ankles". Folklore sits only in `legend`, which the card labels as told.
  */
 
-/** A point on the plate film (public/video/stallion-plate-2911.mp4: the owner's clip cropped to 1064 x 720 and shown at 2x, horse facing left). */
+/** A point on the plate film (public/video/stallion-plate-hd.mp4: the owner's 1080p clip cropped to 1596 x 1080, horse facing left). */
 export type Hotspot = {
   id: string;
-  /** Position on the film, in % of its width and height (measured 26 and 29 Nov 2026). */
+  /** Position on the film, in % of its width and height (re-measured 29 Nov 2026 on the 1080p film, which frames the horse about 7% larger). */
   film: { x: number; y: number };
 };
 
 /**
  * The six home pins (owner's blueprint, 28 Nov 2026) and a seventh, the fetlock and hoof, for the full seven-point study on
  * /anatomy (owner's directive, 29 Nov 2026). Equine biomechanics blended with horsemanship discipline. `short` is the
- * owner's wording, verbatim. Film positions measured on the stallion-plate-2811 frame (horse facing left).
+ * owner's wording, verbatim. Film positions measured on the stallion-plate-hd frame (horse facing left).
  */
 export const hotspots: Hotspot[] = [
-  { id: "ears", film: { x: 27.7, y: 6.3 } },
-  { id: "neck", film: { x: 39.9, y: 25.0 } },
-  { id: "chest", film: { x: 38.0, y: 45.0 } },
-  { id: "saddle", film: { x: 56.3, y: 33.3 } },
-  { id: "flank", film: { x: 65.7, y: 51.4 } },
-  { id: "hindquarters", film: { x: 72.0, y: 37.0 } },
-  { id: "hoof", film: { x: 40.2, y: 93.3 } },
+  { id: "ears", film: { x: 28.0, y: 5.5 } },
+  { id: "neck", film: { x: 39.0, y: 25.0 } },
+  { id: "chest", film: { x: 37.0, y: 46.0 } },
+  { id: "saddle", film: { x: 56.4, y: 33.5 } },
+  { id: "flank", film: { x: 67.5, y: 50.0 } },
+  { id: "hindquarters", film: { x: 75.0, y: 36.0 } },
+  { id: "hoof", film: { x: 43.0, y: 94.5 } },
 ];
 
 /** The card for one point: the part, what it teaches the rider, what it builds, and a legend, as told. `id` matches a `hotspots` id. */
