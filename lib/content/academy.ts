@@ -86,6 +86,30 @@ export const faq = [
 
 /* ------------------------------------------------------------------ R09 · Safety */
 
+/** The /safety opening (founder's Chapter 10 directive, 29 Nov 2026). */
+export const safetyHero = {
+  line: "No lance is lowered until the basics are second nature.",
+  anchor: "Discipline protects the horse first, the cadet second, and the reputation of the arena always.",
+};
+
+/**
+ * "Care before every ride." (founder's Chapter 10 directive, 29 Nov 2026): one studio plate of the saddle room beside a five-step
+ * pre-ride checklist. Replaces the five generated stable stills and their disclaimer caption.
+ */
+export const stableCare = {
+  label: "The stable",
+  inscription: "Care",
+  voice: "before every ride.",
+  lede: "Safety is a habit kept in quiet places: a clean stall, a checked girth, a fitted bridle, a horse that knows the hand that leads it.",
+  steps: [
+    { n: "I", title: "The stall at dusk", check: "The stall is clean and dry, the water fresh, and the horse calm and sound before it is led out." },
+    { n: "II", title: "The saddle cloth", check: "The pad is clean, flat and free of grit, lying smooth under the saddle with no wrinkle against the back." },
+    { n: "III", title: "Over the door", check: "Eyes clear, ears forward, temperature normal: the horse is checked over the door before a cadet comes near." },
+    { n: "IV", title: "The bridle", check: "The bit sits at the corner of the mouth, with room under the throatlatch and the noseband fitted, never tight." },
+    { n: "V", title: "Tacked up", check: "The girth is checked twice and the stirrups set to length; the instructor signs off before the cadet mounts." },
+  ],
+};
+
 export const kitLabels = [
   { n: "01", name: "Certified helmet", x: 30, y: 38 },
   { n: "02", name: "Riding gloves", x: 52, y: 62 },
@@ -94,26 +118,38 @@ export const kitLabels = [
 export const shields = [
   { big: "Ex-military", title: "Instructors", line: "Led by retired Indian Army Cavalry / RVC veterans and certified coaches who enforce punctuality, turnout, and zero-ego accountability." },
   { big: "Daily", title: "Veterinary & livestock care", line: "On-campus equine vet protocols; strict hydration and feeding logs." },
-  { big: "Cover", title: "Insurance", line: "4-tier institutional insurance behind every cadet, every session." },
+  // 29 Nov 2026 (owner, amending the Chapter 10 directive): no rupee cover limits and no "being confirmed" tags until the policy is
+  // final; this is the owner's copy for the Cover column ("Cover — INSURANCE & SAFETY FRAMEWORK").
+  {
+    big: "Cover",
+    title: "Insurance & Safety Framework",
+    line: "Structured cadet personal accident and arena liability coverage arranged through BSAH's institutional insurance program alongside strict daily safety protocols, certified riding gear, and supervised instruction across our Hyderabad HQ and partner school sessions.",
+  },
 ];
 
+/** Tack-room standing orders (founder's Chapter 10 directive, 29 Nov 2026), verbatim. */
 export const orders = [
-  "Helmet on before the stable door.",
-  "Vests for jumping and lance work.",
-  "A spotter on every mounted drill.",
-  "The fall is taught before the canter.",
-  "Horses are checked before cadets: hooves, temperature, tack.",
-  "Heat protocol: sessions move to cooler hours; water every session.",
-  "Every stallion gets rest days.",
-  "Every training session, safety observation, and cadet progress update is documented and shared with parents through the BSAH app on the same day.",
+  "Certified helmet fastened and chin-strap checked before entering the stable corridor.",
+  "Impact-rated body protector vests mandatory for all jumping, pole-work, and lance drills.",
+  "Dedicated ground spotter stationed at the arena gate during every mounted formation.",
+  "Controlled dismount and break-fall mechanics mastered on mats before any cadet canters.",
+  "Pre-ride veterinary & tack inspection logged for every mount: hooves, temperature, girth, and bit.",
+  "Thermal & hydration protocol: arena sessions shift strictly to cool morning/evening windows in peak heat, with mandatory water breaks.",
+  "Strict workload cap: every school-master stallion receives scheduled weekly rest days and post-ride cold-hosing.",
+  "Same-day digital log: attendance, safety sign-off, and trainer notes synced to parents via the Sovereign App.",
 ];
 
-/** SAMPLE until live data. */
-export const record = [
-  { value: 14800, suffix: "", label: "training hours logged nationally", sample: true },
-  { value: 0, suffix: "", label: "major injuries", sample: true },
-  { value: 21, suffix: "", label: "stallions vet-checked daily", sample: false },
-  { value: 10, prefix: "₹", suffix: " L", label: "accident cover per cadet", sample: false },
+/**
+ * "The numbers we publish" (29 Nov 2026, owner): only figures that are true today, and no SAMPLE tags. The unverified safety record
+ * (14,800 training hours, 0 major injuries) and the ₹10 L cover figure are withdrawn until the records and the policy are final.
+ * Each figure is the academy's own protocol, stated elsewhere on the site: the 21-stallion studbook (/fleet), the 45-minute session
+ * (curriculum.ts), batches of 4 to 6 cadets (the FAQ) and the ground spotter (order 03 above).
+ */
+export const record: { value: number; prefix?: string; suffix: string; label: string }[] = [
+  { value: 21, suffix: "", label: "stallions vet-checked daily" },
+  { value: 45, suffix: "", label: "minutes per supervised session" },
+  { value: 6, suffix: "", label: "cadets at most per arena batch" },
+  { value: 1, suffix: "", label: "ground spotter at every mounted drill" },
 ];
 
 export const people: { role: string; line: string; image: MediaKey }[] = [

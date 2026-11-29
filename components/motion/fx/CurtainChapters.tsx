@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { gsap } from "gsap";
-import { useMotionValueEvent, type MotionValue } from "motion/react";
+import { motion, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
+import { r } from "@/components/film/range";
 import { FilmImage } from "@/components/film/FilmImage";
 import { PinnedScene } from "@/components/film/PinnedScene";
 import type { MediaKey } from "@/lib/content/media";
@@ -49,7 +50,25 @@ type CurtainChaptersProps = {
   chapters: Chapter[];
   /** Shown after each time, e.g. "Sample" when the times are illustrative. */
   timeNote?: string;
+  /**
+   * "curtain" (default): the frames slide over one another. "crossfade": the next frame fades in over the last
+   * (/safety, founder's Chapter 10 directive, 29 Nov 2026).
+   */
+  transition?: "curtain" | "crossfade";
+  /** A slow Ken Burns drift: each frame scales from 1 to 1.02 while it is on screen (transform only). */
+  drift?: boolean;
 };
+
+/** One frame's drift, tied to the scroll through that frame's share of the pinned scene. */
+function Drift({ progress, i, total, on, children }: { progress: MotionValue<number>; i: number; total: number; on: boolean; children: ReactNode }) {
+  const scale = useTransform(progress, r(i / total, (i + 1) / total), [1, 1.02]);
+  if (!on) return <>{children}</>;
+  return (
+    <motion.div className="absolute inset-0 will-change-transform" style={{ scale }}>
+      {children}
+    </motion.div>
+  );
+}
 
 function Frame({ c, i, total, timeNote }: { c: Chapter; i: number; total: number; timeNote?: string }) {
   return (
@@ -110,7 +129,7 @@ function split(el: HTMLElement) {
   return Array.from(el.querySelectorAll<HTMLElement>("[data-ch]"));
 }
 
-function Stage({ chapters, progress, timeNote }: { chapters: Chapter[]; progress: MotionValue<number>; timeNote?: string }) {
+function Stage({ chapters, progress, timeNote, transition = "curtain", drift = false }: { chapters: Chapter[]; progress: MotionValue<number>; timeNote?: string; transition?: "curtain" | "crossfade"; drift?: boolean }) {
   const [index, setIndex] = useState(0);
   const sections = useRef<(HTMLDivElement | null)[]>([]);
   const outers = useRef<(HTMLDivElement | null)[]>([]);
@@ -134,6 +153,15 @@ function Stage({ chapters, progress, timeNote }: { chapters: Chapter[]; progress
     const dir = index > prev ? 1 : -1;
     tl.current?.progress(1);
     const t = gsap.timeline({ defaults: { duration: 1.1, ease: "power2.inOut" } });
+    if (transition === "crossfade") {
+      // The new frame fades in on top; the last one leaves only once it is covered.
+      gsap.set(sections.current[prev], { zIndex: 0 });
+      t.fromTo(sections.current[index], { autoAlpha: 0, zIndex: 1 }, { autoAlpha: 1, duration: 1 }, 0).set(sections.current[prev], { autoAlpha: 0 });
+      const fadeHeading = sections.current[index]?.querySelector<HTMLElement>("[data-curtain-heading]");
+      if (fadeHeading) t.fromTo(split(fadeHeading), { autoAlpha: 0, yPercent: 120 * dir }, { autoAlpha: 1, yPercent: 0, duration: 0.9, ease: "power2.out", stagger: { each: 0.025, from: "random" } }, 0.2);
+      tl.current = t;
+      return;
+    }
     if (prev >= 0) {
       gsap.set(sections.current[prev], { zIndex: 0 });
       t.to(images.current[prev], { yPercent: -15 * dir }, 0).set(sections.current[prev], { autoAlpha: 0 });
@@ -148,7 +176,7 @@ function Stage({ chapters, progress, timeNote }: { chapters: Chapter[]; progress
       t.fromTo(split(heading), { autoAlpha: 0, yPercent: 120 * dir }, { autoAlpha: 1, yPercent: 0, duration: 0.9, ease: "power2.out", stagger: { each: 0.025, from: "random" } }, 0.2);
     }
     tl.current = t;
-  }, [index]);
+  }, [index, transition]);
 
   useEffect(() => () => void tl.current?.kill(), []);
 
@@ -166,7 +194,9 @@ function Stage({ chapters, progress, timeNote }: { chapters: Chapter[]; progress
           <div ref={(el) => { outers.current[i] = el; }} className="h-full w-full overflow-hidden">
             <div ref={(el) => { inners.current[i] = el; }} className="h-full w-full overflow-hidden">
               <div ref={(el) => { images.current[i] = el; }} className="absolute inset-0">
-                <Frame c={c} i={i} total={chapters.length} timeNote={timeNote} />
+                <Drift progress={progress} i={i} total={chapters.length} on={drift}>
+                  <Frame c={c} i={i} total={chapters.length} timeNote={timeNote} />
+                </Drift>
               </div>
             </div>
           </div>
@@ -176,7 +206,7 @@ function Stage({ chapters, progress, timeNote }: { chapters: Chapter[]; progress
   );
 }
 
-export function CurtainChapters({ id, label, chapters, timeNote }: CurtainChaptersProps) {
+export function CurtainChapters({ id, label, chapters, timeNote, transition, drift }: CurtainChaptersProps) {
   const reducedFallback = (
     <div>
       <h2 className="sr-only">{label}</h2>
@@ -205,7 +235,7 @@ export function CurtainChapters({ id, label, chapters, timeNote }: CurtainChapte
               ))}
             </ol>
           </div>
-          <Stage chapters={chapters} progress={progress} timeNote={timeNote} />
+          <Stage chapters={chapters} progress={progress} timeNote={timeNote} transition={transition} drift={drift} />
         </>
       )}
     </PinnedScene>

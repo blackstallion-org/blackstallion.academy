@@ -463,7 +463,7 @@ Fifteen sections in three zones, separated by two intermission cards. Each secti
 
 - Label: REEL 09 · THE SHIELD
 - Headline: `SAFETY / before speed.`
-- Columns: **Ex-cavalry** — Instructors from Indian Army RVC and NCC cavalry units. · **Daily** — Hoof, feed and hydration checks for every stallion, every day. · **₹10 L** — Group accident insurance for every active cadet.
+- Columns: **Ex-cavalry** — Instructors from Indian Army RVC and NCC cavalry units. · **Daily** — Hoof, feed and hydration checks for every stallion, every day. · **₹10 L** — Group accident insurance for every active cadet. *(Superseded 29 Nov 2026: no rupee cover limit is published; see Part 9.)*
 - CTA: **How we keep cadets safe** → `/safety`
 
 **§13 Command AI** · S13 · question types itself, answer streams in character by character · no photo
@@ -915,7 +915,7 @@ Content: `lib/content/safety.ts`.
 
 - **Ex-military instructors** — Sourced from Indian Army RVC and NCC cavalry units.
 - **Veterinary & livestock care** — On-campus equine vet protocols; strict hydration and feeding logs.
-- **Comprehensive insurance** — ₹10 lakh group accident cover for every active cadet.
+- **Comprehensive insurance** — ₹10 lakh group accident cover for every active cadet. *(Superseded 29 Nov 2026: the rupee limit is paused; see Part 9.)*
 
 **§2 Orders of the day** · S51 numbered protocol in mono
 
@@ -1283,6 +1283,8 @@ All images are AI placeholders and must be replaced with commissioned photograph
 | "110 pelvic impulses per minute" | Approximate | Use "about a hundred" | See above |
 | Tent pegging originated in the 3rd century BC in north-west India | Unverified | No | Use "an old cavalry skill" |
 | 1,480 hours, 342 canter transitions, 0 major injuries | SAMPLE | Only with SAMPLE flag until real | Client to supply live figures |
+| 14,800 training hours, 0 major injuries (the /safety record) | Unverified | No (withdrawn 29 Nov 2026, owner) | Removed from /safety rather than shown with a SAMPLE tag; republish only from the academy's records |
+| ₹10,00,000 group personal accident cover per cadet; ₹2,00,000 emergency medical | Paused (29 Nov 2026, owner) | No, until the policy is final | /safety shows the owner's "Cover — Insurance & Safety Framework" copy with no rupee limits |
 | Instruction led by retired Indian Army Cavalry / RVC veterans and certified coaches | Owner-confirmed (28 Nov 2026) | Yes | Owner's Site Architectural Cleanup blueprint |
 | ASTM/SEI-certified safety helmets in the Welcome Kit; 1-inch heeled boots and gloves mandatory | Owner-confirmed (28 Nov 2026) | Yes | Same |
 | 4-tier institutional insurance | Owner-confirmed (28 Nov 2026) | Yes | Same |

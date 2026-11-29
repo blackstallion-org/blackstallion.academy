@@ -30,33 +30,6 @@ export function EditorialGallery({ page, className }: { page: EditorialPage; cla
   );
   const credit = <p className="mt-12 max-w-2xl text-sm text-dust">{g.credit}</p>;
 
-  if (g.layout === "ledger") {
-    // the words stay in place on the left while the photographs pass on the right
-    return (
-      <section id={g.id} aria-labelledby={headingId} className={cn("bg-night py-20 md:py-28", className)}>
-        <div className="gutter grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-[6vw]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            {header}
-            <ol className="mt-10 hidden border-t border-line lg:block">
-              {g.photos.map((p, i) => (
-                <li key={p.src} className="flex items-baseline gap-4 border-b border-line py-3">
-                  <span className="font-mono text-xs text-brass">{ROMAN[i]}</span>
-                  <span className="t-voice text-lg text-sand">{p.title}</span>
-                </li>
-              ))}
-            </ol>
-            {credit}
-          </div>
-          <div className="flex flex-col gap-14">
-            {g.photos.map((p, i) => (
-              <Figure key={p.src} photo={p} n={i} sizes="(min-width: 1024px) 50vw, 100vw" className={["w-full", "w-4/5 self-end", "w-3/4", "w-2/3 self-end", "w-full"][i] ?? "w-full"} />
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   return (
     <section id={g.id} aria-labelledby={headingId} className={cn("bg-night py-20 md:py-28", className)}>
       <div className="gutter">{header}</div>

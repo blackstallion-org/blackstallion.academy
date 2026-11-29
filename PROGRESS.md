@@ -1865,3 +1865,16 @@ progress in another session. Not tested: Safari and a real phone.
   - **Kept from PR #27:** the 8-section home, ranks Squire → Outrider → Cavalier → Sovereign Cadet and 15 pillars (PR #29's new copy said
     13 pillars and the old rank names; corrected), only contact@ / parents@ / partners@ (the new board forms used boards@; now partners@).
   - Checked: typecheck, lint (0 errors), 387 unit tests, build, e2e 23/23; screenshots in `docs/screenshots/2026-11-29-merge2/`.
+- [x] **29 Nov 2026 · Chapter 10 · The Shield (/safety): founder's directive, as amended by the owner.** Checklist:
+  `docs/SAFETY_DIRECTIVE_CHECKLIST.md`.
+  - Eyebrow `ACT II · THE CADET & THE ARENA • CHAPTER 10: THE SHIELD` (`ReelMark titled`); anchor line under the opening line.
+  - Cover column: the owner's "Insurance & Safety Framework" copy; no rupee limits (₹10 L / ₹2 L paused), no "being confirmed".
+  - Stable care: the five generated stills and their caption are gone; one studio plate beside an interactive five-step
+    pre-ride checklist (`StableCare.tsx`). Interim plate: the helmet-and-gloves still (no image credits); swap the key later.
+  - Orders of the day: the directive's eight rules, verbatim. Doctrine box copy follows them.
+  - Four-plate curtain: crossfade + 1.02 drift on /safety only (opt-in props on `CurtainChapters`).
+  - Kit: field-manual notes; text transitions on transform/opacity with cubic-bezier(0.22, 1, 0.36, 1).
+  - Numbers: no SAMPLE tags. The unverified 14,800 hours / 0 injuries and the ₹10 L figure are withdrawn; four protocol figures
+    instead (21 stallions vet-checked daily, 45-minute sessions, 6 cadets at most per batch, 1 ground spotter per mounted drill).
+  - Removed the now-unused "ledger" gallery layout. Claims ledger (Blueprint Part 9) updated.
+  - Checked: lint (0 errors), typecheck, 387 unit tests, build, e2e 23/23; screenshots in `docs/screenshots/2026-11-29-safety/`.
