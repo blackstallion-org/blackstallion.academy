@@ -133,3 +133,9 @@ test("STPCI: the council page is a sub-page of Chapter 16, and its crest links t
 test("the printed passport address resolves: /passport → /sovereign", async () => {
   assert.match(await read("next.config.mjs"), /source: "\/passport", destination: "\/sovereign"/);
 });
+
+test("the Monument's \"Open the seven-point study\" link lands on /anatomy#study", async () => {
+  const cta = chapters.statueStudy?.cta ?? Object.values(chapters).find((v) => v && typeof v === "object" && v.cta?.href === "/anatomy#study")?.cta;
+  assert.equal(cta?.href, "/anatomy#study");
+  assert.match(await read("app/anatomy/page.tsx"), /id="study"/);
+});
