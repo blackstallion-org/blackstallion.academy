@@ -48,7 +48,7 @@ export default function Home() {
       {/* Zone B · Proof. The Matrix (brain, spine, muscle, heart, the walk) lives on /science, in 3D; it no longer repeats here. */}
       <CrisisCure />
       <Doors />
-      {/* 29 Nov 2026 (founder's directive): the Sovereign App in brief, then Reel 25 */}
+      {/* 29 Nov 2026 (founder's directive): the Sovereign App in brief, then the app page */}
       <AppHighlight />
       <LedgerAscent />
       <Studbook />

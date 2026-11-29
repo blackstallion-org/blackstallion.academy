@@ -5,7 +5,7 @@ import { app } from "@/lib/content/app";
 import { reelNo } from "@/lib/content/site";
 import { PhoneShowcase } from "./PhoneShowcase";
 
-/** Title card · Reel 25. A leather field and the two-voice title; the phone waits for the signature scene below. */
+/** Title card · The Sovereign App (Chapter 14, The Guardian). A leather field and the two-voice title; the phone waits for the signature scene below. */
 export function AppTitle() {
   return (
     <section aria-labelledby="app-title" className="tone-dark surface-leather gutter relative pb-[clamp(5rem,12vh,9rem)] pt-[clamp(8rem,18vh,12rem)]">

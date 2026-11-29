@@ -1,7 +1,7 @@
 import { classSegments, pillars, ranks } from "./curriculum";
 
 /**
- * Reel 25 · The Sovereign App & Portal (founder's launch directive, part 03, 29 Nov 2026). The copy is the directive's, with the site's
+ * The Sovereign App & Portal · Chapter 14, The Guardian (founder's launch directive, part 03, 29 Nov 2026). The copy is the directive's, with the site's
  * own facts where they differ (four ranks, Cadet Squire to Sovereign Lancer; the 13 pillars). The phone screens are SAMPLE DATA: the
  * app is being built, and no real cadet, parent or session appears here.
  */

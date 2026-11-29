@@ -30,12 +30,17 @@ const frameUrl = (i: number) => asset(`/video/ears/ear-${String(i).padStart(2, "
 /** The stills' size (head crop of the 1080p clip). */
 const FW = 720;
 const FH = 762;
+/**
+ * The still fills this share of the stage height, bottom-aligned, so a clear band of studio black always sits above the ear tips
+ * as they rotate (owner, 29 Nov 2026: "the top tips of both lyre ears always remain 100% inside the frame").
+ */
+const FIT = 0.9;
 
 type Source = "ahead" | "left" | "rider" | "split";
 const SOURCES: { id: Source; label: string; line: string; at: number }[] = [
   { id: "ahead", label: "Ahead", at: 66, line: "Both ears pricked forward: something in front has its full attention." },
   { id: "left", label: "To the left", at: 25, line: "The left ear swivels out toward the instructor's voice; the right stays on the path ahead." },
-  { id: "rider", label: "The rider", at: 48, line: "Both ears turn out and back, toward the rider in the saddle." },
+  { id: "rider", label: "To the rider", at: 48, line: "Both ears turn out and back, toward the rider in the saddle." },
   { id: "split", label: "Two at once", at: 57, line: "One ear forward, one turned out: it listens to two things at the same time." },
 ];
 const REST_LINE = "At rest, a Marwari's ears curve inward until the tips almost meet.";
@@ -108,7 +113,7 @@ export function EarStudy({ className }: { className?: string }) {
       const a = nearestLoaded(i);
       if (!a) return;
       const b = t > 0.02 ? imgs[i + 1] : null;
-      const s = Math.min(cv.width / FW, cv.height / FH);
+      const s = Math.min(cv.width / FW, (cv.height * FIT) / FH);
       const w = FW * s;
       const h = FH * s;
       const x = (cv.width - w) / 2;
@@ -258,8 +263,8 @@ export function EarStudy({ className }: { className?: string }) {
           src={frameUrl(0)}
           alt=""
           aria-hidden
-          className={cn("absolute bottom-0 left-1/2 h-full max-w-none -translate-x-1/2 object-contain transition-opacity duration-500", ready && "opacity-0")}
-          style={{ aspectRatio: `${FW} / ${FH}`, maxHeight: "100%", width: "auto" }}
+          className={cn("absolute bottom-0 left-1/2 max-w-none -translate-x-1/2 object-contain transition-opacity duration-500", ready && "opacity-0")}
+          style={{ aspectRatio: `${FW} / ${FH}`, height: `${FIT * 100}%`, maxHeight: `${FIT * 100}%`, width: "auto", maxWidth: "100%", objectPosition: "bottom" }}
         />
         <canvas
           ref={canvas}

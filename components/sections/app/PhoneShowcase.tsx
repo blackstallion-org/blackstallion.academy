@@ -8,7 +8,7 @@ import { useReducedMotion } from "@/lib/motion/reduced";
 import { cn } from "@/lib/utils";
 
 /**
- * Reel 25's signature: a phone, angled a little, with a champagne-gold rim, and three tabs beside it (Parent View, Cadet Rank, Session
+ * The app page's signature: a phone, angled a little, with a champagne-gold rim, and three tabs beside it (Parent View, Cadet Rank, Session
  * Log). Choosing a tab cross-fades the card inside the screen. Tabs: roving tabindex with the arrow keys, Home and End. Reduced
  * motion: no tilt, and the card fades without moving. Every screen is SAMPLE DATA.
  */

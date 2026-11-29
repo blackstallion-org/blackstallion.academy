@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "The Sovereign App & Portal: parents see attendance, milestones and the instructor's note; cadets track their rank; instructors keep every ride on the record.",
 };
 
-/** Reel 25 · The Sovereign App (founder's launch directive, part 03, 29 Nov 2026). The app is being built; its screens here are sample data. */
+/** The Sovereign App · Chapter 14, The Guardian (founder's launch directive, part 03, 29 Nov 2026). The app is being built; its screens here are sample data. */
 export default function AppPage() {
   return (
     <>

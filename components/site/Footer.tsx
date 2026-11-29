@@ -51,7 +51,7 @@ function PublicFooter() {
           The interscholastic equestrian leadership academy and national circuit.
         </p>
 
-        {/* The main pages with their own reel numbers and titles (lib/content/site.ts → footerNav), the same as every menu. */}
+        {/* The eighteen chapters with their numbers and titles (lib/content/site.ts → footerNav), the same as the Chapters menu. */}
         <nav className="footer-meridian__nav" aria-label="Footer Navigation">
           <ul>
             {footerNav.map((link) => (
@@ -81,7 +81,7 @@ function PublicFooter() {
         {/* Institutional copyright, regulatory authority & legal directory */}
         <div className="footer-meridian__copy">
           <p>
-            © {COPYRIGHT_YEAR} {entity.parent} · Operating arm: {entity.operator} (BSAH) · Sanctioned by the {entity.council} ({entity.councilShort}) · {entity.city}.
+            © {COPYRIGHT_YEAR} {entity.parent} · Operating arm: {entity.operator} (BSAH) · Sanctioned by the {entity.council} ({entity.councilShort}) · {entity.hq}.
           </p>
           {/* Music credit (public/audio/LICENSES.md). */}
           <p className="mt-2 opacity-80">

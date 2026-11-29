@@ -1,3 +1,4 @@
+import { chapterLabel } from "./site";
 /**
  * /legend opening (16 Nov 2026, owner's brief): how the Marwari was made, built around the film "The Marwari Horse, Pride of
  * India" (Absurd & Fantastical, YouTube krzoNYH1Xbk, 2020, 11 min). The film's transcript is the primary reference; every
@@ -26,7 +27,7 @@ export const film = {
 };
 
 export const origins = {
-  label: "Reel 01 · Act I · The Legend",
+  label: chapterLabel("/legend"),
   inscription: "The Marwari",
   voice: "made by the desert.",
   lede: "Eight centuries, from a lost kingdom on the Ganges to the dunes of the Thar: how Rajasthan bred the horse with the curving ears.",

@@ -137,6 +137,10 @@ const nextConfig = {
       // 16 Nov 2026: the folklore page merged into The Traditional Lore; the pedagogy story left the lore.
       { source: "/lore", destination: "/journal", permanent: true },
       { source: "/journal/ten-grams-of-rein", destination: "/curriculum", permanent: true },
+      // 29 Nov 2026: the owner's directives name the Icons of Valour legends by these short addresses.
+      { source: "/lakshmibai", destination: "/story/rani-lakshmibai", permanent: true },
+      { source: "/pratap-chetak", destination: "/story/pratap-chetak", permanent: true },
+      { source: "/alexander-bucephalus", destination: "/story/alexander-bucephalus", permanent: true },
     ];
   },
 };

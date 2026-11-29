@@ -15,7 +15,7 @@
 - **Stack:** Next.js 16 (App Router, `cacheComponents` + `partialPrefetching`), React 19, TypeScript strict, Tailwind CSS 4 (tokens in `app/globals.css`), `motion` (import from `motion/react`), Lenis, zod. React Three Fiber is installed for the optional 3D stallion. Supabase (staff auth, storage, lead intake) is coded; schema in `supabase/migrations/`, status in `PRODUCTION_READINESS.md`.
 - **Big idea:** "An 800-year lineage, handed to your child." Three acts: **Legend** (hook) → **Citadel** (proof) → **Ledger** (convert).
 
-## Direction: a film in fifteen reels
+## Direction: a film in eighteen chapters (formerly reels)
 
 - The home page `/` is the **trailer**: 15 sections in three zones (Hook / Proof / Convert), each teasing one page.
 - Every other page is a **reel** (`lib/content/site.ts` → `reels`), with the same grammar: **title card** (unique opening move) → **scenes** (each a different layout archetype, one signature moment) → **end card** (`components/film/EndCard.tsx`, hands off to the next reel).
@@ -63,14 +63,21 @@ Never publish the "No" rows of the claims ledger (Blueprint Part 9): no "40% cor
   `BLACK STALLION` with `ACADEMY OF HORSEMANSHIP` under it, as one link to `/`, rendered by `<Wordmark />`
   (`components/brand`). Never the top line alone, never typed by hand, never a second variant. If space is tight, shrink it;
   do not drop the second line.
+- **Eighteen chapters in three acts (owner, 29 Nov 2026).** The film is organised as `chapters` in `lib/content/site.ts`:
+  Act I · The Lineage & The Horse (01–06), Act II · The Citadel (07–13), Act III · The Ledger (14–18). A chapter holds one
+  page or several (05 Icons of Valour holds the three painted legends); every numbered page belongs to exactly one chapter
+  and takes its number from it. The header trigger reads **CHAPTERS** (never REELS); marks read
+  "ACT I · THE LINEAGE & THE HORSE • CHAPTER 05: ICONS OF VALOUR". Footer channels: contact@, parents@, partners@. No "Mokila".
 - **One source of truth for every menu.** The primary bar, any dropdown or mega-menu (Academy, Cadets, Training, Programs,
-  Heritage…), the Reels index and the footer all build from `lib/content/site.ts`. A page's title is the same everywhere.
-  Numbers appear only where the film order is shown (the Reels index, the footer, reel marks and end cards) and are always
-  the page's `reels[].n` / `tools[].n`. The subject menus (mega menus and phone groups) list titles only, since grouping by
-  subject makes reel numbers jump (owner, 15 Nov 2026). No menu numbers its own group 01, 02, 03 or retitles a page.
-- **Change pages in one place.** Adding, renaming, moving or removing a page means editing `site.ts` only; then open every
-  menu (bar, each dropdown, Reels, footer) at 1440 and 390 px and check the page appears once, with the same title in each
-  (and the same number wherever numbers show). `tests/site-nav.test.mjs` fails if reel numbers repeat or skip.
+  Heritage…), the Chapters index and the footer all build from `lib/content/site.ts`. A page's title is the same everywhere.
+  Numbers appear only where the film order is shown (the Chapters index, the footer, chapter marks) and are always the
+  chapter's number (`chapters[].n`, mirrored on `reels[].n` / `tools[].n`). The subject menus (mega menus and phone groups)
+  list titles only, since grouping by subject makes numbers jump (owner, 15 Nov 2026). No menu numbers its own group 01, 02,
+  03 or retitles a page.
+- **Change pages in one place.** Adding, renaming, moving or removing a page means editing `site.ts` only (`pages` and
+  `chapters`); then open every menu (bar, each dropdown, Chapters, footer) at 1440 and 390 px and check the page appears once,
+  with the same title in each (and the same number wherever numbers show). `tests/site-nav.test.mjs` fails if chapter
+  numbers repeat or skip, or a page sits in no chapter or two.
 
 ## Code conventions
 

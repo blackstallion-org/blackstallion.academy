@@ -333,10 +333,10 @@ try {
     assert.ok(r.overflow <= 1);
   });
 
-  await check("navigation: letter-roll animation on reel titles (hover)", async () => {
+  await check("navigation: letter-roll animation on chapter titles (hover)", async () => {
     const { page, context } = await newPage();
     await page.goto(`${BASE}/parents`, { waitUntil: "domcontentloaded" });
-    await page.getByRole("button", { name: /Reels/ }).click();
+    await page.getByRole("button", { name: /Chapters/ }).click();
     const link = page.getByRole("dialog").getByRole("link", { name: "The Marwari" });
     await link.hover();
     await page.waitForTimeout(900);

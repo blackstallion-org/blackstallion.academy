@@ -5,7 +5,7 @@ import { reelNo } from "@/lib/content/site";
 
 /**
  * Home · the Sovereign App, in brief (founder's launch directive, part 03, Touchpoint 1, 29 Nov 2026): how parents and instructors
- * stay aligned after every session, in one line, and the way into Reel 25. Not a software spec sheet.
+ * stay aligned after every session, in one line, and the way into /app. Not a software spec sheet.
  */
 export function AppHighlight() {
   return (

@@ -29,6 +29,10 @@ function AnatomyTitleText({ id }: { id: string }) {
       <Headline id={id} as="h1" size="2" technique="lines" className="mt-5 whitespace-nowrap [&_.t-inscribe]:tracking-[0.32em]" inscription="The" voice="instrument." />
       {/* on wide screens the line steps right of the croup and tail, into the empty studio */}
       <p className="t-story mt-6 max-w-sm text-lg leading-relaxed text-sand lg:ml-[42%] lg:max-w-[16rem]">A black Marwari stallion, studied whole: the body a cadet learns to read.</p>
+      {/* Owner, 29 Nov 2026: the anchor line that says why anatomy is taught as self-command. */}
+      <p className="t-story mt-4 max-w-sm text-base italic leading-relaxed text-bone lg:ml-[42%] lg:max-w-[16rem]">
+        Before a cadet guides five hundred kilograms of living power, they learn to govern their own posture, breath, and calm.
+      </p>
     </>
   );
 }
@@ -148,8 +152,8 @@ export function EarDial() {
           <p className="label text-brass">The ears</p>
           <Headline id="dial-h" className="mt-4" inscription="Each ear" voice="listens on its own." />
           <p className="t-story mt-6 max-w-lg text-sand">
-            A horse turns the opening of each ear toward what it is attending to. One can follow the instructor&rsquo;s voice while the
-            other stays with the rider. A cadet learns to read the ears before anything else.
+            Each ear can rotate up to ~180° independently, turning its opening toward what the horse is attending to. One can follow
+            the instructor&rsquo;s voice while the other stays with the rider. A cadet learns to read the ears before anything else.
           </p>
         </div>
       </div>

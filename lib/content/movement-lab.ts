@@ -125,31 +125,32 @@ export type LabPart = {
   at: { x: number; y: number };
 };
 
+/**
+ * Sources (kept here, not shown: owner, 29 Nov 2026, no raw citations on the page): Faber et al. 2000 (back and pelvis
+ * kinematics), Byström et al. 2010 (saddle and rider), Hildebrand 1965 and Robilliard et al. 2007 (footfall order and support).
+ */
 export const LAB_PARTS: LabPart[] = [
   {
     id: "01", name: "Back", badge: "Thoracolumbar spine", at: { x: 760, y: 392 },
     lead: "The back carries the rider between the hindquarters and the forehand.",
     body: [
-      "Under the saddle lie the thoracic and lumbar vertebrae. At the walk the back flexes and extends twice in each stride, and bends and twists from side to side once.",
-      "The gold line over the film follows the topline from tail to poll. In the neck the vertebrae themselves run lower, in an S-curve, not along the crest.",
+      "Under the saddle lie the thoracic and lumbar vertebrae, which flex and extend twice in each walk stride. The gold line follows the topline from tail to poll; in the neck the vertebrae run lower, in an S-curve.",
     ],
-    focus: "Flexion and extension: two cycles a stride; side-to-side bending and twist: one (Faber et al., 2000).",
+    focus: "Flexion and extension: two cycles a stride; side-to-side bending and twist: one.",
   },
   {
     id: "02", name: "Pelvis and croup", badge: "Lumbosacral joint", at: { x: 630, y: 500 },
     lead: "The walk is driven from behind.",
     body: [
-      "The pelvis is joined to the spine at the lumbosacral joint, under the croup. It rolls and turns as each hind leg reaches under the body.",
-      "The rider's pelvis moves with the horse's in the same rhythm.",
+      "The pelvis joins the spine at the lumbosacral joint, under the croup, and rolls as each hind leg reaches under the body. The rider's pelvis moves with it in the same rhythm.",
     ],
-    focus: "The horse's pelvis twists once a stride as the hind legs take turns to push; of the whole back, it twists the most (Faber et al., 2000).",
+    focus: "The horse's pelvis twists once a stride as the hind legs take turns to push; of the whole back, it twists the most.",
   },
   {
     id: "03", name: "Shoulder and forelimb", badge: "Forelimb pendulum", at: { x: 1178, y: 510 },
     lead: "The foreleg swings from the shoulder.",
     body: [
-      "A horse has no collarbone: the shoulder blade is held to the body by muscle, and the foreleg swings forward and back beneath it. The head and neck nod in time with the steps.",
-      "In the swing the shoulder, elbow and carpus (the horse's \"knee\", which matches our wrist) fold in turn, then straighten to take the weight.",
+      "A horse has no collarbone: muscle holds the shoulder blade, and the foreleg swings beneath it. In the swing the shoulder, elbow and carpus (the horse's \"knee\", our wrist) fold in turn, then straighten to take the weight.",
     ],
     focus: "While the hoof carries weight the carpus stays straight; it folds only once the hoof leaves the ground.",
   },
@@ -157,8 +158,7 @@ export const LAB_PARTS: LabPart[] = [
     id: "04", name: "Hindquarters", badge: "Hip, stifle, hock", at: { x: 725, y: 640 },
     lead: "Three joints fold and open like a spring.",
     body: [
-      "Hip, stifle and hock bend and straighten in turn. The stifle and hock are tied together by the reciprocal apparatus, so they bend and straighten together.",
-      "The walk has no moment of suspension: the body rises and falls gently instead of bouncing.",
+      "Hip, stifle and hock bend and straighten in turn; the reciprocal apparatus ties the stifle and hock together. The walk has no moment of suspension, so the body rises and falls instead of bouncing.",
     ],
     focus: "By convention the stride starts as the left hind lands; the right hind lands half a stride later.",
   },
@@ -166,25 +166,24 @@ export const LAB_PARTS: LabPart[] = [
     id: "05", name: "Rider's pelvis", badge: "The following seat", at: { x: 930, y: 396 },
     lead: "A good seat follows; it does not grip.",
     body: [
-      "The saddle rises and falls twice in every walk stride, and the rider's seat goes with it: here about 95 times a minute.",
-      "As the saddle tips forward, a skilled rider's pelvis tilts back, and the reverse, so the upper body stays quiet. Absorbing that motion without bracing is what a cadet learns first.",
+      "The saddle rises and falls twice in every walk stride, about 95 times a minute here. A skilled rider's pelvis tilts against it so the upper body stays quiet: absorbing that motion without bracing is what a cadet learns first.",
     ],
-    focus: "The saddle and rider follow the horse's movement in every direction, not only up and down (Byström et al., 2010).",
+    focus: "The saddle and rider follow the horse's movement in every direction, not only up and down.",
   },
   {
     id: "06", name: "Hoof and ground", badge: "Four beats", at: { x: 895, y: 955 },
     lead: "Two or three hooves are always on the ground.",
     body: [
-      "The walk is a symmetrical four-beat gait: left hind, left fore, right hind, right fore, about a quarter of a stride apart.",
-      "Each hoof stays down for more than half the stride, so the horse is held on two hooves, then three, in turn.",
+      "The walk is a symmetrical four-beat gait, each footfall about a quarter of a stride apart. Each hoof stays down for more than half the stride, so the horse stands on two hooves, then three, in turn.",
     ],
-    focus: "Landing order LH → LF → RH → RF; two-hoof support alternates between a lateral pair and a diagonal pair (Hildebrand, 1965; Robilliard et al., 2007).",
+    focus: "Landing order LH → LF → RH → RF; two-hoof support alternates between a lateral pair and a diagonal pair.",
   },
 ];
 
 /** What moves, and how often: published findings for the walk (no figure measured on this film). */
 export const LAB_TABLE = {
   caption: "Published findings for the walk; nothing here is measured from this film",
+  /** Not shown (owner, 29 Nov 2026): kept as the record. */
   sources: "Faber et al. 2000 (the back) · Byström et al. 2010 (saddle and rider)",
   rows: [
     { metric: "Up and down", horse: "Back flexes and extends", rider: "Seat rises and falls with the saddle", cycles: "2" },

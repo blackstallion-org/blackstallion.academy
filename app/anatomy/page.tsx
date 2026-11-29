@@ -8,7 +8,7 @@ import { EarDial, ScaleBalance, AnatomyTitle } from "@/components/sections/anato
 import { SpecimenPlate } from "@/components/sections/anatomy/SpecimenPlate";
 import { DualBody, MatrixPlate } from "@/components/sections/anatomy/DualBody";
 import { MovementLab } from "@/components/sections/stride/MovementLab";
-import { breedStandard } from "@/lib/content/anatomy";
+import { breedStandard, instrumentLessons } from "@/lib/content/anatomy";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/anatomy" },
@@ -64,6 +64,21 @@ export default function AnatomyPage() {
         </div>
       </section>
 
+      {/* Closing strip (owner, 29 Nov 2026): the study handed back to the cadet's character, just above the footer. */}
+      <section aria-labelledby="lessons-h" className="tone-dark surface-leather relative py-[clamp(4.5rem,10vh,8rem)]">
+        <div className="gutter">
+          <h2 id="lessons-h" className="label text-brass">{instrumentLessons.title}</h2>
+          <ol className="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
+            {instrumentLessons.lessons.map((l, i) => (
+              <Reveal as="li" key={l.n} delay={i * 0.08} className="list-none border-t border-line pt-6">
+                <p className="font-mono text-xs tracking-[0.14em] text-gold">{l.n}</p>
+                <p className="t-voice mt-3 text-[clamp(1.6rem,1.2rem+1.2vw,2.2rem)] leading-tight text-bone">{l.name}</p>
+                <p className="t-story mt-4 max-w-sm text-sand">{l.text}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
     </>
   );
 }

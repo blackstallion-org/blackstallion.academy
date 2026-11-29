@@ -178,7 +178,7 @@ export function TournamentActionGallery() {
     {
       id: "charge",
       imageKey: "bgCharge",
-      subtitle: "REEL 01 · TENT-PEGGING",
+      subtitle: "SCENE 01 · TENT-PEGGING",
       titleLine1: "LANCES",
       titleLine2: "DOWN",
       alt: "A cadet at the gallop lowers the lance to the peg, schoolchildren watching from a covered stand",
@@ -188,7 +188,7 @@ export function TournamentActionGallery() {
     {
       id: "crowd",
       imageKey: "tournCrowd",
-      subtitle: "REEL 02 · INTER-SCHOOL DERBY",
+      subtitle: "SCENE 02 · INTER-SCHOOL DERBY",
       titleLine1: "GRANDSTAND",
       titleLine2: "TURN",
       alt: "School student bodies, coaches, and trustees lining the sand rail",
@@ -198,7 +198,7 @@ export function TournamentActionGallery() {
     {
       id: "podium",
       imageKey: "tournPodium",
-      subtitle: "REEL 03 · GOVERNOR'S LAURELS",
+      subtitle: "SCENE 03 · GOVERNOR'S LAURELS",
       titleLine1: "CHAMPIONSHIP",
       titleLine2: "PODIUM",
       alt: "Top-scoring cadet lancers receive medals on the podium",

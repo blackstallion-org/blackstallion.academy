@@ -31,7 +31,7 @@ export function CommandTeaser() {
       </div>
     </figure>
     <div className={styles.teaserIntro}>
-      <p className={styles.eyebrow}>Reel {reelNo("/command")} / The Command</p>
+      <p className={styles.eyebrow}>Chapter {String(reelNo("/command")).padStart(2, "0")} / The Command</p>
       <h2 id="command-h">{command.inscription}<br /><span>{command.voice}</span></h2>
       <p>For principals and trustees: returns, insurance, safety and curriculum, answered on the spot.</p>
       <Link href="/command">Find an answer <ArrowRight size={20} strokeWidth={1} /></Link>
