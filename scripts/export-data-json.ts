@@ -60,7 +60,7 @@ const pageList = [
   { id: 18, route: "/journal", title: "The Traditional Lore", type: "Reel 17 (absorbed /lore, 16 Nov 2026)" },
   { id: 19, route: "/schools/mou", title: "Draft Memorandum of Understanding", type: "Secondary Page" },
   { id: 20, route: "/privacy", title: "Privacy Notice", type: "Secondary Page" },
-  { id: 21, route: "/schools/[slug]", title: "Campus Hub Portal (Zone 01A, 01B, 01C)", type: "Dynamic Route" },
+  { id: 21, route: "/schools/[slug]", title: "Campus Hub Portal (Zone 01A, 01B)", type: "Dynamic Route" },
   { id: 22, route: "/tournaments/[slug]", title: "Tournament Dossier (3 Fixtures)", type: "Dynamic Route" },
   { id: 23, route: "/verify/[code]", title: "Cadet Credential & Diploma Verifier", type: "Dynamic Route" },
   { id: 24, route: "/journal/[slug]", title: "Chronicle Story Detail (6 Articles)", type: "Dynamic Route" },

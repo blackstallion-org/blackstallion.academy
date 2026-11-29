@@ -20,8 +20,10 @@ import {
 
 /**
  * The satellite map in the Zones section of /schools (R-satellite, 3 Nov 2026). It replaces the three.js diorama of Hyderabad with real
- * imagery: MapTiler Hybrid v4 drawn by MapLibre GL JS. Three proposed Hyderabad hub areas close in; zooming out (or the "All India" button)
- * shows the six planned circuits and two heritage places. Every marker says what it is: none is an operating campus.
+ * imagery: MapTiler Hybrid v4 drawn by MapLibre GL JS. The two proposed Hyderabad corridors close in; zooming out (or the "All India" button)
+ * shows the ten planned circuits (with 01C at Vijayawada) and the Marwari's homeland. Every marker says what it is: none is an operating campus.
+ * 29 Nov 2026 (founder's Chapter 13 directive): the pan limits no longer force a zoom that cuts off the top of India on wide screens, the
+ * tilt is levelled whenever the camera reaches the national view, and the zoom buttons sit under the toolbar, clear of the place card.
  *
  * The key is a public client key (NEXT_PUBLIC_MAPTILER_KEY); restrict it to the site's origins in the MapTiler dashboard.
  * Nothing here draws a zone boundary, because the project has none surveyed: the rotating dashed ring is a marker halo.
@@ -231,9 +233,10 @@ export function SatelliteZoneMap({ focus = null, highlightHubId = null, onSelect
         style: `${STYLE}?key=${KEY}`,
         bounds: views[initialMode].bounds as LngLatBoundsLike,
         fitBoundsOptions: { padding: padding(), pitch: initialMode === "hyderabad" ? 30 : 0, bearing: initialMode === "hyderabad" ? -8 : 0 },
-        minZoom: 2.6,
+        minZoom: 2,
         maxZoom: 16,
-        maxBounds: [[52, -8], [112, 46]],
+        // Wide enough that the whole country fits at any screen shape (the old [[52,-8],[112,46]] clipped ~65 px of the north at 1440).
+        maxBounds: [[40, -25], [125, 55]],
         renderWorldCopies: false,
         attributionControl: false,
         cooperativeGestures: true,
@@ -248,7 +251,7 @@ export function SatelliteZoneMap({ focus = null, highlightHubId = null, onSelect
     }
     mapRef.current = map;
     map.touchZoomRotate.disableRotation();
-    map.addControl(new NavigationControl({ showCompass: false }), "bottom-right");
+    map.addControl(new NavigationControl({ showCompass: false }), "top-right");
     map.addControl(new AttributionControl({ compact: false }), "bottom-right");
 
     let loaded = false;
@@ -258,7 +261,14 @@ export function SatelliteZoneMap({ focus = null, highlightHubId = null, onSelect
     setView(initialMode);
 
     const onZoom = () => setView(map.getZoom() < VIEW_SWITCH_ZOOM ? "india" : "hyderabad");
-    const onZoomEnd = () => setMode(map.getZoom() < VIEW_SWITCH_ZOOM ? "india" : "hyderabad");
+    const onZoomEnd = () => {
+      const national = map.getZoom() < VIEW_SWITCH_ZOOM;
+      setMode(national ? "india" : "hyderabad");
+      // The national view is always seen flat and north-up (a tilt carried out of Hyderabad hid the north of the country).
+      if (national && (map.getPitch() > 0.5 || Math.abs(map.getBearing()) > 0.5)) {
+        map.easeTo({ pitch: 0, bearing: 0, duration: reducedRef.current ? 0 : 700 });
+      }
+    };
     const onUser = (e: { originalEvent?: unknown }) => {
       if (e.originalEvent) {
         tourRef.current += 1;
@@ -275,7 +285,7 @@ export function SatelliteZoneMap({ focus = null, highlightHubId = null, onSelect
       for (const place of allPlaces) {
         const el = document.createElement("button");
         el.type = "button";
-        el.className = `bsah-pin bsah-pin--${place.kind}`;
+        el.className = `bsah-pin bsah-pin--${place.kind}${place.labelSide === "left" ? " bsah-pin--label-left" : ""}`;
         el.setAttribute("aria-label", `${place.label}. ${place.status}.`);
         el.innerHTML =
           '<span class="bsah-pin__ring" aria-hidden="true"></span><span class="bsah-pin__halo" aria-hidden="true"></span><span class="bsah-pin__dot" aria-hidden="true"></span><span class="bsah-pin__label"></span>';
@@ -326,6 +336,7 @@ export function SatelliteZoneMap({ focus = null, highlightHubId = null, onSelect
       <div
         ref={frameRef}
         data-view="hyderabad"
+        data-hero={hero ? "on" : "off"}
         data-live={live ? "on" : "off"}
         data-lenis-prevent={full ? "" : undefined}
         className={cn(
@@ -428,9 +439,9 @@ export function SatelliteZoneMap({ focus = null, highlightHubId = null, onSelect
                       {place.link.label} →
                     </Link>
                   )}
-                  {place.id === "circuit-hyderabad" && (
+                  {place.id === "circuit-01" && (
                     <button type="button" className="bsah-card__link" onClick={() => goView("hyderabad")}>
-                      Zoom to the three Hyderabad areas →
+                      Zoom to the Hyderabad corridors →
                     </button>
                   )}
                 </div>

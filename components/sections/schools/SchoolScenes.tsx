@@ -9,12 +9,12 @@ import dynamic from "next/dynamic";
 import { useLenis } from "lenis/react";
 import { Headline } from "@/components/film/Headline";
 import { Arrow, Cta, Label, ReelMark } from "@/components/film/Marks";
-import { benchmark, hubs, hubStatusLabel, model, network, tierById } from "@/lib/content/schools";
+import { benchmark, hubs, hubStatusLabel, model, network, partnership } from "@/lib/content/schools";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import { StaticImageReel, type StaticImageReelItem } from "@/components/sections/shared/StaticImageReel";
 import { useNearViewport } from "@/lib/motion/use-near-viewport";
-import { hubCoordinates, type HubId } from "@/lib/content/satellite-map";
+import { hubCoordinates, satelliteCopy, type HubId } from "@/lib/content/satellite-map";
 import { reelNo } from "@/lib/content/site";
 
 // The satellite map (MapLibre GL JS and its stylesheet) loads in a chunk of its own, three screens ahead of its section.
@@ -23,6 +23,24 @@ const SatelliteZoneMap = dynamic(() => import("./SatelliteZoneMap").then((m) => 
 /** Title card · T11 Pan-India Sovereign Hub Network: the MapTiler satellite map of India, edge to edge, is the first screen (it replaced the lit relief model, 3 Nov 2026). */
 export function SchoolsTitle() {
   const ref = useRef<HTMLElement>(null);
+  const lenis = useLenis();
+  // "N circuits mapped": a handled scroll (Chapter 13 directive: the bare #network jump fought Lenis and landed short while the map
+  // section above it was still sizing itself). One smooth scroll to the section's final position; the address bar keeps the anchor.
+  const toNetwork = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById("network");
+    if (!target) return;
+    e.preventDefault();
+    // Lenis's own anchor handler (anchors: true) listens above React's root and would start a second, competing scroll.
+    e.stopPropagation();
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (lenis) {
+      // The page grows as its sections load; Lenis clamps to the height it last measured, so measure again first.
+      lenis.resize();
+      lenis.scrollTo(target, { duration: reduced ? 0 : 1.6, force: true });
+    }
+    else target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    history.replaceState(null, "", "#network");
+  };
   return (
     <section ref={ref} aria-labelledby="schools-title" className="editorial-scene">
       <div className="tone-photo relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-black isolate">
@@ -31,10 +49,10 @@ export function SchoolsTitle() {
       <div className="tone-light editorial-details gutter">
         <ReelMark n={reelNo("/schools")} act="ledger" />
         <Headline id="schools-title" as="h1" size="1" animate="mount" inscription="Your campus" voice="becomes a citadel." />
-        <ScrollRevealText className="t-story text-sand">Your school builds the arena; BSAH brings the programme, the training and the management, and shares the tuition with your institution.</ScrollRevealText>
+        <ScrollRevealText className="t-story text-sand">Your school builds the arena to BSAH’s specification; BSAH brings the programme: ex-cavalry instructors, school-master horses, daily veterinary care and the STPCI/EFI curriculum.</ScrollRevealText>
         <div className="flex flex-wrap items-center gap-4">
           <Cta href="/schools/access" variant="solid">School Board &amp; Partnership Brief</Cta>
-          <a href="#network" className="label inline-flex items-center gap-2 text-gold"><span>{network.length} circuits mapped</span><Arrow /></a>
+          <a href="#network" onClick={toNetwork} className="label inline-flex items-center gap-2 text-gold"><span>{network.length} circuits mapped</span><Arrow /></a>
         </div>
         <p className="label text-brass">Pan-India sovereign network · {network.length} target circuits · satellite map</p>
       </div>
@@ -48,8 +66,8 @@ export function ModelFlow() {
   const inView = useInView(ref, { once: true, amount: 0.4 });
   return (
     <section aria-labelledby="model-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
-      <Label>The model</Label>
-      <Headline id="model-h" className="mt-4" inscription="You build." voice="We run it. You earn." />
+      <Label>For school boards</Label>
+      <Headline id="model-h" className="mt-4" inscription={partnership.inscription} voice={partnership.voice} />
       <div ref={ref} className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-0">
         <svg aria-hidden viewBox="0 0 1000 20" preserveAspectRatio="none" className="absolute left-[16%] right-[16%] top-8 hidden h-5 w-[68%] md:block">
           <motion.path d="M0 10 H1000" stroke="var(--color-gold)" strokeWidth="1.5" strokeDasharray="6 8" initial={{ pathLength: 0 }} animate={inView ? { pathLength: 1 } : {}} transition={{ duration: 1.8, ease: ease.citadel, delay: 0.3 }} />
@@ -72,7 +90,7 @@ export function SchoolArenaShowcase() {
     {
       image: "schoolAerial",
       title: "Campus Master Plan",
-      copy: "A 1.5–3.0 acre layout to BSAH's specification: built by the school, run by BSAH.",
+      copy: "About 0.18–0.21 acre beside your existing sports fields, to BSAH's specification: built by the school, run by BSAH.",
       cta: "Campus specifications",
       href: "/schools/access",
     },
@@ -113,9 +131,9 @@ export function SchoolArenaShowcase() {
 }
 
 /**
- * §4 · The Zones section: a real satellite map (MapTiler Hybrid, drawn by MapLibre GL JS) of the three proposed Hyderabad hub areas,
- * 01A Narsingi, 01B Begumpet and 01C Gachibowli, that zooms out to the six planned circuits across India. The directory on the right
- * flies the map to a hub; nothing on the map is an operating campus.
+ * §4 · The Zones section: a real satellite map (MapTiler Hybrid, drawn by MapLibre GL JS) of the two proposed Hyderabad corridors,
+ * 01A Narsingi and 01B Begumpet–Jubilee Hills–Gachibowli, that zooms out to the ten planned circuits across India (01C is at Vijayawada).
+ * The directory on the right flies the map to a corridor; nothing on the map is an operating campus.
  */
 export function HubMap() {
   const [activeHubId, setActiveHubId] = useState<HubId | null>(null);
@@ -158,14 +176,18 @@ export function HubMap() {
               className="w-full"
             />
           ) : (
-            <div className="aspect-[4/3] min-h-[500px] w-full rounded-2xl border border-line/60 bg-umber/40 lg:min-h-[620px]" aria-hidden="true" />
+            // The same footprint as the map and its caption, so nothing below moves when the map arrives (the scroll glitch).
+            <div className="flex flex-col gap-3" aria-hidden="true">
+              <div className="aspect-[4/3] min-h-[500px] w-full rounded-2xl border border-line/60 bg-umber/40 lg:min-h-[620px]" />
+              <p className="t-ui invisible text-xs">{satelliteCopy.hint} {satelliteCopy.sources}</p>
+            </div>
           )}
         </div>
 
         {/* Right Editorial Hub List & Navigation */}
         <div>
           <Label>Hubs</Label>
-          <Headline id="hubs-h" className="mt-4" inscription="Zone 01," voice="live in Hyderabad." />
+          <Headline id="hubs-h" className="mt-4" inscription="Zone 01," voice="first in Hyderabad." />
           <ul className="mt-10 border-t border-line">
             {hubs.map((h) => {
               const hubId = hubCoordinates[h.slug].id;
@@ -191,7 +213,7 @@ export function HubMap() {
                         {h.name}
                       </span>
                       <span className="t-ui mt-1 block text-sm text-dust">
-                        {tierById(h.tier).name} · {h.stallions} stallions · {hubStatusLabel[h.status]}
+                        Planned corridor · 6-stall base · {hubStatusLabel[h.status]}
                       </span>
                     </span>
                     <Arrow className={cn("text-gold transition-transform", isActive ? "translate-x-1" : "group-hover:translate-x-1")} />
@@ -208,7 +230,7 @@ export function HubMap() {
             })}
           </ul>
           <p className="t-ui mt-6 text-sm text-dust">
-            Zones 02–06 — NCR, Mumbai–Pune, Bengaluru, the northern boarding corridor and the east — open for campus surveys (sample planning figures, not operational campuses). Zoom the map out, or choose All India, to see them.
+            01C, the Vijayawada–Amaravati corridor, and Zones 02–10, from the NCR and Rajasthan to Kerala and Kolkata, are open for campus surveys (planned corridors, not operating campuses). Zoom the map out, or choose All India, to see them.
           </p>
         </div>
       </div>
@@ -217,29 +239,30 @@ export function HubMap() {
 }
 
 
-/** §4b · S57 the Pan-India network. Six sovereign circuits; target corridors, not signed partners. */
+/** §4b · S57 the Pan-India network. Ten regional circuits (Chapter 13 directive, 29 Nov 2026); target corridors, not signed partners. */
 export function PanIndiaNetwork() {
   return (
     <section id="network" aria-labelledby="network-h" className="relative scroll-mt-20 bg-umber/40 py-[clamp(6rem,14vh,12rem)]">
       <div className="gutter">
         <Label>The Sovereign Pan-India Regional Hub Network</Label>
-        <Headline id="network-h" className="mt-4" inscription="Six circuits," voice="one national standard." />
+        <Headline id="network-h" className="mt-4" inscription="Ten circuits," voice="one national standard." />
         <div className="mt-8 max-w-3xl">
           <ScrollRevealText className="t-story text-sand">{benchmark.lines[0]}</ScrollRevealText>
           <ScrollRevealText className="t-story mt-4 text-sand">{benchmark.lines[1]}</ScrollRevealText>
         </div>
         <div className="mt-14 grid gap-px bg-line md:grid-cols-2 xl:grid-cols-3">
           {network.map((z) => (
-            <div key={z.code} className="bg-night p-6 md:p-8">
+            // Ten circuits: on three columns the tenth takes the whole last row rather than leaving two empty cells.
+            <div key={z.code} className="bg-night p-6 md:p-8 xl:last:col-span-3">
               <p className="font-mono text-sm text-copper">ZONE {z.code}</p>
               <h3 className="t-voice mt-2 text-2xl text-bone">{z.name}</h3>
+              <p className="t-ui mt-1 text-sm text-dust">{z.cities}</p>
               <ul className="mt-6 flex flex-col gap-4 border-t border-line pt-5">
                 {z.subzones.map((sz) => (
                   <li key={sz.code}>
                     <p className="label text-gold">
                       {sz.code} <span className="ml-1 text-sand">{sz.name}</span>
                     </p>
-                    <p className="t-ui mt-1 text-sm text-dust">{sz.demographic}</p>
                   </li>
                 ))}
               </ul>

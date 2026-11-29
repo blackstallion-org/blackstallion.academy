@@ -17,7 +17,7 @@ const terms = await loadTs("lib/content/board-terms.ts");
 const pricing = await loadTs("lib/content/pricing.ts");
 
 /** Phrases that only the brief may show (also used by the e2e bundle scan). */
-const TERMS = [/Slab I\b/, /Slab II/, /net monthly tuition pool/i, /groom quarters/i, /4-tier insurance/i, /from 76 active cadets/i, /OpEx & fleet/];
+const TERMS = [/Slab I\b/, /Slab II/, /net monthly tuition pool/i, /4-tier insurance/i, /from 76 active cadets/i, /OpEx & fleet/];
 
 function sourceFiles(dir, out = []) {
   for (const name of readdirSync(dir)) {

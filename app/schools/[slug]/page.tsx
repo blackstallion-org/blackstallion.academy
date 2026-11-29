@@ -7,7 +7,7 @@ import { Headline } from "@/components/film/Headline";
 import { Label, StatusDot } from "@/components/film/Marks";
 import { LeadForm } from "@/components/sections/shared/LeadForm";
 import { fleet, statusLabel } from "@/lib/content/fleet";
-import { hubBySlug, hubStatusLabel, hubs, tierById } from "@/lib/content/schools";
+import { hubBySlug, hubStatusLabel, hubs } from "@/lib/content/schools";
 
 // Unknown slugs: wait for the static result (which calls notFound()) instead of streaming the fallback shell with a
 // 200 status first. Next 16 docs: route-segment-config/ensureStatic → "Dynamic route parameters".
@@ -28,7 +28,6 @@ export default async function HubPage({ params }: PageProps<"/schools/[slug]">) 
   const { slug } = await params;
   const hub = hubBySlug(slug);
   if (!hub) notFound();
-  const tier = tierById(hub.tier);
   const horses = fleet.filter((s) => s.hub === hub.slug);
   const [first, ...rest] = hub.name.split(" ");
 
@@ -43,7 +42,7 @@ export default async function HubPage({ params }: PageProps<"/schools/[slug]">) 
             ← All hubs
           </Link>
           <p className="label mt-8 text-brass">
-            BSAH hub · {hub.area} · {tier.name}
+            BSAH hub · {hub.area} · Planned corridor · not a campus
           </p>
           <Headline id="hub-h" as="h1" size="1" animate="mount" className="mt-4" inscription={first} voice={rest.join(" ")} />
           
@@ -56,7 +55,7 @@ export default async function HubPage({ params }: PageProps<"/schools/[slug]">) 
         <dl className="grid grid-cols-2 gap-px bg-line md:grid-cols-5">
           {[
             ["Status", hubStatusLabel[hub.status]],
-            ["Tier", tier.name],
+            ["Base", "6-stall Citadel"],
             ["Stallions", String(hub.stallions)],
             ["Cadets", `${hub.cadets} (sample)`],
             ["Faculty", "Ex-cavalry instructor + vet"],

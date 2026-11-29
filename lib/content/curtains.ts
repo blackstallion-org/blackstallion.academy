@@ -43,7 +43,7 @@ export const curtains = {
     chapters: [
       { image: "schoolAerial", time: "I", title: "A campus, ready.", line: "A new riding arena beside the school grounds, seen from above at dusk." },
       { image: "schoolArenaNight", time: "II", title: "Under floodlights.", line: "A floodlit arena for the evening session." },
-      { image: "bgPavilion", time: "III", title: "Beside the arena.", line: "A sandstone pavilion where families can watch." },
+      { image: "bgPavilion", time: "III", title: "Beside the arena.", line: "A shaded pavilion where families can watch." },
       { image: "tournPodium", time: "IV", title: "On the circuit.", line: "Three cadets on a podium receiving medals." },
     ],
   },

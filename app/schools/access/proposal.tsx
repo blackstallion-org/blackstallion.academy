@@ -62,7 +62,7 @@ export function TrusteeProposal() {
       />
     </section>
 
-    <section aria-labelledby="private-plan-h"><h2 id="private-plan-h" className="t-voice text-3xl text-bone">Campus arena · concept plan</h2><p className="mt-3 text-sm text-sand">Signature Hub · 1 acre · 8 stables. Illustrative plan, not an approved engineering drawing. Site-specific 3D blueprints will be supplied after the campus survey.</p><CampusPlan /></section>
+    <section aria-labelledby="private-plan-h"><h2 id="private-plan-h" className="t-voice text-3xl text-bone">Campus arena · concept plan</h2><p className="mt-3 text-sm text-sand">Standard 6-Stall Citadel · ~0.18–0.21 acre · 6 loose boxes. Illustrative plan, not an approved engineering drawing. Site-specific 3D blueprints will be supplied after the campus survey.</p><CampusPlan /></section>
     <section aria-labelledby="private-mou-h" className="max-w-3xl"><h2 id="private-mou-h" className="t-voice mb-8 text-3xl text-bone">Request your MoU discussion</h2><p className="mb-8 text-sand">Or draft one yourself: <Link href="/schools/mou" className="text-gold underline underline-offset-4">the draft MOU</Link>.</p><LeadForm gate="mou" submitLabel="Request MoU discussion" fallbackEmail="partners@blackstallion.academy" fields={[{ name: "name", label: "Trustee or principal name", required: true, autoComplete: "name" }, { name: "organisation", label: "School and city", required: true, autoComplete: "organization" }, { name: "email", label: "Institutional email", type: "email", required: true }, { name: "phone", label: "Phone", type: "tel" }, { name: "message", label: "Preferred dates and campus requirements", type: "textarea", required: true }]} /></section>
   </div>;
 }
