@@ -79,8 +79,8 @@ export const curtains = {
   fleet: {
     label: "The stable, in four frames",
     chapters: [
-      { image: "fleetChetak", time: "I", title: "Chetak IX.", line: "A dark bay Marwari with a white blaze." },
-      { image: "fleetVeer", time: "II", title: "Veer.", line: "A chestnut-gold Kathiawari stallion." },
+      { image: "fleetChetak", time: "I", title: "Shoorveer.", line: "A dark bay Marwari with a white blaze." },
+      { image: "fleetVeer", time: "II", title: "Ranbanka.", line: "A chestnut-gold Kathiawari stallion." },
       { image: "fleetKesar", time: "III", title: "Kesar.", line: "A skewbald Marwari stallion." },
       { image: "fleetArbudh", time: "IV", title: "Arbudh.", line: "A light bay Marwari with four white socks." },
     ],

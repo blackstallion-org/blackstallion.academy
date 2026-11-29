@@ -32,6 +32,11 @@ export interface CinematicStoryReelProps {
   exploreLabel?: string;
   heightClass?: string;
   className?: string;
+  /**
+   * Below 768 px, set each title at the foot of the frame over a bottom shade instead of across the middle (owner, 29 Nov 2026,
+   * /fleet: no display text across a horse's face or eyes; on a phone the head fills the middle of every portrait).
+   */
+  titlesClearOfFaces?: boolean;
 }
 
 
@@ -44,6 +49,7 @@ export function CinematicStoryReel({
   exploreLabel = "Explore chronicle",
   heightClass = "h-[85vh] min-h-[580px] max-h-[960px]",
   className = "",
+  titlesClearOfFaces = false,
 }: CinematicStoryReelProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const slidesRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -428,12 +434,13 @@ export function CinematicStoryReel({
               })()}
 
               {slide.shade && <div aria-hidden className={`absolute inset-0 z-[1] pointer-events-none ${isLeft ? "shade-l" : "shade-r"}`} />}
+              {titlesClearOfFaces && <div aria-hidden className="shade-b pointer-events-none absolute inset-0 z-[1] md:hidden" />}
 
               {/* Vertically Centered Text Container */}
               <div
                 className={`slide-content absolute inset-0 flex flex-col justify-center px-[clamp(2rem,8.5vw,9.5rem)] z-[2] overflow-visible pointer-events-none ${
                   isLeft ? "items-start text-left" : "items-end text-right"
-                }`}
+                } ${titlesClearOfFaces ? "max-md:justify-end max-md:pb-24" : ""}`}
               >
                 <span className="slide-subtitle" aria-hidden="true" />
 

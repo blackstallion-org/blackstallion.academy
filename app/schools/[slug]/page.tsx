@@ -4,9 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
-import { Label, StatusDot } from "@/components/film/Marks";
+import { Label } from "@/components/film/Marks";
 import { LeadForm } from "@/components/sections/shared/LeadForm";
-import { fleet, statusLabel } from "@/lib/content/fleet";
 import { hubBySlug, hubStatusLabel, hubs, tierById } from "@/lib/content/schools";
 
 // Unknown slugs: wait for the static result (which calls notFound()) instead of streaming the fallback shell with a
@@ -29,7 +28,6 @@ export default async function HubPage({ params }: PageProps<"/schools/[slug]">) 
   const hub = hubBySlug(slug);
   if (!hub) notFound();
   const tier = tierById(hub.tier);
-  const horses = fleet.filter((s) => s.hub === hub.slug);
   const [first, ...rest] = hub.name.split(" ");
 
   return (
@@ -92,21 +90,10 @@ export default async function HubPage({ params }: PageProps<"/schools/[slug]">) 
           <div>
             <Label>Stabled here</Label>
             <h2 className="t-voice mt-3 text-display-3 text-bone">The stallions</h2>
-            <ul className="mt-8 grid grid-cols-2 gap-4">
-              {horses.map((s) => (
-                <li key={s.id}>
-                  <div className="relative aspect-[3/4] overflow-hidden">
-                    <FilmImage name={s.image} sizes="(min-width: 1024px) 20vw, 45vw" />
-                    <div aria-hidden className="absolute inset-0 shade-b" />
-                    <p className="t-voice absolute bottom-3 left-3 text-xl text-bone">{s.name}</p>
-                  </div>
-                  <p className="label mt-2 flex items-center gap-2 text-sand">
-                    <StatusDot status={s.status} />
-                    {statusLabel[s.status]}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            {/* 29 Nov 2026: stallions are no longer listed per hub (the studbook publishes only the owner's roster, not hub assignments). */}
+            <p className="t-story mt-6 max-w-md text-sand">
+              Each hub&rsquo;s stallions are assigned from the academy&rsquo;s studbook of Marwari and Kathiawari horses when the hub opens, matched to its cadets&rsquo; ranks.
+            </p>
             <Link href="/fleet" className="label mt-6 inline-block text-gold hover:text-bone">
               The full studbook →
             </Link>
