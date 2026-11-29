@@ -34,7 +34,7 @@ export const knowledge: Entry[] = [
     query: "What is the financial model for partner school boards?",
     keywords: ["roi", "payback", "return", "revenue", "share", "earn", "income", "capex", "financial", "model", "fund", "slab", "tier", "tiers"],
     answer:
-      "It is a two-tier, volume-linked share. The partner school provides the earmarked riding area and its setup; BSAH runs the programme and covers its operating costs and the fleet; and the school receives a share of net collected base tuition that steps up as its number of active cadets grows. The exact slabs, the host-school specification and the yield calculator are set out in the School Board & Partnership Brief, which principals and trustees can open with a board access code (request one at /schools/access). The MOU sets the final terms.",
+      "It is a two-tier, volume-linked share. The partner school provides the earmarked riding area and its setup; BSAH runs the programme; and the school receives a share of net collected base tuition that steps up as its number of active cadets grows. The exact slabs, the host-school specification and the yield calculator are set out in the School Board & Partnership Brief, which principals and trustees can open with a board access code (request one at /schools/access). The MOU sets the final terms.",
   },
   {
     id: "age",

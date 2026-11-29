@@ -69,12 +69,16 @@ test("MOU PDF: valid A4 PDF, draft banner, school, tier, no signatures, rupee ma
 
 test("MOU PDF uses exactly the same clauses as the on-page draft", async () => {
   const { mouDraft } = await loadTs("lib/content/mou.ts");
-  const d = mouDraft(draft);
+  const { mouTerms } = await loadTs("lib/content/board-terms.ts");
+  const d = mouDraft(draft, mouTerms);
   assert.equal(d.paragraphs.length, 6);
   assert.match(d.paragraphs[1].text, /Signature Hub specification/);
+  assert.match(d.paragraphs[2].text, /indicative cost ₹15\.00 L/, "clause 2 fills {capex}");
   assert.match(d.paragraphs[4].text, /expected 180 cadets/);
+  assert.match(d.paragraphs[4].text, /25% .* up to 75 active cadets, and 30% from 76/);
+  assert.doesNotMatch(d.paragraphs.map((p) => p.text).join(" "), /\{(capex|cadets)\}/, "no placeholder left");
   assert.equal(d.signatories[0].name, "QA Trustee");
-  const empty = mouDraft({ ...draft, school: "", trustee: "", land: "", cadets: "" });
+  const empty = mouDraft({ ...draft, school: "", trustee: "", land: "", cadets: "" }, mouTerms);
   assert.match(empty.paragraphs[0].text, /\[School name\]/);
 });
 

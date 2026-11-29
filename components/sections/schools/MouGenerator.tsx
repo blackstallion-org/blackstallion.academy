@@ -6,6 +6,7 @@ import { clearLeadKey, LeadFormExtras } from "@/components/sections/shared/LeadF
 import { SealStamp } from "@/components/motion/SealStamp";
 import { tiers, type TierId } from "@/lib/content/schools";
 import { mouDraft } from "@/lib/content/mou";
+import type { MouTerms } from "@/lib/content/board-terms";
 import { downloadMouPdf } from "@/app/schools/mou/actions";
 import { cn } from "@/lib/utils";
 
@@ -25,8 +26,10 @@ type Draft = {
 /**
  * S-MOU: the form on the left writes a draft MOU on the right as you type.
  * "Print / save as PDF" uses the print stylesheet. Submitting sends the request (mou_proposals later).
+ * `terms`: the commercial clauses, handed in by the server only inside a board access session (never imported here: this file is
+ * public JavaScript).
  */
-export function MouGenerator() {
+export function MouGenerator({ terms }: { terms: MouTerms }) {
   const [d, setD] = useState<Draft>({ school: "", city: "Hyderabad", trustee: "", designation: "", email: "", phone: "", land: "", tier: "standard", cadets: "150" });
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, null);
   useEffect(() => { if (state?.ok) clearLeadKey("mou"); }, [state]);
@@ -38,7 +41,7 @@ export function MouGenerator() {
   }, []);
   const [pdfPending, startPdf] = useTransition();
   const [pdfError, setPdfError] = useState<string | null>(null);
-  const draft = mouDraft(d);
+  const draft = mouDraft(d, terms);
   const downloadPdf = () =>
     startPdf(async () => {
       setPdfError(null);

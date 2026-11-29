@@ -1,6 +1,7 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import { z } from "zod";
 import { mouDraft, type MouDraftInput } from "@/lib/content/mou";
+import { mouTerms } from "@/lib/content/board-terms";
 
 /**
  * A4 PDF of the draft MOU in BSAH's palette. Uses the PDF standard fonts (no font files to ship); characters they
@@ -53,7 +54,7 @@ function wrap(text: string, font: PDFFont, size: number, width: number) {
 }
 
 export async function buildMouPdf(input: MouDraftInput, meta: { generatedAt: Date; reference?: string }) {
-  const d = mouDraft(input);
+  const d = mouDraft(input, mouTerms);
   const pdf = await PDFDocument.create();
   pdf.setTitle(pdfSafe(`${d.title} (draft) - ${input.school}`));
   pdf.setAuthor("The Black Stallion Academy of Horsemanship");

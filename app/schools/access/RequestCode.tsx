@@ -10,7 +10,7 @@ export function RequestCode() {
         <LeadForm
           gate="board_access"
           submitLabel="Request board access code"
-          fallbackEmail="partners@blackstallion.academy"
+          fallbackEmail="boards@blackstallion.academy"
           fields={[
             { name: "name", label: "Your name", required: true, autoComplete: "name" },
             { name: "designation", label: "Role (principal, trustee, board member)", required: true, autoComplete: "organization-title" },

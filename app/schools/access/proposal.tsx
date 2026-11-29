@@ -2,11 +2,19 @@ import Link from "next/link";
 import { CampusPlan } from "./CampusPlan";
 import { YieldCalculator } from "./YieldCalculator";
 import { LeadForm } from "@/components/sections/shared/LeadForm";
-import { boardBrief } from "@/lib/content/schools";
+import { boardBrief } from "@/lib/content/board-terms";
+import { price } from "@/lib/content/pricing";
+
+/** Only what the calculator shows, as plain props. */
+const slabProps = ({ name, cadets, school, bsah }: (typeof boardBrief.slabs)[number]) => ({ name, cadets, school, bsah });
 
 // Imported only by the authorized server branch; never embed confidential assets in public/.
-/** The School Board & Partnership Brief (founder's directive, 29 Nov 2026): slabs, obligations, yield calculator, plan and MOU request. */
-export function TrusteeProposal({ institution }: { institution: string }) {
+/**
+ * The School Board & Partnership Brief (founder's directive, 29 Nov 2026): slabs, obligations, yield calculator, plan and MOU request.
+ * A server component: the terms come from lib/content/board-terms.ts (server only) and reach the browser only as this render's output
+ * and the calculator's props. The access code is shared by every board, so the MoU request asks which school it is for.
+ */
+export function TrusteeProposal() {
   return <div className="mt-12 space-y-16">
     <p className="t-story max-w-3xl text-sand">{boardBrief.intro}</p>
 
@@ -25,7 +33,7 @@ export function TrusteeProposal({ institution }: { institution: string }) {
               <tr key={s.name} className="border-b border-line">
                 <th scope="row" className="t-voice py-4 pr-4 text-lg text-bone">{s.name}</th>
                 <td className="py-4 pr-4 text-sand">{s.cadets}</td>
-                <td className="py-4 pr-4 text-sand"><span className="font-mono text-gold">{s.school}%</span> of net monthly tuition pool{"cap" in s && s.cap ? " (cap)" : ""}</td>
+                <td className="py-4 pr-4 text-sand"><span className="font-mono text-gold">{s.school}%</span> {boardBrief.shareOf}{s.cap ? " (cap)" : ""}</td>
                 <td className="py-4 pr-4 text-sand"><span className="font-mono text-bone">{s.bsah}%</span> ({s.note})</td>
               </tr>
             ))}
@@ -45,10 +53,16 @@ export function TrusteeProposal({ institution }: { institution: string }) {
 
     <section aria-labelledby="yield-h" className="max-w-3xl">
       <h2 id="yield-h" className="t-voice mb-6 text-3xl text-bone">Run the numbers</h2>
-      <YieldCalculator />
+      <YieldCalculator
+        slabs={[slabProps(boardBrief.slabs[0]), slabProps(boardBrief.slabs[1])]}
+        slabTwoFrom={boardBrief.slabTwoFrom}
+        tuition={price.core}
+        basis={boardBrief.basis}
+        caveat={boardBrief.caveat}
+      />
     </section>
 
     <section aria-labelledby="private-plan-h"><h2 id="private-plan-h" className="t-voice text-3xl text-bone">Campus arena · concept plan</h2><p className="mt-3 text-sm text-sand">Signature Hub · 1 acre · 8 stables. Illustrative plan, not an approved engineering drawing. Site-specific 3D blueprints will be supplied after the campus survey.</p><CampusPlan /></section>
-    <section aria-labelledby="private-mou-h" className="max-w-3xl"><h2 id="private-mou-h" className="t-voice mb-8 text-3xl text-bone">Request your MoU discussion</h2><p className="mb-8 text-sand">Or draft one yourself: <Link href="/schools/mou" className="text-gold underline underline-offset-4">the draft MOU</Link>.</p><LeadForm gate="mou" hidden={{ organisation: institution }} submitLabel="Request MoU discussion" fallbackEmail="partners@blackstallion.academy" fields={[{ name: "name", label: "Trustee or principal name", required: true, autoComplete: "name" }, { name: "email", label: "Institutional email", type: "email", required: true }, { name: "phone", label: "Phone", type: "tel" }, { name: "message", label: "Preferred dates and campus requirements", type: "textarea", required: true }]} /></section>
+    <section aria-labelledby="private-mou-h" className="max-w-3xl"><h2 id="private-mou-h" className="t-voice mb-8 text-3xl text-bone">Request your MoU discussion</h2><p className="mb-8 text-sand">Or draft one yourself: <Link href="/schools/mou" className="text-gold underline underline-offset-4">the draft MOU</Link>.</p><LeadForm gate="mou" submitLabel="Request MoU discussion" fallbackEmail="boards@blackstallion.academy" fields={[{ name: "name", label: "Trustee or principal name", required: true, autoComplete: "name" }, { name: "organisation", label: "School and city", required: true, autoComplete: "organization" }, { name: "email", label: "Institutional email", type: "email", required: true }, { name: "phone", label: "Phone", type: "tel" }, { name: "message", label: "Preferred dates and campus requirements", type: "textarea", required: true }]} /></section>
   </div>;
 }

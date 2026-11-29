@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { readTrusteeSession, TRUSTEE_COOKIE } from "@/lib/security/trustee";
+import { mouTerms } from "@/lib/content/board-terms";
 import { Cta } from "@/components/film/Marks";
 import Link from "next/link";
 import { Headline } from "@/components/film/Headline";
@@ -42,7 +43,8 @@ export default function MouPage() {
 /** The draft MOU carries the commercial terms, so it opens only with a board access session (the same code as /schools/access). */
 async function BoardOnly() {
   await connection();
-  if (readTrusteeSession((await cookies()).get(TRUSTEE_COOKIE)?.value)) return <MouGenerator />;
+  // the commercial clauses reach the browser only here, as props in an authorised render (lib/content/board-terms.ts is server only)
+  if (readTrusteeSession((await cookies()).get(TRUSTEE_COOKIE)?.value)) return <MouGenerator terms={mouTerms} />;
   return (
     <div className="max-w-2xl border-l border-gold pl-6">
       <p className="text-sand">The draft memorandum carries the partnership terms, so it sits inside the School Board &amp; Partnership Brief. Open the brief with your board access code, or request one.</p>

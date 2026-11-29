@@ -56,6 +56,9 @@ export function SpecimenPlate({ only, className }: Props) {
   }, [activeId, armed]);
 
   const onKey = (e: KeyboardEvent) => {
+    // leave browser shortcuts (Alt+Left is Back) and typing alone
+    if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (e.target instanceof HTMLElement && e.target.closest("input, textarea, select, [contenteditable='true']")) return;
     if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
   };

@@ -35,7 +35,7 @@ export function PhoneShowcase() {
   return (
     <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,26rem)_auto] lg:justify-center lg:gap-28">
       <div>
-        <div role="tablist" aria-label="App screens" aria-orientation="vertical" className="grid gap-2 sm:grid-cols-3 lg:grid-cols-1">
+        <div role="tablist" aria-label="App screens" className="grid gap-2 sm:grid-cols-3 lg:grid-cols-1">
           {appScreens.map((s, index) => {
             const active = index === selected;
             return (
@@ -71,7 +71,7 @@ export function PhoneShowcase() {
           style={{ transform: reduced ? undefined : "rotateY(-9deg) rotateX(3deg)", transformStyle: "preserve-3d" }}
         >
           <div aria-hidden className="absolute left-1/2 top-3 z-10 h-6 w-24 -translate-x-1/2 rounded-full bg-black" />
-          <div id="app-screen" role="tabpanel" aria-labelledby={`app-tab-${screen.id}`} className="tone-dark relative h-full overflow-hidden rounded-[36px] bg-night px-5 pb-6 pt-12">
+          <div id="app-screen" role="tabpanel" tabIndex={0} aria-labelledby={`app-tab-${screen.id}`} className="tone-dark relative focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold h-full overflow-hidden rounded-[36px] bg-night px-5 pb-6 pt-12">
             <p className="flex items-center justify-between font-mono text-[0.6rem] tracking-[0.12em] text-brass">
               <span>BSAH · SOVEREIGN</span>
               <span className="text-blood">SAMPLE</span>

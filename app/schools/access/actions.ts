@@ -11,7 +11,7 @@ export async function unlockInstitution(_state: AccessState, data: FormData): Pr
   // A fixed delay makes code enumeration expensive without storing personal data.
   // Use high-entropy issued codes; production edge rate limits remain recommended.
   await new Promise((resolve) => setTimeout(resolve, 650));
-  if (!trusteeConfig()) return { error: "Board access is not yet open. Request a board access code below, or write to partners@blackstallion.academy." };
+  if (!trusteeConfig()) return { error: "Board access is not yet open. Request a board access code below, or write to boards@blackstallion.academy." };
   // Per-client attempt limit (salted hash of the forwarded address; nothing stored in clear).
   const h = await headers();
   const client = (h.get("x-forwarded-for")?.split(",")[0] || h.get("x-real-ip") || "unknown").trim().slice(0, 64);

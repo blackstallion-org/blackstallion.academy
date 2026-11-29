@@ -49,6 +49,28 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - [ ] **Payments** (`/pay`, Razorpay) and the parent app.
 - [ ] **Commissioned photography** replaces every placeholder one-for-one.
 
+## Session 29 Nov 2026 · Review before merge: the board terms were in public JavaScript
+
+- **Problem.** The review found the brief's slab table in 6 public JS chunks, including those for `/schools`, `/contact`, `/parents`, `/fleet` and the locked pages.
+  - Cause: client components imported `lib/content/schools.ts` (which held `boardBrief`) and `lib/content/mou.ts` (which held the commercial clauses).
+  - The HTML-only e2e check missed it.
+- **Fix: the terms now live in `lib/content/board-terms.ts`, imported only by server files.**
+  - The brief passes the calculator its numbers as props.
+  - The MOU page hands `MouGenerator` the clauses as a prop, only inside a board session.
+  - The PDF action reads the clauses on the server.
+- **Guards:**
+  - `tests/board-brief.test.mjs`: no client file imports board-terms, and the phrases appear nowhere else in source.
+  - New e2e check: HTML, RSC payload, every linked script and all of `.next/static` are free of the terms. Result: 38 scripts and 117 static files clean; before the fix, 6 chunks had them.
+- **Also fixed:**
+  - The brief's MoU request asks for "School and city"; with a shared code it otherwise always said "School Board".
+  - The `capex` answer no longer mirrors "OpEx & fleet".
+  - Account age bands restored, so saved profiles stay valid.
+  - The calculator's 75|76 tick sits at its real position.
+  - Plate arrow keys ignore modifier keys and form fields.
+  - The app tablist drops its fixed orientation, and its panel is focusable.
+  - Reel 13 blurb updated. School forms fall back to boards@.
+- **Checked:** typecheck, lint (16 warnings, all in untouched files), 381 unit tests, a clean build, 23 e2e checks, and the production-server browser sweep (plate, terminal, brief locked and unlocked, MOU, /app, menus, reduced motion).
+
 ## Session 29 Nov 2026 · Founder's two launch directives
 
 - **Specimen Plate 02** ("3D Model Fixes & Conformation Study"):

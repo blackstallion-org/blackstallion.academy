@@ -155,12 +155,31 @@ try {
   });
 
   // ---- 29 Nov 2026: the board brief is locked without the code, shows the slabs with it; public pages carry no revenue-share figures
-  await check("board brief: locked without the code (no terms in the page), open with it; /schools and / show no share figures", async () => {
-    const { page, context } = await newPage();
-    for (const path of ["/schools/access", "/schools/mou", "/schools", "/"]) {
+  // 29 Nov 2026 review: the first version passed the HTML check below while the slab table sat in public JS chunks, because client
+  // components imported the module that held it. So the terms are now looked for in everything a visitor without the code can load:
+  // the HTML, the RSC payload, every script those pages link, and every file of the build's public static output.
+  const BOARD_TERMS = /25–30%|Slab I\b|Slab II|net monthly tuition pool|groom quarters|4-tier insurance|from 76 active cadets|OpEx & fleet/i;
+  await check("board terms: absent from every public page, its RSC payload, its scripts and the whole .next/static output", async () => {
+    const scripts = new Set();
+    for (const path of ["/", "/schools", "/schools/access", "/schools/mou", "/contact", "/parents", "/fleet", "/command"]) {
       const html = await (await fetch(BASE + path)).text();
-      assert.doesNotMatch(html, /25–30%|Slab I|Slab II|Net Monthly Tuition Pool/i, `${path} leaks the terms`);
+      assert.doesNotMatch(html, BOARD_TERMS, `${path} HTML leaks the terms`);
+      const rsc = await (await fetch(BASE + path, { headers: { RSC: "1" } })).text();
+      assert.doesNotMatch(rsc, BOARD_TERMS, `${path} RSC payload leaks the terms`);
+      for (const m of html.matchAll(/<script[^>]+src="([^"]+\.js[^"]*)"/g)) scripts.add(m[1]);
     }
+    for (const src of scripts) {
+      const js = await (await fetch(new URL(src, BASE))).text();
+      assert.doesNotMatch(js, BOARD_TERMS, `${src} leaks the terms`);
+    }
+    const { readdir, readFile } = await import("node:fs/promises");
+    const files = (await readdir(".next/static", { recursive: true })).filter((f) => /\.(js|json|txt|rsc)$/.test(f));
+    for (const f of files) assert.doesNotMatch(await readFile(`.next/static/${f}`, "utf8"), BOARD_TERMS, `.next/static/${f} leaks the terms`);
+    return `${scripts.size} linked scripts, ${files.length} static files clean`;
+  });
+
+  await check("board brief: locked without the code, open with it; the calculator steps from 25% to 30% at 76 cadets", async () => {
+    const { page, context } = await newPage();
     await page.goto(`${BASE}/schools/access`, { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { name: "Request a board access code" }).waitFor({ timeout: 15000 });
     await unlockBoard(page);
@@ -170,6 +189,9 @@ try {
     assert.match(await page.locator("dl[aria-live]").innerText(), /share \(25%\)/);
     await slider.fill("76");
     assert.match(await page.locator("dl[aria-live]").innerText(), /share \(30%\)/);
+    // the live MOU draft gets its commercial clauses from the server only in a board session
+    await page.goto(`${BASE}/schools/mou`, { waitUntil: "domcontentloaded" });
+    await page.getByText(/30% from 76 active cadets/).first().waitFor({ timeout: 15000 });
     await context.close();
   });
 

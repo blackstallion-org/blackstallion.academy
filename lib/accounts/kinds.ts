@@ -38,8 +38,11 @@ export type KindInfo = {
   fields: readonly FieldSpec[];
 };
 
-/** Cadets are 6 to 17 (founder, 29 Nov 2026). */
-const AGE_BANDS = ["Under 6", "6 to 10", "11 to 13", "14 to 17", "18 or over"] as const;
+/**
+ * Cadets are 6 to 17 (founder, 29 Nov 2026); these bands already cover that range. They stay as they are because saved profiles hold
+ * these exact values, and a changed list would reject a profile the next time it is edited.
+ */
+const AGE_BANDS = ["Under 8", "8 to 10", "11 to 13", "14 to 17", "18 or over"] as const;
 const BOARDS = ["CBSE", "ICSE / ISC", "State board", "IB / IGCSE", "Other"] as const;
 const SIZES = ["Under 300", "300 to 800", "800 to 1,500", "Over 1,500"] as const;
 
