@@ -43,7 +43,9 @@ export function leadNotification(gate: string, fields: Record<string, string | u
   const html = shell(`New: ${title}`, `<table style="border-collapse:collapse;width:100%">${rows}</table>
 <p style="margin:20px 0 0;font:12px Arial,sans-serif;color:#6F5B4B">Source: ${source}<br>Reference: ${esc(meta.reference)} · consent recorded</p>`);
   const text = `New ${title}\n\n${Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `${LABELS[k] ?? k}: ${v}`).join("\n")}\n\nSource: ${Object.entries(meta.attribution).map(([k, v]) => `${k}: ${v}`).join(", ") || "direct"}\nReference: ${meta.reference}`;
-  return { subject: `New ${title}: ${fields.organisation || fields.name || "website"}`.slice(0, 140), html, text };
+  // Visitor text goes into the subject: control characters (line breaks, tabs) become spaces so the provider never rejects it.
+  const who = String(fields.organisation || fields.name || "website").replace(/[\u0000-\u001f\u007f]+/g, " ").trim() || "website";
+  return { subject: `New ${title}: ${who}`.slice(0, 140), html, text };
 }
 
 export function leadReceipt(gate: string, name: string | undefined) {

@@ -57,8 +57,8 @@ const csp = [
   `connect-src 'self' blob: data: ${MEDIA.join(" ")} ${SPLINE.join(" ")} ${MAPTILER} https://challenges.cloudflare.com https://api.razorpay.com https://lumberjack.razorpay.com${isDev ? " ws: wss:" : ""}`,
   "worker-src 'self' blob:",
   // Razorpay Checkout (the enrolment fee) loads its script from checkout.razorpay.com and opens its own frame.
-  // youtube-nocookie: the Marwari origins film on /legend, loaded only after the visitor presses play (16 Nov 2026).
-  "frame-src 'self' https://challenges.cloudflare.com https://api.razorpay.com https://checkout.razorpay.com https://www.youtube-nocookie.com",
+  // 29 Nov 2026: the YouTube film on /legend was replaced by the self-hosted Marwar Journey, so youtube-nocookie left frame-src.
+  "frame-src 'self' https://challenges.cloudflare.com https://api.razorpay.com https://checkout.razorpay.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
