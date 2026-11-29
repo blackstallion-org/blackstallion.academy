@@ -15,7 +15,7 @@ export function CovenantBlock({ covenant, id, tone = "scroll", className }: { co
       <div
         className={cn(
           "mx-auto max-w-6xl border-l-4 px-[clamp(1.25rem,4vw,3rem)] py-[clamp(1.75rem,4vw,3rem)]",
-          scroll ? "border-[var(--hs-gold)] bg-[color-mix(in_srgb,var(--hs-ivory)_70%,white)] shadow-[0_1px_0_var(--hs-rule)]" : "border-gold bg-ember",
+          scroll ? "border-[var(--hs-gold)] bg-[color-mix(in_srgb,var(--hs-ivory)_55%,var(--color-ember))] shadow-[0_1px_0_var(--hs-rule)]" : "border-gold bg-ember",
         )}
       >
         <p className={cn(scroll ? "hs-label hs-covenant-kicker" : "label text-gold")}>{covenant.kicker}</p>
@@ -42,7 +42,7 @@ export function CovenantBlock({ covenant, id, tone = "scroll", className }: { co
             scroll ? "text-[var(--hs-ink)] hover:text-[var(--hs-vermilion)] focus-visible:outline-[var(--hs-gold)]" : "text-gold hover:text-bone focus-visible:outline-gold",
           )}
         >
-          [ {covenant.cta.label} <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span> ]
+          <span aria-hidden>[</span> {covenant.cta.label} <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span> <span aria-hidden>]</span>
         </Link>
       </div>
     </section>

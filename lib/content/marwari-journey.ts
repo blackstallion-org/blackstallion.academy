@@ -1,4 +1,5 @@
 import { asset } from "./asset";
+import { chapterLabel } from "./site";
 
 /**
  * Reel 01 · The Marwari as one painted journey (docs/marwari-scroll/CLAUDE_IMPLEMENTATION_PROMPT.md, 14 Nov 2026).
@@ -102,7 +103,7 @@ export const ACTS: { id: ActId; numeral: string; name: string; line: string }[] 
 ];
 
 export const INTRO = {
-  kicker: "Chapter 01 · Act I · The Lineage & The Horse",
+  kicker: chapterLabel("/legend"),
   inscription: "The Marwari",
   voice: "would not leave the field.",
   sub: "Marwar is often translated as “the land of death”. It gave India a horse that would not die easily, and would not leave the field.",

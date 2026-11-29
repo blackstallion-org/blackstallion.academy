@@ -487,7 +487,7 @@ function Menu({ onClose }: { onClose: () => void }) {
                 const subPages = c.pages.filter((h, i) => !(i === 0 && titleOf(h) === c.title));
                 return (
                   <li key={c.n}>
-                    <ReelLink href={first} onClose={onClose} active={c.pages.some(isHere)} n={c.n} title={c.title}>
+                    <ReelLink href={first} onClose={onClose} active={c.pages.some(isHere)} current={isHere(first)} n={c.n} title={c.title}>
                       {badge && (
                         // From 1280 px only: in the narrower three-column menu it ran into the next column.
                         <span className="hidden rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-widest text-gold transition-colors group-hover:bg-gold group-hover:text-night xl:inline-block">
@@ -507,7 +507,7 @@ function Menu({ onClose }: { onClose: () => void }) {
                                 onClick={onClose}
                                 aria-current={isHere(href) ? "page" : undefined}
                                 className={cn(
-                                  "t-ui flex min-h-9 items-center gap-3 text-[0.95rem] transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
+                                  "t-ui flex min-h-11 items-center gap-3 text-[0.95rem] transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
                                   isHere(href) ? "text-gold" : "text-sand",
                                 )}
                               >
@@ -558,13 +558,14 @@ function Menu({ onClose }: { onClose: () => void }) {
 }
 
 /** One row of the chapters menu: the title rolls letter by letter on hover and on keyboard focus. */
-function ReelLink({ href, onClose, active, n, title, children }: { href: string; onClose: () => void; active: boolean; n: number; title: string; children?: React.ReactNode }) {
+/** `active` colours the row when the visitor is anywhere in the chapter; `current` (the row's own page) alone sets aria-current. */
+function ReelLink({ href, onClose, active, current = active, n, title, children }: { href: string; onClose: () => void; active: boolean; current?: boolean; n: number; title: string; children?: React.ReactNode }) {
   const [hot, setHot] = useState(false);
   return (
     <Link
       href={href}
       onClick={onClose}
-      aria-current={active ? "page" : undefined}
+      aria-current={current ? "page" : undefined}
       onMouseEnter={() => setHot(true)}
       onMouseLeave={() => setHot(false)}
       onFocus={() => setHot(true)}

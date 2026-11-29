@@ -391,11 +391,10 @@ export function HorseRiderStudy() {
             </div>
 
             {/* Docked notes keep a fixed floor, so choosing a point (or another) never pushes the page down (owner, 29 Nov 2026). */}
-            {!anchored && (
-              <div className="mt-4 min-h-[15.5rem]">
-                {openSpot ? note(openSpot, true) : <p className="t-ui pt-2 text-sm text-dust">Choose a point on the horse to read what it teaches.</p>}
-              </div>
-            )}
+            {/* The floor is CSS (below 1024 px), not the JS branch: the server renders it too, so nothing shifts after hydration. */}
+            <div className="mt-4 min-h-[17rem] lg:hidden">
+              {!anchored && (openSpot ? note(openSpot, true) : <p className="t-ui pt-2 text-sm text-dust">Choose a point on the horse to read what it teaches.</p>)}
+            </div>
           </div>
 
           {/* Read the opened note aloud; the point keeps focus. */}

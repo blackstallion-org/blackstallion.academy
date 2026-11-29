@@ -48,7 +48,7 @@ const RELATED = [
 type Open = (chapterId: ChapterId, id: string) => void;
 
 /**
- * Reel 24 · Marwar: the horse, the crown & the empire (/history/marwar). Seven chapters, from the Rathore horsemen before
+ * Chapter 01 · Marwar: the horse, the crown & the empire (/history/marwar). Seven chapters, from the Rathore horsemen before
  * 1818 to the living Marwari. Painted reconstructions (layered plates: the horse breathes, the layers drift a little with the
  * scroll) stand beside genuine archive photographs in ivory mounts; every picture says which it is, and every photograph
  * opens in the viewer with its full record. Copy and provenance: lib/content/history/marwar.ts and marwar-archive.ts.

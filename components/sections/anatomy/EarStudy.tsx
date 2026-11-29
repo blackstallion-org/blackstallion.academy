@@ -264,7 +264,7 @@ export function EarStudy({ className }: { className?: string }) {
           alt=""
           aria-hidden
           className={cn("absolute bottom-0 left-1/2 max-w-none -translate-x-1/2 object-contain transition-opacity duration-500", ready && "opacity-0")}
-          style={{ aspectRatio: `${FW} / ${FH}`, height: `${FIT * 100}%`, maxHeight: `${FIT * 100}%`, width: "auto" }}
+          style={{ aspectRatio: `${FW} / ${FH}`, height: `${FIT * 100}%`, maxHeight: `${FIT * 100}%`, width: "auto", maxWidth: "100%", objectPosition: "bottom" }}
         />
         <canvas
           ref={canvas}

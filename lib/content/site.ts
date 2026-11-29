@@ -51,6 +51,12 @@ export function chapterOf(href: string): Chapter {
   return c;
 }
 
+/** "Chapter 01 · Act I · The Lineage & The Horse", derived, so a moved page never shows a stale label. */
+export function chapterLabel(href: string): string {
+  const c = chapterOf(href);
+  return `Chapter ${String(c.n).padStart(2, "0")} · Act ${acts[c.act].numeral} · ${acts[c.act].name}`;
+}
+
 /** The chapter of an address, if it is (or is below) one of the chapters' pages. */
 export function chapterFor(pathname: string): Chapter | undefined {
   const p = pathname === "/lithos" ? "/statue" : pathname;
