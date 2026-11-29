@@ -1865,3 +1865,19 @@ progress in another session. Not tested: Safari and a real phone.
   - **Kept from PR #27:** the 8-section home, ranks Squire → Outrider → Cavalier → Sovereign Cadet and 15 pillars (PR #29's new copy said
     13 pillars and the old rank names; corrected), only contact@ / parents@ / partners@ (the new board forms used boards@; now partners@).
   - Checked: typecheck, lint (0 errors), 387 unit tests, build, e2e 23/23; screenshots in `docs/screenshots/2026-11-29-merge2/`.
+- [x] **29 Nov 2026 · Owner's Act II directive: Crisis & Cure (/why), The Matrix (/science), Motion Lab (/motion-lab).**
+  | Directive item | Status | Where |
+  |---|---|---|
+  | /why: keep opening frames, three crises, six-point "What we train for" | Kept, untouched | `components/sections/why/*` |
+  | /why: larger, crisper drag handle | Done (48 px grip, solid ground, firmer gold rule, bigger arrow; also on the home CrisisCure slider) | `components/sections/shared/CompareSlider.tsx` |
+  | /why: cure image framing | Done (`rightPosition="26% 28%"`: the rider whole, helmet to stirrup, at 1440 and 390) | `WhyScenes.tsx` BigSlider |
+  | /why: comparison table spacing and joins | Done. Root cause: the display italic has no visible slash ("EFI/STPCI" read "EFI STPCI") and its negative tracking; slash now set in the body serif, normal tracking, baseline-aligned rows, "Tech-neck" never breaks at its hyphen | `WhyScenes.tsx` (`unbroken`) |
+  | /why: anchor line above The Sovereign Truth | Done (verbatim) | `why.anchor` in `lib/content/science.ts`, `AnchorLine` |
+  | /science: keep hero, four steps, ledger, evidence | Kept | — |
+  | /science: smoother step transitions | Done: `transition: "fade"` on the science curtain (cross-dissolve with a short drift, no snap of a running transition); the other pages keep the curtain wipe | `components/motion/fx/CurtainChapters.tsx`, `lib/content/curtains.ts`, `PageCurtain.tsx` |
+  | /science: replace the glowing golden "Lift" plate | Done with the natural photograph `tournaments-02` (bay Marwari, collected, foreleg lifted). Deliberate reuse: it also appears in the safety gallery (owner's developer approved) | `lib/content/marwari-editorial.ts` |
+  | /science: classroom carryover under "Twenty minutes in the saddle" | Done (verbatim) | `comparison.carryover`, `ComparisonLedger` |
+  | /motion-lab: light/dark visibility | Fixed. Viewport text used `--color-ivory`, which turns near-black in dark mode, so it became fixed off-white. The skeleton spine is off-white. Charts re-read the theme on a live switch (measured: series colours swap). Chestnut series became gold; the grid uses the line token. The PDF charts always use the light palette. "No frame" text is legible | `MotionLab.tsx`, `Panels.tsx`, `lib/motion-lab/draw.ts` |
+  | /motion-lab: Coaching & Movement Awareness Lab framing, three purposes, prominent "not a diagnosis" note | Done | `app/motion-lab/page.tsx`, `lib/content/motion-lab.ts`, `layout.tsx` |
+  - **For the owner (accuracy):** the lab's models (YOLOX-Nano and RTMPose-m AP-10K) track the horse only. The owner's copy said the model maps the rider's alignment and spots a slump or tense grip; the published copy keeps the owner's structure and wording but says the instructor reads the rider alongside the replay. Panel labels read "Animal observation" (not "Animal / Rider observation") and "Gait & rhythm estimate". Adding rider pose would be a separate piece of work.
+  - Checks: lint 0 errors (18 warnings, the same as main), typecheck, `npm test` 387/387, build, e2e smoke 23/23; Playwright at 1440 and 390: the /why slider at 20% and 80% (keyboard), table, anchor line; /science ledger, carryover, "Every stride" grid; /motion-lab in light and dark (full page) and a live theme switch.

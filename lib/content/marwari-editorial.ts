@@ -101,7 +101,9 @@ export const editorialGalleries = {
     voice: "is an engine.",
     lede: "Muscle, bone and breath in motion: the same mechanics a cadet learns to feel through the saddle.",
     photos: [
-      f("science-01-original", 1300, 1300, "Lift", "A Marwari springs up out of a cloud of golden dust, forelegs folded."),
+      // Owner, 29 Nov 2026: the stylised glowing plate is replaced by a natural photograph of a Marwari in collected movement. It is
+      // the same photograph as "Through the haze" on the safety gallery (the one deliberate reuse; owner's developer approved).
+      f("tournaments-02", 1350, 1800, "Lift", "A bay Marwari moves out collected through the dust, one foreleg lifted and its inward-curving ears pricked.", undefined, "45% 45%"),
       f("science-03", 1350, 1800, "The eye", "A close view of a black Marwari's eye beside a silver bridle."),
       f("science-02", 1300, 1300, "Extension", "A black Marwari trots out in full extension past a pink wall."),
       f("science-04", 1300, 1300, "Drive", "A black Marwari comes straight at the camera through drifting dust."),

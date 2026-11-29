@@ -33,7 +33,7 @@ export function GaitCard({ est, live, blocked }: { est: GaitEstimate | null; liv
   if (blocked) {
     return (
       <div className="plate flex flex-col gap-2 p-4">
-        <p className="label text-dust">Gait estimate{live ? "" : " at cursor"}</p>
+        <p className="label text-dust">Gait &amp; rhythm estimate{live ? "" : " at cursor"}</p>
         <p className="t-voice text-[clamp(1.8rem,3vw,2.6rem)] leading-none text-dust">Not offered</p>
         <p className="t-ui text-xs text-sand">{blocked}. Nothing is guessed for an animal the model has not been checked on.</p>
       </div>
@@ -42,7 +42,7 @@ export function GaitCard({ est, live, blocked }: { est: GaitEstimate | null; liv
   const label = est ? GAIT_LABEL[est.gait] : "–";
   return (
     <div className="plate flex flex-col gap-2 p-4">
-      <p className="label text-dust">Gait estimate{live ? "" : " at cursor"}</p>
+      <p className="label text-dust">Gait &amp; rhythm estimate{live ? "" : " at cursor"}</p>
       <p className="t-voice text-[clamp(1.8rem,3vw,2.6rem)] leading-none text-gold">{label}</p>
       <Meter value={est?.confidence ?? 0} label="Gait confidence" />
       <p className="t-ui text-xs text-dust">
@@ -134,7 +134,7 @@ export function SessionCard({ meta, active, onReplay, onCsv, onJson, onReport, o
       <div className="flex gap-4">
         <div className="relative aspect-video w-32 shrink-0 overflow-hidden bg-charcoal">
           {/* eslint-disable-next-line @next/next/no-img-element -- a small data URL made in this browser */}
-          {meta.thumbnail ? <img src={meta.thumbnail} alt="Clearest frame of this session with the skeleton drawn" className="h-full w-full object-cover" /> : <span className="t-ui absolute inset-0 grid place-items-center text-xs text-dust">no frame</span>}
+          {meta.thumbnail ? <img src={meta.thumbnail} alt="Clearest frame of this session with the skeleton drawn" className="h-full w-full object-cover" /> : <span className="t-ui absolute inset-0 grid place-items-center text-xs text-sandline">no frame</span>}
         </div>
         <div className="min-w-0">
           <p className="t-voice truncate text-lg text-bone">{meta.name}</p>

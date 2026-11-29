@@ -8,7 +8,7 @@ import type { MediaKey } from "@/lib/content/media";
  * no /legend photographs on the home page); two of them are atmospheric dust frames until the shoot supplies more. `time` is the small mono kicker on each frame.
  */
 export type CurtainChapter = { image?: MediaKey; photo?: { src: string; alt: string; position: string }; credit?: string; time: string; title: string; line: string; kicker?: string; cue?: "bow" };
-export type CurtainSet = { label: string; chapters: CurtainChapter[] };
+export type CurtainSet = { label: string; chapters: CurtainChapter[]; transition?: "curtain" | "fade" };
 
 export const curtains = {
   home: {
@@ -58,6 +58,8 @@ export const curtains = {
   },
   science: {
     label: "The saddle, in four frames",
+    // Owner, 29 Nov 2026: smoother step changes on /science (cross-dissolve with a short drift; the four steps are unchanged).
+    transition: "fade",
     chapters: [
       { image: "whyCrisis", time: "I", title: "The slouch.", line: "Hours over a screen teach the body to fold forward." },
       { image: "whyCure", time: "II", title: "The stack.", line: "In the saddle the spine stacks: head over shoulders over hips." },

@@ -49,6 +49,11 @@ type CurtainChaptersProps = {
   chapters: Chapter[];
   /** Shown after each time, e.g. "Sample" when the times are illustrative. */
   timeNote?: string;
+  /**
+   * "curtain" (default): each frame draws up over the last. "fade" (/science, owner 29 Nov 2026): the frames cross-dissolve with a
+   * short drift, so moving between steps reads as one continuous plate rather than a cut.
+   */
+  transition?: "curtain" | "fade";
 };
 
 function Frame({ c, i, total, timeNote }: { c: Chapter; i: number; total: number; timeNote?: string }) {
@@ -110,7 +115,7 @@ function split(el: HTMLElement) {
   return Array.from(el.querySelectorAll<HTMLElement>("[data-ch]"));
 }
 
-function Stage({ chapters, progress, timeNote }: { chapters: Chapter[]; progress: MotionValue<number>; timeNote?: string }) {
+function Stage({ chapters, progress, timeNote, transition = "curtain" }: { chapters: Chapter[]; progress: MotionValue<number>; timeNote?: string; transition?: "curtain" | "fade" }) {
   const [index, setIndex] = useState(0);
   const sections = useRef<(HTMLDivElement | null)[]>([]);
   const outers = useRef<(HTMLDivElement | null)[]>([]);
@@ -132,6 +137,24 @@ function Stage({ chapters, progress, timeNote }: { chapters: Chapter[]; progress
     // titles rise from the second chapter on.
     if (prev === -1) return;
     const dir = index > prev ? 1 : -1;
+    if (transition === "fade") {
+      // Pick up from wherever a running dissolve is (no snap to its end), hide every frame not involved, then cross-fade the two.
+      tl.current?.kill();
+      sections.current.forEach((s, k) => {
+        if (k !== prev && k !== index) gsap.set(s, { autoAlpha: 0, zIndex: 0 });
+      });
+      const t = gsap.timeline({ defaults: { duration: 0.9, ease: "power3.out" } });
+      gsap.set(sections.current[prev], { zIndex: 1 });
+      gsap.set(sections.current[index], { zIndex: 2, visibility: "visible" });
+      t.to(sections.current[prev], { autoAlpha: 0, duration: 0.7, ease: "power2.inOut" }, 0);
+      t.to(images.current[prev], { yPercent: -4 * dir, scale: 1.02 }, 0);
+      t.fromTo(sections.current[index], { autoAlpha: 0 }, { autoAlpha: 1, immediateRender: false }, 0);
+      t.fromTo(images.current[index], { yPercent: 4 * dir, scale: 1.02 }, { yPercent: 0, scale: 1 }, 0);
+      const heading = sections.current[index]?.querySelector<HTMLElement>("[data-curtain-heading]");
+      if (heading) t.fromTo(heading, { autoAlpha: 0, y: 18 * dir }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.15);
+      tl.current = t;
+      return;
+    }
     tl.current?.progress(1);
     const t = gsap.timeline({ defaults: { duration: 1.1, ease: "power2.inOut" } });
     if (prev >= 0) {
@@ -148,7 +171,7 @@ function Stage({ chapters, progress, timeNote }: { chapters: Chapter[]; progress
       t.fromTo(split(heading), { autoAlpha: 0, yPercent: 120 * dir }, { autoAlpha: 1, yPercent: 0, duration: 0.9, ease: "power2.out", stagger: { each: 0.025, from: "random" } }, 0.2);
     }
     tl.current = t;
-  }, [index]);
+  }, [index, transition]);
 
   useEffect(() => () => void tl.current?.kill(), []);
 
@@ -176,7 +199,7 @@ function Stage({ chapters, progress, timeNote }: { chapters: Chapter[]; progress
   );
 }
 
-export function CurtainChapters({ id, label, chapters, timeNote }: CurtainChaptersProps) {
+export function CurtainChapters({ id, label, chapters, timeNote, transition }: CurtainChaptersProps) {
   const reducedFallback = (
     <div>
       <h2 className="sr-only">{label}</h2>
@@ -205,7 +228,7 @@ export function CurtainChapters({ id, label, chapters, timeNote }: CurtainChapte
               ))}
             </ol>
           </div>
-          <Stage chapters={chapters} progress={progress} timeNote={timeNote} />
+          <Stage chapters={chapters} progress={progress} timeNote={timeNote} transition={transition} />
         </>
       )}
     </PinnedScene>

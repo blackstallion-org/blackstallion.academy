@@ -7,5 +7,5 @@ import { curtains, type CurtainKey } from "@/lib/content/curtains";
  */
 export function PageCurtain({ page }: { page: CurtainKey }) {
   const set = curtains[page];
-  return <CurtainChapters id={`curtain-${page}`} label={set.label} chapters={[...set.chapters]} />;
+  return <CurtainChapters id={`curtain-${page}`} label={set.label} chapters={[...set.chapters]} transition={"transition" in set ? set.transition : undefined} />;
 }
