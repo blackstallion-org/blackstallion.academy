@@ -1703,6 +1703,27 @@ progress in another session. Not tested: Safari and a real phone.
     part of the artwork and differ slightly from the new pin titles.
   - Claims to confirm before launch (owner's wording, kept as given): "ex-cavalry discipline", "the same four Sovereign ranks",
     "STPCI and EFI championships", "certified arena safety".
+  - **Directive → where it lives** (traceability, checked before merging PR #28):
+    | Directive part | Status | Where |
+    |---|---|---|
+    | Ch 02 P01 hero anchor line | Done | `components/sections/anatomy/AnatomyScenes.tsx` (AnatomyTitleText) |
+    | Ch 02 P01 remove raw citations | Done | `lib/content/movement-lab.ts`, `lib/content/anatomy.ts` + `NodePanel.tsx`, `public/anatomy/matrix.html` |
+    | Ch 02 P01 metadata strip (BSAH-002) | Not in code (page shows BSAH-0912) | `AnatomyScenes.tsx` `catalogue` |
+    | Ch 02 P02 Coat / Skeleton / Muscle pins | Done (owner's titles + role line; "Vivid & Alive", "albony" not in code) | `lib/content/anatomy-study.ts`, `HorseRiderStudy.tsx` |
+    | Ch 02 P03 movement lab copy + scrubber | Done | `lib/content/movement-lab.ts`, `components/sections/stride/MovementLab.tsx` |
+    | Ch 02 P04 ear placement, framing, ~180° | Done (already after "A Light Touch") | `EarStudy.tsx`, `AnatomyScenes.tsx`, `lib/content/anatomy.ts` |
+    | Ch 02 P05 Three lessons strip | Done | `app/anatomy/page.tsx`, `instrumentLessons` in `lib/content/anatomy.ts` |
+    | Ch 02/05/06 CHAPTERS header, 18-chapter footer, no Mokila | Done | `lib/content/site.ts` (`chapters`), `SiteNav.tsx`, `Footer.tsx`, `components/film/Marks.tsx`, `tests/site-nav.test.mjs` |
+    | Ch 05 P01 strip sources boxes | Done | `components/history-scroll/Scene.tsx`, `AlexanderExhibition.tsx` |
+    | Ch 05 P01 statue caption typo | Not in code (caption "remembered in bronze"; image has no text) | `lib/content/history/lakshmibai.ts` |
+    | Ch 05/06 "Continue the lineage" | Done | `HistoryPages.tsx` `Related`, `AlexanderExhibition.tsx` footer |
+    | Ch 05 P01 Alexander kicker | Done (chapter mark) | `ReelMark` in `Marks.tsx`, `app/story/alexander-bucephalus/page.tsx` |
+    | Ch 05 P01 Alexander rail margin | Verified clear at 1366 and 1536 | `AlexanderExhibition.tsx` `RoomRail` |
+    | Ch 05 P02 dual access path | Done (More painted histories + Chapters drawer ch 05) | content `related`, `site.ts` |
+    | Ch 05 P03–04 / Ch 06 P02–03 covenant & bridge blocks | Done (verbatim) | `components/history-scroll/CovenantBlock.tsx`, `lib/content/history/covenants.ts` |
+    | Ch 06 P01 title casing, index = plates | Done | `lib/content/history/india.ts`, `world.ts` |
+    | Ch 06 P03 Act I cross-check (01–06) | Done: CHAPTERS on all 25 public film pages, 3 channels + "Registered headquarters" in every footer, 0 Mokila | local production build sweep |
+    | Short routes | Done (308) | `next.config.mjs` redirects |
   - Checks: lint 0 errors, typecheck, `npm test` 379/379 (site-nav rewritten for chapters), build, e2e smoke 21/21; Playwright at 1440 and 390:
     /anatomy (every Coat and Skeleton pin, ear, closing strip), the five legend/history pages (top and covenant), Alexander's rail at 1366 and
     1536 (clear of the plates), the Chapters drawer, the footer; reduced motion; keyboard focus on pins and covenant links; redirects 308.
