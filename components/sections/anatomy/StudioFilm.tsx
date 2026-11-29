@@ -13,10 +13,16 @@ import { cn } from "@/lib/utils";
  * 28 Nov 2026 (owner): no cross-fade at the loop point any more: the file is the whole 10 s clip and the loop is a straight cut back to its
  * first frame (the clip's first and last frames are almost the same pose).
  * 29 Nov 2026 (founder's directive, "eliminate zoom blur & dullness"): the film is the same crop at 2x (2128 x 1440: lanczos plus a light
- * unsharp, contrast +6%, gamma 0.97 so the obsidian coat stays deep when zoomed), named stallion-plate-2911*; the camera's zoom is capped
+ * unsharp, contrast +6%, gamma 0.97 so the obsidian coat stays deep when zoomed), then named stallion-plate-2911*; the camera's zoom is capped
  * at 1.5x (was 2.2x) and moves on the GPU (translate3d); while it moves only the chosen pin shows its label, so quick clicks never show
  * two; and from lg up the chosen point is aimed at the middle of the free stage left of the card, letting the film slide past its own
  * edge so the flank and hindquarters sit beside the card instead of under it.
+ * 29 Nov 2026, later (PDF page 1, "zoom blur & dullness"): the 2x film above was only a re-scale of a 720p clip, so the zoomed coat
+ * stayed soft. The plate now plays the owner's real 1080p upscale of the same clip (Black_horse_loop_animation_3c64a204_1080p) at its
+ * native pixels: cropped to x 96–1692 (1596 x 1080, the same proportions as before; the crop also drops the generator's sparkle mark
+ * in the bottom-right corner), the pale oval on the near foreleg patched (delogo), a light grade (contrast +5%, gamma 0.96, a touch
+ * warmer) so the coat reads deep obsidian rather than grey, CRF 21, no sound: stallion-plate-hd*. At the 1.5x cap a 1440 px screen
+ * stretches each film pixel about 1.2x instead of 2.7x. The hotspots were re-measured (lib/content/anatomy.ts).
  * The notes below describe the previous clip.
  *
  * The previous clip (17 Nov 2026, owner: the 5-second loop goes back on the plate; the 10 s studio film moved to the
@@ -33,11 +39,11 @@ import { cn } from "@/lib/utils";
 
 export type FilmPoint = { id: string; name: string; title: string; x: number; y: number };
 
-const SRC = asset("/video/stallion-plate-2911.mp4");
-const SRC_PHONE = asset("/video/stallion-plate-2911-mobile.mp4");
-const POSTER = asset("/video/stallion-plate-2911-poster.webp");
+const SRC = asset("/video/stallion-plate-hd.mp4");
+const SRC_PHONE = asset("/video/stallion-plate-hd-mobile.mp4");
+const POSTER = asset("/video/stallion-plate-hd-poster.webp");
 /** The film is shown whole (1064 x 720), so its box has the film's own proportions. */
-export const FILM_ASPECT = 1064 / 720;
+export const FILM_ASPECT = 1596 / 1080;
 const ASPECT = FILM_ASPECT;
 /** The founder's cap (1.35–1.5x): never past the film's own pixels. */
 const ZOOM = 1.5;
