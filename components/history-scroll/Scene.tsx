@@ -95,17 +95,7 @@ export function SceneReading({ scene, heading: H, next }: ReadingProps) {
         ))}
       </div>
       {scene.qualification && <p className="hs-qual">{scene.qualification}</p>}
-      <details className="hs-sources">
-        <summary>Sources and notes</summary>
-        <ul>
-          {scene.sources.map((s) => (
-            <li key={s.label}>
-              {s.label}
-              {s.detail && <span>: {s.detail}</span>}
-            </li>
-          ))}
-        </ul>
-      </details>
+      {/* Sources stay in the content files as the record; the page reads as an uninterrupted chronicle (owner, 29 Nov 2026). */}
       {next && (
         <p className="mt-5">
           <a className="hs-link font-[family-name:var(--font-sans)] text-[0.86rem]" href={next.href}>

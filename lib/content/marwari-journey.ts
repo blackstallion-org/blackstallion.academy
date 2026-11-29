@@ -1,4 +1,5 @@
 import { asset } from "./asset";
+import { chapterLabel } from "./site";
 
 /**
  * Reel 01 · The Marwari as one painted journey (docs/marwari-scroll/CLAUDE_IMPLEMENTATION_PROMPT.md, 14 Nov 2026).
@@ -102,7 +103,7 @@ export const ACTS: { id: ActId; numeral: string; name: string; line: string }[] 
 ];
 
 export const INTRO = {
-  kicker: "Reel 01 · Act I · The Legend",
+  kicker: chapterLabel("/legend"),
   inscription: "The Marwari",
   voice: "would not leave the field.",
   sub: "Marwar is often translated as “the land of death”. It gave India a horse that would not die easily, and would not leave the field.",
@@ -268,7 +269,7 @@ export const SCENES: JourneyScene[] = [
     kicker: "The bards",
     title: "The oral histories of Marwar were sung, not written.",
     body: [
-      "Folklore is kept in a reel of its own, apart from this history and from the science: Kaal the black horse, the hair whorls, the Nukra lineage and the horses born to dance.",
+      "Folklore is kept in a chapter of its own, apart from this history and from the science: Kaal the black horse, the hair whorls, the Nukra lineage and the horses born to dance.",
     ],
     link: { href: "/journal", label: "Enter the traditional lore" },
     status: "folklore",

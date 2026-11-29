@@ -1,4 +1,5 @@
 import type { HistoryPage, Scene } from "./types";
+import { covenants } from "./covenants";
 
 const L = (n: string) => ({ B: `WO${n}-B`, S: `WO${n}-S`, F: `WO${n}-F` });
 const sub = (side: Scene["side"], w: string, b = "8%"): Scene["subject"] => ({
@@ -11,7 +12,7 @@ const scenes: Scene[] = [
     id: "WO01",
     anchor: "xenophon-understanding-the-horse",
     label: "Athens, 4th century BC",
-    title: "Xenophon: understanding the horse",
+    title: "Xenophon: Understanding the Horse",
     body: [
       "Xenophon was an Athenian soldier and writer who lived from about 430 to 354 BC. His short book On Horsemanship is one of the oldest complete works on the subject to survive anywhere.",
       "Much of it still reads as good advice. Choose a horse by looking first at its feet. Never handle a horse in anger, he warns, because anger acts without forethought. Teach by reward rather than force, and lead a nervous horse calmly toward what frightens it until it learns there is nothing to fear. The first rule at BSAH is the same.",
@@ -25,7 +26,7 @@ const scenes: Scene[] = [
     id: "WO02",
     anchor: "horses-along-the-silk-roads",
     label: "The Silk Roads",
-    title: "Horses along the Silk Roads",
+    title: "Horses Along the Silk Roads",
     body: [
       "The Silk Roads were not one road but many routes linking China, Central Asia, Persia and the Mediterranean. Silk moved west; horses were among the most valued goods moving east.",
       "In the second century BC the Han emperor Wudi sent armies across the mountains to Ferghana, in Central Asia, to obtain its famous 'heavenly horses'. For centuries after, Chinese states traded silk and later tea for horses from the steppe and the high passes. Caravans crossed mountain routes such as those of the Pamirs, and the horse was both cargo and companion.",
@@ -40,7 +41,7 @@ const scenes: Scene[] = [
     id: "WO08",
     anchor: "the-heavenly-horses",
     label: "Han China and Ferghana, 104–101 BC",
-    title: "The heavenly horses",
+    title: "The Heavenly Horses",
     body: [
       "In the second century BC the Chinese envoy Zhang Qian returned from the west with news of tall, fast horses in the valleys of Ferghana. Emperor Wu of Han wanted them for his cavalry, which faced the horsemen of the steppe, and called them heavenly horses.",
       "When Ferghana refused to trade, Wu sent armies across the desert. After a costly campaign in 104–101 BC the Han obtained a number of Ferghana horses. The episode shows how much a state would spend for a better horse, and why the Silk Road was also a horse road.",
@@ -55,7 +56,7 @@ const scenes: Scene[] = [
     id: "WO03",
     anchor: "the-relay-across-the-steppe",
     label: "The Mongol Empire, 13th century",
-    title: "The relay across the steppe",
+    title: "The Relay Across the Steppe",
     body: [
       "The Mongol Empire stretched from Korea to eastern Europe. To hold it together the Mongols built the yam, a relay system of stations along the main routes where official riders could find food, shelter and fresh horses.",
       "A messenger carrying the right tablet of authority could change horses at each station and keep moving, so news crossed the empire far faster than any single horse could carry it. Marco Polo described the stations with amazement. The system depended on the herds kept at every post, and on the people who looked after them.",
@@ -70,7 +71,7 @@ const scenes: Scene[] = [
     id: "WO04",
     anchor: "the-horse-beside-the-tent",
     label: "Arabia",
-    title: "The horse beside the tent",
+    title: "The Horse Beside the Tent",
     body: [
       "Among the Bedouin of Arabia, a good mare was one of a family's most precious possessions. Accounts from the nineteenth century describe mares kept close to the tent, sharing water and shade with the household, handled from foalhood by children and adults alike.",
       "Bloodlines were remembered and recited rather than written, traced through the mother's line into named strains. Horses bred this way, carried west by traders and travellers, became the foundation of the Arabian breed and influenced many others, including the Thoroughbred. Closeness and calm handling were part of the breeding.",
@@ -86,7 +87,7 @@ const scenes: Scene[] = [
     id: "WO05",
     anchor: "the-mounted-archer",
     label: "The steppe",
-    title: "The mounted archer",
+    title: "The Mounted Archer",
     body: [
       "For more than two thousand years, peoples of the Eurasian steppe, from the Scythians and Parthians to the Huns and Mongols, fought and hunted as mounted archers. They used short composite bows of wood, horn and sinew, powerful enough to shoot from the saddle.",
       "The skill was learned in childhood. A rider had to guide the horse with legs and balance alone, leaving both hands for the bow, and shoot to the side or even behind while moving. Today horseback archery is practised again as a sport in Mongolia, Korea, Hungary and beyond.",
@@ -100,7 +101,7 @@ const scenes: Scene[] = [
     id: "WO09",
     anchor: "the-riding-hall-in-vienna",
     label: "Vienna, 1572 to today",
-    title: "The riding hall in Vienna",
+    title: "The Riding Hall in Vienna",
     body: [
       "The Spanish Riding School in Vienna is a school of classical riding that has trained riders and horses for centuries. It is first mentioned in 1572, and its Lipizzaner horses descend from a stud founded at Lipica, now in Slovenia, in 1580.",
       "The white hall where they train was built between 1729 and 1735 for the Habsburg court. Lipizzaners are born dark and turn white as they grow. In 2015 UNESCO recognised classical horsemanship at the Vienna school as part of the world's intangible cultural heritage.",
@@ -114,7 +115,7 @@ const scenes: Scene[] = [
     id: "WO10",
     anchor: "the-plains-and-the-horse",
     label: "North American Plains, 1600s–1800s",
-    title: "The Plains and the horse",
+    title: "The Plains and the Horse",
     body: [
       "Horses came to North America with Spanish colonists in the sixteenth century. Through the seventeenth century they spread north from New Mexico along trade and raiding routes, and by the early eighteenth century the Comanche, Shoshone and other Plains peoples were riding them.",
       "On horseback they could hunt bison over long distances, move camp faster and trade across a wider country. The Comanche in particular became famed horsemen, and their power on the southern Plains rested on large herds.",
@@ -145,7 +146,7 @@ const scenes: Scene[] = [
     id: "WO07",
     anchor: "behind-the-lines",
     label: "The First World War, 1914–1918",
-    title: "Behind the lines",
+    title: "Behind the Lines",
     body: [
       "Horses and mules were essential in the First World War. They hauled guns, ambulances and supplies through mud that stopped motor lorries. Millions served, on every front.",
       "Behind the lines, veterinary hospitals treated wounds, exhaustion, mange and lameness, and returned many animals to work. Army veterinary corps, among them the British Army Veterinary Corps and Indian veterinary staff, ran hospitals, convalescent depots and mobile sections. After the war Dorothy Brooke found former war horses working in Cairo and in 1934 founded the hospital that became the charity Brooke.",
@@ -172,8 +173,9 @@ export const world: HistoryPage = {
     poster: "WO-POSTER",
   },
   chapters: [{ id: "world-scenes", numeral: "", title: "Ten roads", scenes }],
+  covenant: covenants.world,
   related: [
-    { href: "/story/alexander-bucephalus", label: "Alexander & Bucephalus", blurb: "A horse nobody could settle. A scroll story in eight scenes." },
+    { href: "/story/alexander-bucephalus", label: "Alexander & Bucephalus", blurb: "A horse nobody could settle. A mosaic exhibition in twelve rooms." },
     { href: "/story/rani-lakshmibai", label: "Rani Lakshmibai", blurb: "The queen who would not give up Jhansi." },
     { href: "/story/pratap-chetak", label: "Pratap & Chetak", blurb: "Six painted chapters from Mewar, 1576." },
     { href: "/history/india", label: "Ten roads of the Indian horse", blurb: "The companion anthology." },

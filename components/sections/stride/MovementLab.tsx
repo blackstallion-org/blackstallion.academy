@@ -322,7 +322,20 @@ export function MovementLab({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
     if (next) { userPaused.current = true; v.pause(); seekPhase(REF_PHASE); }
     else { userPaused.current = false; v.play().catch(() => {}); }
   };
-  const scrub = (pct: number) => { setLocked(false); seekPhase(pct / 100); };
+  // Dragging fires many input events per frame; seek once per frame, to the latest position, so the film and its overlay keep up.
+  const pendingSeek = useRef<number | null>(null);
+  const seekFrame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(seekFrame.current), []);
+  const scrub = (pct: number) => {
+    if (state.current.locked) setLocked(false);
+    pendingSeek.current = pct / 100;
+    if (seekFrame.current) return;
+    seekFrame.current = requestAnimationFrame(() => {
+      seekFrame.current = 0;
+      if (pendingSeek.current !== null) seekPhase(pendingSeek.current);
+      pendingSeek.current = null;
+    });
+  };
 
   // switch the view: the old film pauses and fades out, the new one fades in and plays if the lab is playing
   const chooseCamera = (next: Camera) => {
@@ -525,7 +538,6 @@ export function MovementLab({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
           <div className="plate min-w-0 p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="t-voice text-[1.35rem] text-bone">What moves in each stride</h3>
-              <p className="font-mono text-[0.64rem] text-brass">{LAB_TABLE.sources}</p>
             </div>
             <p className="mt-1 text-[0.8rem] italic text-dust">{LAB_TABLE.caption}.</p>
             <div className="mt-3 overflow-x-auto">

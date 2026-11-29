@@ -1,5 +1,6 @@
 import { asset } from "@/lib/content/asset";
 import type { HistoryPage, Scene } from "./types";
+import { covenants } from "./covenants";
 
 const L = (n: string) => ({ B: `IN${n}-B`, S: `IN${n}-S`, F: `IN${n}-F` });
 const sub = (side: Scene["side"], w: string, b = "8%"): Scene["subject"] => ({
@@ -12,7 +13,7 @@ const scenes: Scene[] = [
     id: "IN01",
     anchor: "the-keepers-of-marwar",
     label: "Marwar, Rajasthan",
-    title: "The keepers of Marwar",
+    title: "The Keepers of Marwar",
     body: [
       "In the dry country around Jodhpur, the Rathore rulers of Marwar and the families who served them bred a horse for the desert: hardy on little water, quick over sand, with ears that curve inward until the tips almost touch. The Marwari carried Rajput cavalry for centuries, and breeders kept its lines by memory and by the stud records of noble houses.",
       "In the twentieth century, as cavalry gave way to machines, the breed came close to disappearing. Since the 1990s breeders and enthusiasts have worked to revive it and to record its bloodlines again. Every BSAH cadet rides one.",
@@ -28,7 +29,7 @@ const scenes: Scene[] = [
     id: "IN02",
     anchor: "knowledge-passed-through-hands",
     label: "The Shalihotra tradition",
-    title: "Knowledge passed through hands",
+    title: "Knowledge Passed Through Hands",
     body: [
       "Long before veterinary colleges, India had a written science of the horse. Sanskrit treatises attributed to the sage Shalihotra describe how to judge a horse's build and temperament, how to feed and stable it, and how to treat its injuries and illnesses.",
       "The knowledge travelled by copying. Scribes made new manuscripts, teachers added commentaries, and over the centuries the texts were translated into other languages, including Persian. In the stables, it passed the other way too: from an experienced keeper's hands to an apprentice's, one horse at a time.",
@@ -45,7 +46,7 @@ const scenes: Scene[] = [
     id: "IN08",
     anchor: "the-emperors-stables",
     label: "Mughal India, 1556–1605",
-    title: "The emperor's stables",
+    title: "The Emperor's Stables",
     body: [
       "Akbar kept great stables at his courts. The Ain-i-Akbari, the imperial register compiled by his minister Abu'l-Fazl around 1595, describes them: the kinds of horse, their feed, their grooms and their branding, with horses from Arabia, Persia and Central Asia named beside India's own breeds.",
       "Many of the best horses were imported, brought over the mountains through Kabul and Qandahar by merchants. The register shows an empire that managed its horses with the same care as its revenue.",
@@ -61,7 +62,7 @@ const scenes: Scene[] = [
     id: "IN03",
     anchor: "shivajis-hill-country",
     label: "The Sahyadri, Maharashtra",
-    title: "Shivaji's hill country",
+    title: "Shivaji's Hill Country",
     body: [
       "In the seventeenth century Shivaji Bhonsle built a Maratha state among the steep ridges of the Sahyadri, the Western Ghats. Its strength lay in hill forts such as Rajgad and Raigad, and in light cavalry that could climb narrow ghat roads and move fast between them.",
       "Maratha horsemen were of two kinds: bargirs, who rode horses supplied by the state, and shiledars, who brought their own. Small, sure-footed horses suited the broken country better than heavy chargers. Shivaji was crowned at Raigad in 1674, and the state he founded grew for another century.",
@@ -75,7 +76,7 @@ const scenes: Scene[] = [
     id: "IN04",
     anchor: "bajiraos-long-roads",
     label: "The Deccan to the north",
-    title: "Bajirao's long roads",
+    title: "Bajirao's Long Roads",
     body: [
       "Bajirao I became Peshwa, chief minister of the Maratha state, in 1720, and is remembered for the speed of his campaigns. His cavalry travelled light, lived off the country and covered long distances quickly, appearing where opponents did not expect them.",
       "At Palkhed in 1728 his manoeuvres cut off the Nizam's army from its supplies without a pitched battle. In 1737 he rode north to the outskirts of Delhi. Speed on horseback depended on care for the horse: rest, grazing and water along roads that ran across half of India.",
@@ -104,7 +105,7 @@ const scenes: Scene[] = [
     id: "IN05",
     anchor: "ranjit-singhs-stables",
     label: "Lahore, historic Punjab",
-    title: "Ranjit Singh's stables",
+    title: "Ranjit Singh's Stables",
     body: [
       "Maharaja Ranjit Singh ruled the Sikh Empire from Lahore, in historic Punjab, from 1799 until his death in 1839. Lahore is today in Pakistan. He built one of the strongest armies in Asia, with regular cavalry trained alongside its traditional horsemen.",
       "His love of horses was famous. European visitors to his court described stables of fine horses from Punjab, Central Asia and beyond, shown in trappings of gold, silver and embroidered cloth. He went to great lengths to acquire horses he admired, and visitors wrote that he would talk about them for hours.",
@@ -118,7 +119,7 @@ const scenes: Scene[] = [
     id: "IN06",
     anchor: "manipurs-polo-ponies",
     label: "Imphal, Manipur",
-    title: "Manipur's polo ponies",
+    title: "Manipur's Polo Ponies",
     body: [
       "In Manipur, in north-east India, people have long played sagol kangjei: polo on the small, quick Manipuri pony. The game was part of court life and festivals, played on open grounds such as Mapal Kangjeibung in Imphal, often described as one of the oldest polo grounds still in use.",
       "British officers in neighbouring Cachar learned the game in the 1850s and founded a club at Silchar in 1859. From there polo spread across India and to Britain, and on to the world. The Manipuri pony itself is now rare, and local breeders work to protect it.",
@@ -132,7 +133,7 @@ const scenes: Scene[] = [
     id: "IN07",
     anchor: "the-riders-who-reached-haifa",
     label: "Haifa, 1918",
-    title: "The riders who reached Haifa",
+    title: "The Riders Who Reached Haifa",
     body: [
       "On 23 September 1918, in the last months of the First World War, the Jodhpur and Mysore Lancers rode against the town of Haifa, then held by Ottoman and German forces. Attacking with lances across difficult ground near the Kishon river, they took the town in a single afternoon.",
       "Major Dalpat Singh of the Jodhpur Lancers was among those killed. The Teen Murti memorial in New Delhi honours the Indian cavalry of the campaign, and the Indian Army marks 23 September as Haifa Day. It is often described as one of the last cavalry charges of its kind.",
@@ -146,7 +147,7 @@ const scenes: Scene[] = [
     id: "IN09",
     anchor: "the-pushkar-fair",
     label: "Rajasthan, today",
-    title: "The Pushkar fair",
+    title: "The Pushkar Fair",
     body: [
       "Each autumn, around the full moon of the month of Kartik, Pushkar in Rajasthan holds a fair beside its sacred lake. Camels and cattle are the main trade, and horses are brought to be shown, judged and sold, among them Marwaris with their inward-curving ears.",
       "Breeders, dealers and families come for days, and decorated horses are ridden through the fairground in the evening light. It is one of the places where the breed is still seen, judged and talked about in public.",
@@ -199,6 +200,7 @@ export const india: HistoryPage = {
       creditHref: "https://commons.wikimedia.org/wiki/File:Rani_Rudrama_Devi,_Warangal_Fort_Telangana,_India_-_2.jpg",
     },
   },
+  covenant: covenants.india,
   related: [
     { href: "/history/marwar", label: "Marwar: the horse, the crown & the empire", blurb: "The keepers of Marwar, in seven chapters: the 1818 treaty, the Jodhpur Lancers, and the horse that outlived the Empire." },
     { href: "/story/rani-lakshmibai", label: "Rani Lakshmibai", blurb: "The queen who would not give up Jhansi. A scroll story in eight scenes." },

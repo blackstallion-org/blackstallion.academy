@@ -115,7 +115,7 @@ export default function AboutPage() {
         </div>
         <div className="mt-16 flex justify-center">
           <Cta href="/legend" variant="solid">
-            Begin at reel one
+            Begin at chapter one
           </Cta>
         </div>
       </section>

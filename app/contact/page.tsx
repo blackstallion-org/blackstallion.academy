@@ -33,7 +33,7 @@ export default function ContactPage() {
         </dl>
         <p className="mt-10 text-center">
           <Link href="/legend" className="label text-gold hover:text-bone">
-            The film begins again at reel one →
+            The film begins again at chapter one →
           </Link>
         </p>
       </section>
