@@ -1,6 +1,7 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { readTrusteeSession, TRUSTEE_COOKIE } from "@/lib/security/trustee";
 import { buildMouPdf, mouDraftSchema } from "@/lib/documents/mou-pdf";
 import { consumeRateLimit } from "@/lib/security/rate-limit";
 
@@ -8,6 +9,8 @@ export type MouPdfResult = { ok: true; filename: string; base64: string } | { ok
 
 /** Builds the draft MOU PDF for download (nothing is stored). Rate limited per client. */
 export async function downloadMouPdf(draft: Record<string, string>): Promise<MouPdfResult> {
+  // 29 Nov 2026: the draft carries the commercial terms, so it is built only for a board access session (as the page itself)
+  if (!readTrusteeSession((await cookies()).get(TRUSTEE_COOKIE)?.value)) return { ok: false, error: "Open the School Board & Partnership Brief with your board access code first." };
   const h = await headers();
   const client = (h.get("x-forwarded-for")?.split(",")[0] || h.get("x-real-ip") || "unknown").trim().slice(0, 64);
   if (!(await consumeRateLimit("document", client)).allowed) return { ok: false, error: "Too many downloads. Please wait a few minutes." };

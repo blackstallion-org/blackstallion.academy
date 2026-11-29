@@ -35,10 +35,9 @@ export function SchoolsTitle() {
       <div className="tone-light editorial-details gutter">
         <ReelMark n={reelNo("/schools")} act="ledger" />
         <Headline id="schools-title" as="h1" size="1" animate="mount" inscription="Your campus" voice="becomes a citadel." />
-        <ScrollRevealText className="t-story text-sand">Your school builds the arena; BSAH brings the programme, the training and the management, and returns 25–30% of tuition to your institution.</ScrollRevealText>
+        <ScrollRevealText className="t-story text-sand">Your school builds the arena; BSAH brings the programme, the training and the management, and shares the tuition with your institution.</ScrollRevealText>
         <div className="flex flex-wrap items-center gap-4">
-          <Cta href="/schools/mou" variant="solid">Request a draft MOU</Cta>
-          <Cta href="#simulator">Run the numbers</Cta>
+          <Cta href="/schools/access" variant="solid">School Board &amp; Partnership Brief</Cta>
           <a href="#network" className="label inline-flex items-center gap-2 text-gold"><span>{network.length} circuits mapped</span><Arrow /></a>
         </div>
         <p className="label text-brass">Pan-India sovereign network · {network.length} target circuits · satellite map</p>
@@ -214,7 +213,7 @@ export function SchoolArenaShowcase() {
       title: "Campus Master Plan",
       copy: "A 1.5–3.0 acre layout to BSAH's specification: built by the school, run by BSAH.",
       cta: "Campus specifications",
-      href: "/schools/mou",
+      href: "/schools/access",
     },
     {
       image: "schoolArenaNight",

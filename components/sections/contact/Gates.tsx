@@ -75,7 +75,7 @@ const gates: { id: GateId; title: string; header: string; sub: string; line: str
     title: "Partner your campus",
     header: "Partner Your Campus",
     sub: "Equestrian programme partnership",
-    line: "Campus partnership portal. Proposed model: the school finances and builds the arena; BSAH runs the programme; the school earns 25–30% under a signed agreement.",
+    line: "Campus partnership portal. Proposed model: the school finances and builds the arena; BSAH runs the programme; the school shares in the tuition under a signed agreement.",
     email: "boards@blackstallion.academy",
     submit: "REQUEST CAMPUS BLUEPRINT",
     fields: [

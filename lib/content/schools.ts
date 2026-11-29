@@ -6,7 +6,9 @@ import { price } from "./pricing";
  * Reel 10 · The Citadel (school boards). Blueprint R10, revised per the
  * Pan-India Regional Architecture Directive. Funding model corrected by the owner on 16 Nov 2026:
  * the SCHOOL finances, builds and provides the arena and its infrastructure; BSAH provides the equestrian programme,
- * training expertise, operational guidance and programme management under the partnership agreement; the school earns 25–30%.
+ * training expertise, operational guidance and programme management under the partnership agreement; the school shares in the tuition.
+ * 29 Nov 2026 (founder's launch directive): the exact revenue-share slabs, the host-school vs BSAH obligations and the yield calculator are
+ * kept out of the public pages; they live in `boardBrief` below, shown only inside the gated School Board & Partnership Brief (/schools/access).
  * No claims of signed contracts with named schools anywhere in this file.
  */
 
@@ -50,7 +52,7 @@ export function formatINR(n: number) {
 export const model = [
   { n: "01", title: "The school builds the arena", line: "The school finances, builds and provides the equestrian arena and its infrastructure (stables, fencing, utilities, access) to BSAH's specification." },
   { n: "02", title: "BSAH runs the programme", line: "The equestrian programme, ex-cavalry training expertise, operational guidance and programme management, as set out in the partnership agreement." },
-  { n: "03", title: "The school earns 25–30%", line: "Of gross cadet tuition, returned directly to the institution, settled quarterly." },
+  { n: "03", title: "The school shares in the tuition", line: "A volume-linked share of net tuition, returned to the institution. The terms are set out in the School Board & Partnership Brief." },
 ];
 
 export const seals = [
@@ -190,3 +192,41 @@ export const hubs: Hub[] = [
 
 export const tierById = (id: TierId) => tiers.find((t) => t.id === id)!;
 export const hubBySlug = (slug: string) => hubs.find((h) => h.slug === slug);
+
+/**
+ * The School Board & Partnership Brief (founder's directive, 29 Nov 2026). Rendered only by the authorised branch of /schools/access;
+ * never import this into a public page.
+ */
+export const boardBrief = {
+  title: "School Board & Partnership Brief",
+  intro:
+    "The commercial terms of a BSAH campus partnership, for principals, trustees and board members: what the host school provides, what BSAH deploys, and the volume-linked revenue share.",
+  slabs: [
+    { name: "Slab I — Foundation", cadets: "Up to 75 active cadets", school: 25, bsah: 75, note: "100% OpEx & fleet covered" },
+    { name: "Slab II — Flagship", cadets: "76+ active cadets", school: 30, bsah: 70, note: "100% OpEx & fleet covered", cap: true },
+  ],
+  /** Active cadets at which Slab II begins. */
+  slabTwoFrom: 76,
+  host: [
+    "An earmarked on-campus riding arena",
+    "An initial 6 modular stalls, scalable to 12–16",
+    "A tack and feed room",
+    "Groom quarters",
+    "Initial utilities",
+  ],
+  bsah: [
+    "Trained horses",
+    "Certified riding gear",
+    "Ex-cavalry coaches",
+    "Grooms",
+    "Veterinary care",
+    "4-tier insurance",
+    "Recurring utilities",
+  ],
+  basis:
+    "Calculated strictly on net collected base tuition (₹12,500 per cadet a month, collected in advance by the 5th of each month), excluding applicable GST and the one-time mandatory ₹5,000 Cadet Welcome Kit.",
+  caveat: "Illustrative. Final terms are set by the signed MOU after a site survey, safety review and due diligence.",
+} as const;
+
+/** The school's share of net monthly tuition for a number of active cadets (Slab I up to 75, Slab II from 76). */
+export const schoolSharePct = (activeCadets: number) => (activeCadets >= boardBrief.slabTwoFrom ? 30 : 25);

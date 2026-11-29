@@ -10,6 +10,7 @@ import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { createHash, randomBytes } from "node:crypto";
 
 const require = createRequire(import.meta.url);
 async function loadPlaywright() {
@@ -26,6 +27,12 @@ const BASE = `http://127.0.0.1:${PORT}`;
 
 // ---- loopback lead receiver
 const leads = [];
+// 29 Nov 2026: the School Board & Partnership Brief (and the draft MOU) open with a board access code; the test server gets its own
+const BOARD_CODE = `qa-board-${randomBytes(12).toString("hex")}`;
+const BOARD_ENV = {
+  TRUSTEE_SESSION_SECRET: randomBytes(32).toString("hex"),
+  TRUSTEE_INVITATIONS_JSON: JSON.stringify([{ id: "board", institution: "School Board", codeHash: createHash("sha256").update(BOARD_CODE).digest("hex"), expiresAt: "2099-01-01T00:00:00Z" }]),
+};
 const receiver = createServer(async (req, res) => {
   let body = "";
   for await (const c of req) body += c;
@@ -40,7 +47,7 @@ const hookUrl = `http://127.0.0.1:${receiver.address().port}/lead`;
 try { await fetch(`${BASE}/robots.txt`); throw new Error(`port ${PORT} is already in use; stop that server first`); } catch (e) { if (String(e.message).includes("already in use")) throw e; }
 const server = spawn("npx", ["next", "start", "-p", String(PORT), "-H", "127.0.0.1"], {
   detached: true, // own process group, so the whole tree (npx → next-server) is stopped at the end
-  env: { ...process.env, LEAD_WEBHOOK_URL: hookUrl, SUPABASE_URL: "", SUPABASE_PUBLISHABLE_KEY: "", NEXT_PUBLIC_ALLOW_INDEXING: "", NODE_ENV: "production" },
+  env: { ...process.env, ...BOARD_ENV, LEAD_WEBHOOK_URL: hookUrl, SUPABASE_URL: "", SUPABASE_PUBLISHABLE_KEY: "", NEXT_PUBLIC_ALLOW_INDEXING: "", NODE_ENV: "production" },
   stdio: ["ignore", "pipe", "pipe"],
 });
 let serverLog = "";
@@ -52,6 +59,13 @@ for (let i = 0; i < 120; i++) {
 }
 
 const results = [];
+/** Opens the board brief in this page's context (the session cookie then covers /schools/mou). */
+const unlockBoard = async (page) => {
+  await page.goto(`${BASE}/schools/access`, { waitUntil: "domcontentloaded" });
+  await page.fill("#institutional-passcode", BOARD_CODE);
+  await page.getByRole("button", { name: "Open the brief" }).click();
+  await page.getByRole("heading", { name: "The partnership terms" }).waitFor({ timeout: 20000 });
+};
 const record = (name, pass, detail = "") => { results.push({ name, pass, detail }); console.log(`${pass ? "PASS" : "FAIL"}  ${name}${detail ? `  [${detail}]` : ""}`); };
 const check = async (name, fn) => { try { const d = await fn(); record(name, true, typeof d === "string" ? d : ""); } catch (e) { record(name, false, e.message.split("\n")[0]); } };
 
@@ -140,9 +154,29 @@ try {
     await context.close();
   });
 
+  // ---- 29 Nov 2026: the board brief is locked without the code, shows the slabs with it; public pages carry no revenue-share figures
+  await check("board brief: locked without the code (no terms in the page), open with it; /schools and / show no share figures", async () => {
+    const { page, context } = await newPage();
+    for (const path of ["/schools/access", "/schools/mou", "/schools", "/"]) {
+      const html = await (await fetch(BASE + path)).text();
+      assert.doesNotMatch(html, /25–30%|Slab I|Slab II|Net Monthly Tuition Pool/i, `${path} leaks the terms`);
+    }
+    await page.goto(`${BASE}/schools/access`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { name: "Request a board access code" }).waitFor({ timeout: 15000 });
+    await unlockBoard(page);
+    await page.getByText("Slab II — Flagship").waitFor();
+    const slider = page.getByRole("slider", { name: "Active monthly cadets" });
+    await slider.fill("75");
+    assert.match(await page.locator("dl[aria-live]").innerText(), /share \(25%\)/);
+    await slider.fill("76");
+    assert.match(await page.locator("dl[aria-live]").innerText(), /share \(30%\)/);
+    await context.close();
+  });
+
   // ---- lead form on the MOU generator: consent required, delivered once, attribution recorded
   await check("MOU form: refused without consent, nothing delivered", async () => {
     const { page, context } = await newPage();
+    await unlockBoard(page);
     await page.goto(`${BASE}/schools/mou?utm_source=qa_flyer&utm_medium=qr`, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(1500);
     await page.fill("#mou-school", "Synthetic QA School");
@@ -159,6 +193,7 @@ try {
   });
   await check("MOU form: consented submission delivered exactly once (double click) with attribution", async () => {
     const { page, context } = await newPage();
+    await unlockBoard(page);
     await page.goto(`${BASE}/schools/mou?utm_source=qa_flyer&utm_medium=qr`, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(1500);
     await page.fill("#mou-school", "Synthetic QA School");
@@ -302,6 +337,7 @@ try {
 
   await check("MOU: Download PDF returns a real PDF built from the draft", async () => {
     const { page, context } = await newPage();
+    await unlockBoard(page);
     await page.goto(`${BASE}/schools/mou`, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(1200);
     await page.fill("#mou-school", "Synthetic QA School");

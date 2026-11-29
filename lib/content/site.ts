@@ -156,7 +156,7 @@ const column = (heading: string, entries: MenuEntry[]): NavMenuColumn => ({ head
  * title (from `reels` / `tools`), the same as in the Reels menu and the footer; the menus never number their links 01, 02,
  * 03 themselves. Every public page appears at least once. Left out on purpose: /worlds (The Opening film page; owner, 17 Nov
  * 2026: out of the menus, the film itself stays on the home page), /stills and /worlds/credits (production pages,
- * noindex), /schools/access (a private invitation), /sovereign (the school dashboard behind sign-in), /login, /lithos (the
+ * noindex), /schools/mou (inside the board brief, 29 Nov 2026), /sovereign (the school dashboard behind sign-in), /login, /lithos (the
  * same monument as /statue, its canonical address), /lore (merged into /journal, 16 Nov 2026, and redirected there), and the
  * detail pages under /journal, /schools, /tournaments and /verify.
  */
@@ -197,7 +197,7 @@ export const navMenus: NavMenu[] = [
     lead: "For parents, for school boards, and for those who would serve with us.",
     columns: [
       column("For Parents", ["/parents", "/command", { label: "Enrol a cadet", href: "/enroll" }]),
-      column("For Schools", ["/schools", { label: "Draft MOU", href: "/schools/mou" }, { label: "Schools & institutions", href: "/schools/apply" }]),
+      column("For Schools", ["/schools", { label: "School Board & Partnership Brief", href: "/schools/access" }, { label: "Schools & institutions", href: "/schools/apply" }]),
       column("Serve with Us", ["/contact", { label: "Partners & sponsors", href: "/partners/apply" }, { label: "Instructors & staff", href: "/careers/apply" }]),
     ],
   },

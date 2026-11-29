@@ -12,6 +12,8 @@ type Door = {
   image: MediaKey;
   href: string;
   cta: string;
+  /** A second button (the schools door: the gated board brief). */
+  brief?: { label: string; href: string };
   /** Where each door leads first: real pages only, one line each. */
   paths: { label: string; href: string }[];
 };
@@ -50,10 +52,13 @@ const DOORS: Door[] = [
     who: "For schools",
     chip: "We are a school",
     title: "The Campus Partnership",
-    tagline: "Your school builds the riding arena; BSAH runs the equestrian programme, training and management.",
+    // 29 Nov 2026 (founder's directive): prestige, turnkey operations, safety and the STPCI/EFI pathways in public; the commercial terms
+    // sit behind the "School Board & Partnership Brief" button.
+    tagline: "A turnkey equestrian programme on your campus: ex-cavalry instruction, safety first, and STPCI/EFI competitive pathways for your students.",
     image: "schoolPartnership",
     href: "/schools",
     cta: "Enter as a school",
+    brief: { label: "School Board & Partnership Brief", href: "/schools/access" },
     paths: [
       { label: "The campus arena, explained", href: "/schools" },
       { label: "Start the conversation", href: "/contact" },
@@ -115,10 +120,11 @@ export function Doors() {
                     </li>
                   ))}
                 </ul>
-                <div className="pt-8">
+                <div className="flex flex-wrap gap-3 pt-8">
                   <Cta href={d.href} variant="solid">
                     {d.cta}
                   </Cta>
+                  {d.brief && <Cta href={d.brief.href}>{d.brief.label}</Cta>}
                 </div>
                 </div>
               </article>

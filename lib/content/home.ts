@@ -21,7 +21,7 @@ export const hero = {
   ],
   stats: [
     { value: "13", label: "pillars of character, drilled in the saddle" },
-    { value: "25–30%", label: "of tuition back to partner schools" },
+    { value: "Turnkey", label: "BSAH runs the programme on your campus" },
     { value: "Same day", label: "session notes shared with parents in the BSAH app" },
   ],
   /** The three pillars under the buttons (owner's hero copy, 27 Nov 2026). `stats` above stays for the figures on other pages. */
@@ -96,7 +96,7 @@ export const doors = {
     },
     {
       who: "Schools", title: "The Campus Partnership", image: "schoolAerial" as MediaKey, href: "/schools", cta: "For schools",
-      points: ["The school builds the arena; BSAH runs the programme", "25–30% of tuition back to the school, settled quarterly", "Ex-cavalry training and programme management by BSAH"],
+      points: ["The school builds the arena; BSAH runs the programme", "STPCI and EFI competitive pathways for your students", "Ex-cavalry training and programme management by BSAH"],
     },
   ],
 };
@@ -112,7 +112,7 @@ export const studbook = { inscription: "Twenty-one stallions.", voice: "Every on
 export const schoolsTeaser = {
   inscription: "Your campus",
   voice: "becomes a citadel.",
-  body: "The school finances and builds the arena; BSAH brings the programme, the training and the management, and returns 25–30% of tuition to the school.",
+  body: "The school finances and builds the arena; BSAH brings the programme, the training and the management, and shares the tuition with the school.",
 };
 
 export const verifier = {
