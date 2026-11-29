@@ -247,9 +247,9 @@ export function CompareSlider({ left, right, leftLabel, rightLabel, leftAlt, rig
           onBlur={() => cue.current?.release()}
           className={cn(
             // Owner, 29 Nov 2026: a larger, crisper grip that is easier to take hold of (48 px, solid ground, firmer rule).
-            "absolute left-0 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-pan-y place-items-center rounded-full border-[1.5px] border-gold text-gold shadow-[0_2px_14px_color-mix(in_srgb,var(--color-charcoal)_45%,transparent)] transition-transform duration-300 hover:scale-105 motion-reduce:transition-none",
+            "absolute left-0 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-pan-y place-items-center rounded-full border-[1.5px] border-gold text-gold shadow-[0_2px_14px_color-mix(in_srgb,var(--color-charcoal)_45%,transparent)] transition-transform duration-300 motion-reduce:transition-none",
             "bg-[color-mix(in_srgb,var(--color-night)_88%,transparent)] before:absolute before:-inset-x-3 before:-inset-y-4 before:content-['']",
-            dragging && "scale-110",
+            dragging ? "scale-110" : "hover:scale-105",
           )}
         >
           <svg viewBox="0 0 24 12" className="h-3 w-6" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>

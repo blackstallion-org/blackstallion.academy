@@ -145,11 +145,18 @@ function Stage({ chapters, progress, timeNote, transition = "curtain" }: { chapt
       });
       const t = gsap.timeline({ defaults: { duration: 0.9, ease: "power3.out" } });
       gsap.set(sections.current[prev], { zIndex: 1 });
-      gsap.set(sections.current[index], { zIndex: 2, visibility: "visible" });
+      gsap.set(sections.current[index], { zIndex: 2 });
       t.to(sections.current[prev], { autoAlpha: 0, duration: 0.7, ease: "power2.inOut" }, 0);
       t.to(images.current[prev], { yPercent: -4 * dir, scale: 1.02 }, 0);
-      t.fromTo(sections.current[index], { autoAlpha: 0 }, { autoAlpha: 1, immediateRender: false }, 0);
-      t.fromTo(images.current[index], { yPercent: 4 * dir, scale: 1.02 }, { yPercent: 0, scale: 1 }, 0);
+      // The incoming frame also continues from where it is: reversing mid-dissolve no longer drops it to 0 (no dip to the ground).
+      const incoming = sections.current[index];
+      const fresh = !incoming || incoming.style.visibility === "hidden" || Number(gsap.getProperty(incoming, "opacity")) === 0;
+      if (fresh) {
+        gsap.set(incoming, { autoAlpha: 0 });
+        gsap.set(images.current[index], { yPercent: 4 * dir, scale: 1.02 });
+      }
+      t.to(incoming, { autoAlpha: 1 }, 0);
+      t.to(images.current[index], { yPercent: 0, scale: 1 }, 0);
       const heading = sections.current[index]?.querySelector<HTMLElement>("[data-curtain-heading]");
       if (heading) t.fromTo(heading, { autoAlpha: 0, y: 18 * dir }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.15);
       tl.current = t;

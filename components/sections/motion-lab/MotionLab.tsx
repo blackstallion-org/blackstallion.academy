@@ -569,8 +569,9 @@ export function MotionLab() {
   // The charts read their colours from the theme, so they redraw when the visitor switches light and dark mode.
   const theme = useSyncExternalStore(subscribeTheme, getTheme, getServerTheme);
   const chartData = useMemo(() => {
-    void theme;
-    const pal = readPalette();
+    // Light on the server and during hydration (the server cannot read the theme), the theme's own tokens after: so a returning
+    // dark-mode visitor's legend swatches are re-rendered with the dark values rather than kept from the server's HTML.
+    const pal = theme === "dark" ? readPalette() : lightPalette();
     const samples = mode === "replay" && replay ? (replayInfo?.byId.get(live.sel?.id ?? replayInfo.animals[0]?.id ?? 1) ?? []) : chartSamples;
     const endT = mode === "replay" ? cursor : samples.length ? samples[samples.length - 1].t : 0;
     const dur = mode === "replay" && replay ? sessionMs : 0;

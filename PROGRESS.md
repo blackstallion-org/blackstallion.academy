@@ -1881,3 +1881,10 @@ progress in another session. Not tested: Safari and a real phone.
   | /motion-lab: Coaching & Movement Awareness Lab framing, three purposes, prominent "not a diagnosis" note | Done | `app/motion-lab/page.tsx`, `lib/content/motion-lab.ts`, `layout.tsx` |
   - **For the owner (accuracy):** the lab's models (YOLOX-Nano and RTMPose-m AP-10K) track the horse only. The owner's copy said the model maps the rider's alignment and spots a slump or tense grip; the published copy keeps the owner's structure and wording but says the instructor reads the rider alongside the replay. Panel labels read "Animal observation" (not "Animal / Rider observation") and "Gait & rhythm estimate". Adding rider pose would be a separate piece of work.
   - Checks: lint 0 errors (18 warnings, the same as main), typecheck, `npm test` 387/387, build, e2e smoke 23/23; Playwright at 1440 and 390: the /why slider at 20% and 80% (keyboard), table, anchor line; /science ledger, carryover, "Every stride" grid; /motion-lab in light and dark (full page) and a live theme switch.
+  - **Verification with evidence (same day, before vs after builds of main 45f48b3 and this branch):** slider grip 36×36 → 48×48 px (1440 and 390);
+    anchor line and carryover line absent → present; Lift tile `science-01-original` → `tournaments-02`; Motion Lab dark-mode viewport text
+    rgb(23,20,18) on rgb(23,21,19) (invisible) → rgb(250,247,240). An independent review then found, and this entry fixes:
+    a returning dark-mode visitor's chart legend kept the server's light colours (palette now light on the server and during hydration, the
+    theme's tokens after; measured dark swatches rgb(201,166,107) / rgb(240,235,228)); the /science dissolve could dip to the ground when
+    reversed mid-step (the incoming frame now continues from its current opacity; after fast back-and-forth exactly one frame is visible);
+    the grip's hover scale overrode its drag scale; "Check stride rhythm" and "joint-angle readouts" (accuracy). Tests 387/387, lint 0 errors.
