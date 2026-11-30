@@ -21,21 +21,6 @@ const m = (file: string, id: string | null, alt: string, focus?: string): Media 
   focus,
 });
 
-/**
- * The provider's own image resizer (already allowed by the CSP and used by LithosHero). The CDN master of each of the
- * eight new stills is a ~7.5 MB 2K PNG; through the resizer the same still is a ~0.2 MB WebP at 1920 px. Interim only:
- * the real fix is to download the masters, ship WebP copies in git and switch to `m(...)` (docs/LAUNCH_INSTRUCTIONS.md, G13).
- */
-const RESIZER = "https://images.higgs.ai/?default=1&output=webp&q=82&w=1920&url=";
-
-/** A still that exists only on the CDN so far (no local master, no shipped WebP yet). */
-const cdnOnly = (id: string, alt: string, focus?: string): Media => ({
-  file: "",
-  remote: `${RESIZER}${encodeURIComponent(`${CDN}${id}`)}`,
-  alt,
-  focus,
-});
-
 export const media = {
   /* ---------------------------------------------------- first set (9 Oct 2026) */
   heroDust: m("hero-dust.png", "hf_20261009_002316_a9ac0234-9080-4a64-8d92-cf0705055f6b.png", "A Marwari stallion emerging from a towering cloud of golden dust", "62% 45%"),
@@ -123,19 +108,19 @@ export const media = {
 
   /* 14 Nov 2026: the four peg-run stages are shipped as local WebP (public/media/peg-*.webp, 1920 px), so the WebGL morph between
      them is no longer blocked by the CDN's CORS and the run dissolves smoothly instead of snapping.
-     Session 24 Oct 2026: peg-run stages and the academy day. CDN-only until localised: run
-     `sh scripts/fetch-media.sh` on the Mac, convert to WebP (scripts/fetch-media.sh prints the command),
-     then swap `cdnOnly(...)` for `m("<file>.png", ...)` so deployments ship the WebP copy. */
+     Session 24 Oct 2026: peg-run stages and the academy day. 30 Nov 2026: the four academy-day masters were downloaded from
+     the CDN and shipped as WebP + AVIF (public/media/day-*.webp, 2048 px), so no still depends on the provider's CDN any more
+     (launch gate G13); the CDN id stays so scripts/fetch-media.sh can re-fetch the master. */
   pegApproach: m("peg-approach.webp", null, "A cadet gallops a black Marwari down the tent-pegging lane, lance upright, the peg ahead"),
   pegAlign: m("peg-align.webp", null, "At the gallop, a cadet lowers the lance point to the peg", "55% 50%"),
   // 17 Nov 2026 (owner: the sepia close-up did not match the other three stages): bsah-2026-masters/tournament-03-carry.png, the
   // same school arena and light as Approach, Align and Carry; the peg rides the lance tip as sand falls from it.
   pegLift: m("peg-lift-arena.png", null, "A cadet in a helmet and white shirt gallops a bay Marwari past a school stand, the lifted peg on the tip of his lance and sand falling from it", "40% 40%"),
   pegCarry: m("peg-carry.webp", null, "A cadet rides past the line with the peg carried high on the lance", "60% 50%"),
-  dayTack: cdnOnly("hf_20261023_203352_a7760386-3847-4ed6-bc9f-3d7efe70d9da.png", "A girl cadet tightens the girth on a bay Marwari at dawn", "55% 40%"),
-  dayWalk: cdnOnly("hf_20261023_203351_4fc9f9c0-0a42-440b-aa8b-4af5cc6777cc.png", "Cadets lead their horses along a sandy path to the arena in the early morning"),
-  dayBrief: cdnOnly("hf_20261023_203029_e66b7be6-0324-4bc9-b409-5bc170280fea.png", "A former cavalry instructor points down the lane while cadets stand by their horses", "45% 40%"),
-  dayGroom: cdnOnly("hf_20261023_203028_bea6d903-f6d7-45e0-82fd-b9a0ca3cf91a.png", "A young cadet brushes the neck of a black Marwari in the stable", "40% 40%"),
+  dayTack: m("day-tack.png", "hf_20261023_203352_a7760386-3847-4ed6-bc9f-3d7efe70d9da.png", "A girl cadet tightens the girth on a bay Marwari at dawn", "55% 40%"),
+  dayWalk: m("day-walk.png", "hf_20261023_203351_4fc9f9c0-0a42-440b-aa8b-4af5cc6777cc.png", "Cadets lead their horses along a sandy path to the arena in the early morning"),
+  dayBrief: m("day-brief.png", "hf_20261023_203029_e66b7be6-0324-4bc9-b409-5bc170280fea.png", "A former cavalry instructor points down the lane while cadets stand by their horses", "45% 40%"),
+  dayGroom: m("day-groom.png", "hf_20261023_203028_bea6d903-f6d7-45e0-82fd-b9a0ca3cf91a.png", "A young cadet brushes the neck of a black Marwari in the stable", "40% 40%"),
 
   /* Preserved supplemental assets */
   curriculumHeroStatue: {

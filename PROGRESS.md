@@ -49,6 +49,32 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - [ ] **Payments** (`/pay`, Razorpay) and the parent app.
 - [ ] **Commissioned photography** replaces every placeholder one-for-one.
 
+## Session 30 Nov 2026 · Pending images mapped; Gemini still pipeline; academy-day stills self-hosted
+
+- **Map.** Every pending or failed image item from the parallel sessions and the client PDFs, de-duplicated, is a job in
+  `scripts/gemini-jobs.json` (31 stills): 12 studbook portraits + the gloved-hand frame III (Ch14), Desert Ancestry keyframes
+  01/03/04/05 (Lineage directive; scene 02 stays the coded map), /science cadet frames I–V and the /equipment studio set + tack fit
+  (Saddle & Audit directives, prompts recovered from session 3's `docs/IMAGE_PROMPTS_2026-11-30.md`), the /safety saddle-room
+  still (Ch10), an ears-only edit of the /cadets title portrait (hooked ears to lyre), and the India / World poster montages.
+  Owner's verbatim prompts are kept where they exist; cadets wear the navy bandhgala (the owner's uniform since 14 Nov).
+- **Generator.** `scripts/gemini-image.mjs` (no new dependencies): Nano Banana 2 (`gemini-3.1-flash-image`, 2K) by default,
+  house suffix from Blueprint Part 8, reference images for uniform and ears, masters in git-ignored `output/gemini/`, never pays
+  twice for a job, hard cap on calls, cost ledger, writes WebP q82 ≤ 2048 px + AVIF. Images only: no video model is called.
+- **Blocked: the Gemini key has no image quota.** Every image model answers 429 "limit: 0" (free tier). Billing must be enabled
+  on the key's Google Cloud project; then `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node
+  scripts/gemini-image.mjs` runs the batch (est. $3.13 for one pass). Nothing was charged.
+- **Done without generation (G13):** the four academy-day stills (`dayTack`, `dayWalk`, `dayBrief`, `dayGroom`) were the last
+  CDN-only keys; their masters were downloaded and shipped as `public/media/day-*.webp` + `.avif` (1529×2048). The interim
+  resizer helper is gone and `tests/media.test.mjs` now fails if any key is CDN-only.
+- **Not image generation (left to the owner):** the /about illustrated film's lettering (video), commissioned documentary
+  photography (/safety curtain, Kala and Nukra portraits), the clean-ear uniform photo the Act II directive says the owner
+  supplies, /fleet cards IV–VI, BnF/IWM licences.
+- **OpenRouter as the alternative provider:** `--provider openrouter` sends the same jobs through OpenRouter (Gemini names gain
+  `google/`; `--model` overrides, e.g. `bytedance-seed/seedream-5-5` at $0.008 a still for the studio still-lifes). The ledger
+  records OpenRouter's real charge. The owner's key works (spending cap $5, $0 used), but the account has no purchased credit
+  and OpenRouter requires a $1.00 balance before any image output, so it is blocked too. Nothing was charged.
+- Checks: typecheck, `npm test` 407/407, media manifest regenerated.
+
 ## Session 29 Nov 2026 · Specimen Plate 02: zoom blur and dullness (PDF page 1), on the owner's 1080p clip
 
 - **Cause:** the plate played a 720p clip, and the earlier `stallion-plate-2911*` was only a 2× re-scale; no AI upscaler had credits. At the 1.5× zoom each source pixel was stretched about 2.7× on a 1440 px screen.
