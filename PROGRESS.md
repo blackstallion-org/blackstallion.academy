@@ -1998,3 +1998,31 @@ progress in another session. Not tested: Safari and a real phone.
   - Checked: typecheck, lint (0 errors), 388 unit tests, build, e2e 23/23 (board-term scan clean); map framing at 1366/1440/1920/390,
     zoom-out, overlap and scroll measured in Playwright (map imagery stubbed: no MapTiler key in this container); screenshots in
     `docs/screenshots/2026-11-29-ch13/`.
+- [x] **Session 30 Nov 2026 · Owner's two directives: Navigation & Cross-Chapter Audit, and What the Saddle Does (benefits).**
+  - **Cadets mega-menu:** "The Circuit" and "The Council · STPCI" were two different pages (/tournaments and its sub-page /stpci),
+    not one duplicated link. The column now lists Motion Lab · The Circuit · Horse Shoes & Equipment; no page was retitled, and
+    /stpci stays in the Chapters drawer, the footer and on /tournaments. No "Mokila" anywhere in app, components or lib.
+  - **/science:** order is now four frames → "Twenty minutes in the saddle" → "Every stride" → the two featured quotes (new
+    `SaddleQuotes`) → "What we can stand behind" with the four-group benefits list (new `BenefitsList`). Comparison table gains
+    Breathing, Symmetry, Focus and Nervous system; its "not measured outcomes" note became a positive line. The "not published yet"
+    disclaimers are gone: [1]–[3] keep their sources, [4] and [5] are restated positively, [6] (the cortisol/muscle-count note) is
+    removed. **Claims kept inside the Blueprint Part 9 ledger (user's decision):** posture is "trained", never "corrected"; therapy
+    has no clinical promise; the heart-field point says people *feel* calm beside a horse (no electromagnetic-field physiology);
+    the DNA point became the shared history of humans and horses; Nervous system reads "steadies and settles", not "down-regulates
+    anxiety". All other owner wording is verbatim.
+  - **/why:** the three manifesto lines ("reclaims" was already correct in source) now use the home page's numbered cadence (01 ·
+    02 · 03 in mono, gold hairlines). Crisis/Cure table gains Temperament, Accountability, Resilience, Environment (verbatim). New
+    `HealthBenefits` section "Physical & mental / health for growing cadets." right below "What we train for" (point 01 says "trains
+    an upright posture against screen-time slouching" instead of "corrects").
+  - **Command guide everywhere:** the cowboy-and-horse cursor-scrub film from /command now heads the homepage Command section (it
+    replaces the faint pasture still) and the /contact desk (`CommandExperience guide`). /command itself keeps him in its hero.
+  - **/privacy:** draft banner removed; retention and grievance desk lines per the directive; storage region corrected to
+    Northeast Asia (Seoul) (launch gate G9); notice version `2026-11` in both the page and `PRIVACY_NOTICE_VERSION`.
+  - **/gallery:** the empty state reads the owner's "visual chronicle" line. **/verify, /stride, /motion-lab:** unchanged.
+  - **Images (owner's team to generate in Gemini):** prompts, target paths and aspects in `docs/IMAGE_PROMPTS_2026-11-30.md`
+    (five cadet-with-horse frames for "Every stride", a four-piece studio tack set for the /equipment carousel and palette tiles,
+    the instructor tack-fit still with the owner's exact prompt). Current images stay until the files land. Ivory tile alt text
+    fixed to match its picture.
+  - **Not done:** `all_website_data.json` was not regenerated (no TypeScript runner in this container).
+  - Checked: typecheck, lint (0 errors in touched files), 406 unit tests, build; Playwright at 1440 and 390 for /science, /why,
+    /privacy, /gallery, /contact, home §7 and the Cadets menu (1366, 1440); reduced motion on /why and /contact.

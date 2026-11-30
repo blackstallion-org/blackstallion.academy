@@ -47,7 +47,7 @@ Statuses: **CV** completed & verified this session · **AV** already implemented
 | 19.3 | Hydration: trig-computed SVG attributes | CV | yes | `lib/round.ts` (SealStamp, Curriculum, Schools, Anatomy, Science, RiderDiagram) | the /verify mismatch reported by `next dev` is gone | — |
 | 19.4 | `/about` React #418 in production build | PC | partly | `/about` | not reproducible in `next dev`; still logged by the production build | Likely the scroll-linked word opacity in `Monolith`; cosmetic, page renders and works |
 | 20.1 | Title, description, canonical, Open Graph, Twitter card, icons | CV | yes | `app/layout.tsx`, `app/lore/page.tsx`, `app/opengraph-image.*` | build output lists icon/OG routes | — |
-| 20.3 | Privacy notice | PC | yes | `app/privacy/page.tsx`, linked from every form and the footer | `/privacy` 200 in build | Draft: needs counsel review; retention period and grievance officer are placeholders |
+| 20.3 | Privacy notice | PC | yes | `app/privacy/page.tsx`, linked from every form and the footer | `/privacy` 200 in build | Finalised 30 Nov 2026 (owner): draft banner removed, 12-month retention, Grievance & Data Protection Desk, Seoul region, version 2026-11. Counsel review still advisable |
 | 20.2 | Deployment | NI | — | — | — | Owner asked not to deploy; GitHub push also blocked (no credentials on the Mac) |
 
 ## Count

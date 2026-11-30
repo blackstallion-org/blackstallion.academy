@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 /** Version stored with every lead (see PRIVACY_NOTICE_VERSION in app/actions.ts). */
-const VERSION = "2026-10-draft";
+const VERSION = "2026-11";
 
 const sections: { h: string; p: string[] }[] = [
   {
@@ -35,14 +35,14 @@ const sections: { h: string; p: string[] }[] = [
   {
     h: "Where it is stored and who can see it",
     p: [
-      "Enquiries are stored in a secured database (Supabase, hosted in the Mumbai region). Visitors can only add an enquiry; they can never read one back. Only authorised BSAH operations staff can view enquiries, and every change to a record is logged.",
+      "Enquiries are stored in a secured database (Supabase, hosted in the Northeast Asia (Seoul) region). Visitors can only add an enquiry; they can never read one back. Only authorised BSAH operations staff can view enquiries, and every change to a record is logged.",
       "We may use service providers (hosting, e-mail) who process data only on our instructions.",
     ],
   },
   {
     h: "How long we keep it",
     p: [
-      "Enquiries that do not lead to an enrolment or partnership are deleted after 12 months (proposed period, to be confirmed). Records of enrolled cadets are kept for as long as the cadet is with BSAH and as required by law.",
+      "Enquiries that do not lead to an enrolment or campus partnership are retained for up to 12 months for administrative follow-up, after which they are securely deleted. Records of enrolled cadets are kept for as long as the cadet is with BSAH and as required by law.",
     ],
   },
   {
@@ -54,7 +54,7 @@ const sections: { h: string; p: string[] }[] = [
   {
     h: "Contact and grievances",
     p: [
-      "Grievance officer (to be appointed): privacy@blackstallion.academy, Office of the Executive Chairman, " + entity.city + ".",
+      "Grievance & Data Protection Desk: privacy@blackstallion.academy, Office of the Executive Chairman, Hyderabad, Telangana, India.",
       "If you are not satisfied with our response you may approach the Data Protection Board of India.",
     ],
   },
@@ -65,9 +65,6 @@ export default function PrivacyPage() {
     <article className="gutter mx-auto max-w-3xl pb-[clamp(6rem,14vh,12rem)] pt-32">
       <p className="label text-brass">Privacy notice · version {VERSION}</p>
       <h1 className="t-voice mt-4 text-display-2 text-bone">How we handle your details.</h1>
-      <p role="note" className="mt-6 border border-blood/60 p-4 text-sm text-sand">
-        Draft for review by BSAH&apos;s legal counsel before launch. The retention period and grievance officer are placeholders.
-      </p>
       {sections.map((s) => (
         <section key={s.h} className="mt-12">
           <h2 className="t-voice text-2xl text-bone">{s.h}</h2>

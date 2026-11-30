@@ -1258,6 +1258,13 @@ All images are AI placeholders and must be replaced with commissioned photograph
 
 ---
 
+### 8.4 Owner's directives, 30 Nov 2026 (Gemini, supplied by the owner's team)
+
+Five cadet-with-horse frames for /science "Every stride" (`public/images/marwari-editorial/science-cadet-01..05.webp`), a
+four-piece studio tack set for the /equipment carousel and palette tiles (`public/images/equipment/studio-*.webp`) and the
+instructor tack-fit still (`public/media/equipment-tack-fit.webp`, owner's exact prompt). Prompts, target paths and aspects:
+`docs/IMAGE_PROMPTS_2026-11-30.md`. Until a file lands the current image stays in place.
+
 ## 9. Claims ledger (what we can stand behind)
 
 | Claim | Status | Use on site | Source / note |

@@ -231,14 +231,51 @@ export function SovereignCrucible() {
             ))}
           </ol>
         </div>
-        <div className="mt-20 max-w-3xl">
+        {/* The three manifesto lines, set in the home page's numbered cadence (01 · 02 · 03, gold hairlines; owner, 30 Nov 2026). */}
+        <ol aria-label="From the saddle to society" className="mt-20 max-w-4xl">
+          <li aria-hidden className="hairline list-none" />
           {crucible.closing.map((line, i) => (
-            <Reveal key={line} delay={i * 0.15}>
-              <p className={cn("t-voice mt-3 text-display-3", i === 2 ? "text-gold" : "text-bone")}>{line}</p>
+            <Reveal as="li" key={line} delay={i * 0.15} className="list-none">
+              <div className="grid grid-cols-[2.5rem_1fr] items-baseline gap-4 py-7 md:grid-cols-[3.5rem_1fr] md:gap-6">
+                <span className="font-mono text-xs tracking-[0.14em] text-gold">{String(i + 1).padStart(2, "0")}</span>
+                <p className={cn("t-voice text-[clamp(1.5rem,2.8vw,2.5rem)] leading-tight", i === 2 ? "text-gold" : "text-bone")}>{line}</p>
+              </div>
+              <div aria-hidden className="hairline" />
             </Reveal>
           ))}
-        </div>
+        </ol>
       </div>
+    </section>
+  );
+}
+
+/**
+ * §4b Holistic development (owner's cross-chapter directive, 30 Nov 2026), right below "What we train for".
+ * Three numbered columns in the home page's Difference grammar. Signature: each column's rule draws in from the left.
+ */
+export function HealthBenefits() {
+  const h = why.health;
+  return (
+    <section aria-labelledby="health-h" className="gutter relative bg-umber/40 py-[clamp(6rem,14vh,12rem)]">
+      <Label>{h.label}</Label>
+      <Headline id="health-h" className="mt-4 max-w-5xl" inscription={h.inscription} voice={h.voice} />
+      <ol className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
+        {h.items.map((it, i) => (
+          <Reveal as="li" key={it.t} delay={i * 0.12} className="relative pt-6">
+            <motion.span
+              aria-hidden
+              className="absolute inset-x-0 top-0 h-px origin-left bg-brass/60"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.1, ease: ease.citadel, delay: 0.1 + i * 0.12 }}
+            />
+            <p className="font-mono text-xs tracking-[0.14em] text-gold">{String(i + 1).padStart(2, "0")}</p>
+            <h3 className="t-voice mt-3 text-[clamp(1.5rem,2.2vw,2rem)] leading-tight text-bone">{it.t}</h3>
+            <p className="t-story mt-4 max-w-[38ch] text-lg leading-relaxed text-sand">{it.d}</p>
+          </Reveal>
+        ))}
+      </ol>
     </section>
   );
 }
