@@ -1,0 +1,280 @@
+{
+ "defaults": {
+  "model": "gemini-3.1-flash-image",
+  "size": "2K"
+ },
+ "jobs": [
+  {
+   "id": "fleet-kesar",
+   "group": "fleet",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Editorial portrait photograph of a skewbald (ablak, dual-tone white and bay patches) Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+   "out": "public/images/fleet/portraits/kesar.webp"
+  },
+  {
+   "id": "fleet-arbudh",
+   "group": "fleet",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Editorial portrait photograph of a light bay with four white socks Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+   "out": "public/images/fleet/portraits/arbudh.webp"
+  },
+  {
+   "id": "fleet-zilzal",
+   "group": "fleet",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Editorial portrait photograph of a jet black Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+   "out": "public/images/fleet/portraits/zilzal.webp"
+  },
+  {
+   "id": "fleet-dhananjay",
+   "group": "fleet",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Editorial portrait photograph of a mahogany bay Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+   "out": "public/images/fleet/portraits/dhananjay.webp"
+  },
+  {
+   "id": "fleet-shoorveer",
+   "group": "fleet",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Editorial portrait photograph of a dark bay with a white blaze Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+   "out": "public/images/fleet/portraits/shoorveer.webp"
+  },
+  {
+   "id": "fleet-gajraj",
+   "group": "fleet",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Editorial portrait photograph of a dapple grey Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+   "out": "public/images/fleet/portraits/gajraj.webp"
+  },
+  {
+   "id": "fleet-pratap",
+   "group": "fleet",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Editorial portrait photograph of a golden dun Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+   "out": "public/images/fleet/portraits/pratap.webp"
+  },
+  {
+   "id": "fleet-ranbanka",
+   "group": "fleet",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Editorial portrait photograph of a chestnut gold Kathiawari horse in three-quarter profile, compact athletic neck and distinctive inward-curving ear tips, natural coat sheen with fine hair detail and subtle natural imperfections, steady calm expression. Shot on an 85mm lens, soft directional natural-style studio light, matching clean muted neutral background across the series, realistic candid equestrian portrait, sharp focus on eyes and mane, no artificial glow, no plastic skin, no CGI. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+   "out": "public/images/fleet/portraits/ranbanka.webp"
+  },
+  {
+   "id": "fleet-suryavanshi",
+   "group": "fleet",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Editorial portrait photograph of a bright chestnut Kathiawari horse in three-quarter profile, compact athletic neck and distinctive inward-curving ear tips, natural coat sheen with fine hair detail and subtle natural imperfections, steady calm expression. Shot on an 85mm lens, soft directional natural-style studio light, matching clean muted neutral background across the series, realistic candid equestrian portrait, sharp focus on eyes and mane, no artificial glow, no plastic skin, no CGI. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+   "out": "public/images/fleet/portraits/suryavanshi.webp"
+  },
+  {
+   "id": "fleet-vajra",
+   "group": "fleet",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Editorial portrait photograph of a deep bay Kathiawari horse in three-quarter profile, compact athletic neck and distinctive inward-curving ear tips, natural coat sheen with fine hair detail and subtle natural imperfections, steady calm expression. Shot on an 85mm lens, soft directional natural-style studio light, matching clean muted neutral background across the series, realistic candid equestrian portrait, sharp focus on eyes and mane, no artificial glow, no plastic skin, no CGI. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+   "out": "public/images/fleet/portraits/vajra.webp"
+  },
+  {
+   "id": "fleet-abhimanyu",
+   "group": "fleet",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Editorial portrait photograph of a dark chestnut Kathiawari horse in three-quarter profile, compact athletic neck and distinctive inward-curving ear tips, natural coat sheen with fine hair detail and subtle natural imperfections, steady calm expression. Shot on an 85mm lens, soft directional natural-style studio light, matching clean muted neutral background across the series, realistic candid equestrian portrait, sharp focus on eyes and mane, no artificial glow, no plastic skin, no CGI. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+   "out": "public/images/fleet/portraits/abhimanyu.webp"
+  },
+  {
+   "id": "fleet-yuvraj",
+   "group": "fleet",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Editorial portrait photograph of a light bay Kathiawari horse in three-quarter profile, compact athletic neck and distinctive inward-curving ear tips, natural coat sheen with fine hair detail and subtle natural imperfections, steady calm expression. Shot on an 85mm lens, soft directional natural-style studio light, matching clean muted neutral background across the series, realistic candid equestrian portrait, sharp focus on eyes and mane, no artificial glow, no plastic skin, no CGI. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+   "out": "public/images/fleet/portraits/yuvraj.webp"
+  },
+  {
+   "id": "covenant-touch-glove",
+   "group": "fleet",
+   "suffix": "photo",
+   "aspect": "16:9",
+   "prompt": "Close documentary photograph: a young cadet's hand in a white riding glove rests flat and still on the neck of a calm bay Marwari horse, just behind the jaw, in natural stable-door light; only the gloved hand, a navy sleeve cuff with a thin gold braid, and the horse's neck and cheek are in frame, the horse's eye soft. No props.",
+   "out": "public/media/covenant-touch-glove.webp"
+  },
+  {
+   "id": "ancestry-01-arabian-sands-v2",
+   "group": "ancestry",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "Painterly historical editorial illustration in warm ochre, burnt umber, and twilight indigo tones. A noble dark bay Arabian stallion stands calmly atop wind-swept golden desert dunes under an evening sky, finely sculpted head, arched neck, natural glossy coat, and calm intelligent eyes. Subtle wind-blown sand motes, classical museum-grade gouache and fine-line ink aesthetic, authentic equine anatomy, zero text, zero watermarks, no plastic CGI.",
+   "out": "public/images/desert-ancestry/01-arabian-sands-v2.webp"
+  },
+  {
+   "id": "ancestry-03-marwar-union-v2",
+   "group": "ancestry",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "Painterly historical editorial illustration in warm ochre, burnt umber, and twilight indigo tones. A Marwari warhorse stands before the sandstone battlements of a Marwar fort above the dunes of the Thar, a refined head and spirited stance, the unmistakable inward-curving lyre ears meeting at the tips, natural glossy coat. Classical museum-grade gouache and fine-line ink aesthetic, authentic equine anatomy, zero text, zero watermarks, no plastic CGI.",
+   "out": "public/images/desert-ancestry/03-marwar-union-v2.webp"
+  },
+  {
+   "id": "ancestry-04-brotherhood-v2",
+   "group": "ancestry",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "Painterly historical editorial illustration in warm ochre, burnt umber, and twilight indigo tones. Marwari, Mughal-Deccan and Rajput horsemen ride side by side in a disciplined formation across open terrain, calm posture and light rein contact, no banners, no insignia, no weapons raised, no battle. Classical museum-grade gouache and fine-line ink aesthetic, authentic equine anatomy, zero text, zero watermarks, no plastic CGI.",
+   "out": "public/images/desert-ancestry/04-brotherhood-v2.webp"
+  },
+  {
+   "id": "ancestry-05-cadet-dawn-v2",
+   "group": "ancestry",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "Painterly historical editorial illustration in warm ochre and soft morning tones. A modern young cadet in a navy riding uniform and helmet stands calmly beside a black Marwari stallion in a sand school arena at dawn, one open hand raised toward the horse's muzzle, mutual trust, the lyre ears clear. Classical museum-grade gouache and fine-line ink aesthetic, authentic equine anatomy, zero text, zero watermarks, no plastic CGI.",
+   "out": "public/images/desert-ancestry/05-cadet-dawn-v2.webp"
+  },
+  {
+   "id": "safety-saddle-room",
+   "group": "safety",
+   "suffix": "photo",
+   "aspect": "4:5",
+   "prompt": "A clean, orderly academy saddle room at first light, still life with no horse and no people: brown leather general-purpose saddles resting on wooden wall racks in a neat row, bridles coiled on brass hooks beside each saddle, folded saddle pads, a wooden tack trunk, a swept stone floor, a shaft of window light across the leather.",
+   "out": "public/media/safety-saddle-room.webp"
+  },
+  {
+   "id": "cadets-ceremonial-lyre",
+   "group": "cadets",
+   "suffix": "none",
+   "aspect": "3:4",
+   "refs": [
+    "public/images/academy-uniforms/ceremonial-reference.webp"
+   ],
+   "prompt": "Edit this photograph. Change only the black horse's two ears: make them natural Marwari ears, of normal length, whose tips curve gently inward toward each other and nearly touch, like the curve of a lyre, not hooked horns. Keep everything else exactly as it is: the cadet, his face, uniform, gloves and pose, the horse's head, bridle and white star, the archway, the light, colours, grain and framing.",
+   "out": "public/images/academy-uniforms/ceremonial-reference-lyre.webp"
+  },
+  {
+   "id": "poster-india-v2",
+   "group": "history",
+   "suffix": "none",
+   "aspect": "16:9",
+   "refs": [
+    "public/images/history/india/poster.webp"
+   ],
+   "prompt": "Indian miniature painting in the Rajput and Mughal manner, matching the style of the reference plate: fine ink contours, opaque watercolour gouache surfaces, layered elevated perspective, restrained gold highlights, palette of indigo, malachite green, vermilion, gold and ivory on aged paper. Key-art poster for 'Horses of India', telling eight centuries in one panorama under a deep indigo night sky with a gold moon: Rajput riders on a desert road below a sandstone fort; a horse doctor in the Shalihotra tradition examining a chestnut horse on a green hill; Marwari horses with inward-curving ears grazing by a river; and in the right-centre foreground a Jodhpur Lancer of 1918 on a bay horse at full gallop, lance level. Every horse anatomically complete. No banners, no war elephants. The lower-left quarter calm for a title. No text, no lettering, no border, no frame.",
+   "out": "public/images/history/india/poster-v2.webp"
+  },
+  {
+   "id": "poster-world-v2",
+   "group": "history",
+   "suffix": "none",
+   "aspect": "16:9",
+   "refs": [
+    "public/images/history/world/poster.webp"
+   ],
+   "prompt": "Persian and Mughal manuscript painting manner, matching the style of the reference plate: fine ink contours, opaque gouache, lapis sky with a gold sun, layered elevated perspective. Key-art poster for 'Horses of the World', the horse beside every civilisation in one panorama: Greek temples and a horseman on a sea headland at left, a camel and horse caravan on a silk road across the desert, a palace below snow mountains, steppe riders by felt yurts, and in the right-centre foreground a running herd of horses of many coats led by a grey stallion at full stretch. Every horse anatomically complete. No banners, no battle. The lower-left quarter calm for a title. No text, no lettering, no border, no frame.",
+   "out": "public/images/history/world/poster-v2.webp"
+  },
+  {
+   "id": "science-cadet-01",
+   "group": "science",
+   "suffix": "none",
+   "aspect": "1:1",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp"
+   ],
+   "prompt": "A young cadet in rising trot on a black Marwari horse in a sand arena, the horse's forelegs lifting, golden dust rising, the cadet's back upright and hands quiet on the reins, morning side-light. The Marwari's ears curve inward at the tips. The cadet is an Indian boy or girl aged 11-15 in the BSAH riding uniform shown in the reference photograph: navy bandhgala riding jacket with gold embroidery and brass buttons, cream breeches, tall black boots, and a black riding helmet with its chin strap fastened. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
+   "out": "public/images/marwari-editorial/science-cadet-01.webp"
+  },
+  {
+   "id": "science-cadet-02",
+   "group": "science",
+   "suffix": "none",
+   "aspect": "3:4",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp"
+   ],
+   "prompt": "Close portrait of a cadet standing at a black Marwari's head, the horse's dark eye and silver bridle in sharp focus beside the cadet's calm face, the two looking the same way, stable doorway light. The Marwari's ears curve inward at the tips. The cadet is an Indian boy or girl aged 11-15 in the BSAH riding uniform shown in the reference photograph: navy bandhgala riding jacket with gold embroidery and brass buttons, cream breeches, tall black boots, and a black riding helmet with its chin strap fastened. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
+   "out": "public/images/marwari-editorial/science-cadet-02.webp"
+  },
+  {
+   "id": "science-cadet-03",
+   "group": "science",
+   "suffix": "none",
+   "aspect": "1:1",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp"
+   ],
+   "prompt": "A cadet in balanced sitting trot on a black Marwari in full extension along the rail of a sand arena, posture tall, heels down, soft contact, a pink sandstone wall behind. The Marwari's ears curve inward at the tips. The cadet is an Indian boy or girl aged 11-15 in the BSAH riding uniform shown in the reference photograph: navy bandhgala riding jacket with gold embroidery and brass buttons, cream breeches, tall black boots, and a black riding helmet with its chin strap fastened. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
+   "out": "public/images/marwari-editorial/science-cadet-03.webp"
+  },
+  {
+   "id": "science-cadet-04",
+   "group": "science",
+   "suffix": "none",
+   "aspect": "1:1",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp"
+   ],
+   "prompt": "A cadet cantering a black Marwari straight toward the camera through drifting arena dust, seat deep and upright, eyes forward, both hands even on the reins. The Marwari's ears curve inward at the tips. The cadet is an Indian boy or girl aged 11-15 in the BSAH riding uniform shown in the reference photograph: navy bandhgala riding jacket with gold embroidery and brass buttons, cream breeches, tall black boots, and a black riding helmet with its chin strap fastened. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
+   "out": "public/images/marwari-editorial/science-cadet-04.webp"
+  },
+  {
+   "id": "science-cadet-05",
+   "group": "science",
+   "suffix": "none",
+   "aspect": "1:1",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp"
+   ],
+   "prompt": "A cadet on foot leading a black Marwari through a calm turn on a dusty track before green trees, lead rein loose, the horse's ears turned toward the child: ground care and trust. The Marwari's ears curve inward at the tips. The cadet is an Indian boy or girl aged 11-15 in the BSAH riding uniform shown in the reference photograph: navy bandhgala riding jacket with gold embroidery and brass buttons, cream breeches, tall black boots, and a black riding helmet with its chin strap fastened. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
+   "out": "public/images/marwari-editorial/science-cadet-05.webp"
+  },
+  {
+   "id": "equipment-studio-saddle",
+   "group": "equipment",
+   "suffix": "none",
+   "aspect": "4:3",
+   "prompt": "A bespoke brown leather English saddle on a wooden saddle stand, hand-stitched seams, brass D-rings, polished but used. Studio still life on a warm parchment-and-leather backdrop, soft north-window light from the left, a little brass reflection, matching camera height and colour grade across the set. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
+   "out": "public/images/equipment/studio-saddle.webp"
+  },
+  {
+   "id": "equipment-studio-stirrups",
+   "group": "equipment",
+   "suffix": "none",
+   "aspect": "4:3",
+   "prompt": "A pair of polished brass stirrup irons hanging from chestnut leather stirrup leathers, rubber treads, buckles in focus. Studio still life on a warm parchment-and-leather backdrop, soft north-window light from the left, a little brass reflection, matching camera height and colour grade across the set. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
+   "out": "public/images/equipment/studio-stirrups.webp"
+  },
+  {
+   "id": "equipment-studio-horseshoes",
+   "group": "equipment",
+   "suffix": "none",
+   "aspect": "4:3",
+   "prompt": "Three hand-forged steel horseshoes on an anvil-dark wooden board, hammer marks and nail holes visible, one still faintly warm-toned. Studio still life on a warm parchment-and-leather backdrop, soft north-window light from the left, a little brass reflection, matching camera height and colour grade across the set. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
+   "out": "public/images/equipment/studio-horseshoes.webp"
+  },
+  {
+   "id": "equipment-studio-helmet",
+   "group": "equipment",
+   "suffix": "none",
+   "aspect": "4:3",
+   "prompt": "A black cadet riding helmet with a fastened chin harness, the certification label area visible but unreadable, resting on folded riding gloves. Studio still life on a warm parchment-and-leather backdrop, soft north-window light from the left, a little brass reflection, matching camera height and colour grade across the set. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
+   "out": "public/images/equipment/studio-helmet.webp"
+  },
+  {
+   "id": "equipment-tack-fit",
+   "group": "equipment",
+   "suffix": "none",
+   "aspect": "4:3",
+   "prompt": "Editorial documentary photograph inside a sunlit, clean modern equestrian stable corridor in India. A uniformed BSAH senior riding instructor in neat khaki/olive equestrian attire checks the leather saddle fit behind the shoulder of a glossy dark bay Marwari horse, while a young Indian school cadet in a black riding helmet and navy blazer stands calmly at the horse's head holding the leather lead rein. Warm natural morning side-light, rich saddle leather and brass hardware detail, shallow depth of field, authentic 85mm lens photography, realistic skin and coat texture, no CGI, no artificial glow.",
+   "out": "public/media/equipment-tack-fit.webp"
+  }
+ ]
+}

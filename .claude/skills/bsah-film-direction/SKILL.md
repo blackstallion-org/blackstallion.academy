@@ -41,6 +41,7 @@ The site is one film in fifteen reels. The home page is the trailer. Every decis
 
 - `FilmImage name="key"` from `lib/content/media.ts`; set `grade` (`film` default, `deep` for backgrounds behind text, `cold` for the crisis, `mono` for the 1950s, `none` for miniature paintings and the studio plate).
 - New stills: Higgsfield `cinematic_studio_2_5`, 2K, with the PHOTO or PLATE suffix and the cadet uniform line from Blueprint Part 8. Max 4 concurrent jobs on the current plan. Add the key to `media.ts` and the line to `scripts/fetch-media.sh`.
+- Since 30 Nov 2026 stills can also be made with Gemini: add a job to `scripts/gemini-jobs.json` and run `scripts/gemini-image.mjs` (it appends the suffix, keeps masters in `output/gemini/`, writes WebP + AVIF). Give every replacement a new file name.
 - Cadets are 10–16, always in the BSAH uniform, helmet on when mounted.
 
 ## Accessibility
