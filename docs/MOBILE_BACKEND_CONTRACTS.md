@@ -123,3 +123,19 @@ Written by triggers on website tables (who changed which row/columns, never valu
 None are defined in this repository. The website's server logic runs as Next.js server actions (not callable by apps).
 If the apps need server-side logic (payments, push, admin tasks), add Supabase Edge Functions or route handlers with
 their own contracts and tests.
+
+
+## 11. Sovereign Passport, arena attendance and stall-cam: Schema written, not applied (30 Nov 2026)
+
+These come from the founder's engineering directive. The schema is in `supabase/live/migrations/20261130002000_passport_tokens.sql`,
+and it is applied only when the owner approves. The Flutter app uses the same contracts as the website (`app/p/[token]`).
+
+| Need | Contract | Who may call it |
+| --- | --- | --- |
+| Look up a scanned or typed token | `rpc('passport_token_status', { p_code })` returns `{ status: UNKNOWN \| UNCLAIMED \| REVOKED \| CLAIMED \| RATE_LIMITED \| UNAVAILABLE, kind, first_name, last_initial, rank (raw code, e.g. CADET_SQUIRE), hub_slug (show the hub codename, never a school name), riding_hours, efi_registered }`. Seal fields come back only when CLAIMED | anyone (rate-limited) |
+| Activate a passport | `rpc('claim_passport', { p_token, p_cadet_first, p_cadet_last, p_dob, p_hub, p_guardian_name })` returns `{ ok: true, cadet_id }` or `{ ok: false, error }`, where `error` is one of RATE_LIMITED, PARENT_ACCOUNT_REQUIRED, INVALID_INPUT, UNKNOWN_TOKEN, DEMO_TOKEN, REVOKED, ALREADY_CLAIMED, HUB_INVALID, HUB_MISMATCH or PASSPORT_CODE_IN_USE. It is single use. With no signed-in user it raises 42501 | the signed-in guardian (phone OTP or email) |
+| Instructor: find the cadet | `from('passport_tokens').select('cadet_id, school_hub_id, assigned_horse_id, status').eq('token_code', code)` (RLS: own hub only) | INSTRUCTOR |
+| Instructor: log attendance | `from('session_attendance').insert({ cadet_id, instructor_id: auth.uid(), hub_id, horse_id })` (RLS: own hub and own uid) | INSTRUCTOR |
+| Instructor: upload the 10-second clip | Storage bucket `session-clips` (private, MP4, 8 MB) at `cadets/{cadet_id}/sessions/{attendance_id}.mp4`. Use `createSignedUploadUrl` or a direct upload with the user's token, then set `session_attendance.clip_status = 'UPLOADED'`. Offline: keep the file and retry; the website uses IndexedDB (`lib/passport/clip-queue.ts`) | INSTRUCTOR of the cadet's hub |
+| Parent: watch the session clip | `storage.from('session-clips').createSignedUrl(path, 3600)` (RLS: own cadet) | PARENT |
+| Parent: My Stallion Live | `GET https://blackstallion.academy/api/stream-token[?cadet=<uuid>]` with the Supabase session. It returns `{ token, expiresAt, path, hls, whep }` (15 minutes; refresh before expiry). Playback: `whep` (WebRTC) or `hls`; see `docs/CCTV_MEDIAMTX.md` | signed-in PARENT, own cadet's stall only |

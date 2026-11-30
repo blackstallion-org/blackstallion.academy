@@ -14,6 +14,8 @@ when the feature is wanted.
 | `SUPABASE_URL` | server | Set | lead intake, rate limits, `/verify`, staff auth, storage | `https://<ref>.supabase.co` |
 | `SUPABASE_PUBLISHABLE_KEY` | server | Set | same | new-format publishable key; sent only as `apikey`; RLS applies |
 | `SUPABASE_SECRET_KEY` | server | Set | storing generated MOU PDFs in `private-documents` | bypasses RLS: server only, never `NEXT_PUBLIC_`. **Rotate** (it was pasted in a chat) |
+| `STREAM_JWT_PRIVATE_KEY` | server | Not set | signing 15-minute stall-cam playback tokens (`/api/stream-token`, `/api/stream-jwks`; docs/CCTV_MEDIAMTX.md) | RSA 2048+ PKCS#8 PEM (`\n` escapes allowed); server only, never `NEXT_PUBLIC_`. Without it the stream routes answer 503 |
+| `STREAM_BASE_URL` | server | Not set | the MediaMTX relay's HTTPS origin, returned with each playback token | e.g. `https://cctv.blackstallion.academy` |
 | `RESEND_API_KEY` | server | Set | staff notifications, optional receipts, error alerts | **Rotate** (it was pasted in a chat) |
 | `LEAD_NOTIFY_EMAIL` | server | Set | notification recipients (comma separated) | must be the Resend account owner until the domain is verified |
 | `RESEND_FROM` | server | Unset | sender | after domain verification: `Black Stallion Academy <office@blackstallion.academy>` |

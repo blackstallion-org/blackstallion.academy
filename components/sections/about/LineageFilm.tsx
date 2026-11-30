@@ -69,7 +69,7 @@ export function LineageFilm() {
           <Label>The lineage · 60 seconds</Label>
           <Headline id="lineage-h" className="mt-4" size="2" inscription="Eight hundred years," voice="in one minute." />
           <p className="t-story mt-5 text-sand">
-            From the sands of Marwar, through Mughal India and the Silk Roads, to the Black Stallion Academy. Along those roads and the sea routes came the Arabian horse, one of the great foundational light-riding and cavalry bloodlines, which blended with the indigenous desert stock of Marwar. The film that opens this website, here in full.
+            From the sands of Marwar, through Mughal India and the Silk Roads, to the Black Stallion Academy. Along those roads and the sea routes came the Arabian horse, one of the great foundational light-riding and cavalry bloodlines, which, as Marwar’s horsemen tell it, blended with the indigenous desert stock of Marwar. The film that opens this website, here in full.
           </p>
         </div>
 
