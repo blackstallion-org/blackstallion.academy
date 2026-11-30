@@ -1931,6 +1931,46 @@ progress in another session. Not tested: Safari and a real phone.
   - **Owner's facts only (owner's developer, 29 Nov):** invented sample fields (microchip digits, ages, heights, hubs, stall status, pedigrees) are retired, not relabelled as real. The microchip column reads "Registered" until real ISO 11784 numbers are supplied. School hub pages no longer list stallions per hub.
   - **Image brief for when credits are topped up (13 stills, 2K, natural photographic texture, no props):** one identical seamless warm-grey studio backdrop, soft key from camera left, three-quarter head-and-shoulders portrait, each horse alert with ears forward; Marwari portraits must show the inward-curving lyre ears. 01 Kesar Marwari skewbald/ablak · 02 Arbudh Marwari light bay, four white socks · 03 Zilzal Marwari jet black · 04 Dhananjay Marwari mahogany bay · 05 Shoorveer Marwari dark bay with blaze · 06 Gajraj Marwari dapple grey · 07 Pratap Marwari golden dun · 08 Ranbanka Kathiawari chestnut gold · 09 Suryavanshi Kathiawari bright chestnut · 10 Vajra Kathiawari deep bay · 11 Abhimanyu Kathiawari dark chestnut · 12 Yuvraj Kathiawari light bay; plus frame III: a gloved hand resting on a bay horse's neck, natural light. Save as `public/images/fleet/portraits/<id>.webp` and add each to `fleetPortraits`.
   - Checks: lint 0 errors (18 warnings, as main), typecheck, `npm test` 387/387 (media manifest regenerated: the retired model), build, e2e 23/23; Playwright at 1440 and 390: hero, portraits, the four spotlight slides, registry (All, Kathiawari), drawer with Escape returning focus, bloodlines, app bridge and stall-cam, log; rendered-text checks: no "sample", closing line and bridge verbatim, all 12 names, no retired name, 16:30 present and 14:00 gone.
+- [x] **30 Nov 2026 · Owner's Chapter 15 directive: The Director (/director) and The Mandate (/about).** Two copies arrived; the
+  5-page one is followed (it is the superset: Mughal and Silk Road traditions, the Arabian note and the Part 03 chronicles).
+  Main (PRs #31, #33) was merged into this branch first: main's curtain crossfade is kept (now also on /science), with the owner's
+  12-stallion roster and main's hub changes.
+  | Directive item | Status | Where |
+  |---|---|---|
+  | /director: replace the empty portrait frame and "Portrait to follow" with the house seal and charter plate | Done: double brass-ruled plate, gold hairlines, the BSAH seal, the four inscription lines verbatim (`director.charter`). There is no separate Vicarius Infinitum emblem in the project, so the academy's seal (`public/brand/bsah-seal.webp`) carries the plate and the house is named in its first line | `app/director/page.tsx`, `lib/content/director.ts` |
+  | Founding story "The Origin · Why we built the Citadel." between the role and leadership | Done (verbatim, the two company names in bold) | `director.origin`, `app/director/page.tsx` |
+  | Remove draft caveats; leadership item 02 | Done: "The academy's mandate is written as his standing letter to parents, principals, and cadets."; the letter's label is now "Standing charter • Office of the Executive Chairman" on both pages | `director.ts`, `academy.ts` (`letter.note`) |
+  | Six principles grid aligned | Done: `max-w-3xl` to match the letter, even row gaps, balanced lines | `app/director/page.tsx` |
+  | Keep "Ex-cavalry · command in the arena" and the corporate tree | Kept. Tree label matches the owner: "Operating arm: interscholastic leadership and cavalry sport" | `academy.ts` (`house`) |
+  | /about: "Draft for the Chairman's approval" gone | Done (shared `letter.note`) | `academy.ts` |
+  | Illustrated film: garbled lettering, broader heritage | Patched in place (no regeneration credits: Higgsfield 0.25, Lupa 0); see below. The broader heritage is carried by the new Chronicles section | `public/video/intro-film-v2*.mp4`, `lib/content/intro-film.ts` |
+  | Part 03 chronicles (Hakim Khan Sur, Durgadas Rathore, Mughal & Deccan stables, Hari Singh Nalwa, global classical) | Done (verbatim), directly after the film: "Many traditions, one code.", a ruled list, history beside the BSAH connection | `lib/content/chronicles.ts`, `components/sections/about/Chronicles.tsx` |
+  | Arabian ancestry note | Done, one sentence on the Silk Roads line, no percentages | `components/sections/about/LineageFilm.tsx` |
+  | Thar gallery: replace the dull "A keeper of the breed"; remove the footnote | Done: the unused golden-hour portrait `public/media/home-horseman.webp` (elderly Marwar horseman, palm on a black Marwari, sandstone courtyard at sunrise) takes the tile; the gallery's credit line is removed (the `credit` field is now optional) | `lib/content/marwari-editorial.ts`, `components/film/EditorialGallery.tsx` |
+  | No "Mokila" | None on either page (tests guard it site-wide) | |
+  - **Film patch (`intro-film-v2.mp4`, `intro-film-v2-mobile.mp4`).** The source clips are not in the repo, so the shipped film was
+    patched with ffmpeg. Marwar map (0.7–4.9 s): the four garbled labels ("M RAF", "Cnba Asiana", "KNEWIR" and the river label) were
+    tracked frame by frame (template matching on every frame; KNEWIR tracked on its own, its patch stopping short of the rider's
+    horse that slides over it) and covered with a soft, feathered blur of the map itself. A typeset "M A R W A R" (Liberation Serif)
+    follows the camera where "M RAF" stood. Final world map (31.3 s on): "EDIRMIA", "Mtalp Edadk", "Aaltsa Aitu" and the
+    "RAXAL / SAVAIK / Rajfual" cluster are softened, and "Hiasnaifi Ocean" became a typeset "Atlantic Ocean". Encoded as before
+    (two-pass H.264 high, 4000k desktop / 1800k phones at 1280 × 720, AAC 160k, faststart; audio copied). The poster (blank
+    parchment) is unchanged. The old `intro-film*.mp4` files are deleted; `scripts/build-intro-film.mjs` notes that a rebuild from
+    source brings the labels back.
+  - **Not covered (still generator lettering, small and brief):** the world map at 11.5–13 s ("OCEAN", "DIVIBARA"), the script on
+    the campaign map at 20.5–23 s, and the faux handwriting at 23–27 s. The patches read as soft smudges on close inspection.
+  - **Regeneration brief, for when credits are topped up:** one continuous parchment-and-ink journey with clean, correctly spelt
+    cartography (or none): Marwar and the Thar with its forts; Rajput horsemen; Mughal imperial stables (astabal); Deccan and
+    Hyderabadi cavalry; Sikh frontier horsemen; the Silk Road and sea routes bringing the Arabian horse; Jodhpur Lancers; the lone
+    black Marwari on the world map. No generated lettering anywhere; labels, if any, set afterwards in type.
+  - Checks: lint 0 errors (16 warnings), typecheck, `npm test` 406/406 (media manifest regenerated), build, e2e 25/25. Playwright at
+    1440 and 390 (reduced motion and full motion): /director (seal plate, origin, leadership, letter label, principles), /about
+    (letter, film playing `intro-film-v2` on desktop and `-v2-mobile` on phones, frame at 3 s shows MARWAR, chronicles, the five-tile
+    gallery with no footnote, house tree), and /science, /safety, /fleet, /schools/zone-01a-financial-district after the merge (all
+    200, no page errors). Visible keyboard focus (2 px outline). Rendered text: "Portrait to follow", "draft", "Draft for the
+    Chairman", "Mokila", "generated studies" absent; the inscription, origin, item 02 line, chronicles and Arabian note present.
+  - **Seen, not changed (from main):** on /schools/zone-01a at 390 px the hero's small line under "All hubs" is ivory on bright sand
+    and hard to read; it predates this branch.
 - [x] **29 Nov 2026 · Chapter 10 · The Shield (/safety): founder's directive, as amended by the owner.** Checklist:
   `docs/SAFETY_DIRECTIVE_CHECKLIST.md`.
   - Eyebrow `ACT II · THE CADET & THE ARENA • CHAPTER 10: THE SHIELD` (`ReelMark titled`); anchor line under the opening line.

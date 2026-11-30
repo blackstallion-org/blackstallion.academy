@@ -33,7 +33,8 @@ export type EditorialGallery = {
   voice: string;
   lede: string;
   photos: EditorialPhoto[];
-  credit: string;
+  /** The line under the grid (photographers' permission and similar); omitted where the owner asked for none. */
+  credit?: string;
 };
 
 const f = (name: string, width: number, height: number, title: string, alt: string, note?: string, focus?: string): EditorialPhoto => ({
@@ -144,9 +145,10 @@ export const editorialGalleries = {
       f("tournaments-02", 1350, 1800, "Through the haze", "A bay Marwari gallops across a dusty field, light behind it."),
       f("about-desert-03", 1024, 688, "The dunes", "A bay Marwari walks along a dune crest in the Thar at sunset."),
       f("about-desert-04", 1350, 896, "Evening", "A bay Marwari stands in desert scrub, the sun low behind it."),
-      f("about-05-original", 1099, 1300, "A keeper of the breed", "A man in a saffron turban holds a black Marwari on a red rope halter in the desert at dusk."),
+      // Owner, 29 Nov 2026 (Chapter 15 directive): the flat dusk frame is replaced by a crisp, warm golden-hour portrait of a Marwari
+      // and its handler, and the technical footnote under the grid is removed.
+      { src: asset("/media/home-horseman.webp"), width: 1638, height: 2048, title: "A keeper of the breed", alt: "An elderly Marwar horseman in a white kurta and saffron turban rests his palm on the neck of a black Marwari stallion in a sandstone courtyard at sunrise.", focus: "50% 40%" },
     ],
-    credit: "I, II and V are photographs of Marwari horses, used with the photographers' permission; III and IV are generated studies.",
   },
 } satisfies Record<string, EditorialGallery>;
 

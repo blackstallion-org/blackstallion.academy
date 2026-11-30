@@ -29,11 +29,13 @@ export const introFilm = {
  * (owner, 17 Nov: keep it, the Lineage is the opening). 37.5 s, one continuous historical journey cut from three generated parchment
  * animations and set to the owner's score: Marwar on the map → Rajput horsemen → British-era Jodhpur → the Jodhpur Lancers → the royal
  * stables → the lone black stallion. Built by scripts/build-intro-film.mjs. H.264 + AAC, desktop 1920 × 1080, phones 1280 × 720, faststart.
+ * v2 (30 Nov 2026, Chapter 15 directive): the generator's garbled map lettering is covered with tracked parchment patches, the
+ * Marwar map carries a typeset "MARWAR" that follows the camera, and the final world map reads "Atlantic Ocean" (PROGRESS.md).
  */
 export const illustratedFilm = {
   label: "From Marwar to the black stallion, in ink",
-  desktop: asset("/video/intro-film.mp4"),
-  mobile: asset("/video/intro-film-mobile.mp4"),
+  desktop: asset("/video/intro-film-v2.mp4"),
+  mobile: asset("/video/intro-film-v2-mobile.mp4"),
   poster: asset("/video/intro-film-poster.webp"),
   length: 37.5,
   note: "Illustrated film",

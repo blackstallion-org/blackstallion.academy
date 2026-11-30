@@ -1,6 +1,8 @@
 // Builds the home page's opening film (16 Nov 2026, owner's brief) from three generated clips and the owner's score.
 //   node scripts/build-intro-film.mjs [source-dir]      (default ~/Downloads; needs ffmpeg 6+ on PATH)
 // Writes public/video/intro-film.mp4 (1920x1080), intro-film-mobile.mp4 (1280x720) and intro-film-poster.webp.
+// The site now plays intro-film-v2*.mp4: these files with the map lettering patched (30 Nov 2026, see PROGRESS.md). A rebuild
+// from source brings the garbled labels back, so the patch must be applied again.
 // The sources are not committed. Re-running reproduces the same cut.
 //
 // The edit, in film order (Marwar -> Rajput horsemen -> British-era Jodhpur -> the Jodhpur Lancers -> the royal stables -> the black stallion):
