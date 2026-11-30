@@ -2018,7 +2018,7 @@ progress in another session. Not tested: Safari and a real phone.
     - frame III shows its grounded still; the 3D composite is gone;
     - gallery cards I, II, III and VII are removed.
   - **Portraits: waiting on image credits** (Higgsfield 0.25, Lupa 0).
-    - `docs/reference/fleet/PORTRAITS.md` and `portrait-batch.json` hold the owner's prompts per horse, one fixed backdrop,
+    - `docs/reference/generation/PORTRAITS.md` and `portrait-batch.json` hold the owner's prompts per horse, one fixed backdrop,
       licensed Commons references and the install steps.
     - Until then, six stallions use matching studbook stills and six show a coat swatch.
   - **Checked:**

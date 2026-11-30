@@ -8,7 +8,7 @@ import type { MediaKey } from "./media";
  * Owner decisions (29 Nov 2026):
  *  - No invented microchip numbers: every stallion reads "Microchipped · ISO 11784". Real numbers go in `chip` when they exist.
  *  - Portraits: the directive asks for twelve unified studio portraits (same neutral backdrop, real-photo texture). Until they are
- *    generated (docs/reference/fleet/PORTRAITS.md), a stallion whose coat matches an existing studbook still uses it, and the others
+ *    generated (docs/reference/generation/PORTRAITS.md), a stallion whose coat matches an existing studbook still uses it, and the others
  *    show their coat as a swatch. Set `image` when a portrait lands.
  */
 

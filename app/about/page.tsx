@@ -14,6 +14,7 @@ import { house, letter, truths } from "@/lib/content/academy";
 import { entity } from "@/lib/content/site";
 import { IllustratedFilm } from "@/components/sections/about/IllustratedFilm";
 import { EditorialGallery } from "@/components/film/EditorialGallery";
+import { DesertAncestryTribute } from "@/components/sections/legend/DesertAncestry";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -80,6 +81,8 @@ export default function AboutPage() {
       {/* §2a · S69 depth ribbon */}
       <AcademyRibbon />
       <EditorialGallery page="about" />
+      {/* Desert Ancestry tribute beside "The Thar — Born of the desert" (founder's directive, 30 Nov 2026); the full section is on /legend. */}
+      <DesertAncestryTribute />
 
       {/* §2b · Masked line reveal & sequenced kinetic telemetry stage */}
       <MandateKineticStage />

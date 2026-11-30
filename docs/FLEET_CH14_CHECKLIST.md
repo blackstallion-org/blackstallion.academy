@@ -17,7 +17,7 @@ Owner decisions in session:
 2. **Portraits**
    - [x] Cards I Tassels of red, II Night and day, III Turquoise and VII On green are removed from "Portraits of the breed".
    - [ ] **Twelve unified portraits (7 Marwari + 5 Kathiawari) from real references.** Waiting on Higgsfield credits.
-     - Everything is prepared in `docs/reference/fleet/PORTRAITS.md` and `portrait-batch.json`:
+     - Everything is prepared in `docs/reference/generation/PORTRAITS.md` and `portrait-batch.json`:
        - the owner's two prompt templates, verbatim, per horse;
        - one fixed neutral backdrop sentence, so the twelve match;
        - one Wikimedia Commons reference per horse, with its licence;
