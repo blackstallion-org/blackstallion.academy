@@ -2,7 +2,7 @@ import { TextAnimate } from "@/components/motion/TextAnimate";
 import { bloodlines } from "@/lib/content/fleet";
 
 /**
- * The eight foundation bloodlines as a plain index: numbered rows, a hairline between each, the name large in the display serif and
+ * Foundation lines & temperament (owner, 29 Nov 2026; formerly "Eight bloodlines. One ledger.") as a plain index: numbered rows, a hairline between each, the name large in the display serif and
  * the coat in small capitals. It replaced the bento studbook (pinned GSAP gallery, cards on photographs), which broke on scroll.
  * On the page's own ivory, no images, no cards: the names carry it. Each name arrives once (blur-in-up, by character).
  */
@@ -12,17 +12,17 @@ export function BloodlineIndex() {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-6 border-b border-line pb-10 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <p className="label text-brass">Chapter VI · The bloodlines</p>
+            <p className="label text-brass">The standard · temperament first</p>
             <h2 id="bloodlines-title" className="mt-5 font-display text-bone">
               <TextAnimate as="span" animation="slideUp" className="t-inscribe block text-display-2">
-                Eight bloodlines.
+                Foundation lines &amp; temperament.
               </TextAnimate>
               <TextAnimate as="span" animation="blurIn" delay={0.35} className="t-voice block text-display-2 text-gold">
-                One ledger.
+                One standard.
               </TextAnimate>
             </h2>
           </div>
-          <p className="t-story max-w-sm text-lg italic text-sand">The lines every horse in the studbook descends from. They never left the field.</p>
+          <p className="t-story max-w-sm text-lg italic text-sand">Every mount is chosen for calm disposition, structural soundness and how readily it teaches a cadet.</p>
         </div>
 
         <ol className="divide-y divide-line">

@@ -145,7 +145,8 @@ const exportData = {
   }),
   fleet_and_livestock: sanitize({
     fleet_total_count: fleet.FLEET_TOTAL,
-    status_labels: fleet.statusLabel,
+    registry_closing_line: fleet.registryClose,
+    stable_log_bridge: fleet.stableLogBridge,
     active_stallions: fleet.fleet,
     coat_registry: fleet.coatRegistry,
     cctv_feeds: fleet.feeds,

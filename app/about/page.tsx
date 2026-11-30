@@ -1,3 +1,4 @@
+import { Chronicles } from "@/components/sections/about/Chronicles";
 import { ScrollRevealText } from "@/components/motion/ScrollRevealText";
 import { AcademyRibbon } from "@/components/sections/about/AcademyRibbon";
 import type { Metadata } from "next";
@@ -73,6 +74,8 @@ export default function AboutPage() {
 
       {/* 17 Nov 2026 (owner): the illustrated film, the website's first opening film, lives here now */}
       <IllustratedFilm />
+      {/* Owner, 29 Nov 2026 (Chapter 15, Part 03): India's cavalry heritage across its communities, after the illustrated film. */}
+      <Chronicles />
 
       {/* §2 · S32 six truths (second use) */}
       <Truths label="Six truths we stand behind" lines={truths} />

@@ -6,14 +6,29 @@ import { AnimatePresence, motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
-import { Label, StatusDot } from "@/components/film/Marks";
-import { careLog, coatRegistry, feeds, fleet, FLEET_TOTAL, statusLabel, type Stallion } from "@/lib/content/fleet";
-import { hubs } from "@/lib/content/schools";
+import { Label } from "@/components/film/Marks";
+import { careLog, coatRegistry, feeds, fleet, fleetPortraits, registryClose, stableLogBridge, type Stallion } from "@/lib/content/fleet";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import { CinematicStoryReel, type ReelSlide } from "@/components/film/CinematicStoryReel";
 
-const hubName = (slug: string) => hubs.find((h) => h.slug === slug)?.short ?? slug;
+/**
+ * A stallion's portrait: its own studio portrait once made (`fleetPortraits`), else a photograph already on the site, else a plain
+ * named plate (never another horse's picture).
+ */
+function StallionPortrait({ s, sizes, className }: { s: Stallion; sizes: string; className?: string }) {
+  const own = fleetPortraits[s.id];
+  if (own) {
+    // eslint-disable-next-line @next/next/no-img-element -- a fixed local studio portrait
+    return <img src={own} alt="" className={cn("absolute inset-0 h-full w-full object-cover", className)} />;
+  }
+  if (s.photo) return <FilmImage name={s.photo} sizes={sizes} grade="none" />;
+  return (
+    <div aria-hidden className={cn("absolute inset-0 grid place-items-center bg-umber", className)}>
+      <span className="t-voice text-[1.4em] leading-none text-gold">{s.name.charAt(0)}</span>
+    </div>
+  );
+}
 
 /**
  * Title card: the stallion in his world (R32, 2 Nov 2026). The same rigged Marwari stands in front of three photographic worlds the
@@ -36,7 +51,10 @@ export function FleetTitle() {
 export function Registry() {
   const [filter, setFilter] = useState<"All" | "Marwari" | "Kathiawari">("All");
   const [open, setOpen] = useState<Stallion | null>(null);
-  const list = fleet.filter((s) => filter === "All" || s.family === filter);
+  // Owner, 29 Nov 2026: the seven Marwari and five Kathiawari shown as two groups under All, one group under each breed tab.
+  const groups = (["Marwari", "Kathiawari"] as const)
+    .filter((family) => filter === "All" || filter === family)
+    .map((family) => ({ family, horses: fleet.filter((s) => s.family === family) }));
 
   return (
     <section aria-labelledby="registry-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
@@ -54,109 +72,116 @@ export function Registry() {
         </div>
       </div>
 
-      <div tabIndex={0} role="region" aria-label="Fleet comparison table" className="relative mt-10 overflow-x-auto">
-        <table className="w-full min-w-[760px] border-collapse text-left">
-          <caption className="sr-only">Stallion registry (sample records)</caption>
+      <div tabIndex={0} role="region" aria-label="Stallion registry table" className="relative mt-10 overflow-x-auto">
+        <table className="w-full min-w-[680px] border-collapse text-left">
+          <caption className="sr-only">Stallion registry: {fleet.filter((s) => s.family === "Marwari").length} Marwari and {fleet.filter((s) => s.family === "Kathiawari").length} Kathiawari stallions</caption>
           <thead>
             <tr className="border-b border-line">
-              {["", "Name", "Breed", "Microchip (ISO 11784)", "Hub", "Status", ""].map((h, k) => (
-                <th key={k} scope="col" className="label py-3 pr-4 font-semibold text-dust">
-                  {h || <span className="sr-only">{k === 0 ? "Photograph" : "Details"}</span>}
+              {["", "Name", "Breed · coat", "Microchip (ISO 11784)", ""].map((h, k) => (
+                <th key={k} scope="col" className={cn("label py-3 pr-4 font-semibold text-dust", k === 0 && "w-20")}>
+                  {h || <span className="sr-only">{k === 0 ? "Portrait" : "Details"}</span>}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody>
-            {list.map((s) => (
-              <tr key={s.id} className="group border-b border-line transition-colors hover:bg-umber/60">
-                <td className="py-3 pr-4">
-                  <div className="relative h-14 w-12 overflow-hidden">
-                    <FilmImage name={s.image} sizes="48px" grade="none" />
-                  </div>
-                </td>
-                <th scope="row" className="t-voice pr-4 text-2xl font-semibold text-bone">
-                  {s.name}
+          {groups.map(({ family, horses }) => (
+            <tbody key={family}>
+              <tr>
+                <th scope="colgroup" colSpan={5} className="label pb-2 pt-8 text-left text-brass">
+                  {family} · {horses.length} stallions
                 </th>
-                <td className="t-ui pr-4 text-sm text-sand">{s.breed}</td>
-                <td className="font-mono pr-4 text-xs text-gold">{s.chip}</td>
-                <td className="t-ui pr-4 text-sm text-sand">{hubName(s.hub)}</td>
-                <td className="label pr-4 text-sand">
-                  <span className="flex items-center gap-2">
-                    <StatusDot status={s.status} />
-                    {statusLabel[s.status]}
-                  </span>
-                </td>
-                <td className="text-right">
-                  <button type="button" data-sound="neigh" onClick={() => setOpen(s)} className="label border border-line px-3 py-2 text-gold hover:border-gold">
-                    Open
-                    <span className="sr-only"> {s.name}</span>
-                  </button>
-                </td>
               </tr>
-            ))}
-          </tbody>
+              {horses.map((s) => (
+                <tr key={s.id} className="group border-b border-line transition-colors hover:bg-umber/60">
+                  <td className="py-3 pr-4">
+                    <div className="relative h-16 w-14 overflow-hidden text-2xl">
+                      <StallionPortrait s={s} sizes="56px" />
+                    </div>
+                  </td>
+                  <th scope="row" className="pr-4 text-left font-normal">
+                    <span className="t-voice block text-2xl leading-tight text-bone">{s.name}</span>
+                    <span className="t-story block text-sm italic text-sand">{s.title}</span>
+                  </th>
+                  <td className="t-ui pr-4 text-sm text-sand">
+                    {s.family} · {s.coat}
+                  </td>
+                  <td className="label pr-4 text-gold">Registered</td>
+                  <td className="text-right">
+                    <button type="button" data-sound="neigh" onClick={() => setOpen(s)} className="label border border-line px-3 py-2 text-gold hover:border-gold">
+                      Open
+                      <span className="sr-only"> {s.name}</span>
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
         </table>
       </div>
-      <p className="t-story mt-6 italic text-dust">{FLEET_TOTAL - fleet.length} more stallions in the registry · records shown are samples.</p>
+      <p className="t-story mt-6 italic text-dust">{registryClose}</p>
 
       <AnimatePresence>{open && <Drawer s={open} onClose={() => setOpen(null)} />}</AnimatePresence>
     </section>
   );
 }
 
-/** §1b · Cinematic Forward-Zoom Stallion Bloodline Showcase */
+/**
+ * §1b · The stallion spotlight. Titles sit on the side away from each horse's head (owner, 29 Nov 2026: no display text across a
+ * face or eyes); the names are the owner's roster.
+ */
 export function StallionGallery() {
   const slides: ReelSlide[] = [
     {
-      id: "chetak",
+      id: "shoorveer",
       imageKey: "fleetChetak",
-      subtitle: "SCENE 01 · MARWARI · CHIP #0104",
-      titleLine1: "CHETAK IX",
-      titleLine2: "FLAGSHIP",
-      alt: "Chetak IX flagship Marwari stallion with ancestral lyre ears",
-      caption: "Ancestral inward-curving lyre ears, exceptional courage under the lance, and a calm, rhythmic sitting trot.",
-      align: "left",
+      subtitle: "SCENE 01 · MARWARI · DARK BAY, BLAZE",
+      titleLine1: "SHOORVEER",
+      titleLine2: "THE FEARLESS",
+      alt: "Shoorveer, a dark bay Marwari stallion with a white blaze",
+      caption: "Broad-chested desert lineage known for bold heart, clean transitions, and steady nerve under the lance.",
+      align: "right",
     },
     {
-      id: "veer",
+      id: "ranbanka",
       imageKey: "fleetVeer",
-      subtitle: "SCENE 02 · KATHIAWARI · CHIP #0108",
-      titleLine1: "VEER THE",
-      titleLine2: "CHARGER",
-      alt: "Veer chestnut gold Kathiawari stallion",
-      caption: "Famous for the rapid lateral pace-gait (revaal) and swift turns around the peg. Renowned desert stamina.",
+      subtitle: "SCENE 02 · KATHIAWARI · CHESTNUT GOLD",
+      titleLine1: "RANBANKA",
+      titleLine2: "THE VALIANT",
+      alt: "Ranbanka, a chestnut-gold Kathiawari stallion",
+      caption: "Alert Kathiawari profile with crisp lateral balance and clean corner geometry for intermediate arena schooling.",
       align: "right",
     },
     {
       id: "kesar",
       imageKey: "fleetKesar",
-      subtitle: "SCENE 03 · MARWARI · CHIP #0112",
-      titleLine1: "KESAR THE",
-      titleLine2: "WARRIOR",
-      alt: "Kesar skewbald Marwari stallion in parade tack",
-      caption: "Rare dual-tone coat pattern with silver-trimmed parade tack. Lead stallion for squadron formation charges.",
-      align: "left",
+      subtitle: "SCENE 03 · MARWARI · SKEWBALD / ABLAK",
+      titleLine1: "KESAR",
+      titleLine2: "THE WARRIOR",
+      alt: "Kesar, a skewbald Marwari stallion",
+      caption: "Striking dual-tone coat paired with steady, courageous discipline; helps developing riders read balance and cadence clearly.",
+      align: "right",
     },
     {
       id: "arbudh",
       imageKey: "fleetArbudh",
-      subtitle: "SCENE 04 · MARWARI · CHIP #0119",
-      titleLine1: "ARBUDH THE",
-      titleLine2: "PILLAR",
-      alt: "Arbudh light bay Marwari with four white stockings",
-      caption: "Four white stockings and balanced rhythm. Gentle mouth, patient with beginner squire mounts.",
-      align: "right",
+      subtitle: "SCENE 04 · MARWARI · LIGHT BAY, 4 SOCKS",
+      titleLine1: "ARBUDH",
+      titleLine2: "THE PILLAR",
+      alt: "Arbudh, a light bay Marwari with four white socks",
+      caption: "Four white stockings and calm, unshakeable poise; a patient foundational mount that teaches cadets trust and steady posture.",
+      align: "left",
     },
   ];
 
   return (
     <CinematicStoryReel
       sectionId="stallion-gallery-h"
-      sectionLabel="Studbook Visualizer"
-      sectionSubLabel="21 Registered Fleet Stallions"
+      sectionLabel="The stallion registry"
+      sectionSubLabel="Marwari & Kathiawari lineage"
       slides={slides}
-      exploreHref="/fleet"
+      exploreHref="#registry-h"
       exploreLabel="Full registry"
+      titlesClearOfFaces
     />
   );
 }
@@ -188,26 +213,23 @@ function Drawer({ s, onClose }: { s: Stallion; onClose: () => void }) {
         transition={{ duration: 0.7, ease: ease.citadel }}
         data-lenis-prevent
       >
-        <div className="relative aspect-[4/5]">
-          <FilmImage name={s.image} sizes="36rem" grade="none" />
+        <div className="relative aspect-[4/5] text-[6rem]">
+          <StallionPortrait s={s} sizes="36rem" />
+          {(s.photo || fleetPortraits[s.id]) && <div aria-hidden className="absolute inset-0 shade-b" />}
           <button ref={closeRef} type="button" onClick={onClose} className="label absolute right-4 top-4 bg-night/70 px-3 py-2 text-bone hover:text-gold z-10">
             Close ✕
           </button>
           <div className="absolute inset-x-0 bottom-0 p-6 z-10">
-            <p className="label text-brass [text-shadow:0_1px_4px_rgba(0,0,0,0.85)]">{s.character}</p>
+            <p className="label text-brass [text-shadow:0_1px_4px_rgba(0,0,0,0.85)]">{s.title}</p>
             <p className="t-voice mt-1 text-5xl text-bone [text-shadow:0_2px_10px_rgba(0,0,0,0.85)]">{s.name}</p>
           </div>
         </div>
         <div className="p-6 md:p-8">
-          <p className="t-story italic text-gold">&ldquo;{s.quote}&rdquo;</p>
+          <p className="t-story text-lede text-bone">{s.description}</p>
           <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
             {[
-              ["Breed", s.breed],
-              ["Hub", hubName(s.hub)],
-              ["Age", `${s.age} years`],
-              ["Height", `${s.hands} hands`],
+              ["Breed", s.family],
               ["Coat", s.coat],
-              ["Specialty", s.specialty],
             ].map(([k, v]) => (
               <div key={k}>
                 <dt className="label text-dust">{k}</dt>
@@ -216,26 +238,9 @@ function Drawer({ s, onClose }: { s: Stallion; onClose: () => void }) {
             ))}
             <div className="col-span-2">
               <dt className="label text-dust">Microchip · ISO 11784/11785</dt>
-              <dd className="font-mono mt-1 text-lg text-gold">{s.chip}</dd>
+              <dd className="label mt-1 text-gold">Registered</dd>
             </div>
           </dl>
-          <p className="label mt-10 text-brass">Pedigree (sample)</p>
-          <svg viewBox="0 0 400 180" className="mt-4 w-full" role="img" aria-label={`Pedigree: sire ${s.pedigree.sire}, dam ${s.pedigree.dam}`}>
-            <g stroke="color-mix(in srgb, var(--color-brass) 40%, transparent)" fill="none">
-              <path d="M110 90 H140 V40 H170 M140 90 V140 H170" />
-              <path d="M290 40 H310 V18 H330 M310 40 V62 H330" />
-            </g>
-            <g className="t-ui" fontSize="12">
-              <text x="0" y="94" fill="var(--color-gold)">{s.name}</text>
-              <text x="176" y="44" fill="var(--color-bone)">{s.pedigree.sire}</text>
-              <text x="176" y="144" fill="var(--color-bone)">{s.pedigree.dam}</text>
-              <text x="336" y="22" fill="var(--color-sand)" fontSize="10">{s.pedigree.grandsire}</text>
-              <text x="336" y="66" fill="var(--color-sand)" fontSize="10">{s.pedigree.granddam}</text>
-            </g>
-          </svg>
-          <button type="button" disabled className="label mt-8 w-full border border-line py-3 text-dust">
-            Stall-cam · planned
-          </button>
         </div>
       </motion.aside>
     </>
@@ -258,6 +263,14 @@ export function CctvGrid() {
   const positions = ["30% 40%", "70% 60%", "50% 30%", "45% 70%"];
   return (
     <section aria-labelledby="cctv-h" className="tone-dark relative bg-night py-[clamp(6rem,14vh,12rem)]">
+      {/* Owner, 29 Nov 2026: a short bridge into the night-vision feed, introducing the parent and cadet app. */}
+      <div className="gutter mb-[clamp(3rem,7vh,5rem)]">
+        <div className="max-w-3xl border-l-2 border-gold pl-5">
+          <p className="label text-brass">From the stable to the app</p>
+          <h3 className="t-voice mt-3 text-[clamp(1.5rem,1.1rem+1.4vw,2.3rem)] leading-tight text-bone">{stableLogBridge.title}</h3>
+          <p className="t-story mt-4 text-lede text-sand">{stableLogBridge.body}</p>
+        </div>
+      </div>
       <div className="gutter grid gap-6 md:grid-cols-[1fr_minmax(0,26rem)] md:items-end">
         <div>
           <Label>Stall-cam</Label>
@@ -305,7 +318,7 @@ export function CareLog() {
         <div>
           <Label>Daily</Label>
           <Headline id="log-h" className="mt-4" inscription="The stable" voice="log." />
-          <p className="mt-6 max-w-sm text-sand">Horses are checked before cadets, every day. A sample day from the duty log.</p>
+          <p className="mt-6 max-w-sm text-sand">Horses are checked before cadets, every day: the routine every mount follows, logged from first water check to night feed.</p>
         </div>
         <ol ref={ref} className="font-mono border-t border-line text-sm">
           {careLog.map((l, i) => (
@@ -319,7 +332,7 @@ export function CareLog() {
               <span className="text-gold">{l.time}</span>
               <span className="text-bone">{l.item}</span>
               <span className="col-start-2 text-sand/80 sm:col-start-auto">{l.detail}</span>
-              <span className={cn("col-start-2 sm:col-start-auto", l.result.includes("bruise") ? "text-blood" : "text-[#D9D5CD]")}>{l.result}</span>
+              <span className="col-start-2 text-sand sm:col-start-auto">{l.result}</span>
             </motion.li>
           ))}
         </ol>

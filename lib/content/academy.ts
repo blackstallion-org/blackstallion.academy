@@ -212,7 +212,7 @@ export const people: { role: string; line: string; image: MediaKey }[] = [
 /* ------------------------------------------------------------------ About */
 
 export const letter = {
-  note: "Draft for the Chairman's approval",
+  note: "Standing charter • Office of the Executive Chairman",
   body: [
     "We did not set out to build a riding school. We set out to answer a question every parent asks quietly: how do I raise a child who stands tall when no one is watching?",
     "Our answer is several hundred kilograms of honesty. A Marwari stallion cannot be flattered, bribed or rushed. It asks a child to be calm, clear and brave, and it asks every single day.",
@@ -234,7 +234,7 @@ export const truths = [
 export const house = {
   parent: "Vicarius Infinitum Holdings Pvt Ltd",
   children: [
-    { name: "The Black Stallion Academy of Horsemanship Pvt Ltd", line: "Operating arm · interscholastic leadership and cavalry sport", status: "Active" },
+    { name: "The Black Stallion Academy of Horsemanship Pvt Ltd", line: "Operating arm: interscholastic leadership and cavalry sport", status: "Active" },
     { name: "The Black Stallion Order", line: "Private member society for equestrian connoisseurs", status: "Invitation only · in development" },
     { name: "Stallion Black Coffee", line: "Micro-lot coffee for focus and endurance", status: "Coming soon" },
   ],
