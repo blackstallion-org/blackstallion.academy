@@ -74,6 +74,21 @@ test("no public source pairs a percentage with the revenue share (CSS positions 
   }
 });
 
+// 30 Nov 2026 (third review): the PDF keeps the tuition-sharing pitch itself off the public scroll, not only the figures. Three lines
+// slipped past the percentage guards: /contact ("the school shares in the tuition"), the Command Terminal ("a two-tier, volume-linked
+// share … of net collected base tuition") and the home teaser copy.
+const TUITION_PITCH = /shares? (in )?the tuition|volume-linked share|share of (the )?(net )?(collected )?(base )?tuition/i;
+test("no public source pitches the tuition share (it lives only in the gated brief)", () => {
+  for (const dir of ["lib/content", "components", "app"]) {
+    for (const file of sourceFiles(dir)) {
+      if (/board-terms\.ts$|app\/schools\/access\/|app\/schools\/mou\//.test(file)) continue;
+      assert.doesNotMatch(readFileSync(file, "utf8"), TUITION_PITCH, file);
+    }
+  }
+  // and the guard itself catches the three lines it was written for
+  for (const old of ["the school shares in the tuition under a signed agreement", "It is a two-tier, volume-linked share.", "and shares the tuition with the school"]) assert.match(old, TUITION_PITCH);
+});
+
 test("the brief, the draft MOU and its PDF open only with a board session", () => {
   const access = readFileSync("app/schools/access/page.tsx", "utf8");
   assert.match(access, /readTrusteeSession/);

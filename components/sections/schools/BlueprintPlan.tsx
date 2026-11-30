@@ -21,7 +21,8 @@ export function BlueprintPlan({ tier, className }: { tier: Tier; className?: str
   const stallsX = ox + 30;
   const stallsY = oy + site.h - 70;
   const hasLounge = tier.id !== "standard";
-  const hasLights = tier.id !== "standard";
+  // The 6-stall base includes 4 LED arena floodlights (Chapter 13 directive), so draw them whenever the tier lists them.
+  const hasLights = tier.id !== "standard" || tier.includes.some((i) => /floodlight/i.test(i));
   const hasDeck = tier.id === "royal";
   const t = { duration: 0.7, ease: ease.citadel };
 

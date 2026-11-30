@@ -158,10 +158,10 @@ try {
   // 29 Nov 2026 review: the first version passed the HTML check below while the slab table sat in public JS chunks, because client
   // components imported the module that held it. So the terms are now looked for in everything a visitor without the code can load:
   // the HTML, the RSC payload, every script those pages link, and every file of the build's public static output.
-  const BOARD_TERMS = /25–30%|\b25\s*%\s*\/\s*30\s*%|Slab I\b|Slab II|net monthly tuition pool|4-tier insurance|from 76 active cadets|OpEx & fleet/i;
+  const BOARD_TERMS = /25–30%|\b25\s*%\s*\/\s*30\s*%|Slab I\b|Slab II|net monthly tuition pool|4-tier insurance|from 76 active cadets|OpEx & fleet|shares? (in )?the tuition|volume-linked share|share of (the )?(net )?(collected )?(base )?tuition/i;
   await check("board terms: absent from every public page, its RSC payload, its scripts and the whole .next/static output", async () => {
     const scripts = new Set();
-    for (const path of ["/", "/schools", "/schools/access", "/schools/mou", "/contact", "/parents", "/fleet", "/command"]) {
+    for (const path of ["/", "/schools", "/schools/access", "/schools/mou", "/contact", "/parents", "/fleet", "/command", "/sovereign-ledger", "/schools/zone-01b-begumpet"]) {
       const html = await (await fetch(BASE + path)).text();
       assert.doesNotMatch(html, BOARD_TERMS, `${path} HTML leaks the terms`);
       const rsc = await (await fetch(BASE + path, { headers: { RSC: "1" } })).text();
@@ -176,6 +176,19 @@ try {
     const files = (await readdir(".next/static", { recursive: true })).filter((f) => /\.(js|json|txt|rsc)$/.test(f));
     for (const f of files) assert.doesNotMatch(await readFile(`.next/static/${f}`, "utf8"), BOARD_TERMS, `.next/static/${f} leaks the terms`);
     return `${scripts.size} linked scripts, ${files.length} static files clean`;
+  });
+
+  // ---- 30 Nov 2026 (Chapter 13, third review): the owner's address for the network, and the folded 01C page, redirect.
+  await check("chapter 13: /schools/network and the old 01C Gachibowli page redirect", async () => {
+    const net = await fetch(`${BASE}/schools/network`, { redirect: "manual" });
+    assert.equal(net.status, 307, "/schools/network is a temporary redirect");
+    assert.match(net.headers.get("location") ?? "", /\/schools#network$/);
+    const old = await fetch(`${BASE}/schools/zone-01c-gachibowli`, { redirect: "manual" });
+    assert.equal(old.status, 308, "the folded 01C page is a permanent redirect");
+    assert.match(old.headers.get("location") ?? "", /\/schools\/zone-01b-begumpet$/);
+    const hub = await (await fetch(`${BASE}/schools/zone-01b-begumpet`)).text();
+    assert.match(hub, /Planned corridor · not a campus/, "the hub page says it is a planned corridor");
+    assert.doesNotMatch(hub, /hub visit\./, "no visit booking for a campus that does not exist");
   });
 
   await check("board brief: locked without the code, open with it; the calculator steps from 25% to 30% at 76 cadets", async () => {

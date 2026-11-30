@@ -367,6 +367,15 @@
   .bsah-pin--heritage .bsah-pin__label {
     display: none;
   }
+  /* 30 Nov 2026 review: on a phone the 01C pill crowded Hyderabad, whose pill then had to sit left, under the Mumbai pin.
+     01C keeps its pin and card; Hyderabad's pill goes back to the right of its own pin. */
+  .bsah-pin--label-wide-only .bsah-pin__label {
+    display: none;
+  }
+  .bsah-pin--label-left.bsah-pin--narrow-right .bsah-pin__label {
+    left: 34px; /* clears the 01C pin just below-right of Hyderabad */
+    right: auto;
+  }
   .bsah-pin__label {
     font-size: 9.5px;
     padding: 2px 7px;

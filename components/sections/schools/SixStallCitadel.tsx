@@ -52,9 +52,8 @@ export function SixStallCitadel() {
             <p className="t-ui mt-2 text-sm text-dust">({sixStall.estimate.note})</p>
           </div>
         </Reveal>
-        <Reveal delay={0.1} as="figure" className="relative min-h-[22rem] overflow-hidden border border-line">
+        <Reveal delay={0.1} as="div" className="relative min-h-[22rem] overflow-hidden border border-line">
           <FilmImage name="schoolStables" grade="film" sizes="(min-width: 1024px) 40vw, 100vw" />
-          <figcaption className="sr-only">A stone and timber stable block on a school campus (illustration).</figcaption>
         </Reveal>
       </div>
     </section>

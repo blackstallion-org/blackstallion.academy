@@ -19,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/schools/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const hub = hubBySlug(slug);
-  return hub ? { alternates: { canonical: `/schools/${slug}` }, title: hub.name, description: `${hub.name}: batches, stallions and enrolment at the BSAH hub on your campus.` } : {};
+  return hub ? { alternates: { canonical: `/schools/${slug}` }, title: hub.name, description: `${hub.name}: a planned BSAH corridor (not a campus yet). Proposed batch timings and how to register interest.` } : {};
 }
 
 /** Hub landing: the page a parent reaches by scanning the flyer at their school. */
@@ -54,7 +54,7 @@ export default async function HubPage({ params }: PageProps<"/schools/[slug]">) 
           {[
             ["Status", hubStatusLabel[hub.status]],
             ["Base", "6-stall Citadel"],
-            ["Stallions", String(hub.stallions)],
+            ["Stallions", `${hub.stallions} (6-stall base · sample)`],
             ["Cadets", `${hub.cadets} (sample)`],
             ["Faculty", "Ex-cavalry instructor + vet"],
           ].map(([k, v]) => (
@@ -84,14 +84,15 @@ export default async function HubPage({ params }: PageProps<"/schools/[slug]">) 
                 </li>
               ))}
             </ul>
-            <p className="t-ui mt-3 text-xs text-dust">Proposed timings (sample); they may differ from the standard academy schedule and are confirmed at the hub visit.</p>
+            <p className="t-ui mt-3 text-xs text-dust">Proposed timings (sample); they may differ from the standard academy schedule and are confirmed when a campus in this corridor opens.</p>
           </div>
           <div>
-            <Label>Stabled here</Label>
+            <Label>Planned string</Label>
             <h2 className="t-voice mt-3 text-display-3 text-bone">The stallions</h2>
-            {/* 29 Nov 2026: stallions are no longer listed per hub (the studbook publishes only the owner's roster, not hub assignments). */}
+            {/* 29 Nov 2026: stallions are no longer listed per hub (the studbook publishes only the owner's roster, not hub assignments).
+                30 Nov 2026 (Chapter 13, third review): this corridor is planned, not a campus, so no horse is stabled here yet. */}
             <p className="t-story mt-6 max-w-md text-sand">
-              Each hub&rsquo;s stallions are assigned from the academy&rsquo;s studbook of Marwari and Kathiawari horses when the hub opens, matched to its cadets&rsquo; ranks.
+              Each hub&rsquo;s stallions are assigned from the academy&rsquo;s studbook of Marwari and Kathiawari horses when the hub opens, matched to its cadets&rsquo; ranks. This corridor is planned, not a campus: no horse is stabled here yet.
             </p>
             <Link href="/fleet" className="label mt-6 inline-block text-gold hover:text-bone">
               The full studbook →
@@ -103,15 +104,15 @@ export default async function HubPage({ params }: PageProps<"/schools/[slug]">) 
       <section aria-labelledby="hub-enquire" className="relative bg-umber/40 py-[clamp(5rem,12vh,10rem)]">
         <div className="gutter grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div>
-            <Label>Enrol at {hub.short}</Label>
-            <Headline id="hub-enquire" className="mt-4" inscription="Book a" voice="hub visit." />
-            <p className="mt-6 max-w-sm text-sand">Meet the instructor and the stallions, then a twenty-minute assessment ride places your child in the right batch.</p>
+            <Label>Interest in {hub.short}</Label>
+            <Headline id="hub-enquire" className="mt-4" inscription="Register" voice="your interest." />
+            <p className="mt-6 max-w-sm text-sand">This corridor is planned: no campus has opened here yet. Register your interest and we will write when a partner school in this corridor opens its arena; then an instructor meets you and a twenty-minute assessment ride places your child in the right batch.</p>
           </div>
           <LeadForm
             gate="hub"
             fallbackEmail="parents@blackstallion.academy"
             hidden={{ organisation: hub.name, hub: hub.slug }}
-            submitLabel="Request a visit"
+            submitLabel="Register interest"
             fields={[
               { name: "name", label: "Parent's name", required: true, autoComplete: "name" },
               { name: "child", label: "Child's name" },

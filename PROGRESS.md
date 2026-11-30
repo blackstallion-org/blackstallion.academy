@@ -2129,6 +2129,31 @@ progress in another session. Not tested: Safari and a real phone.
     unchanged), build, e2e 25/25.
   - **Not verifiable from the container:** blackstallion.academy returned 502 through the proxy even once allowed (no public
     DNS, or unreachable), and the Vercel team that deploys it is outside this session's Vercel connection.
+- [x] **Session 30 Nov 2026 · Chapter 13, third review (independent reviewer) and fixes.**
+  - **Correction to the entry above:** "applying it to the live project is the owner's step" was wrong. The live project runs the
+    operations schema (`school_hubs.school_name / slug`, no zones table; `supabase/live/`), and `supabase/live/README.md` forbids
+    applying the website-only tree there. `20261129001000_ten_circuits.sql` is design-tree only; it now says so in its header, and a
+    guard stops it (naming the table) if any row still points at a zone or hub it would relabel. Proven: a cadet in old zone 05
+    makes it abort with nothing changed. No live migration is needed; the ten circuits live in site content.
+  - **Fixed (found by a fresh reviewer, each checked in code first):**
+    - The tuition-share pitch was still public on /contact and in the Command Terminal (/command and home). It is reworded to the
+      Partnership Model, and guarded in unit and e2e tests; the guards are proven to catch the old lines.
+    - The /contact school form offered only the retired tier sizes; it now offers the 6-stall base (~0.18–0.21 acre, 60–100 cadets).
+    - Hub pages read as working campuses. They are now "Planned corridor · not a campus", with sample figures flagged, "Register
+      your interest" instead of "Book a hub visit", and the same framing on the map pins.
+    - A production note was showing as copy in the showcase intro. Pavilions are marked bespoke, as the owner's estimate note says.
+    - The estimate is now written one way everywhere: "~₹8.5 Lakhs – ₹11.5 Lakhs".
+    - Map: "All India" frames the whole country (Ladakh to Kerala); the panel has its Hyderabad button back; the phone label
+      layout is measured with 0 collisions at 390/1366/1440/1920.
+    - The archived Council cards are typographic, with no placeholder portraits, so reactivating them meets PDF part 03 #3.
+    - The gated plan draws the base's floodlights; a duplicate image caption is removed; the hub tiers are set to standard.
+  - Checked:
+    - typecheck, lint (0 errors), 414 unit tests (new `tests/chapter13.test.mjs`), build, e2e 26/26 (new redirect and hub check).
+    - Supabase design tree 219/219 plus the guard demo; live replica 460/460, untouched.
+    - WCAG AA contrast: 0 failures on 5 pages, light and dark (878 text nodes).
+    - Keyboard: 70 stops, all with a focus ring. 35 internal links and anchors resolve. Nothing in the 80 px nav band at 1440/390.
+    - Copy vs PDF 51/51; removals 0 on 8 pages.
+    - Evidence in `docs/screenshots/2026-11-30-ch13-review3/`.
 
 - [x] **30 Nov 2026 · PR #35 merged with main (PRs #32 and #34).** Main's Chapter 14 (PR #32) is kept; PR #35's duplicate
   Chapter 14 is dropped.
