@@ -4,6 +4,11 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Label } from "@/components/film/Marks";
 import { useNearViewport } from "@/lib/motion/use-near-viewport";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/motion/reduced";
+
+/** The kit's text transition (founder's Chapter 10 directive): cubic-bezier(0.22, 1, 0.36, 1). */
+const KIT_EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * The riding kit on /safety, one piece at a time: as the page scrolls, each piece joins the scene and the camera turns to it,
@@ -11,13 +16,14 @@ import { useNearViewport } from "@/lib/motion/use-near-viewport";
  */
 
 export const KIT_PARTS = [
-  { node: "helmet", name: "Riding helmet", note: "A certified helmet is fastened before every mount. It guards the head in the fall that nobody plans for." },
-  { node: "bridle", name: "Bridle", note: "A snaffle bridle with a cavesson noseband. The bit rests at the corner of the mouth, so the lightest hand is enough to steer." },
-  { node: "saddle", name: "Saddle", note: "The saddle sits on its stand. It seats the rider centred over the horse's back, and the girth keeps it from shifting." },
-  { node: "stirrups", name: "Stirrup irons", note: "The irons carry the rider's feet, heels down and toes forward. A foot that slips out of the iron can be freed quickly." },
-  { node: "whip", name: "Schooling whip", note: "A short whip is an aid, not a punishment: a light tap behind the leg asks the horse to move forward." },
-  { node: "gloves", name: "Riding gloves", note: "Leather gloves give grip on the reins and keep the palm from rope burn during a long session." },
-  { node: "boots", name: "Riding boots", note: "Tall leather boots with a defined heel protect the lower leg and stop the foot passing through the stirrup." },
+  // Field-manual lines (founder's Chapter 10 directive, 29 Nov 2026): what each piece is for, and the check that goes with it.
+  { node: "helmet", name: "Riding helmet", note: "Certified, fastened and chin-strap checked before every mount. It guards the head in the fall nobody plans for." },
+  { node: "bridle", name: "Bridle", note: "A snaffle bridle with a cavesson noseband. The bit rests at the corner of the mouth; the lightest hand is enough to steer." },
+  { node: "saddle", name: "Saddle", note: "Seats the rider centred over the horse's back. The girth, checked twice, keeps it from shifting." },
+  { node: "stirrups", name: "Stirrup irons", note: "Carry the rider's feet: heels down, toes forward. A foot that slips from the iron comes free quickly." },
+  { node: "whip", name: "Schooling whip", note: "An aid, never a punishment. A light tap behind the leg asks the horse forward." },
+  { node: "gloves", name: "Riding gloves", note: "Leather, for grip on the reins and a palm spared from rope burn on a long session." },
+  { node: "boots", name: "Riding boots", note: "Tall leather with a defined heel: it protects the lower leg and stops the foot passing through the stirrup." },
 ] as const;
 
 const KitStage = dynamic(() => import("./KitStage").then((m) => m.KitStage), { ssr: false });
@@ -28,6 +34,7 @@ export function SafetyKitScroll() {
   const activeRef = useRef(0);
   const [active, setActive] = useState(0);
   const stageNear = useNearViewport(stageRef);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => {
@@ -70,10 +77,22 @@ export function SafetyKitScroll() {
         </div>
         <div className="gutter relative flex flex-1 flex-col justify-center gap-6 pb-10 pt-4 lg:pb-0 lg:pr-14">
           <Label>The kit · {String(active + 1).padStart(2, "0")} / {String(KIT_PARTS.length).padStart(2, "0")}</Label>
-          <p className="t-inscribe text-display-2 text-bone" aria-live="polite">
-            {part.name}
-          </p>
-          <p className="t-story max-w-[38ch] text-sand">{part.note}</p>
+          {/* Announced from a stable live region: a live region inside the keyed block below is new on every change, and screen
+              readers do not announce a region's first content (review, 29 Nov 2026). */}
+          <p className="sr-only" aria-live="polite">{part.name}</p>
+          {/* One piece at a time: transform and opacity only (GPU), the directive's curve; reduced motion fades without travel. */}
+          <motion.div
+            key={part.node}
+            className="flex flex-col gap-6 will-change-transform"
+            initial={{ opacity: 0, y: reduced ? 0 : 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduced ? 0.25 : 0.6, ease: KIT_EASE }}
+          >
+            <p className="t-inscribe text-display-2 text-bone" aria-hidden>
+              {part.name}
+            </p>
+            <p className="t-story max-w-[38ch] text-sand">{part.note}</p>
+          </motion.div>
           <div className="flex gap-2" aria-hidden>
             {KIT_PARTS.map((p, k) => (
               <span

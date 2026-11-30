@@ -7,7 +7,7 @@ import { asset } from "./asset";
  *
  * Audit, by environment and subject:
  * - palaces, havelis and carved doors (Rajasthan architecture): home, about (the /schools arcade was removed on 16 Nov 2026;
- *   its files stay because the home page's HomeThresholds still shows five of them)
+ *   its files stay in public/ for now; the Five Doors gallery that showed five of them left /schools on 29 Nov 2026)
  * - studio portraits on carpets and painted backdrops: fleet
  * - movement: gallop, trot, rearing in dust: science (the body at work), tournaments (speed)
  * - training ground, horses on the lead in fields: curriculum
@@ -23,7 +23,7 @@ import { asset } from "./asset";
  */
 export type EditorialPhoto = { src: string; width: number; height: number; alt: string; title: string; note?: string; focus?: string };
 
-export type EditorialLayout = "folio" | "studbook" | "anatomy" | "ledger" | "band" | "cascade" | "pair" | "plate";
+export type EditorialLayout = "folio" | "studbook" | "anatomy" | "band" | "cascade" | "pair" | "plate";
 
 export type EditorialGallery = {
   id: string;
@@ -108,24 +108,8 @@ export const editorialGalleries = {
     ],
     credit: PERMISSION,
   },
-  safety: {
-    id: "stable-and-tack",
-    layout: "ledger",
-    label: "The stable",
-    inscription: "Care",
-    voice: "before every ride.",
-    lede: "Safety is a habit kept in quiet places: a clean stall, a checked girth, a fitted bridle, a horse that knows the hand that leads it.",
-    photos: [
-      /* 17 Nov 2026 (owner): Marwaris in plain working tack on a modern stable yard replace the third-party show-tack photographs
-         (output/imagegen/bsah-2026-masters/safety-01..05). */
-      f("safety-bsah-01", 1254, 1254, "The stall at dusk", "A bay Marwari in plain leather tack looks out of an open stall on a modern stable yard at dusk."),
-      f("safety-bsah-02", 1086, 1448, "The saddle cloth", "A close view of a plain brown leather saddle on a quilted dark saddle pad, girth and stirrup on a bay Marwari."),
-      f("safety-bsah-03", 1254, 1254, "Over the door", "A bay Marwari with inward-curving ears looks over its stable half-door on a modern stable yard."),
-      f("safety-bsah-04", 1086, 1448, "The bridle", "A bay Marwari with a white star wears a plain brown snaffle bridle with a cavesson noseband."),
-      f("safety-bsah-05", 1086, 1448, "Tacked up", "A bay Marwari stands saddled and bridled while a groom in olive checks the girth."),
-    ],
-    credit: "Generated studies of Marwari horses in working tack, not photographs of BSAH stock.",
-  },
+  /* /safety "Care before every ride": the five generated stable stills and their disclaimer were removed on 29 Nov 2026 (founder's
+     Chapter 10 directive); the section is now components/sections/safety/StableCare.tsx (content: stableCare in academy.ts). */
   /* /tournaments "Ground covered at a gallop" (speed band) removed 17 Nov 2026 (owner). Two of its photographs now open the /about desert plate. */
   curriculum: {
     id: "training-ground",

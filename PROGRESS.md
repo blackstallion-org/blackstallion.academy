@@ -1931,3 +1931,110 @@ progress in another session. Not tested: Safari and a real phone.
   - **Owner's facts only (owner's developer, 29 Nov):** invented sample fields (microchip digits, ages, heights, hubs, stall status, pedigrees) are retired, not relabelled as real. The microchip column reads "Registered" until real ISO 11784 numbers are supplied. School hub pages no longer list stallions per hub.
   - **Image brief for when credits are topped up (13 stills, 2K, natural photographic texture, no props):** one identical seamless warm-grey studio backdrop, soft key from camera left, three-quarter head-and-shoulders portrait, each horse alert with ears forward; Marwari portraits must show the inward-curving lyre ears. 01 Kesar Marwari skewbald/ablak · 02 Arbudh Marwari light bay, four white socks · 03 Zilzal Marwari jet black · 04 Dhananjay Marwari mahogany bay · 05 Shoorveer Marwari dark bay with blaze · 06 Gajraj Marwari dapple grey · 07 Pratap Marwari golden dun · 08 Ranbanka Kathiawari chestnut gold · 09 Suryavanshi Kathiawari bright chestnut · 10 Vajra Kathiawari deep bay · 11 Abhimanyu Kathiawari dark chestnut · 12 Yuvraj Kathiawari light bay; plus frame III: a gloved hand resting on a bay horse's neck, natural light. Save as `public/images/fleet/portraits/<id>.webp` and add each to `fleetPortraits`.
   - Checks: lint 0 errors (18 warnings, as main), typecheck, `npm test` 387/387 (media manifest regenerated: the retired model), build, e2e 23/23; Playwright at 1440 and 390: hero, portraits, the four spotlight slides, registry (All, Kathiawari), drawer with Escape returning focus, bloodlines, app bridge and stall-cam, log; rendered-text checks: no "sample", closing line and bridge verbatim, all 12 names, no retired name, 16:30 present and 14:00 gone.
+- [x] **29 Nov 2026 · Chapter 10 · The Shield (/safety): founder's directive, as amended by the owner.** Checklist:
+  `docs/SAFETY_DIRECTIVE_CHECKLIST.md`.
+  - Eyebrow `ACT II · THE CADET & THE ARENA • CHAPTER 10: THE SHIELD` (`ReelMark titled`); anchor line under the opening line.
+  - Cover column: the owner's "Insurance & Safety Framework" copy; no rupee limits (₹10 L / ₹2 L paused), no "being confirmed".
+  - Stable care: the five generated stills and their caption are gone; one studio plate beside an interactive five-step
+    pre-ride checklist (`StableCare.tsx`). Interim plate: the helmet-and-gloves still (no image credits); swap the key later.
+  - Orders of the day: the directive's eight rules, verbatim. Doctrine box copy follows them.
+  - Four-plate curtain: crossfade + 1.02 drift on /safety only (opt-in props on `CurtainChapters`).
+  - Kit: field-manual notes; text transitions on transform/opacity with cubic-bezier(0.22, 1, 0.36, 1).
+  - Numbers: no SAMPLE tags. The unverified 14,800 hours / 0 injuries and the ₹10 L figure are withdrawn; four protocol figures
+    instead (21 stallions vet-checked daily, 45-minute sessions, 6 cadets at most per batch, 1 ground spotter per mounted drill).
+  - Removed the now-unused "ledger" gallery layout. Claims ledger (Blueprint Part 9) updated.
+  - Checked: lint (0 errors), typecheck, 387 unit tests, build, e2e 23/23; screenshots in `docs/screenshots/2026-11-29-safety/`.
+- [x] **29 Nov 2026 · The storm film on /journal (owner's clip).** A silent, black-and-white study of horses drawn in storm cloud
+  (16 s), placed as an interlude between the Traditional Lore manifesto and the eight pillars (`StormFilm.tsx`, copy in
+  `lore.film`, `lib/content/legend.ts`). Web copies in `public/video/storm-herd*` (H.264 yuv420p, faststart, no audio track;
+  2.3 MB desktop, 0.7 MB phone, WebP posters). It plays muted and only while on screen (`TitleLoopVideo`); reduced motion and Data
+  Saver show the poster. Words sit beneath the film; the caption says it is art, not footage of BSAH horses. Checked: lint,
+  typecheck, 387 unit tests, build, e2e 23/23; screenshots in `docs/screenshots/2026-11-29-storm-film/`.
+- [x] **29 Nov 2026 · Act II close-out: Ch 11 The Guardian (/parents), Ch 12 The Hall of Valour (/cadets), STPCI council page.**
+  Checklist: `docs/ACT2_DIRECTIVE_CHECKLIST.md`.
+  - **/parents:**
+    - Hero anchor line.
+    - Five windows rebuilt as a scroll-tied pinned scene (`GuardianWindows.tsx`, no timers). Window 04 shows the real passport
+      render (`passportCover`) with the new caption.
+    - Morning cards without SAMPLE (00:14–00:58, new caption). The shared curtain has hysteresis and smooth reversal.
+    - Receipt line on school-partnership discounts.
+    - Q08 reworded; Q09 and Q10 added.
+    - Form steps re-fitted: campus, school and experience on Step 02; batch and live summary on Step 03; email-or-phone
+      checked on Step 01; scroll-to-step on phones.
+    - Duplicate "Enrol a cadet." banner removed.
+  - **/cadets:**
+    - The cards and the uniform collection follow the theme (they vanished in dark mode). Photo labels sit on dark gradients.
+    - Uniform photo is the same cadet without a horse.
+    - Passport follows the KGN Xerox print layout (blank identity fields, rank seals, logged hours, sign-off stamp, QR;
+      no sample record).
+    - Six-stage day, no clock times.
+    - Skeleton overlay removed from the reels.
+    - Closing line above "Confidence begins with a quiet hello.".
+  - **STPCI:**
+    - New `/stpci` "The Council" page under Chapter 16, with the medal turning continuously and the federation pathway.
+    - The footer seal and label link to it, as do the STPCI mentions on /cadets.
+  - `/passport` redirects to `/sovereign`, because the printed insert cards carry that address.
+  - **Flagged for the owner:** the print job sheet's rank names and 13-row matrix differ from the site; its figures need
+    confirming before print; the /cadets title card still shows the hooked-ear photo.
+  - **Checked:**
+    - lint (0 errors), typecheck, 399 unit tests, build, e2e 25/25.
+    - WCAG contrast audit (light and dark): 0 failures.
+    - Screenshots in `docs/screenshots/2026-11-29-act2/`.
+- [x] **29 Nov 2026 · PR #31 review before merge (independent code review + directive coverage audit).**
+  - **Fixed:**
+    - The shared curtain (`CurtainChapters`) replayed a reversed transition backwards when interrupted. It now settles a
+      reversed timeline at its start and a forward one at its end before retiring it.
+    - The kit name on /safety is read once per change: a stable live region sits outside the keyed motion block.
+    - The five windows on /parents never show two captions at once, and the picture is never thinned mid-change. Phones
+      under 700 px tall hide the label, clamp the caption and keep the picture at least 28svh.
+    - The passport QR opens /verify and prints no sample cadet code. The passport print copy moved to
+      `lib/content/academy.ts` (`passportPrint`).
+    - The morning-card times are described correctly as minutes from arrival at the stable.
+    - The /journal manifesto text is readable in dark mode (parchment ink).
+    - "ENTRIES OPEN" on /tournaments used a hard-coded light hex (1.10:1 on the light page). It now uses the gold role token.
+  - **The contrast audit had a blind spot, now closed.** It read only `rgb()` colours, but Tailwind 4 writes translucent fills as
+    `oklab()`, so those backgrounds were skipped. The audit now resolves every CSS colour through the browser and composites
+    translucent fills onto the ground beneath them. That surfaced 41 older failures on 10 pages, all fixed with role tokens
+    (`tests/contrast-tokens.test.mjs` pins them):
+    - /tournaments fixture board:
+      - It sat on `bg-black/40`, a leftover from the retired dark scenes that turned the light board grey (gold status 2.3:1).
+        It now uses the house `.plate`.
+      - The header and the rows share one grid, so the column labels sit over their columns, and the status column fits
+        "ENTRIES OPEN →".
+    - Covenant panel on /history/india, /history/world, /story/pratap-chetak and /story/rani-lakshmibai:
+      - It mixed in `--color-ember`, which turns to dark leather in the dark theme (body text 2.6:1). It now has its own fixed
+        `--hs-panel`.
+      - The kicker is a deeper gold (3.4:1 before, now AA).
+    - /stride and /anatomy movement-lab notes: `text-caramel`, the dark-theme brass, 2.85:1 on ivory, is now `text-brass`.
+    - The story-reel top-bar sub-label (/curriculum, /fleet, /tournaments): `text-sand/60` is now `text-dust`.
+  - **Coverage:** every line of the Shield directive, the Act II directive and the KGN Xerox job sheet is done or adjusted on the
+    owner's instruction. Owner items still open:
+    - documentary photography for the four safety frames;
+    - the clean-ear uniform photo and the /cadets title card;
+    - the saddle-room still;
+    - the job sheet's rank names and figures before print.
+  - **Link map** (`docs/LINK_MAP.md`): 64 pages crawled (after merging main: PR #33 folded the old 01C page into 01B), 0 broken links, 0 missing anchors, every chapter and sub-page in the
+    sitemap.
+  - **Checked on the final build:**
+    - lint (0 errors), typecheck, 406 unit tests (with main merged), build, e2e 25/25;
+    - WCAG contrast audit on all 47 sitemap pages, light and dark: 0 failures.
+    - Text over photographs relies on its gradient and is checked by eye in the screenshots.
+- [x] **Session 29 Nov 2026 · Chapter 13 · The Citadel (founder's master directive + the owner's two adjustments).**
+  - **Map (part 01):** the satellite map's pan limits no longer force a zoom that cut off north India on wide screens (maxBounds
+    widened, minZoom 2); "All India" frames Dehradun/Jodhpur to Kerala; the tilt is levelled whenever the camera reaches the national
+    view; the zoom buttons moved top-right under the toolbar (the place card covered them). Ten separate circuits with the directive's
+    25 corridors verbatim (`network` in schools.ts), a pin per circuit city plus 01C at Vijayawada and Marwar; no school names anywhere.
+    Zone 01 is corridors only (owner's answer): 01A and 01B in Hyderabad, the old 01C Gachibowli page folded into 01B (redirect), fleet,
+    records and the sample cadet moved with it. Hub rows, popups and pages show "Planned corridor · 6-stall base", never a tier.
+  - **Scroll glitch:** "10 circuits mapped" is a handled scroll (Lenis re-measured first, its own anchor handler kept out); the Zones
+    map placeholder reserves the map's full height. Lands exactly under the bar at 1440 and 390, no backward jumps.
+  - **Partnership (part 02):** "THE PARTNERSHIP MODEL · Your campus builds the arena. BSAH commands the standard." with the three lines
+    verbatim (also on /sovereign-ledger, which renders the same section); revenue terms stay gated; access hint names the gift box.
+  - **Part 03:** Five Doors gallery deleted (images kept); the three pavilion tabs and 1.5–3 acre copy off the page; new
+    `SixStallCitadel` section (Option A 60×60 square, Option B 60 ft round pen, drawn to one scale; the stable schedule; the owner's
+    estimate line **~₹8.5–11.5 Lakhs**, never ₹15.50–20.70 L). **Sovereign Council archived, not deleted:** `council.visible = false`.
+    Gated brief and MOU now on the 6-stall base (clause 1, `{capex}` ~₹8.5–11.5 Lakhs, tier select removed). `/schools/network`
+    redirects to `/schools#network`. "groom quarters" is public copy now, so it left the board-term leak lists.
+  - Checked: typecheck, lint (0 errors), 388 unit tests, build, e2e 23/23 (board-term scan clean); map framing at 1366/1440/1920/390,
+    zoom-out, overlap and scroll measured in Playwright (map imagery stubbed: no MapTiler key in this container); screenshots in
+    `docs/screenshots/2026-11-29-ch13/`.

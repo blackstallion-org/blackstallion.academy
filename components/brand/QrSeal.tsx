@@ -7,8 +7,9 @@ const ORIGIN = "https://blackstallion.academy";
  * The Passport QR seal: a real, scannable QR code that resolves to the public verification page for
  * a passport code. It encodes only the public code (never names or private records).
  */
-export function QrSeal({ code, label = "Scan to verify", className, tone = "dark" }: { code: string; label?: string; className?: string; tone?: "dark" | "light" }) {
-  const url = `${ORIGIN}/verify/${encodeURIComponent(code)}`;
+export function QrSeal({ code, href, label = "Scan to verify", className, tone = "dark" }: { code?: string; href?: string; label?: string; className?: string; tone?: "dark" | "light" }) {
+  // Without a code (a blank passport page), the seal opens the public verification page itself, where a code is typed in.
+  const url = href ?? (code ? `${ORIGIN}/verify/${encodeURIComponent(code)}` : `${ORIGIN}/verify`);
   const { d, size } = qrPath(encodeQr(url));
   const fg = tone === "dark" ? "#171513" : "#F3EDE2";
   const bg = tone === "dark" ? "#F3EDE2" : "#171513";
@@ -19,7 +20,7 @@ export function QrSeal({ code, label = "Scan to verify", className, tone = "dark
         <path d={d} fill={fg} />
       </svg>
       <figcaption className="font-mono text-[0.6rem] tracking-[0.12em] text-current">
-        {label} · {code}
+        {code ? `${label} · ${code}` : label}
       </figcaption>
     </figure>
   );

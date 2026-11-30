@@ -6,9 +6,24 @@ import { cn } from "@/lib/utils";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** "CHAPTER 05 / 24 · ACT II · THE CADET & THE ARENA" */
-export function ReelMark({ n, act: fallbackAct, className }: { n: number; act?: Act; className?: string }) {
+export function ReelMark({ n, act: fallbackAct, titled, className }: { n: number; act?: Act; titled?: boolean; className?: string }) {
   // The act always comes from site.ts by the page's number, so moving a page between acts is one edit (28 Nov 2026).
-  const act = [...reels, ...tools].find((p) => p.n === n)?.act ?? fallbackAct ?? "legend";
+  const page = [...reels, ...tools].find((p) => p.n === n);
+  const act = page?.act ?? fallbackAct ?? "legend";
+  // `titled` (founder's Chapter 10 directive, 29 Nov 2026): "ACT II · THE CADET & THE ARENA • CHAPTER 10: THE SHIELD".
+  if (titled) {
+    return (
+      <p className={cn("label flex flex-wrap items-center gap-x-3 gap-y-1 text-brass", className)}>
+        <span>
+          Act {acts[act].numeral} · {acts[act].name}
+        </span>
+        <span aria-hidden className="text-gold">•</span>
+        <span className="font-mono text-[0.7rem] tracking-[0.12em] text-gold">
+          CHAPTER {pad(n)}: {page?.title.toUpperCase()}
+        </span>
+      </p>
+    );
+  }
   return (
     <p className={cn("label flex flex-wrap items-center gap-x-3 gap-y-1 text-brass", className)}>
       <span className="font-mono text-[0.7rem] tracking-[0.12em] text-gold">

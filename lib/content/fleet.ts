@@ -7,7 +7,7 @@ import type { MediaKey } from "./media";
  * reads "Registered" until the real ISO 11784 numbers are supplied (owner's developer, 29 Nov 2026).
  */
 
-export type HubSlug = "zone-01a-financial-district" | "zone-01c-gachibowli" | "zone-01b-begumpet";
+export type HubSlug = "zone-01a-financial-district" | "zone-01b-begumpet";
 
 export type Stallion = {
   id: string;

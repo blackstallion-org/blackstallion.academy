@@ -8,7 +8,7 @@ import type { MediaKey } from "@/lib/content/media";
  * no /legend photographs on the home page); two of them are atmospheric dust frames until the shoot supplies more. `time` is the small mono kicker on each frame.
  */
 export type CurtainChapter = { image?: MediaKey; photo?: { src: string; alt: string; position: string }; credit?: string; time: string; title: string; line: string; kicker?: string; cue?: "bow" };
-export type CurtainSet = { label: string; chapters: CurtainChapter[]; transition?: "curtain" | "fade" };
+export type CurtainSet = { label: string; chapters: CurtainChapter[] };
 
 export const curtains = {
   home: {
@@ -43,7 +43,7 @@ export const curtains = {
     chapters: [
       { image: "schoolAerial", time: "I", title: "A campus, ready.", line: "A new riding arena beside the school grounds, seen from above at dusk." },
       { image: "schoolArenaNight", time: "II", title: "Under floodlights.", line: "A floodlit arena for the evening session." },
-      { image: "bgPavilion", time: "III", title: "Beside the arena.", line: "A sandstone pavilion where families can watch." },
+      { image: "bgPavilion", time: "III", title: "Beside the arena.", line: "A shaded pavilion where families can watch." },
       { image: "tournPodium", time: "IV", title: "On the circuit.", line: "Three cadets on a podium receiving medals." },
     ],
   },
@@ -58,8 +58,6 @@ export const curtains = {
   },
   science: {
     label: "The saddle, in four frames",
-    // Owner, 29 Nov 2026: smoother step changes on /science (cross-dissolve with a short drift; the four steps are unchanged).
-    transition: "fade",
     chapters: [
       { image: "whyCrisis", time: "I", title: "The slouch.", line: "Hours over a screen teach the body to fold forward." },
       { image: "whyCure", time: "II", title: "The stack.", line: "In the saddle the spine stacks: head over shoulders over hips." },

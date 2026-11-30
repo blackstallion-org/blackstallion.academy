@@ -3,7 +3,7 @@ import { network } from "./schools";
 
 /**
  * Copy and markers for the national sculpture on /schools (components/sections/schools/india-map).
- * Every marker is either one of the six target circuits (the same corridors the Pan-India section lists, shown as prospects:
+ * Every marker is either one of the target circuits (the same corridors the Pan-India section lists, shown as prospects:
  * no campus is operating anywhere on this map) or a heritage place the site already writes about (anatomy.ts, academy.ts).
  * Nothing here is a school, a signed partner or an invented campus. Coordinates live in india-map-places.json, which the
  * data build also reads to check each point lies inside India's outline.
@@ -47,22 +47,26 @@ const at = (id: string) => {
   return p;
 };
 
-/** Which place stands for each circuit of the network, and how to say where it is. */
+/**
+ * Which place stands for each circuit of the network, and how to say where it is. 29 Nov 2026: the network has ten circuits; this
+ * (unused) relief sculpture's baked data holds six city points, so only the circuits with a baked point appear on it. The satellite
+ * map (satellite-map.ts) carries all ten with its own coordinates.
+ */
 const anchors: Record<string, { id: string; location: string; body: string; link?: MapPlace["link"] }> = {
   "01": {
     id: "hyderabad",
     location: "Hyderabad, Telangana",
-    body: "The first circuit, and the one with a plan on paper: three proposed corridors around Hyderabad, with sample planning figures (not operating campuses).",
-    link: { label: "See the three Hyderabad corridors", href: "#hubs" },
+    body: "The first circuit, and the one with a plan on paper: two proposed corridors in Hyderabad and the Vijayawada–Amaravati corridor, with sample planning figures (not operating campuses).",
+    link: { label: "See the Hyderabad corridors", href: "#hubs" },
   },
-  "02": { id: "new-delhi", location: "New Delhi, National Capital Region", body: "Gurugram, Greater Noida and the diplomatic and heritage-school belt of New Delhi: three target corridors." },
-  "03": { id: "mumbai", location: "Mumbai, Maharashtra", body: "From the metropolitan day schools of Mumbai and Pune to the residential plateau at Panchgani and Mahabaleshwar." },
-  "04": { id: "bengaluru", location: "Bengaluru, Karnataka", body: "Two Bengaluru belts for new international campuses, and the century-old hill boarding schools of Ooty and Kodaikanal." },
-  "05": { id: "dehradun", location: "Dehradun, Uttarakhand", body: "The boarding-school north: the Doon Valley, the Ajmer–Jaipur royal corridor and the ridges around Shimla and Solan." },
-  "06": { id: "kolkata", location: "Kolkata, West Bengal", body: "Heritage schools of Kolkata, and the progressive residential campuses of the Malwa plateau around Indore and Bhopal." },
+  "02": { id: "new-delhi", location: "New Delhi, National Capital Region", body: "Gurugram, Greater Noida and the institutional belt of New Delhi: three target corridors." },
+  "04": { id: "mumbai", location: "Mumbai, Maharashtra", body: "From the metropolitan schools of Mumbai and Pune to the boarding belt at Panchgani." },
+  "05": { id: "bengaluru", location: "Bengaluru, Karnataka", body: "Three Bengaluru belts: Whitefield and Sarjapur, the northern corridor to Devanahalli, and Electronic City to Kanakapura." },
+  "08": { id: "dehradun", location: "Dehradun, Uttarakhand", body: "The boarding-school north: the Doon Valley and Mussoorie foothills, and the ridges around Shimla and Solan." },
+  "10": { id: "kolkata", location: "Kolkata, West Bengal", body: "The heritage schools of Alipore and Ballygunge, and the academic axis of Salt Lake and New Town." },
 };
 
-const circuits: MapPlace[] = network.map((zone) => {
+const circuits: MapPlace[] = network.filter((zone) => anchors[zone.code]).map((zone) => {
   const a = anchors[zone.code];
   const p = at(a.id);
   return {
@@ -116,7 +120,7 @@ const heritage: MapPlace[] = [
 export const mapPlaces: MapPlace[] = [...circuits, ...heritage];
 
 export const mapCopy = {
-  regionLabel: "Interactive relief map of India with six target circuits and two heritage places",
+  regionLabel: "Interactive relief map of India with target circuits and two heritage places",
   hintPointer: "Drag to turn · Ctrl or ⌘ + scroll, or the buttons, to zoom · Shift + drag to move",
   hintTouch: "Drag sideways to turn · pinch to zoom · two fingers to move",
   hintKeys: "Arrow keys turn it, + and − zoom, Esc returns to the whole country.",

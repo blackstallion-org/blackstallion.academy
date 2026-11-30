@@ -79,8 +79,11 @@ export type ChapterNoteContent = {
   inscription: string;
   voice: string;
   body: string;
-  items: { title: string; line: string }[];
+  /** An item's title becomes a link when it has `href`. */
+  items: { title: string; line: string; href?: string }[];
   cta?: { label: string; href: string };
+  /** A crest beside the label that links on, e.g. the STPCI council's seal to /stpci (Act II directive, 29 Nov 2026). */
+  badge?: { image: string; alt: string; label: string; href: string };
 };
 
 /** Chapter 12 · The Hall of Valour: the competitive pathway. */
@@ -93,9 +96,10 @@ export const hallPathway: ChapterNoteContent = {
   items: [
     { title: "Intra-school mounted meets", line: "Parades and flatwork meets inside each partner campus, judged on seat, aids and turnout." },
     { title: "Varsity colours", line: "Awarded to cadets who represent their school: earned by rank, conduct and attendance, never bought." },
-    { title: "STPCI & EFI championships", line: "Regional qualifiers and national interscholastic Tent Pegging championships for Sovereign Cadet teams." },
+    { title: "STPCI & EFI championships", line: "Regional qualifiers and national interscholastic Tent Pegging championships for Sovereign Cadet teams.", href: "/stpci" },
   ],
   cta: { label: "The Circuit: hubs and fixtures", href: "/tournaments" },
+  badge: { image: "/brand/stpci-medal.webp", alt: "", label: "The Council · STPCI", href: "/stpci" },
 };
 
 /** Chapter 16 · The Circuit: showcases and bootcamps. */

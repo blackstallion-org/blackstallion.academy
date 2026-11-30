@@ -23,7 +23,8 @@ export default function AnatomyPage() {
       <AnatomyTitle />
 
       {/* §1 · Specimen Plate 02: the seven-point conformation study (29 Nov 2026: the same plate and card as the home page) */}
-      <section data-parallax-skip aria-labelledby="plate-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
+      {/* `id="study"`: the Monument chapter's "Open the seven-point study" links here (lib/content/chapters.ts). */}
+      <section id="study" data-parallax-skip aria-labelledby="plate-h" className="gutter relative scroll-mt-24 py-[clamp(6rem,14vh,12rem)]">
         <Label>Read it four ways</Label>
         <Headline id="plate-h" technique="words" className="mt-4" inscription="Seven points," voice="seven lessons." />
         <ScrollRevealText className="t-story mt-6 max-w-2xl text-sand">

@@ -85,6 +85,10 @@
 .bsah-pin.is-hot .bsah-pin__dot {
   transform: scale(1.35);
 }
+.bsah-pin--label-left .bsah-pin__label {
+  left: auto;
+  right: 18px;
+}
 .bsah-pin.is-hot .bsah-pin__label,
 .bsah-pin:hover .bsah-pin__label {
   background: rgba(243, 237, 226, 0.96);
@@ -335,6 +339,24 @@
 }
 .bsah-sat .maplibregl-ctrl-group button + button {
   border-top: 1px solid var(--panel-line);
+}
+/* The zoom buttons sit top-right, under the toolbar row (Chapter 13 directive: the place card at the bottom covered them). */
+.bsah-sat .maplibregl-ctrl-top-right {
+  top: 3.75rem;
+}
+/* On a phone the panel's toolbar wraps to two rows (All India; then tour, reset and full screen). */
+@media (max-width: 639px) {
+  .bsah-sat[data-hero="off"] .maplibregl-ctrl-top-right {
+    top: 7rem;
+  }
+}
+.bsah-sat[data-hero="on"] .maplibregl-ctrl-top-right {
+  top: 9.5rem;
+}
+@media (min-width: 768px) {
+  .bsah-sat[data-hero="on"] .maplibregl-ctrl-top-right {
+    top: 10.5rem;
+  }
 }
 .bsah-sat .maplibregl-cooperative-gesture-screen {
   font-family: inherit;

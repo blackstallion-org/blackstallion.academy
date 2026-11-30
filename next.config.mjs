@@ -130,6 +130,9 @@ const nextConfig = {
     return [
       { source: "/admissions", destination: "/parents", permanent: true },
       { source: "/hubs", destination: "/schools", permanent: true },
+      // Chapter 13 directive (29 Nov 2026): the owner calls the network "/schools/network"; the former 01C Gachibowli page folded into 01B.
+      { source: "/schools/network", destination: "/schools#network", permanent: false },
+      { source: "/schools/zone-01c-gachibowli", destination: "/schools/zone-01b-begumpet", permanent: true },
       { source: "/hub/:slug", destination: "/schools/:slug", permanent: true },
       { source: "/mou-request", destination: "/schools/mou", permanent: true },
       { source: "/command-ai", destination: "/command", permanent: true },
@@ -143,6 +146,9 @@ const nextConfig = {
       { source: "/lakshmibai", destination: "/story/rani-lakshmibai", permanent: true },
       { source: "/pratap-chetak", destination: "/story/pratap-chetak", permanent: true },
       { source: "/alexander-bucephalus", destination: "/story/alexander-bucephalus", permanent: true },
+      // 29 Nov 2026: the printed weekly insert cards (KGN Xerox job sheet 02) say "blackstallion.academy/passport"; it opens the
+      // signed-in cadet dashboard with the passport code and QR. Temporary, so the target can change without cached redirects.
+      { source: "/passport", destination: "/sovereign", permanent: false },
     ];
   },
 };

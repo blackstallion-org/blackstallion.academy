@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
-import { reelNo } from "@/lib/content/site";
 import { Headline } from "@/components/film/Headline";
 import { Cta, Label } from "@/components/film/Marks";
 import { Reveal } from "@/components/film/Reveal";
 import { HubMap, ModelFlow, PanIndiaNetwork, SchoolArenaShowcase, SchoolsTitle } from "@/components/sections/schools/SchoolScenes";
-import { HomeThresholds } from "@/components/sections/home/HomeThresholds";
-import { CampusExperience } from "@/components/sections/schools/campus/CampusExperience";
+import { SixStallCitadel } from "@/components/sections/schools/SixStallCitadel";
 import { SovereignCouncil } from "@/components/sections/schools/SovereignCouncil";
 import { SealedInvitation } from "@/components/sections/schools/SealedInvitation";
-import { seals } from "@/lib/content/schools";
+import { council, seals } from "@/lib/content/schools";
 import { PageCurtain } from "@/components/sections/shared/PageCurtain";
 import { SchoolRingProgramme } from "@/components/sections/campaign/CampaignSections";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/schools" },
   title: "The Citadel · For school boards",
-  description: "An equestrian programme on your campus: your school builds the arena and BSAH runs the programme: ex-cavalry training, safety and STPCI/EFI pathways. Three tiers, the Pan-India network and the School Board & Partnership Brief.",
+  description: "An equestrian programme on your campus: your school builds the arena and BSAH runs the programme: ex-cavalry training, safety and STPCI/EFI pathways. The Standard 6-Stall Citadel, the ten-circuit Pan-India network and the School Board & Partnership Brief.",
 };
 
 export default function SchoolsPage() {
@@ -25,15 +23,16 @@ export default function SchoolsPage() {
       <ModelFlow />
       {/* 14 Nov 2026: the riding ring on campus, the programme's main image (AI illustrations of the concept). */}
       <SchoolRingProgramme />
-      {/* 29 Nov 2026: the tuition-return simulator moved into the gated School Board & Partnership Brief (/schools/access). */}
-      <CampusExperience />
+      {/* 29 Nov 2026: the tuition-return simulator moved into the gated School Board & Partnership Brief (/schools/access).
+          Chapter 13 directive (29 Nov 2026): the three pavilion tabs (CampusExperience) and the Five Doors gallery are off this page;
+          one blueprint, the Standard 6-Stall Citadel, takes their place. */}
+      <SixStallCitadel />
       <SchoolArenaShowcase />
-      {/* The Five Doors architectural gallery (owner's directive, 29 Nov 2026: part of Chapter 13 · The Citadel). */}
-      <HomeThresholds />
       <PageCurtain page="schools" />
       <HubMap />
       <PanIndiaNetwork />
-      <SovereignCouncil />
+      {/* Archived, not deleted (owner, 29 Nov 2026): back on when the delegates formally onboard (council.visible in schools.ts). */}
+      {council.visible && <SovereignCouncil />}
       {/* R28/R29 (2 Nov 2026): the sealed card replaces the presentation box over the night-field photograph */}
       <SealedInvitation />
 

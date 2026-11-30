@@ -10,23 +10,24 @@ const photographs = [
   { file: "uniform-detail", title: "Every detail, considered", alt: "Gold embroidered collar, brass buttons, shoulder cord and white gloves on the navy ceremonial uniform" },
 ];
 
+/** Act II directive (29 Nov 2026): role tokens, not the fixed `ink`, so the text follows the light and dark themes. */
 export function UniformCollection() {
   return (
     <section id="uniform-collection" aria-labelledby="uniform-collection-h" className="bg-parch py-20 md:py-28">
       <div className="gutter">
-        <h2 id="uniform-collection-h" className="t-voice text-[clamp(2rem,4vw,4rem)] leading-tight text-ink">One academy. A shared standard.</h2>
-        <p className="mt-5 max-w-2xl text-ink/80">Navy and gold for ceremony. Red and forest green for training. The same attention to dress, care and discipline throughout.</p>
+        <h2 id="uniform-collection-h" className="t-voice text-[clamp(2rem,4vw,4rem)] leading-tight text-bone">One academy. A shared standard.</h2>
+        <p className="mt-5 max-w-2xl text-sand">Navy and gold for ceremony. Red and forest green for training. The same attention to dress, care and discipline throughout.</p>
         <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
           {photographs.map((photo) => (
             <figure key={photo.file}>
               <div className="relative aspect-[3/2] overflow-hidden">
                 <Image src={asset(`/images/academy-uniforms/${photo.file}.webp`)} alt={photo.alt} fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover" />
               </div>
-              <figcaption className="t-voice mt-4 text-2xl text-ink">{photo.title}</figcaption>
+              <figcaption className="t-voice mt-4 text-2xl text-bone">{photo.title}</figcaption>
             </figure>
           ))}
         </div>
-        <p className="mt-8 text-sm text-ink/70">AI-generated uniform and training illustrations based on the academy’s visual references.</p>
+        <p className="mt-8 text-sm text-dust">AI-generated uniform and training illustrations based on the academy’s visual references.</p>
       </div>
     </section>
   );
