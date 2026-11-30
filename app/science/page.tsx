@@ -39,7 +39,7 @@ export default function SciencePage() {
       <section aria-labelledby="claims-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
           <div className="lg:sticky motion-reduce:lg:static lg:top-28 lg:self-start">
-            <Label>What riding gives a child</Label>
+            <Label>The honest part</Label>
             <Headline id="claims-h" className="mt-4" inscription="What we can" voice="stand behind." />
             <p className="mt-6 max-w-sm text-sand">Physical strength, a steadier heart and a calmer mind: what time in the saddle builds in a growing child, with the sources behind it.</p>
           </div>

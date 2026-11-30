@@ -2026,3 +2026,11 @@ progress in another session. Not tested: Safari and a real phone.
   - **Not done:** `all_website_data.json` was not regenerated (no TypeScript runner in this container).
   - Checked: typecheck, lint (0 errors in touched files), 406 unit tests, build; Playwright at 1440 and 390 for /science, /why,
     /privacy, /gallery, /contact, home §7 and the Cadets menu (1366, 1440); reduced motion on /why and /contact.
+  - **Review pass (same day):** the guide's film (about 5.6 MB) was fetched as soon as the page mounted, so every home-page
+    visit downloaded it even without reaching section 7. `CursorScrubVideo` now waits until its stage is within a screen of the
+    viewport (IntersectionObserver); measured: 0 film requests at the top of the home page, 1 once section 7 is near, and
+    /command's hero still loads it at once. The /contact guide panel is 16:9 (the 21:9 frame showed side bands). The /science
+    label "The honest part" is kept, per the navigation directive's "keep intact". Re-checked: 406 unit tests, typecheck, build,
+    e2e 25/25 (51 routes, no page errors or CSP violations), all five mega-menus open and close with CLOSE ×, all 42 menu links
+    answer 200, no "Mokila".
+

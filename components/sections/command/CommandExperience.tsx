@@ -18,7 +18,7 @@ export function CommandExperience({ guide = false }: { guide?: boolean }) {
         <p className={styles.eyebrow}>The desk</p>
         {guide ? (
           <div className={styles.guide}>
-            <CursorScrubVideo className="absolute inset-0" fit="contain" objectPosition="50% 100%" />
+            <CursorScrubVideo className="absolute inset-0" fit="cover" objectPosition="50% 100%" />
           </div>
         ) : null}
         <div className={styles.workspace}>

@@ -84,8 +84,7 @@
 .page .eyebrow{text-align:center;margin-bottom:1.5rem}.page .workspace{display:block;margin-top:0}.page .main{max-width:980px}
 
 /* The Command's guide above the desk terminal (/contact). */
-.guide { position: relative; overflow: hidden; aspect-ratio: 21 / 9; margin-bottom: 1.75rem; border-radius: 2px; }
-@media (max-width: 800px) { .guide { aspect-ratio: 4 / 3; } }
+.guide { position: relative; overflow: hidden; aspect-ratio: 16 / 9; max-height: 62svh; margin: 0 auto 1.75rem; border-radius: 2px; }
 
 /* Dark mode */
 :global(html[data-theme="dark"]) :is(.page, .teaser) { background: #171412; color: #f0ebe4; }
