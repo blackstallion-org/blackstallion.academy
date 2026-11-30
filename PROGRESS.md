@@ -2134,7 +2134,6 @@ progress in another session. Not tested: Safari and a real phone.
   - Checked: typecheck, lint (0 errors), 388 unit tests, build, e2e 23/23 (board-term scan clean); map framing at 1366/1440/1920/390,
     zoom-out, overlap and scroll measured in Playwright (map imagery stubbed: no MapTiler key in this container); screenshots in
     `docs/screenshots/2026-11-29-ch13/`.
- claude/practical-curie-sbo0ds
 - [x] **Session 30 Nov 2026 · Act III close-out: Chapter 16 The Circuit, 17 The Sovereign Ledger, 18 The Gate & Command** (founder's two
   directives, 30 Nov 2026).
   - **/tournaments:** the medal enters on opacity only (the 0.92→1 scale caused the load pop) on its own layer, and the GLB is preloaded with
@@ -2166,7 +2165,6 @@ progress in another session. Not tested: Safari and a real phone.
     "inaugural honours"; the HQ coordinates drop the repeated City cell. Verified: 126/126 rendered-page checks on a fresh production build
     (every directive line, removals, fixture redirects, one model download, one visible reel title per frame on /tournaments, /curriculum
     and /fleet, reduced motion, focus rings, nav clearance), 418 unit tests, typecheck, lint 0 errors, build.
-=======
 - [x] **30 Nov 2026 · Chapter 14 · The Studbook (/fleet): founder's master directive.** *(Superseded: PR #32's implementation is the one on main; PR #35 took main's version when it merged main, and keeps only its tests, adapted to main, and the portrait batch.)*
   Checklist: `docs/FLEET_CH14_CHECKLIST.md`.
   - **Roster:** the directive's twelve, verbatim (7 Marwari, 5 Kathiawari). Chetak IX, Veer, Tofan, Bahadur and Kala Bhairav are
@@ -2287,4 +2285,3 @@ progress in another session. Not tested: Safari and a real phone.
     e2e 25/25 (51 routes, no page errors or CSP violations), all five mega-menus open and close with CLOSE ×, all 42 menu links
     answer 200, no "Mokila".
 
-main

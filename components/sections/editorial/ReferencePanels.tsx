@@ -71,17 +71,10 @@ export function FirstRideEditorial() {
 const materials = [
   // 30 Nov 2026: Leather, Sage and Chestnut use the matching studio set (directive Part 04 §5.1), one backdrop and light
   // the shipped WebP of the same still (0.5 MB); the 7.3 MB PNG master went through the image optimiser on every cold request (17 Nov 2026 audit)
-claude/sleepy-darwin-xob7wb
-  { image: asset("/media/legend-sand.webp"), alt: "Light-coated Marwari horse", name: "Ivory", color: "#e2d3c2" },
+  { image: asset("/media/legend-sand.webp"), alt: "A Marwari's hooves lifting out of pale desert sand", name: "Ivory", color: "#e2d3c2" },
   { image: asset("/images/equipment/studio-stirrups.webp"), alt: "A pair of stirrup irons hanging from chestnut leather stirrup leathers", name: "Chestnut", color: "#844628" },
   { image: asset("/images/equipment/studio-horseshoes.webp"), alt: "Three hand-forged horseshoes on a dark wooden board", name: "Sage", color: "#78735b" },
   { image: asset("/images/equipment/studio-saddle.webp"), alt: "A brown leather saddle with hand-stitched seams on a plinth", name: "Leather", color: "#271c17" },
-
-  { image: asset("/media/legend-sand.webp"), alt: "A Marwari's hooves lifting out of pale desert sand", name: "Ivory", color: "#e2d3c2" },
-  { image: asset("/images/equipment/stable-bridles.webp"), alt: "Leather bridles in the stable", name: "Chestnut", color: "#844628" },
-  { image: asset("/images/equipment/horseshoe-farrier.webp"), alt: "Farrier at work with a horseshoe", name: "Sage", color: "#78735b" },
-  { image: asset("/images/equipment/traditional-saddle.webp"), alt: "Traditional riding saddle", name: "Leather", color: "#271c17" },
-main
 ];
 
 /** The reference palette becomes a useful visual index of the equipment story. */
