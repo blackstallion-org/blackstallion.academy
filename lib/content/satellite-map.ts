@@ -1,5 +1,5 @@
 import type { HubSlug } from "./fleet";
-import { hubs, hubStatusLabel, network } from "./schools";
+import { hubPublicLine, hubs, network } from "./schools";
 
 /**
  * Data for the satellite map in the Zones section of /schools (components/sections/schools/SatelliteZoneMap.tsx).
@@ -63,10 +63,11 @@ export const hubPlaces: SatellitePlace[] = hubs.map((h) => {
     kind: "hub",
     label: `${c.id} ${h.area}`,
     lonLat: c.lonLat,
-    eyebrow: `Zone ${c.id} · Planned corridor · 6-stall base`,
+    eyebrow: `Zone ${c.id} · 6-stall base`,
     title: h.name.replace(/^Zone \w+ · /, ""),
     location: `${h.area}, Hyderabad`,
-    status: hubStatusLabel[h.status],
+    // Chapter 16 directive (30 Nov 2026): the public line, not the commercial lifecycle ("Proposed · not contracted").
+    status: hubPublicLine,
     body: h.note,
     facts: [
       { k: "Stallions", v: `${h.stallions} (planning figure)` },

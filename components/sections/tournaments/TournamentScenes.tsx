@@ -219,7 +219,7 @@ export function Laurels() {
           </div>
         </div>
         <div>
-          <Label>Inaugural honours</Label>
+          <Label>Championship honours</Label>
           <Headline id="laurels-h" className="mt-4" inscription="The Governor’s laurels" voice="inaugural honours." />
           <ol className="mt-10 flex flex-col">
             {laurels.map((l, i) => (

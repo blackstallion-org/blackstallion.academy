@@ -3,7 +3,7 @@ import Link from "next/link";
 import { GateTitle, Gates } from "@/components/sections/contact/Gates";
 import { GateBondScene } from "@/components/sections/contact/GateBondScene";
 import { CommandExperience } from "@/components/sections/command/CommandExperience";
-import { corridors, entity, hq } from "@/lib/content/site";
+import { corridors, hq } from "@/lib/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -43,9 +43,8 @@ export default function ContactPage() {
 
       {/* §4 · Coordinates */}
       <section aria-label="Coordinates" className="gutter relative pb-[clamp(6rem,14vh,12rem)]">
-        <dl className="grid gap-px bg-line md:grid-cols-3">
+        <dl className="grid gap-px bg-line md:grid-cols-2">
           {[
-            ["City", entity.city],
             ["Office", hq.office],
             ["Desk hours", hq.hours],
           ].map(([k, v]) => (

@@ -14,6 +14,7 @@ const ledger = await loadTs("lib/content/ledger.ts");
 const gates = await loadTs("lib/content/gates.ts");
 const site = await loadTs("lib/content/site.ts");
 const schools = await loadTs("lib/content/schools.ts");
+const satellite = await loadTs("lib/content/satellite-map.ts");
 
 const circuitSources = ["app/tournaments/page.tsx", "app/tournaments/[slug]/page.tsx", "components/sections/tournaments/TournamentScenes.tsx"];
 
@@ -82,11 +83,14 @@ test("/tournaments: the Governor's Laurels replace the hall of champions; no win
   }
 });
 
-// The map popups keep their "Proposed · not contracted" status (tests/satellite-map.test.mjs, Chapter 13): the directive names the cards.
-test("Zone 01 hub cards: public wording, no internal sales notes", async () => {
+test("Zone 01 hub cards and map cards: public wording, no internal sales notes", async () => {
   assert.equal(schools.hubPublicLine, "Target Academic Corridor · Partner School Hubs Forming");
   const scenes = await read("components/sections/schools/SchoolScenes.tsx");
   assert.doesNotMatch(scenes, /not contacted|not contracted|hubStatusLabel/);
+  for (const p of satellite.hubPlaces) {
+    assert.equal(p.status, schools.hubPublicLine);
+    assert.doesNotMatch(`${p.eyebrow} ${p.status}`, /not contracted|not contacted|Planned corridor/);
+  }
 });
 
 test("/tournaments keeps the peg run, the showcases and the doctrine; scrolls natively", async () => {
@@ -133,7 +137,7 @@ test("/contact: corridors, fees, desk and HQ as directed; no demo, sample or dra
   assert.match(await read("components/sections/contact/GateBondScene.tsx"), /Every cadet meets an assigned horse before the first lesson: an open hand, a pause, and the horse chooses to come\s+the last few centimetres\./);
   const terminal = await read("components/sections/command/Terminal.tsx");
   assert.doesNotMatch(terminal, /Demo:|DEMO MODE|Not connected to live|Questions are not saved/);
-  assert.doesNotMatch(await read("lib/content/command.ts"), /This demo/);
+  assert.doesNotMatch(await read("lib/content/command.ts"), /This demo|standings kept by regional zone|fixture shown on the site is a sample/);
   assert.doesNotMatch(await read("components/sections/shared/LeadFormExtras.tsx"), /pending legal review/);
   assert.doesNotMatch(await read("components/sections/contact/Gates.tsx"), /shares in the tuition/);
 });

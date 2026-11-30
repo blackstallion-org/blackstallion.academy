@@ -2006,8 +2006,9 @@ progress in another session. Not tested: Safari and a real phone.
     the letter-scramble `Flip` is gone; Window · Fixture · Circuit zone · Status, every fixture "Inaugural season · Announcing soon", no dates.
     Fixture slugs lost their years (`governors-cup`, `hyderabad-interschool`, `junior-lancers`; the old addresses 308 to them); fixture pages
     show the window, zone and an indicative order of the day. Hall of champions → `Laurels` (The Governor's Laurels, three honours
-    verbatim, no winners). Hub cards read "Target Academic Corridor · Partner School Hubs Forming" (`hubPublicLine`); the map popups keep
-    "Proposed · not contracted" (guarded by tests/satellite-map.test.mjs). Peg run, showcases and doctrine unchanged.
+    verbatim, no winners). Hub cards and the map's hub cards read "Target Academic Corridor · Partner School Hubs Forming" (`hubPublicLine`; the
+    "Planned corridor" eyebrow and "Proposed · not contracted" status are gone; tests/satellite-map.test.mjs now requires the public line
+    and that each card's body still says the corridor is proposed). Peg run, showcases and doctrine unchanged.
   - **Reel overlap (shared `CinematicStoryReel`, also /curriculum and /fleet):** title zoom capped at 1.35× (was 4.2×), slide frames
     clip, the outgoing title is gone (3.6 s) before the handoff (3.85 s) and the next title fades in after it. Measured: one visible title
     at every 100 ms sample across all three handoffs.
@@ -2023,3 +2024,8 @@ progress in another session. Not tested: Safari and a real phone.
   - Checked: typecheck, lint (0 errors), 418 unit tests (new tests/act3-close.test.mjs), build; screenshots of /tournaments,
     /tournaments/governors-cup, /sovereign-ledger and /contact at 1440 and 390; reel, medal and reduced motion measured in Playwright.
     The map's satellite imagery cannot be checked here (no MapTiler key in this container).
+  - **Review pass (same day):** an independent review of the diff found the map's hub cards still showing the sales wording and the
+    desk's "How do schools compete?" answer still citing standings and a "sample" fixture; both fixed. The Laurels label no longer repeats
+    "inaugural honours"; the HQ coordinates drop the repeated City cell. Verified: 126/126 rendered-page checks on a fresh production build
+    (every directive line, removals, fixture redirects, one model download, one visible reel title per frame on /tournaments, /curriculum
+    and /fleet, reduced motion, focus rings, nav clearance), 418 unit tests, typecheck, lint 0 errors, build.
