@@ -62,7 +62,7 @@ export function SystemsConsole() {
 export { WalkStudy as PulseLine } from "./WalkStudy";
 
 /** §3 · S29 comparison ledger. Signature: each row rules in from the left. */
-export function ComparisonLedger({ cols, rows, note }: { cols: readonly string[]; rows: readonly { k: string; a: string; b: string }[]; note: string }) {
+export function ComparisonLedger({ cols, rows, note, carryover }: { cols: readonly string[]; rows: readonly { k: string; a: string; b: string }[]; note: string; carryover?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.6"] });
   return (
@@ -78,6 +78,7 @@ export function ComparisonLedger({ cols, rows, note }: { cols: readonly string[]
         {rows.map((row, k) => (
           <Row key={row.k} row={row} k={k} n={rows.length} progress={scrollYProgress} />
         ))}
+        {carryover && <p className="t-story mt-10 max-w-3xl border-l-2 border-gold pl-5 text-lede italic leading-snug text-bone">{carryover}</p>}
         <p className="t-ui mt-6 max-w-2xl text-sm text-dust">{note}</p>
       </div>
     </section>

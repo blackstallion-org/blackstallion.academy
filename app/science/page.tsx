@@ -31,7 +31,7 @@ export default function SciencePage() {
       <PageCurtain page="science" />
       <EditorialGallery page="science" />
 
-      <ComparisonLedger cols={comparison.cols} rows={comparison.rows} note={comparison.note} />
+      <ComparisonLedger cols={comparison.cols} rows={comparison.rows} note={comparison.note} carryover={comparison.carryover} />
 
       {/* §4 · S30 footnote ledger */}
       <section aria-labelledby="claims-h" className="gutter relative pb-[clamp(6rem,14vh,12rem)]">

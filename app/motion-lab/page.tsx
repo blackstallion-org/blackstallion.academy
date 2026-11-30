@@ -2,28 +2,45 @@ import Link from "next/link";
 import { Headline } from "@/components/film/Headline";
 import { Label } from "@/components/film/Marks";
 import { MotionLab } from "@/components/sections/motion-lab/MotionLab";
+import { motionLabCopy as copy } from "@/lib/content/motion-lab";
 
-/** A working tool, not a reel: one page, one job. Everything on it comes from the camera or the uploaded video. */
+/**
+ * Chapter 09 · Motion Lab, framed as a Coaching & Movement Awareness Lab (owner's Act II directive, 29 Nov 2026). The models track
+ * the horse only (YOLOX-Nano + RTMPose-m AP-10K), so the copy says so: the rider's alignment is read by the instructor alongside
+ * the video. Everything on the tool itself comes from the camera or the uploaded video.
+ */
 export default function MotionLabPage() {
   return (
     <main id="main" data-parallax-skip className="gutter relative pb-[clamp(4rem,10vh,8rem)] pt-[clamp(7rem,14vh,9rem)]">
       <header className="mb-[clamp(2rem,5vh,3.5rem)] max-w-3xl">
-        <Label>Motion lab · experimental</Label>
-        <Headline id="motion-h" className="mt-4" inscription="The animal," voice="read in motion." animate="none" />
-        <p className="t-story mt-6 max-w-2xl text-lede text-sand">
-          Point a camera at a horse, dog or cat, or upload a video. An AI model that runs on your own device finds each animal, names its species, gives it a number, draws its skeleton over the picture and measures how it moves. Nothing leaves your device unless you choose to save a session to your account.
-        </p>
-        <p className="t-ui mt-4 max-w-2xl border-l-2 border-gold pl-3 text-sm text-sand">
-          Gait and joint-angle readings are estimates from a general animal model. They are a coaching curiosity, not a veterinary diagnosis, and say nothing reliable about lameness or fitness.
+        <Label>{copy.label}</Label>
+        <Headline id="motion-h" className="mt-4" inscription={copy.inscription} voice={copy.voice} animate="none" />
+        <p className="t-story mt-6 max-w-2xl text-lede text-sand">{copy.lead}</p>
+        <p className="t-ui mt-5 max-w-2xl border-l-2 border-gold bg-ember/60 py-2 pl-3 pr-3 text-sm text-bone">
+          <strong className="font-semibold">Not a diagnosis.</strong> {copy.note}
         </p>
       </header>
 
       <MotionLab />
 
+      <section aria-labelledby="bsah-h" className="mt-[clamp(3rem,8vh,6rem)] border-t border-line pt-8">
+        <h2 id="bsah-h" className="label text-gold">{copy.uses.title}</h2>
+        <p className="t-story mt-3 max-w-3xl text-lede text-sand">{copy.uses.body}</p>
+        <ol className="mt-8 grid gap-8 md:grid-cols-3">
+          {copy.uses.points.map((p, i) => (
+            <li key={p.title} className="border-t border-line pt-4">
+              <p className="font-mono text-xs text-gold">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="t-voice mt-2 text-[1.45rem] leading-tight text-bone">{p.title}</h3>
+              <p className="t-ui mt-2 text-sm leading-relaxed text-sand">{p.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section aria-labelledby="how-h" className="mt-[clamp(3rem,8vh,6rem)] grid gap-8 border-t border-line pt-8 md:grid-cols-3">
         <div>
           <h2 id="how-h" className="label text-gold">How it works</h2>
-          <p className="t-ui mt-3 text-sm leading-relaxed text-sand">A small detector (YOLOX-Nano, trained on everyday photographs) finds animals in each frame and names the species (horse, dog, cat and six others it can only box). A tracker keeps one number per animal. A pose model (RTMPose-m, trained on the AP-10K animal data set) then places 17 points inside the box of a tested species (horse, dog, cat): eyes, nose, neck, root of tail, and for each leg the shoulder or hip, elbow or knee and paw. Both run in your browser with LiteRT.js.</p>
+          <p className="t-ui mt-3 text-sm leading-relaxed text-sand">A small detector (YOLOX-Nano, trained on everyday photographs) finds animals in each frame and names the species (horse, dog, cat and six others it can only box). A tracker keeps one number per animal. A pose model (RTMPose-m, trained on the AP-10K animal data set) then places 17 points inside the box of a tested species (horse, dog, cat): eyes, nose, neck, root of tail, and for each leg the shoulder or hip, elbow or knee and paw. Both run in your browser with LiteRT.js. The rider is not tracked: the instructor reads the rider.</p>
         </div>
         <div>
           <h2 className="label text-gold">What it can and cannot do</h2>

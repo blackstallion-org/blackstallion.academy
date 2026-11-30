@@ -137,7 +137,8 @@ export const schoolPayloadSchema = z.object({
   representative_phone: phone,
   official_email: email,
   student_strength: z.coerce.number().int().min(50, "At least 50 students.").max(20000),
-  campus_area_acres: z.coerce.number().min(0.5, "Half an acre or more.").max(1000),
+  // The Standard 6-Stall Citadel needs ~0.18–0.21 acre (Chapter 13 directive, 29 Nov 2026); the old half-acre floor refused it.
+  campus_area_acres: z.coerce.number().min(0.15, "About 0.18 acre or more (the 6-stall base needs ~0.18–0.21 acre).").max(1000),
   authorised: z.literal("on", { message: "Confirm that you are authorised to apply for the school." }),
   requirements: optionalText(1500),
 });

@@ -3,8 +3,7 @@
 The founder's Chapter 14 directive (29 Nov 2026) asks for twelve original portraits (7 Marwari, 5 Kathiawari) made from real reference
 photographs, every one on the same clean neutral studio backdrop, with natural photographic texture. Both image services were out of
 credits on 29 Nov 2026 (Higgsfield 0.25, Lupa 0), so this file and `portrait-batch.json` hold everything needed to run the batch the
-moment Higgsfield is topped up. Until then /fleet shows the six matching studbook stills and a coat swatch for the other six
-(owner's decision).
+moment Higgsfield is topped up. Until then /fleet shows the six matching studbook stills and a named plate for the other six.
 
 ## How to run
 
@@ -14,9 +13,9 @@ moment Higgsfield is topped up. Until then /fleet shows the six matching studboo
 3. `generate_image_batch` with the 13 requests (model `gpt_image_2_6`, 4:5, quality high, 2k; frame III is 16:9). One run, one backdrop.
 4. Review all twelve side by side: same backdrop tone and light, no carpets, tassels, smoke or props, no plastic or CGI look, ears true to
    breed. Regenerate any that drift.
-5. Install: save each as `public/media/fleet-<id>.webp` and `.avif` (sharp, quality 80), add `fleet<Id>` keys to `lib/content/media.ts`,
-   set `image` on each stallion in `lib/content/fleet.ts`, set frame III's image in `lib/content/covenant.ts`, then
-   `node scripts/media-manifest.mjs`. The swatches disappear by themselves.
+5. Install (the /fleet implementation merged in PR #32): save each portrait in `public/images/fleet/portraits/<id>.webp` (and
+   `.avif`), add the stallion's id and file to `fleetPortraits` in `lib/content/fleet.ts` (the registry uses it in place of the
+   interim `photo` or the named plate), set frame III's image in `lib/content/covenant.ts`, then `node scripts/media-manifest.mjs`.
 
 ## Prompts
 

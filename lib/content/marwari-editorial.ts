@@ -33,7 +33,8 @@ export type EditorialGallery = {
   voice: string;
   lede: string;
   photos: EditorialPhoto[];
-  credit: string;
+  /** The line under the grid (photographers' permission and similar); omitted where the owner asked for none. */
+  credit?: string;
 };
 
 const f = (name: string, width: number, height: number, title: string, alt: string, note?: string, focus?: string): EditorialPhoto => ({
@@ -77,14 +78,13 @@ export const editorialGalleries = {
   },
   fleet: {
     id: "studbook-portraits",
-    /* Chapter 14 directive (29 Nov 2026): the carpet cutouts I Tassels of red, II Night and day, III Turquoise and VII On green are
-       removed; the twelve unified roster portraits are the studbook's own faces (lib/content/fleet.ts). */
     layout: "studbook",
     label: "Portraits of the breed",
     inscription: "Every one",
     voice: "a face you remember.",
     lede: "Studio portraits made on old carpets: the blaze, the lyre ears, the bright, wary eye. Photographs of the breed, not of the academy's own stallions.",
     photos: [
+      // Owner, 29 Nov 2026: "Tassels of red", "Night and day", "Turquoise" (carpet cutouts) and "On green" removed.
       f("fleet-04", 1080, 1346, "The long blaze", "A dark bay Marwari with a long white blaze, close against a gold carpet."),
       f("fleet-05", 1080, 1346, "Piebald", "A black-and-white Marwari tosses its mane against a patterned carpet."),
       f("fleet-06", 1080, 1346, "In white", "A white Marwari faces the camera, ears curved inward, against a carpet."),
@@ -99,7 +99,9 @@ export const editorialGalleries = {
     voice: "is an engine.",
     lede: "Muscle, bone and breath in motion: the same mechanics a cadet learns to feel through the saddle.",
     photos: [
-      f("science-01-original", 1300, 1300, "Lift", "A Marwari springs up out of a cloud of golden dust, forelegs folded."),
+      // Owner, 29 Nov 2026: the stylised glowing plate is replaced by a natural photograph of a Marwari in collected movement. It is
+      // the same photograph as "Through the haze" on the safety gallery (the one deliberate reuse; owner's developer approved).
+      f("tournaments-02", 1350, 1800, "Lift", "A bay Marwari moves out collected through the dust, one foreleg lifted and its inward-curving ears pricked.", undefined, "45% 45%"),
       f("science-03", 1350, 1800, "The eye", "A close view of a black Marwari's eye beside a silver bridle."),
       f("science-02", 1300, 1300, "Extension", "A black Marwari trots out in full extension past a pink wall."),
       f("science-04", 1300, 1300, "Drive", "A black Marwari comes straight at the camera through drifting dust."),
@@ -143,9 +145,10 @@ export const editorialGalleries = {
       f("tournaments-02", 1350, 1800, "Through the haze", "A bay Marwari gallops across a dusty field, light behind it."),
       f("about-desert-03", 1024, 688, "The dunes", "A bay Marwari walks along a dune crest in the Thar at sunset."),
       f("about-desert-04", 1350, 896, "Evening", "A bay Marwari stands in desert scrub, the sun low behind it."),
-      f("about-05-original", 1099, 1300, "A keeper of the breed", "A man in a saffron turban holds a black Marwari on a red rope halter in the desert at dusk."),
+      // Owner, 29 Nov 2026 (Chapter 15 directive): the flat dusk frame is replaced by a crisp, warm golden-hour portrait of a Marwari
+      // and its handler, and the technical footnote under the grid is removed.
+      { src: asset("/media/home-horseman.webp"), width: 1638, height: 2048, title: "A keeper of the breed", alt: "An elderly Marwar horseman in a white kurta and saffron turban rests his palm on the neck of a black Marwari stallion in a sandstone courtyard at sunrise.", focus: "50% 40%" },
     ],
-    credit: "I, II and V are photographs of Marwari horses, used with the photographers' permission; III and IV are generated studies.",
   },
 } satisfies Record<string, EditorialGallery>;
 

@@ -1,5 +1,11 @@
 # Checklist · Chapter 14 · The Studbook (/fleet): founder's master directive (29 Nov 2026)
 
+> **30 Nov 2026:** two sessions implemented this directive. The version on the site is the one merged to main in PR #32. PR #35's
+> duplicate was dropped when main was merged in, so the file names below may differ from main's. `tests/fleet-ch14.test.mjs`
+> checks main's implementation against every line of the directive, and PR #35 keeps the portrait batch
+> (`docs/reference/generation/`). In main's version the microchip column reads "Registered" and the six stallions without a portrait
+> show a named plate.
+
 Source: "Chapter 14: The Studbook (/fleet) — Master Technical & Editorial Directive" (Saef Ullah Khan, for Raj).
 Scope: 7 Marwari + 5 Kathiawari.
 

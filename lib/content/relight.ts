@@ -4,8 +4,8 @@ import { fleet } from "./fleet";
 /**
  * Reel 06 · The Studbook, scene "Light the stable". Three stallions from the studbook, each a studio portrait on a
  * dark ground that the pointer lights like a stable lantern. The effect is the Codrops "Relighting Images" shader on
- * a neural depth map made from each photograph (Depth Anything V2 Small, scripts/make-depth.py). The three are roster stallions
- * (lib/content/fleet.ts, Chapter 14 directive) whose studbook still has a depth map.
+ * a neural depth map made from each photograph (Depth Anything V2 Small, scripts/make-depth.py). Names and titles are the
+ * owner's roster (Chapter 14 directive, 29 Nov 2026).
  */
 /** Copy for a relit scene (components/sections/shared/RelightScene). */
 export type RelightCopy = {
@@ -59,7 +59,7 @@ export type RelightItem = {
 export const relightHorses: RelightItem[] = [
   { ...pick("shoorveer", "fleet-chetak", "chetak"), alt: "Shoorveer, a dark bay Marwari with a white blaze, in a dark stable." },
   { ...pick("ranbanka", "fleet-veer", "veer"), alt: "Ranbanka, a chestnut-gold Kathiawari stallion, rim-lit against darkness." },
-  { ...pick("zilzal", "fleet-zilzal", "zilzal"), alt: "Zilzal, a jet-black Marwari stallion, in a dark stable." },
+  { ...pick("zilzal", "fleet-zilzal", "zilzal"), alt: "Zilzal, a black Marwari stallion, in a dark stable." },
 ];
 
 function pick(id: string, file: string, depth: string) {

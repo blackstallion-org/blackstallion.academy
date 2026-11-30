@@ -1,0 +1,507 @@
+{
+ "copy": [
+  {
+   "phrase": "Your campus builds the arena. BSAH commands the standard.",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Your institution provides the demarcated campus footprint and build…",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Ex-cavalry instructors, certified school-master horses, daily veter…",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Institutional revenue-share slabs and campus yield projections are …",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Built to Fit Your Campus. Engineered for Discipline.",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Every partner school begins with BSAH’s proven 6-Stall Foundation B…",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Precision Lines & Formation Control",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Where straight lines teach straight posture.",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Designed for structured school campuses with rectangular plots, the…",
+   "inPdf": true,
+   "onPage": true,
+   "note": "PDF line-break hyphen"
+  },
+  {
+   "phrase": "Continuous Rhythm & Corner-Free Balance",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "No corners to hide in—just pure balance, rhythm, and trust.",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Ideal for tighter urban school footprints, the 60 ft diameter circu…",
+   "inPdf": true,
+   "onPage": true,
+   "note": "PDF line-break hyphen"
+  },
+  {
+   "phrase": "Essential Stable & Support Infrastructure Included in the 6-Stall Base",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Non-slip flooring, insulated heat-reflective roofing, swivel feed m…",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Moisture-protected storage for saddles, bridles, ASTM/SEI helmets, …",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Rodent-proof dry storage on an 18-inch raised plinth.",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "On-duty groom quarters, attached washroom, drainage soak-pit, and 4…",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "The School Builds to Spec",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "BSAH Runs the Programme",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Gated Commercial Terms",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "6 Ventilated Loose Boxes (12 ft × 12 ft each) + 8-ft Shaded Front C…",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Lockable Tack Room (10 ft × 12 ft)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Raised-Plinth Feed & Bedding Store (10 ft × 12 ft)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Staff / Syce Room & Washroom (12 ft × 14 ft) + Equine Wash Bay",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Financial District & Narsingi Corridor (Hyderabad)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Begumpet, Jubilee Hills & Gachibowli Academic Axis (Hyderabad)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Vijayawada–Amaravati Educational Corridor (Andhra Pradesh)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Golf Course Road & Cyber City Belt (Gurugram)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Noida Expressway & Knowledge Park Axis (Greater Noida)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Chanakyapuri & Lutyens’ Institutional Zone (New Delhi)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Ajmer Road, Vaishali Nagar & Sitapura School Belt (Jaipur)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Jodhpur Heritage & Residential Boarding Corridor (Jodhpur)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Ajmer–Pushkar Legacy Boarding Axis (Rajasthan)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Bandra–Kurla Complex & South Mumbai Hub (Mumbai)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Baner–Wakad & Pimpri–Chinchwad Academic Axis (Pune)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Koregaon Park, Undri & Panchgani Boarding Belt (Pune / Satara)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Whitefield & Sarjapur Innovation Belt (Bengaluru)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Hebbal, Yelahanka & Devanahalli North Corridor (Bengaluru)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Electronic City & Kanakapura Residential School Axis (Bengaluru)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Old Mahabalipuram Road (OMR) & ECR School Belt (Chennai)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Adyar, Boat Club & Anna Nagar Institutional Zone (Chennai)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Kakkanad & Edappally Academic Corridor (Kochi)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Kowdiar & Kazhakkoottam Campus Belt (Thiruvananthapuram)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Doon Valley & Mussoorie Foothills Boarding Belt (Dehradun)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Shimla Hills & Solan Ridge Residential Circuit (Himachal Pradesh)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Vijay Nagar & Nipania Academic Corridor (Indore)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Arera Colony & Kolar Road Campus Belt (Bhopal)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Alipore & Ballygunge Heritage School Zone (Kolkata)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "Salt Lake & New Town Academic Axis (Kolkata)",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "THE PARTNERSHIP MODEL",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  },
+  {
+   "phrase": "THE STANDARD 6-STALL CITADEL",
+   "inPdf": true,
+   "onPage": true,
+   "note": ""
+  }
+ ],
+ "owner": [
+  {
+   "check": "estimate line, owner's wording",
+   "pass": true
+  },
+  {
+   "check": "₹15.50 / ₹20.70 absent",
+   "pass": true
+  },
+  {
+   "check": "Council cards not rendered",
+   "pass": true
+  },
+  {
+   "check": "Council archived (flag false, component file kept)",
+   "pass": true
+  }
+ ],
+ "removals": [
+  {
+   "path": "/schools",
+   "You earn": 0,
+   "Royal Pavilion": 0,
+   "Signature Hub": 0,
+   "Standard Hub": 0,
+   "Five Doors / Thresholds": 0,
+   "Portrait to follow": 0,
+   "15.50 / 20.70": 0,
+   "1.5–3 acre": 0,
+   "shares (in) the tuition": 0,
+   "25% / 30%": 0,
+   "revenue-sharing partnerships": 0,
+   "Gachibowli Academic Axis as 01C": 0
+  },
+  {
+   "path": "/schools/access",
+   "You earn": 0,
+   "Royal Pavilion": 0,
+   "Signature Hub": 0,
+   "Standard Hub": 0,
+   "Five Doors / Thresholds": 0,
+   "Portrait to follow": 0,
+   "15.50 / 20.70": 0,
+   "1.5–3 acre": 0,
+   "shares (in) the tuition": 0,
+   "25% / 30%": 0,
+   "revenue-sharing partnerships": 0,
+   "Gachibowli Academic Axis as 01C": 0
+  },
+  {
+   "path": "/sovereign-ledger",
+   "You earn": 0,
+   "Royal Pavilion": 0,
+   "Signature Hub": 0,
+   "Standard Hub": 0,
+   "Five Doors / Thresholds": 0,
+   "Portrait to follow": 0,
+   "15.50 / 20.70": 0,
+   "1.5–3 acre": 0,
+   "shares (in) the tuition": 0,
+   "25% / 30%": 0,
+   "revenue-sharing partnerships": 0,
+   "Gachibowli Academic Axis as 01C": 0
+  },
+  {
+   "path": "/schools/zone-01a-financial-district",
+   "You earn": 0,
+   "Royal Pavilion": 0,
+   "Signature Hub": 0,
+   "Standard Hub": 0,
+   "Five Doors / Thresholds": 0,
+   "Portrait to follow": 0,
+   "15.50 / 20.70": 0,
+   "1.5–3 acre": 0,
+   "shares (in) the tuition": 0,
+   "25% / 30%": 0,
+   "revenue-sharing partnerships": 0,
+   "Gachibowli Academic Axis as 01C": 0
+  },
+  {
+   "path": "/schools/zone-01b-begumpet",
+   "You earn": 0,
+   "Royal Pavilion": 0,
+   "Signature Hub": 0,
+   "Standard Hub": 0,
+   "Five Doors / Thresholds": 0,
+   "Portrait to follow": 0,
+   "15.50 / 20.70": 0,
+   "1.5–3 acre": 0,
+   "shares (in) the tuition": 0,
+   "25% / 30%": 0,
+   "revenue-sharing partnerships": 0,
+   "Gachibowli Academic Axis as 01C": 0
+  },
+  {
+   "path": "/ (Chapters drawer + footer)",
+   "25% / 30%": 0
+  }
+ ],
+ "images": [
+  {
+   "src": "/images/campaign/trainer-parent/horse-riding-ring-background.webp",
+   "alt": "Two helmeted cadets ride bay horses around a fenced sand arena on a modern school campus at dusk while an instructor in olive watches from the rail; stables and school buildings stand behind.",
+   "section": "ring-programme-h"
+  },
+  {
+   "src": "/images/campaign/trainer-parent/school-riding-ring-lesson.webp",
+   "alt": "A cadet rides a bay horse in a fenced sand arena beside the school buildings while an instructor watches and students walk past.",
+   "section": "ring-programme-h"
+  },
+  {
+   "src": "/images/campaign/trainer-parent/school-horse-care.webp",
+   "alt": "An instructor in olive stands in the aisle of a stable block while a horse waits at the wash bay.",
+   "section": "ring-programme-h"
+  },
+  {
+   "src": "/media/school-stables.avif",
+   "alt": "Horses look out over the half-doors of a stone and timber stable block on a school campus",
+   "section": "six-stall-h"
+  },
+  {
+   "src": "/media/school-aerial.avif",
+   "alt": "Aerial view of a school campus with a new riding arena at dusk",
+   "section": "arena-showcase-h"
+  },
+  {
+   "src": "/media/school-arena-night.avif",
+   "alt": "Three cadets ride at a walk in a floodlit school arena at dusk while an instructor watches from the centre",
+   "section": "arena-showcase-h"
+  },
+  {
+   "src": "/media/school-circuit-hub.avif",
+   "alt": "Aerial view of a school riding arena with a covered spectator stand, a warm-up track and horse trailers",
+   "section": "arena-showcase-h"
+  },
+  {
+   "src": "/media/bg-pavilion.avif",
+   "alt": "Families watch a riding lesson from a shaded pavilion beside a school arena",
+   "section": "arena-showcase-h"
+  },
+  {
+   "src": "/media/school-training-ground.avif",
+   "alt": "A cadet rides a bay horse at a walk in a fenced sand arena beside a covered stand",
+   "section": "arena-showcase-h"
+  },
+  {
+   "src": "/media/tourn-podium.avif",
+   "alt": "Three cadets in riding jackets and helmets receive medals on a low podium in a school arena",
+   "section": "curtain-schools"
+  },
+  {
+   "src": "/brand/bsah-logo-sm.webp",
+   "alt": "",
+   "section": "invite-h"
+  }
+ ],
+ "selects": [
+  {
+   "path": "/contact",
+   "selects": [
+    {
+     "name": "zone",
+     "groups": 10,
+     "options": 25,
+     "first": "Zone 01 · Telangana & Andhra Pradesh Circuit",
+     "last": "Zone 10 · Eastern India Institutional Circuit"
+    }
+   ]
+  },
+  {
+   "path": "/parents",
+   "selects": []
+  }
+ ],
+ "board": [
+  {
+   "step": "wrong code",
+   "briefOpen": 0,
+   "message": "This access code could not be verified. Check the code or request a new one below."
+  },
+  {
+   "step": "right code",
+   "briefOpen": 1,
+   "alerts": 1,
+   "slabsShown": true
+  },
+  {
+   "step": "after Lock",
+   "briefOpen": 0,
+   "codeFieldBack": 1
+  },
+  {
+   "step": "apply form",
+   "note": "no acre field rendered (form behind sign-in?)"
+  }
+ ],
+ "corridorCount": 25
+}
