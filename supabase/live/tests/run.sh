@@ -81,6 +81,22 @@ echo "apply rollback of the application-document storage rule (twice), check it,
 run "$LIVE/rollback/20261104001600_application_documents_storage_status_rollback.sql"; run "$LIVE/rollback/20261104001600_application_documents_storage_status_rollback.sql"
 tst "$HERE/77_application_documents_storage_rollback_tests.sql"
 run "$LIVE/migrations/20261104001600_application_documents_storage_status.sql"
+echo "apply 20261130002000_passport_tokens.sql (twice)"
+run "$LIVE/migrations/20261130002000_passport_tokens.sql"; run "$LIVE/migrations/20261130002000_passport_tokens.sql"
+tst "$HERE/90_passport_tests.sql"
+echo "the passport rollback must refuse while cards, attendance rows or clips exist, then work once they are gone (twice)"
+if $PS -v ON_ERROR_STOP=1 -f "$LIVE/rollback/20261130002000_passport_tokens_rollback.sql" >/dev/null 2>&1; then echo "FAIL  passport rollback ran while cards and clips existed" | tee -a "$D/out.txt"; else echo "PASS  passport rollback refuses while cards and clips exist" | tee -a "$D/out.txt"; fi
+$PS -v ON_ERROR_STOP=1 -c "delete from storage.objects where bucket_id = 'session-clips'" -c "delete from public.session_attendance"
+if $PS -v ON_ERROR_STOP=1 -f "$LIVE/rollback/20261130002000_passport_tokens_rollback.sql" >/dev/null 2>&1; then echo "FAIL  passport rollback ran while printed cards existed" | tee -a "$D/out.txt"; else echo "PASS  passport rollback refuses while printed cards exist" | tee -a "$D/out.txt"; fi
+$PS -v ON_ERROR_STOP=1 -c "delete from public.passport_tokens"
+run "$LIVE/rollback/20261130002000_passport_tokens_rollback.sql"; run "$LIVE/rollback/20261130002000_passport_tokens_rollback.sql"
+tst "$HERE/91_passport_rollback_tests.sql"
+echo "re-apply 20261130002000_passport_tokens.sql after its rollback, then roll it back again (001800 later needs school_hubs without city_code)"
+run "$LIVE/migrations/20261130002000_passport_tokens.sql"
+if [ "$($PS -t -A -c "select count(*) from pg_class where relname in ('passport_tokens', 'session_attendance', 'stall_cameras')")" = "3" ]; then echo "PASS  passport migration re-applies after its rollback" | tee -a "$D/out.txt"; else echo "FAIL  passport migration did not re-apply" | tee -a "$D/out.txt"; fi
+run "$LIVE/rollback/20261130002000_passport_tokens_rollback.sql"
+# remove the passport fixtures (users ...90xx cascade to their cadets and guardian_children; hubs ...9a0x; horses ...9b0x)
+$PS -v ON_ERROR_STOP=1 -c "delete from public.training_sessions where instructor_id::text like '00000000-0000-0000-0000-00000000900%'" -c "delete from auth.users where id::text like '00000000-0000-0000-0000-00000000900%'" -c "delete from public.equine_fleet where id::text like '00000000-0000-0000-0000-000000009b0%'" -c "delete from public.school_hubs where id::text like '00000000-0000-0000-0000-000000009a0%'"
 echo "the registration rollback must refuse while ADMISSIONS accounts exist"
 if $PS -v ON_ERROR_STOP=1 -f "$LIVE/rollback/20261104001400_registration_admissions_rollback.sql" >/dev/null 2>&1; then echo "FAIL  registration rollback ran while ADMISSIONS accounts existed" | tee -a "$D/out.txt"; else echo "PASS  registration rollback refuses while ADMISSIONS accounts exist" | tee -a "$D/out.txt"; fi
 $PS -v ON_ERROR_STOP=1 -c "update public.users set role = 'PARENT' where role = 'ADMISSIONS'" -c "delete from storage.objects where bucket_id = 'application-documents'"

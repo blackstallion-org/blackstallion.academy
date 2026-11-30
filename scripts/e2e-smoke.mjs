@@ -270,6 +270,30 @@ try {
     await context.close();
   });
 
+  // ---- Sovereign Passport (engineering directive, 30 Nov 2026). Without database keys the page must say the registry is not
+  // connected (never invent a record); a malformed code is "Not recognised"; a token typed at /verify is forwarded to /p/<token>.
+  await check("passport: /p/<token> answers honestly without a registry; malformed codes are not recognised; /verify forwards", async () => {
+    const { page, context } = await newPage();
+    let res = await page.goto(`${BASE}/p/BSAH-HYD-26-8K4M9P`, { waitUntil: "domcontentloaded" });
+    if (!res || res.status() !== 200) throw new Error(`/p status ${res?.status()}`);
+    await page.getByText(/registry is not connected yet/).first().waitFor({ timeout: 15000 });
+    res = await page.goto(`${BASE}/p/not-a-passport`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { name: /Not recognised/ }).first().waitFor({ timeout: 15000 });
+    await page.goto(`${BASE}/verify/BSAH-HYD-26-8K4M9P`, { waitUntil: "domcontentloaded" });
+    await page.waitForURL(/\/p\/BSAH-HYD-26-8K4M9P$/, { timeout: 15000 });
+    await context.close();
+  });
+  await check("legend: the Desert Ancestry section and its drawn map scene are on /legend; the tribute is on /about", async () => {
+    const { page, context } = await newPage();
+    await page.goto(`${BASE}/legend`, { waitUntil: "domcontentloaded" });
+    await page.locator("#desert-ancestry-h").waitFor({ timeout: 15000 });
+    if ((await page.getByText("Breed historians still debate").count()) < 1) throw new Error("the debate line is missing");
+    if ((await page.getByText("Arabian Sea", { exact: true }).count()) < 1) throw new Error("the drawn map is missing");
+    await page.goto(`${BASE}/about`, { waitUntil: "domcontentloaded" });
+    await page.locator("#desert-ancestry-tribute-h").waitFor({ timeout: 15000 });
+    await context.close();
+  });
+
   // ---- homepage film (HeroFilm.tsx). The opening film is the owner's current hero film, a true 2:1 picture, so its band has that
   // shape and the picture fills it edge to edge (no mask, no crop); the controls sit on the foot of the band, nothing in the top 80 px.
   // 17 Nov 2026: the file is `OPENING_FILM` in lib/content/hero-films.ts (since 16 Nov the rider-lesson film, formerly the Marwar film
