@@ -69,10 +69,9 @@ export const hubPlaces: SatellitePlace[] = hubs.map((h) => {
     lonLat: c.lonLat,
     eyebrow: `Zone ${c.id} · 6-stall base`,
     title: h.name.replace(/^Zone \w+ · /, ""),
-    location: `${h.area}, Hyderabad`,<<<<<<< claude/practical-curie-sbo0ds
+    location: `${h.area}, Hyderabad`,
     // Chapter 16 directive (30 Nov 2026): the public line, not the commercial lifecycle ("Proposed · not contracted").
     status: hubPublicLine,
-    status: `Planned corridor · not a campus · ${hubStatusLabel[h.status]}`, main
     body: h.note,
     facts: [
       { k: "Stallions", v: `${h.stallions} (planning figure)` },
