@@ -35,7 +35,9 @@ const EQUIPMENT_SLIDES: CrispSlide[] = [
     id: "horseshoe-farrier",
     title: "Forged Horseshoe",
     category: "Farrier & Ironwork",
-    image: asset("/images/equipment/horseshoe-farrier.webp"),
+    // 30 Nov 2026 (Navigation & Cross-Chapter Audit directive, Part 04 §5.1): the studio set replaces the mismatched stills where
+    // the picture matches the slide; slides 1 and 2 wait for the owner (their copy describes a cavalry saddle and stainless irons).
+    image: asset("/images/equipment/studio-horseshoes.webp"),
     badge: "HOT-FITTED",
     spec: "Forged steel · hot-fitted · balanced to the hoof",
     detail: "Farrier fitting that keeps each hoof balanced and its angle in line with the horse's own conformation, protecting the sole on hard ground and arena gravel.",

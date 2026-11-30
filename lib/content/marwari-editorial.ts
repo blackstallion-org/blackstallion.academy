@@ -98,16 +98,17 @@ export const editorialGalleries = {
     inscription: "Every stride",
     voice: "is an engine.",
     lede: "Muscle, bone and breath in motion: the same mechanics a cadet learns to feel through the saddle.",
+    // Saddle & Audit directives (30 Nov 2026: What the Saddle Does §01.2, Navigation & Cross-Chapter Audit Part 02.1): the riderless
+    // horses become cadets working with their horses. Generated in Gemini from session 3's prompts (docs/reference/generation/
+    // GEMINI_MANUAL_PROMPTS.md 22–26), cadets in the navy uniform, helmets on when mounted.
     photos: [
-      // Owner, 29 Nov 2026: the stylised glowing plate is replaced by a natural photograph of a Marwari in collected movement. It is
-      // the same photograph as "Through the haze" on the safety gallery (the one deliberate reuse; owner's developer approved).
-      f("tournaments-02", 1350, 1800, "Lift", "A bay Marwari moves out collected through the dust, one foreleg lifted and its inward-curving ears pricked.", undefined, "45% 45%"),
-      f("science-03", 1350, 1800, "The eye", "A close view of a black Marwari's eye beside a silver bridle."),
-      f("science-02", 1300, 1300, "Extension", "A black Marwari trots out in full extension past a pink wall."),
-      f("science-04", 1300, 1300, "Drive", "A black Marwari comes straight at the camera through drifting dust."),
-      f("science-05-original", 1300, 1300, "Turn", "A black Marwari spins on its haunches on a dusty track before green trees."),
+      f("science-cadet-01", 1024, 1024, "Lift", "A cadet in a navy jacket and black helmet rises to the trot on a black Marwari in a sand arena, its foreleg lifting through golden dust."),
+      f("science-cadet-02", 896, 1200, "The eye", "A helmeted cadet stands at a black Marwari's head, the horse's dark eye and silver bridle beside the cadet's calm face."),
+      f("science-cadet-03", 1024, 1024, "Extension", "A cadet sits tall in the trot as a black Marwari extends along the rail past a pink sandstone wall."),
+      f("science-cadet-04", 1024, 1024, "Drive", "A cadet canters a black Marwari straight toward the camera through drifting arena dust, hands even on the reins."),
+      f("science-cadet-05", 1024, 1024, "Turn", "A cadet on foot leads a black Marwari on a loose rein along a dusty track before green trees."),
     ],
-    credit: PERMISSION,
+    credit: "AI-generated illustrations of the academy concept. The people and horses are fictional.",
   },
   /* /safety "Care before every ride": the five generated stable stills and their disclaimer were removed on 29 Nov 2026 (founder's
      Chapter 10 directive); the section is now components/sections/safety/StableCare.tsx (content: stableCare in academy.ts). */

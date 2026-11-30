@@ -213,7 +213,7 @@ function Drawer({ s, onClose }: { s: Stallion; onClose: () => void }) {
         transition={{ duration: 0.7, ease: ease.citadel }}
         data-lenis-prevent
       >
-        <div className="relative aspect-[4/5] text-[6rem]">
+        <div className="tone-photo relative aspect-[4/5] text-[6rem]">
           <StallionPortrait s={s} sizes="36rem" />
           {(s.photo || fleetPortraits[s.id]) && <div aria-hidden className="absolute inset-0 shade-b" />}
           <button ref={closeRef} type="button" onClick={onClose} className="label absolute right-4 top-4 bg-night/70 px-3 py-2 text-bone hover:text-gold z-10">

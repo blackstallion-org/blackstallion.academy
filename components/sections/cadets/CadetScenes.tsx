@@ -31,7 +31,7 @@ export function CadetsTitle() {
           <p className="t-story mt-6 max-w-lg text-sand">Cadets earn their place: hour by hour, rank by rank, sealed in brass.</p>
         </div>
         <motion.div className="tone-photo relative h-[62svh] overflow-hidden lg:h-[min(76svh,52rem)]" initial={{ clipPath: "inset(100% 0 0 0)" }} animate={{ clipPath: "inset(0% 0 0 0)" }} transition={{ duration: 1.6, ease: ease.citadel, delay: 0.3 }}>
-          <Image src={asset("/images/academy-uniforms/ceremonial-reference.webp")} alt="A cadet in navy and gold ceremonial dress standing beside a black Marwari" fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_14%]" />
+          <Image src={asset("/images/academy-uniforms/ceremonial-reference-lyre.webp")} alt="A cadet in navy and gold ceremonial dress standing beside a black Marwari with lyre-curved ears" fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_14%]" />
           {/* Act II directive (29 Nov 2026): the label sits on a dark gradient in the photo scope, legible in both themes. */}
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/75 to-transparent" />
           <p className="label absolute inset-x-4 bottom-4 text-bone">Sample cadet · AI placeholder</p>

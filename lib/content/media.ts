@@ -87,6 +87,8 @@ export const media = {
   verifySeal: m("verify-seal.webp", null, "A brass seal stamp lifts from a leather-bound book embossed with the Black Stallion Academy of Horsemanship crest", "60% 45%"),
   /* 16 Nov 2026 (owner): the vest and chaps are cropped out; the academy does not promise body protectors or chaps. */
   safetyKit: m("safety-helmet-gloves.webp", null, "A riding helmet and leather riding gloves on a wooden bench under a lantern", "40% 60%"),
+  // 30 Nov 2026 (Chapter 10 directive §03): the clean saddle-room still-life (no horse) for the stable-care plate; Gemini.
+  safetySaddleRoom: m("safety-saddle-room.webp", null, "A tidy saddle room at first light: leather saddles on wall racks, bridles on hooks, folded saddle pads and a wooden tack trunk on a swept stone floor", "45% 55%"),
   /* 29 Nov 2026 (Act II directive): the render of the 32-page Sovereign Cadet Passport, navy leatherette with gold foil
      (public/images/sovereign-passport-book.webp, cropped clear of the generator's corner mark). */
   passportCover: m("passport-cover.webp", null, "The Sovereign Cadet Passport: a navy leather cover stamped in gold foil with the academy crest", "52% 50%"),
@@ -135,6 +137,8 @@ export const media = {
   /* ---------------------------------------------------- 28 Oct 2026 (Higgsfield cinematic_studio_2_5, 2K, PHOTO style) */
   covenantStillness: m("covenant-stillness.png", "hf_20261028_165311_3eef4701-086f-447f-90dc-2018d1049416.png", "A young cadet holds an open palm toward a black Marwari stallion's muzzle at dawn, the horse's breath misting between them", "52% 50%"),
   covenantTouch: m("covenant-touch.png", "hf_20261028_165411_9837d093-a560-4da8-a991-06b702a718b8.png", "A cadet's hand rests on a bay Marwari stallion's muzzle, the sleeve of a black riding jacket and a brass button at the wrist", "58% 45%"),
+  // 30 Nov 2026 (Chapter 14 directive, frame III): Gemini, from the directive prompt; the cuff is the navy uniform's.
+  covenantTouchGlove: m("covenant-touch-glove.webp", null, "A cadet's hand in a brown leather riding glove rests on the neck of a calm bay Marwari, a navy cuff with gold braid and a brass button at the wrist", "45% 45%"),
   covenantProfile: m("covenant-profile.png", "hf_20261028_165202_b503b969-ec7b-4546-8554-4c9909647898.png", "A young cadet in a velvet riding helmet rests his face against a black stallion's muzzle, eyes closed", "45% 50%"),
   covenantEye: m("covenant-eye.png", "hf_20261028_165311_6e109eee-9e49-4762-a1d4-8ee31ce8c952.png", "Close on a black Marwari stallion's eye and the curved tips of its ears, lit gold from behind, dust in the air", "62% 45%"),
   // 17 Nov 2026 (owner: "replace this image with new school generated one"): bsah-2026-masters/schools-01-master-plan.png.
@@ -151,7 +155,9 @@ export const media = {
   journalRein: m("journal-rein.png", "hf_20261101_232018_0a8199f8-cc6c-4341-b5c1-e8549b93cba6.png", "A young cadet's hands hold a leather rein lightly beside the black mane of a Marwari", "40% 50%"),
   journalLane: m("journal-jodhpur-lane.png", "hf_20261101_232216_b78890b3-8d46-4228-a23d-3e042bcd331d.png", "A young woman breeder leads a bay Marwari colt down a blue lane in Jodhpur, an old tonga cart against the wall", "30% 50%"),
   journalDance: m("journal-wedding-dance.png", "hf_20261101_232214_6e22c914-48e7-4a8c-b0c2-8e46afc6696f.png", "The raised, belled foreleg of a decorated black Marwari dancing in a night wedding procession", "35% 50%"),
-  equipmentSaddling: m("equipment-saddling.png", "hf_20261101_232214_1c313537-bf11-4730-bdb3-3a46877d8622.png", "A groom settles a leather saddle on a calm bay Marwari mare at dawn while a young cadet holds the bridle", "60% 40%"),
+  // 30 Nov 2026 (Navigation & Cross-Chapter Audit directive, p. 4, Part 04 §5.2): the groom is replaced by a uniformed instructor,
+  // from the owner's exact prompt (Gemini). The earlier still was "equipment-saddling.png".
+  equipmentSaddling: m("equipment-tack-fit.webp", null, "In a stable corridor an instructor in olive checks the saddle fit behind a dark bay Marwari's shoulder while a cadet in a black helmet and navy jacket holds the lead rein at the horse's head", "50% 45%"),
   fleetWorldCavalry: m("fleet-world-cavalry-manuscript.png", null, "A painted Marwar miniature: a column of cavalry with red pennants rides below a sandstone hill fort at sunset", "50% 70%"),
   fleetWorldVillage: m("fleet-world-village-manuscript.png", null, "A painted Marwar miniature: a village lane with thatched mud houses, a stepwell, a camel cart and an elder on his charpai", "50% 70%"),
   fleetWorldField: m("fleet-world-field-manuscript-v2.png", null, "A painted miniature in an ornate border: hay racks under neem trees, a striped shamiana and a tent-pegging lane", "50% 70%"),

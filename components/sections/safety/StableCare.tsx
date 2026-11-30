@@ -66,9 +66,9 @@ export function StableCare() {
           </ol>
         </div>
         <div className="tone-photo relative aspect-[4/5] overflow-hidden bg-night">
-          {/* Interim (owner, 29 Nov 2026): the studio still of the helmet and gloves, until a clean saddle-room still replaces it
-              (the directive's plate; the image service had no credits). Swap the key here, nothing else. */}
-          <FilmImage name="safetyKit" grade="film" sizes="(min-width: 1024px) 45vw, 92vw" />
+          {/* The directive's plate (Chapter 10 §03): a clean saddle-room still-life with no horse (30 Nov 2026, replacing the interim
+              helmet-and-gloves still, which also cuts one of the page's helmet repeats). */}
+          <FilmImage name="safetySaddleRoom" grade="film" sizes="(min-width: 1024px) 45vw, 92vw" />
         </div>
       </div>
     </section>

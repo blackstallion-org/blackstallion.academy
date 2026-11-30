@@ -49,6 +49,36 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - [ ] **Payments** (`/pay`, Razorpay) and the parent app.
 - [ ] **Commissioned photography** replaces every placeholder one-for-one.
 
+## Session 30 Nov 2026 (later) · The owner's 31 Gemini images: 29 installed, 2 held
+
+- **Reviewed** every image against its prompt's reject list (contact sheets, then zoomed on ears, hands, coats and lettering).
+  29 accepted. **Held:** both history posters (`poster-india-v2`, `poster-world-v2`): India is nearly the current poster and World
+  put an Indian fort where the brief asked for a palace below snow mountains; both are 1376 px against the current 2400 px on a
+  full-screen poster with a slow zoom. The current posters stay (the brief said keep them unless clearly better).
+- **Installed** with `node scripts/gemini-image.mjs --install` (WebP q82 + AVIF, no API call). The images are about 1K (the Gemini
+  app's output); fine for every slot used, none is upscaled.
+- **Wired:**
+  - /fleet: the twelve studbook portraits in the registry rows and each stallion's studbook page (`fleetPortraits`); frame III is
+    the gloved hand (`covenantTouchGlove`). The studbook page's portrait frame now uses `tone-photo`, so the name reads in ivory on
+    the light studio backdrop (it was dark ink with a black shadow).
+  - /legend: Desert Ancestry scenes 01, 03, 04, 05 (credit stays "Illustration"); phone focal points set so the subject stays in
+    frame at 390 px.
+  - /safety: the saddle-room plate (`safetySaddleRoom`). /cadets: the title card with corrected ears.
+  - /science: "Every stride" frames I–V are cadets with their horses; the gallery credit now reads as the site's AI note
+    ("AI-generated illustrations of the academy concept. The people and horses are fictional.") instead of the photographers' line.
+  - /equipment: the tack image is the instructor (`equipmentSaddling` → `equipment-tack-fit.webp`), and the copy beside it says
+    "an instructor shows" (it said "a groom"); carousel slide 4 is the studio horseshoes; the Leather, Sage and Chestnut tiles use
+    the studio saddle, horseshoes and stirrups.
+- **Waiting for the owner:**
+  - Carousel slides 1 and 2: the copy describes a "Cavalry Saddle … fur-lined seat · canvas & hide" and "STAINLESS STEEL" irons; the
+    studio saddle is a plain English leather saddle and the irons read as brass. Change the copy or keep the old pictures?
+  - The studio helmet (`public/images/equipment/studio-helmet.webp`) is shipped but has no slot yet.
+  - Shoorveer's portrait shows a narrow stripe rather than a full blaze.
+  - "Portraits of the breed" cards IV–VI and the stallion spotlight reel still use the earlier stills (owner's open decision).
+- Checks: typecheck, lint (touched files), `npm test`, `npm run build`; production server at 1440×900 and 390×844 for /fleet
+  (rows, a studbook page by keyboard, Escape returns focus, frame III), /legend (all five scenes), /safety, /cadets, /science and
+  /equipment (slide 4 selected): every new image loads (200), nav clear.
+
 ## Session 30 Nov 2026 · Pending images mapped; Gemini still pipeline; academy-day stills self-hosted
 
 - **Map.** Every pending or failed image item from the parallel sessions and the client PDFs, de-duplicated, is a job in

@@ -43,7 +43,8 @@ Owner decisions in session:
   - An automated WCAG audit (/cadets, /parents, /stpci, in light and dark) finds 0 text below 4.5:1 (3:1 for large text).
 - [~] **The uniform photo** beside 01 Bandhgala Tunic / 02 Breeches is now the same cadet standing alone (`navy-standing.webp`).
   - [ ] The clean-ear version the directive mentions is not in the repo. The owner can supply it.
-  - [ ] The /cadets title card still uses the hooked-ear portrait. It is not in the directive.
+  - [x] The /cadets title card uses the same portrait with the ears corrected to the Marwari lyre curve (30 Nov 2026, a Gemini edit
+    that changes only the ears: `ceremonial-reference-lyre.webp`). The clean-ear uniform photo above is still the owner's to supply.
 - [x] **The passport keeps its scroll-driven opening and follows the print layout.**
   - Cover: SOVEREIGN CADET PASSPORT, the crest, "DOMINUS SUI, DOMINUS EQUI │ Master of Oneself, Master of the Horse", B S A H, Participant cadet record.
   - Identity page: blank fields — photo box, Cadet ID BSAH-2026-___, name, grade & section, blood group, partner school, assigned stallion, microchip, issue / valid-until dates, and the authorised-signatory stamp box.
