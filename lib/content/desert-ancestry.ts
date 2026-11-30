@@ -95,7 +95,7 @@ export const ancestryScenes: Chapter[] = [
     credit: "Illustration",
   },
   {
-    photo: { src: asset("/images/desert-ancestry/05-cadet.webp"), alt: "", position: "70% 50%" },
+    photo: { src: asset("/images/desert-ancestry/05-cadet-facing.webp"), alt: "", position: "70% 50%" },
     time: "Scene 05",
     kicker: "The BSAH connection",
     title: "The living lineage.",
