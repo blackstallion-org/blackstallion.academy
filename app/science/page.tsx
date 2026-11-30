@@ -31,7 +31,7 @@ export default function SciencePage() {
       </section>
       <PageCurtain page="science" />
       {/* Order per the owner's benefits directive (30 Nov 2026): four frames, twenty minutes, every stride, quotes, benefits. */}
-      <ComparisonLedger cols={comparison.cols} rows={comparison.rows} note={comparison.note} />
+      <ComparisonLedger cols={comparison.cols} rows={comparison.rows} note={comparison.note} carryover={comparison.carryover} />
       <EditorialGallery page="science" />
       <SaddleQuotes />
 

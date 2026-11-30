@@ -158,10 +158,10 @@ try {
   // 29 Nov 2026 review: the first version passed the HTML check below while the slab table sat in public JS chunks, because client
   // components imported the module that held it. So the terms are now looked for in everything a visitor without the code can load:
   // the HTML, the RSC payload, every script those pages link, and every file of the build's public static output.
-  const BOARD_TERMS = /25–30%|Slab I\b|Slab II|net monthly tuition pool|4-tier insurance|from 76 active cadets|OpEx & fleet/i;
+  const BOARD_TERMS = /25–30%|\b25\s*%\s*\/\s*30\s*%|Slab I\b|Slab II|net monthly tuition pool|4-tier insurance|from 76 active cadets|OpEx & fleet|shares? (in )?the tuition|volume-linked share|share of (the )?(net )?(collected )?(base )?tuition/i;
   await check("board terms: absent from every public page, its RSC payload, its scripts and the whole .next/static output", async () => {
     const scripts = new Set();
-    for (const path of ["/", "/schools", "/schools/access", "/schools/mou", "/contact", "/parents", "/fleet", "/command"]) {
+    for (const path of ["/", "/schools", "/schools/access", "/schools/mou", "/contact", "/parents", "/fleet", "/command", "/sovereign-ledger", "/schools/zone-01b-begumpet"]) {
       const html = await (await fetch(BASE + path)).text();
       assert.doesNotMatch(html, BOARD_TERMS, `${path} HTML leaks the terms`);
       const rsc = await (await fetch(BASE + path, { headers: { RSC: "1" } })).text();
@@ -176,6 +176,19 @@ try {
     const files = (await readdir(".next/static", { recursive: true })).filter((f) => /\.(js|json|txt|rsc)$/.test(f));
     for (const f of files) assert.doesNotMatch(await readFile(`.next/static/${f}`, "utf8"), BOARD_TERMS, `.next/static/${f} leaks the terms`);
     return `${scripts.size} linked scripts, ${files.length} static files clean`;
+  });
+
+  // ---- 30 Nov 2026 (Chapter 13, third review): the owner's address for the network, and the folded 01C page, redirect.
+  await check("chapter 13: /schools/network and the old 01C Gachibowli page redirect", async () => {
+    const net = await fetch(`${BASE}/schools/network`, { redirect: "manual" });
+    assert.equal(net.status, 307, "/schools/network is a temporary redirect");
+    assert.match(net.headers.get("location") ?? "", /\/schools#network$/);
+    const old = await fetch(`${BASE}/schools/zone-01c-gachibowli`, { redirect: "manual" });
+    assert.equal(old.status, 308, "the folded 01C page is a permanent redirect");
+    assert.match(old.headers.get("location") ?? "", /\/schools\/zone-01b-begumpet$/);
+    const hub = await (await fetch(`${BASE}/schools/zone-01b-begumpet`)).text();
+    assert.match(hub, /Planned corridor · not a campus/, "the hub page says it is a planned corridor");
+    assert.doesNotMatch(hub, /hub visit\./, "no visit booking for a campus that does not exist");
   });
 
   await check("board brief: locked without the code, open with it; the calculator steps from 25% to 30% at 76 cadets", async () => {
@@ -254,6 +267,30 @@ try {
     await page.getByLabel("Passport code").first().fill("BP-0123456789ABCDEF");
     await page.getByRole("button", { name: /^Verify$/ }).first().click();
     await page.getByText(/live registry is not connected yet/).first().waitFor({ timeout: 15000 });
+    await context.close();
+  });
+
+  // ---- Sovereign Passport (engineering directive, 30 Nov 2026). Without database keys the page must say the registry is not
+  // connected (never invent a record); a malformed code is "Not recognised"; a token typed at /verify is forwarded to /p/<token>.
+  await check("passport: /p/<token> answers honestly without a registry; malformed codes are not recognised; /verify forwards", async () => {
+    const { page, context } = await newPage();
+    let res = await page.goto(`${BASE}/p/BSAH-HYD-26-8K4M9P`, { waitUntil: "domcontentloaded" });
+    if (!res || res.status() !== 200) throw new Error(`/p status ${res?.status()}`);
+    await page.getByText(/registry is not connected yet/).first().waitFor({ timeout: 15000 });
+    res = await page.goto(`${BASE}/p/not-a-passport`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { name: /Not recognised/ }).first().waitFor({ timeout: 15000 });
+    await page.goto(`${BASE}/verify/BSAH-HYD-26-8K4M9P`, { waitUntil: "domcontentloaded" });
+    await page.waitForURL(/\/p\/BSAH-HYD-26-8K4M9P$/, { timeout: 15000 });
+    await context.close();
+  });
+  await check("legend: the Desert Ancestry section and its drawn map scene are on /legend; the tribute is on /about", async () => {
+    const { page, context } = await newPage();
+    await page.goto(`${BASE}/legend`, { waitUntil: "domcontentloaded" });
+    await page.locator("#desert-ancestry-h").waitFor({ timeout: 15000 });
+    if ((await page.getByText("Breed historians still debate").count()) < 1) throw new Error("the debate line is missing");
+    if ((await page.getByText("Arabian Sea", { exact: true }).count()) < 1) throw new Error("the drawn map is missing");
+    await page.goto(`${BASE}/about`, { waitUntil: "domcontentloaded" });
+    await page.locator("#desert-ancestry-tribute-h").waitFor({ timeout: 15000 });
     await context.close();
   });
 

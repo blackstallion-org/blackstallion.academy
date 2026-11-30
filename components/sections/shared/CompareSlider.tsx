@@ -18,6 +18,8 @@ type Props = {
   leftAlt?: string;
   rightAlt?: string;
   className?: string;
+  /** Focal point for the right-hand (cure) still, overriding the manifest's, e.g. "38% 30%". */
+  rightPosition?: string;
   /** Reports the divider position (0–100) so captions can react. */
   onChange?: (pct: number) => void;
 };
@@ -39,7 +41,7 @@ const FULL_SPEED = 160;
  * The track is `touch-action: pan-y`: a vertical swipe scrolls the page, a horizontal one moves the handle, and the mouse wheel is
  * never captured.
  */
-export function CompareSlider({ left, right, leftLabel, rightLabel, leftAlt, rightAlt, className, onChange }: Props) {
+export function CompareSlider({ left, right, leftLabel, rightLabel, leftAlt, rightAlt, rightPosition, className, onChange }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const pct = useMotionValue(50);
   const [value, setValue] = useState(50);
@@ -204,7 +206,7 @@ export function CompareSlider({ left, right, leftLabel, rightLabel, leftAlt, rig
         <FilmImage name={left} grade="cold" sizes="100vw" />
       </div>
       <motion.div aria-hidden className="absolute inset-0" style={{ clipPath: clip }}>
-        <FilmImage name={right} grade="film" sizes="100vw" />
+        <FilmImage name={right} grade="film" sizes="100vw" position={rightPosition} />
       </motion.div>
 
       {/* A held shade at the foot keeps the two labels legible on either photograph. */}
@@ -244,12 +246,13 @@ export function CompareSlider({ left, right, leftLabel, rightLabel, leftAlt, rig
           onKeyDown={onKey}
           onBlur={() => cue.current?.release()}
           className={cn(
-            "absolute left-0 top-1/2 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-pan-y place-items-center rounded-full border border-gold text-gold transition-transform duration-300 motion-reduce:transition-none",
-            "bg-[color-mix(in_srgb,var(--color-night)_45%,transparent)] before:absolute before:-inset-x-2 before:-inset-y-5 before:content-['']",
-            dragging && "scale-110",
+            // Owner, 29 Nov 2026: a larger, crisper grip that is easier to take hold of (48 px, solid ground, firmer rule).
+            "absolute left-0 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-pan-y place-items-center rounded-full border-[1.5px] border-gold text-gold shadow-[0_2px_14px_color-mix(in_srgb,var(--color-charcoal)_45%,transparent)] transition-transform duration-300 motion-reduce:transition-none",
+            "bg-[color-mix(in_srgb,var(--color-night)_88%,transparent)] before:absolute before:-inset-x-3 before:-inset-y-4 before:content-['']",
+            dragging ? "scale-110" : "hover:scale-105",
           )}
         >
-          <svg viewBox="0 0 24 12" className="h-2.5 w-5" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
+          <svg viewBox="0 0 24 12" className="h-3 w-6" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
             <path d="M6 1 1 6l5 5M18 1l5 5-5 5" />
           </svg>
         </button>

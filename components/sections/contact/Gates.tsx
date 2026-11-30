@@ -44,7 +44,7 @@ export function GateTitle() {
 
 type GateId = "parents" | "schools" | "audit";
 
-/** Target regional zones (Pan-India Directive): all 17 corridor codes, grouped by circuit. Proposed corridors, not operating campuses. */
+/** Target regional zones: every corridor code in `network` (ten circuits, Chapter 13 directive), grouped by circuit. Proposed corridors, not operating campuses. */
 const zoneGroups = network.map((z) => ({
   label: `Zone ${z.code} · ${z.name}`,
   options: z.subzones.map((s) => `${s.code} · ${s.name}`),
@@ -75,14 +75,14 @@ const gates: { id: GateId; title: string; header: string; sub: string; line: str
     title: "Partner your campus",
     header: "Partner Your Campus",
     sub: "Equestrian programme partnership",
-    line: "Campus partnership portal. Proposed model: the school finances and builds the arena; BSAH runs the programme; the school shares in the tuition under a signed agreement.",
+    line: "Campus partnership portal. Your campus builds the arena to BSAH’s specification; BSAH commands the standard. The commercial terms are in the School Board & Partnership Brief, opened with a Board Access Code.",
     email: "partners@blackstallion.academy",
     submit: "REQUEST CAMPUS BLUEPRINT",
     fields: [
       { name: "name", label: "Trustee / Principal Name", required: true, autoComplete: "name" },
       { name: "organisation", label: "Institution Name & Location", required: true, autoComplete: "organization", wide: true },
-      { name: "acreage", label: "Acreage", type: "select", required: true, options: ["0.5 Acres", "1.0 Acres", "1.5+ Acres"] },
-      { name: "capacity", label: "Student Capacity", type: "select", required: true, options: ["100–150", "200–300", "300+"] },
+      { name: "acreage", label: "Acreage", type: "select", required: true, options: ["About 0.18–0.21 acre (6-stall base)", "0.25–0.5 acre", "More than 0.5 acre"] },
+      { name: "capacity", label: "Student Capacity", type: "select", required: true, options: ["60–100 cadets", "100–200 cadets", "200+ cadets"] },
       { name: "email", label: "Official Email", type: "email", required: true, autoComplete: "email" },
       { name: "phone", label: "Official Phone", type: "tel", required: true, autoComplete: "tel" },
       { name: "message", label: "Anything we should know", type: "textarea" },

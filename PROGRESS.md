@@ -1891,6 +1891,86 @@ progress in another session. Not tested: Safari and a real phone.
   - **Kept from PR #27:** the 8-section home, ranks Squire → Outrider → Cavalier → Sovereign Cadet and 15 pillars (PR #29's new copy said
     13 pillars and the old rank names; corrected), only contact@ / parents@ / partners@ (the new board forms used boards@; now partners@).
   - Checked: typecheck, lint (0 errors), 387 unit tests, build, e2e 23/23; screenshots in `docs/screenshots/2026-11-29-merge2/`.
+- [x] **29 Nov 2026 · Owner's Act II directive: Crisis & Cure (/why), The Matrix (/science), Motion Lab (/motion-lab).**
+  | Directive item | Status | Where |
+  |---|---|---|
+  | /why: keep opening frames, three crises, six-point "What we train for" | Kept, untouched | `components/sections/why/*` |
+  | /why: larger, crisper drag handle | Done (48 px grip, solid ground, firmer gold rule, bigger arrow; also on the home CrisisCure slider) | `components/sections/shared/CompareSlider.tsx` |
+  | /why: cure image framing | Done (`rightPosition="26% 28%"`: the rider whole, helmet to stirrup, at 1440 and 390) | `WhyScenes.tsx` BigSlider |
+  | /why: comparison table spacing and joins | Done. Root cause: the display italic has no visible slash ("EFI/STPCI" read "EFI STPCI") and its negative tracking; slash now set in the body serif, normal tracking, baseline-aligned rows, "Tech-neck" never breaks at its hyphen | `WhyScenes.tsx` (`unbroken`) |
+  | /why: anchor line above The Sovereign Truth | Done (verbatim) | `why.anchor` in `lib/content/science.ts`, `AnchorLine` |
+  | /science: keep hero, four steps, ledger, evidence | Kept | — |
+  | /science: smoother step transitions | Done: `transition: "fade"` on the science curtain (cross-dissolve with a short drift, no snap of a running transition); the other pages keep the curtain wipe | `components/motion/fx/CurtainChapters.tsx`, `lib/content/curtains.ts`, `PageCurtain.tsx` |
+  | /science: replace the glowing golden "Lift" plate | Done with the natural photograph `tournaments-02` (bay Marwari, collected, foreleg lifted). Deliberate reuse: it also appears in the safety gallery (owner's developer approved) | `lib/content/marwari-editorial.ts` |
+  | /science: classroom carryover under "Twenty minutes in the saddle" | Done (verbatim) | `comparison.carryover`, `ComparisonLedger` |
+  | /motion-lab: light/dark visibility | Fixed. Viewport text used `--color-ivory`, which turns near-black in dark mode, so it became fixed off-white. The skeleton spine is off-white. Charts re-read the theme on a live switch (measured: series colours swap). Chestnut series became gold; the grid uses the line token. The PDF charts always use the light palette. "No frame" text is legible | `MotionLab.tsx`, `Panels.tsx`, `lib/motion-lab/draw.ts` |
+  | /motion-lab: Coaching & Movement Awareness Lab framing, three purposes, prominent "not a diagnosis" note | Done | `app/motion-lab/page.tsx`, `lib/content/motion-lab.ts`, `layout.tsx` |
+  - **For the owner (accuracy):** the lab's models (YOLOX-Nano and RTMPose-m AP-10K) track the horse only. The owner's copy said the model maps the rider's alignment and spots a slump or tense grip; the published copy keeps the owner's structure and wording but says the instructor reads the rider alongside the replay. Panel labels read "Animal observation" (not "Animal / Rider observation") and "Gait & rhythm estimate". Adding rider pose would be a separate piece of work.
+  - Checks: lint 0 errors (18 warnings, the same as main), typecheck, `npm test` 387/387, build, e2e smoke 23/23; Playwright at 1440 and 390: the /why slider at 20% and 80% (keyboard), table, anchor line; /science ledger, carryover, "Every stride" grid; /motion-lab in light and dark (full page) and a live theme switch.
+  - **Verification with evidence (same day, before vs after builds of main 45f48b3 and this branch):** slider grip 36×36 → 48×48 px (1440 and 390);
+    anchor line and carryover line absent → present; Lift tile `science-01-original` → `tournaments-02`; Motion Lab dark-mode viewport text
+    rgb(23,20,18) on rgb(23,21,19) (invisible) → rgb(250,247,240). An independent review then found, and this entry fixes:
+    a returning dark-mode visitor's chart legend kept the server's light colours (palette now light on the server and during hydration, the
+    theme's tokens after; measured dark swatches rgb(201,166,107) / rgb(240,235,228)); the /science dissolve could dip to the ground when
+    reversed mid-step (the incoming frame now continues from its current opacity; after fast back-and-forth exactly one frame is visible);
+    the grip's hover scale overrode its drag scale; "Check stride rhythm" and "joint-angle readouts" (accuracy). Tests 387/387, lint 0 errors.
+- [x] **29 Nov 2026 · Owner's Chapter 14 directive: The Studbook (/fleet).**
+  | Directive item | Status | Where |
+  |---|---|---|
+  | Keep hero, CAVALRY / VILLAGE / FIELD, "The Sovereign Marwari" study | Kept | `FleetTitle`, `FleetWorlds`, `ReferencePanels` |
+  | Delete I Tassels of red, II Night and day, III Turquoise, VII On green | Done (IV–VI remain; they are also carpet-backed, as the owner did not list them) | `lib/content/marwari-editorial.ts` |
+  | 12 unified studio portraits (7 Marwari + 5 Kathiawari) | **Pending: no generation credits** (Higgsfield 0.25, Lupa 0). Slots are keyed in `fleetPortraits`; until then the 6 roster horses with a fitting photo use it (Kesar, Arbudh, Zilzal, Gajraj ← grey, Shoorveer ← dark bay with blaze, Ranbanka ← chestnut gold) and the other 6 show a named plate | `lib/content/fleet.ts`, `StallionPortrait` in `FleetScenes.tsx` |
+  | Purge SAMPLE lines; closing school line | Done: no "sample" in the rendered page; closing line verbatim | `Registry`, `relight.ts`, `CareLog` |
+  | 7 Marwari + 5 Kathiawari under ALL / MARWARI / KATHIAWARI | Done: grouped tbodies, names, titles, breed · coat, "Registered" microchip | `Registry`, `Drawer` |
+  | Eyebrow "The stallion registry · Marwari & Kathiawari lineage"; no text across faces | Done: titles on the side away from each head (desktop), at the foot over a shade on phones (`titlesClearOfFaces`, opt-in) | `StallionGallery`, `components/film/CinematicStoryReel.tsx` |
+  | "Foundation lines & temperament. One standard." | Done: the 12 roster horses with one temperament phrase each from the owner's descriptions | `BloodlineIndex.tsx`, `bloodlines` |
+  | Frame III "A touch on velvet." | The floating composite was the 3D model (`touch-bay-horse.glb`), now removed: the grounded photograph of a cadet's hand on the muzzle shows. A gloved-hand still is in the brief below | `lib/content/covenant.ts` |
+  | App bridge above "On camera / all night." | Done (verbatim) | `stableLogBridge`, `CctvGrid` |
+  | 14:00 hydration → 16:30 | Done, re-sorted after 15:30; vet round 07:00 as the owner lists it; invented incident removed | `careLog` |
+  | Part 02 roster (12 names, titles, coats, descriptions) | Done (verbatim); Chetak IX, Veer, Tofan, Bahadur, Kala Bhairav retired everywhere (curtain, relight, reel, stall-cam, bloodlines, media alts) | `fleet.ts`, `curtains.ts`, `relight.ts`, `media.ts` |
+  - **Owner's facts only (owner's developer, 29 Nov):** invented sample fields (microchip digits, ages, heights, hubs, stall status, pedigrees) are retired, not relabelled as real. The microchip column reads "Registered" until real ISO 11784 numbers are supplied. School hub pages no longer list stallions per hub.
+  - **Image brief for when credits are topped up (13 stills, 2K, natural photographic texture, no props):** one identical seamless warm-grey studio backdrop, soft key from camera left, three-quarter head-and-shoulders portrait, each horse alert with ears forward; Marwari portraits must show the inward-curving lyre ears. 01 Kesar Marwari skewbald/ablak · 02 Arbudh Marwari light bay, four white socks · 03 Zilzal Marwari jet black · 04 Dhananjay Marwari mahogany bay · 05 Shoorveer Marwari dark bay with blaze · 06 Gajraj Marwari dapple grey · 07 Pratap Marwari golden dun · 08 Ranbanka Kathiawari chestnut gold · 09 Suryavanshi Kathiawari bright chestnut · 10 Vajra Kathiawari deep bay · 11 Abhimanyu Kathiawari dark chestnut · 12 Yuvraj Kathiawari light bay; plus frame III: a gloved hand resting on a bay horse's neck, natural light. Save as `public/images/fleet/portraits/<id>.webp` and add each to `fleetPortraits`.
+  - Checks: lint 0 errors (18 warnings, as main), typecheck, `npm test` 387/387 (media manifest regenerated: the retired model), build, e2e 23/23; Playwright at 1440 and 390: hero, portraits, the four spotlight slides, registry (All, Kathiawari), drawer with Escape returning focus, bloodlines, app bridge and stall-cam, log; rendered-text checks: no "sample", closing line and bridge verbatim, all 12 names, no retired name, 16:30 present and 14:00 gone.
+- [x] **30 Nov 2026 · Owner's Chapter 15 directive: The Director (/director) and The Mandate (/about).** Two copies arrived; the
+  5-page one is followed (it is the superset: Mughal and Silk Road traditions, the Arabian note and the Part 03 chronicles).
+  Main (PRs #31, #33) was merged into this branch first: main's curtain crossfade is kept (now also on /science), with the owner's
+  12-stallion roster and main's hub changes.
+  | Directive item | Status | Where |
+  |---|---|---|
+  | /director: replace the empty portrait frame and "Portrait to follow" with the house seal and charter plate | Done: double brass-ruled plate, gold hairlines, the BSAH seal, the four inscription lines verbatim (`director.charter`). There is no separate Vicarius Infinitum emblem in the project, so the academy's seal (`public/brand/bsah-seal.webp`) carries the plate and the house is named in its first line | `app/director/page.tsx`, `lib/content/director.ts` |
+  | Founding story "The Origin · Why we built the Citadel." between the role and leadership | Done (verbatim, the two company names in bold) | `director.origin`, `app/director/page.tsx` |
+  | Remove draft caveats; leadership item 02 | Done: "The academy's mandate is written as his standing letter to parents, principals, and cadets."; the letter's label is now "Standing charter • Office of the Executive Chairman" on both pages | `director.ts`, `academy.ts` (`letter.note`) |
+  | Six principles grid aligned | Done: `max-w-3xl` to match the letter, even row gaps, balanced lines | `app/director/page.tsx` |
+  | Keep "Ex-cavalry · command in the arena" and the corporate tree | Kept. Tree label matches the owner: "Operating arm: interscholastic leadership and cavalry sport" | `academy.ts` (`house`) |
+  | /about: "Draft for the Chairman's approval" gone | Done (shared `letter.note`) | `academy.ts` |
+  | Illustrated film: garbled lettering, broader heritage | Patched in place (no regeneration credits: Higgsfield 0.25, Lupa 0); see below. The broader heritage is carried by the new Chronicles section | `public/video/intro-film-v2*.mp4`, `lib/content/intro-film.ts` |
+  | Part 03 chronicles (Hakim Khan Sur, Durgadas Rathore, Mughal & Deccan stables, Hari Singh Nalwa, global classical) | Done (verbatim), directly after the film: "Many traditions, one code.", a ruled list, history beside the BSAH connection | `lib/content/chronicles.ts`, `components/sections/about/Chronicles.tsx` |
+  | Arabian ancestry note | Done, one sentence on the Silk Roads line, no percentages | `components/sections/about/LineageFilm.tsx` |
+  | Thar gallery: replace the dull "A keeper of the breed"; remove the footnote | Done: the unused golden-hour portrait `public/media/home-horseman.webp` (elderly Marwar horseman, palm on a black Marwari, sandstone courtyard at sunrise) takes the tile; the gallery's credit line is removed (the `credit` field is now optional) | `lib/content/marwari-editorial.ts`, `components/film/EditorialGallery.tsx` |
+  | No "Mokila" | None on either page (tests guard it site-wide) | |
+  - **Film patch (`intro-film-v2.mp4`, `intro-film-v2-mobile.mp4`).** The source clips are not in the repo, so the shipped film was
+    patched with ffmpeg. Marwar map (0.7–4.9 s): the four garbled labels ("M RAF", "Cnba Asiana", "KNEWIR" and the river label) were
+    tracked frame by frame (template matching on every frame; KNEWIR tracked on its own, its patch stopping short of the rider's
+    horse that slides over it) and covered with a soft, feathered blur of the map itself. A typeset "M A R W A R" (Liberation Serif)
+    follows the camera where "M RAF" stood. Final world map (31.3 s on): "EDIRMIA", "Mtalp Edadk", "Aaltsa Aitu" and the
+    "RAXAL / SAVAIK / Rajfual" cluster are softened, and "Hiasnaifi Ocean" became a typeset "Atlantic Ocean". Encoded as before
+    (two-pass H.264 high, 4000k desktop / 1800k phones at 1280 × 720, AAC 160k, faststart; audio copied). The poster (blank
+    parchment) is unchanged. The old `intro-film*.mp4` files are deleted; `scripts/build-intro-film.mjs` notes that a rebuild from
+    source brings the labels back.
+  - **Not covered (still generator lettering, small and brief):** the world map at 11.5–13 s ("OCEAN", "DIVIBARA"), the script on
+    the campaign map at 20.5–23 s, and the faux handwriting at 23–27 s. The patches read as soft smudges on close inspection.
+  - **Regeneration brief, for when credits are topped up:** one continuous parchment-and-ink journey with clean, correctly spelt
+    cartography (or none): Marwar and the Thar with its forts; Rajput horsemen; Mughal imperial stables (astabal); Deccan and
+    Hyderabadi cavalry; Sikh frontier horsemen; the Silk Road and sea routes bringing the Arabian horse; Jodhpur Lancers; the lone
+    black Marwari on the world map. No generated lettering anywhere; labels, if any, set afterwards in type.
+  - Checks: lint 0 errors (16 warnings), typecheck, `npm test` 406/406 (media manifest regenerated), build, e2e 25/25. Playwright at
+    1440 and 390 (reduced motion and full motion): /director (seal plate, origin, leadership, letter label, principles), /about
+    (letter, film playing `intro-film-v2` on desktop and `-v2-mobile` on phones, frame at 3 s shows MARWAR, chronicles, the five-tile
+    gallery with no footnote, house tree), and /science, /safety, /fleet, /schools/zone-01a-financial-district after the merge (all
+    200, no page errors). Visible keyboard focus (2 px outline). Rendered text: "Portrait to follow", "draft", "Draft for the
+    Chairman", "Mokila", "generated studies" absent; the inscription, origin, item 02 line, chronicles and Arabian note present.
+  - **Seen, not changed (from main):** on /schools/zone-01a at 390 px the hero's small line under "All hubs" is ivory on bright sand
+    and hard to read; it predates this branch.
 - [x] **29 Nov 2026 · Chapter 10 · The Shield (/safety): founder's directive, as amended by the owner.** Checklist:
   `docs/SAFETY_DIRECTIVE_CHECKLIST.md`.
   - Eyebrow `ACT II · THE CADET & THE ARENA • CHAPTER 10: THE SHIELD` (`ReelMark titled`); anchor line under the opening line.
@@ -1998,6 +2078,90 @@ progress in another session. Not tested: Safari and a real phone.
   - Checked: typecheck, lint (0 errors), 388 unit tests, build, e2e 23/23 (board-term scan clean); map framing at 1366/1440/1920/390,
     zoom-out, overlap and scroll measured in Playwright (map imagery stubbed: no MapTiler key in this container); screenshots in
     `docs/screenshots/2026-11-29-ch13/`.
+- [x] **30 Nov 2026 · Chapter 14 · The Studbook (/fleet): founder's master directive.** *(Superseded: PR #32's implementation is the one on main; PR #35 took main's version when it merged main, and keeps only its tests, adapted to main, and the portrait batch.)*
+  Checklist: `docs/FLEET_CH14_CHECKLIST.md`.
+  - **Roster:** the directive's twelve, verbatim (7 Marwari, 5 Kathiawari). Chetak IX, Veer, Tofan, Bahadur and Kala Bhairav are
+    retired.
+  - **Microchips:** no invented numbers; every stallion reads "Microchipped · ISO 11784" (owner's decision).
+  - **Registry:**
+    - grouped by breed under the All / Marwari / Kathiawari tabs, with the closing line under the table;
+    - the drawer shows the description, with no sample pedigree;
+    - every SAMPLE line is gone from /fleet.
+  - **Renames:**
+    - the spotlight eyebrow reads "The Stallion Registry · Marwari & Kathiawari Lineage";
+    - the spotlight titles are kept off the horses' faces (`titleSafe` on `CinematicStoryReel`);
+    - the bloodlines heading reads "Foundation lines & temperament. One standard."
+  - **Copy:**
+    - the app bridge sits above the stall-cams;
+    - the stable log moves hydration to 16:30 and the vet round to 07:00.
+  - **Frames and gallery:**
+    - frame III shows its grounded still; the 3D composite is gone;
+    - gallery cards I, II, III and VII are removed.
+  - **Portraits: waiting on image credits** (Higgsfield 0.25, Lupa 0).
+    - `docs/reference/generation/PORTRAITS.md` and `portrait-batch.json` hold the owner's prompts per horse, one fixed backdrop,
+      licensed Commons references and the install steps.
+    - Until then, six stallions use matching studbook stills and six show a coat swatch.
+  - **Checked:**
+    - lint (0 errors), typecheck, 417 unit tests, build, e2e;
+    - WCAG audit on /fleet and the hubs: 0 failures;
+    - link map: 0 broken links;
+    - screenshots in `docs/screenshots/2026-11-29-ch14/`.
+- [x] **Session 30 Nov 2026 · Chapter 13 re-review and re-verification (with evidence).**
+  - **Gaps found and fixed:**
+    - The school application refused the 6-stall base (minimum 0.5 acre; the number field accepted only whole numbers). It is now
+      0.15 acre and `step="any"`, with a test that 0.2 passes and 0.1 fails.
+    - Database reference data was still six zones with 01C = Gachibowli. New migration `20261129001000_ten_circuits.sql`: ten
+      circuits upserted by code (ids kept), 01B renamed, 01C = the Vijayawada–Amaravati corridor. Applying it to the live project is
+      the owner's step.
+    - Public revenue pitches the PDF keeps behind the code: the Chapter 17 blurb (Chapters drawer and footer on every page) said
+      "the 25% / 30% model"; /sovereign-ledger said "the school shares in the tuition"; the network intro said "revenue-sharing
+      partnerships". All reworded. The guards are widened (site.ts and /sovereign-ledger in the strict list, a share-pattern scan
+      across app/components/lib, and "25% / 30%" in the e2e scan), and each is proven to catch the old blurb.
+    - Curly apostrophes as in the PDF.
+  - **Evidence** (`docs/screenshots/2026-11-29-ch13-verify/`, `evidence-report.json`):
+    - All 51 owner-copy phrases, including the 25 corridors pulled from the PDF itself, appear in the PDF and on /schools.
+    - Removals scan: 0 hits on 6 pages.
+    - All 10 /schools images are modern campus scenes (contact sheet).
+    - Zone selects on /contact and /parents: 10 zones, 25 corridors.
+    - Board code: wrong code refused; right code opens the brief with no errors; Lock closes it.
+    - Map at 1366/1440/1920/390: every pin framed, no overlaps; the scroll lands exactly.
+  - Checked: typecheck, lint (0 errors), 407 unit tests, Supabase suite 219/219 (the migration is re-runnable, zone ids
+    unchanged), build, e2e 25/25.
+  - **Not verifiable from the container:** blackstallion.academy returned 502 through the proxy even once allowed (no public
+    DNS, or unreachable), and the Vercel team that deploys it is outside this session's Vercel connection.
+- [x] **Session 30 Nov 2026 · Chapter 13, third review (independent reviewer) and fixes.**
+  - **Correction to the entry above:** "applying it to the live project is the owner's step" was wrong. The live project runs the
+    operations schema (`school_hubs.school_name / slug`, no zones table; `supabase/live/`), and `supabase/live/README.md` forbids
+    applying the website-only tree there. `20261129001000_ten_circuits.sql` is design-tree only; it now says so in its header, and a
+    guard stops it (naming the table) if any row still points at a zone or hub it would relabel. Proven: a cadet in old zone 05
+    makes it abort with nothing changed. No live migration is needed; the ten circuits live in site content.
+  - **Fixed (found by a fresh reviewer, each checked in code first):**
+    - The tuition-share pitch was still public on /contact and in the Command Terminal (/command and home). It is reworded to the
+      Partnership Model, and guarded in unit and e2e tests; the guards are proven to catch the old lines.
+    - The /contact school form offered only the retired tier sizes; it now offers the 6-stall base (~0.18–0.21 acre, 60–100 cadets).
+    - Hub pages read as working campuses. They are now "Planned corridor · not a campus", with sample figures flagged, "Register
+      your interest" instead of "Book a hub visit", and the same framing on the map pins.
+    - A production note was showing as copy in the showcase intro. Pavilions are marked bespoke, as the owner's estimate note says.
+    - The estimate is now written one way everywhere: "~₹8.5 Lakhs – ₹11.5 Lakhs".
+    - Map: "All India" frames the whole country (Ladakh to Kerala); the panel has its Hyderabad button back; the phone label
+      layout is measured with 0 collisions at 390/1366/1440/1920.
+    - The archived Council cards are typographic, with no placeholder portraits, so reactivating them meets PDF part 03 #3.
+    - The gated plan draws the base's floodlights; a duplicate image caption is removed; the hub tiers are set to standard.
+  - Checked:
+    - typecheck, lint (0 errors), 414 unit tests (new `tests/chapter13.test.mjs`), build, e2e 26/26 (new redirect and hub check).
+    - Supabase design tree 219/219 plus the guard demo; live replica 460/460, untouched.
+    - WCAG AA contrast: 0 failures on 5 pages, light and dark (878 text nodes).
+    - Keyboard: 70 stops, all with a focus ring. 35 internal links and anchors resolve. Nothing in the 80 px nav band at 1440/390.
+    - Copy vs PDF 51/51; removals 0 on 8 pages.
+    - Evidence in `docs/screenshots/2026-11-30-ch13-review3/`.
+
+- [x] **30 Nov 2026 · PR #35 merged with main (PRs #32 and #34).** Main's Chapter 14 (PR #32) is kept; PR #35's duplicate
+  Chapter 14 is dropped.
+  - `tests/fleet-ch14.test.mjs` now checks main's version against the directive.
+  - Fixed in main's version: the registry's group headers use `scope="rowgroup"`.
+  - Fixed in main's /about film text: "as Marwar's horsemen tell it" on the Arabian line, matching the owner's
+    framing-as-tradition decision.
+  - Kept from PR #35: the Desert Ancestry, the passport system and the review fixes.
 - [x] **Session 30 Nov 2026 · Owner's two directives: Navigation & Cross-Chapter Audit, and What the Saddle Does (benefits).**
   - **Cadets mega-menu:** "The Circuit" and "The Council · STPCI" were two different pages (/tournaments and its sub-page /stpci),
     not one duplicated link. The column now lists Motion Lab · The Circuit · Horse Shoes & Equipment; no page was retitled, and

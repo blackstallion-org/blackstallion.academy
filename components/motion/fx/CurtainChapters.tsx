@@ -8,6 +8,7 @@ import { r } from "@/components/film/range";
 import { FilmImage } from "@/components/film/FilmImage";
 import { PinnedScene } from "@/components/film/PinnedScene";
 import type { MediaKey } from "@/lib/content/media";
+import { AncestryMap } from "@/components/sections/legend/AncestryMap";
 
 /**
  * Full-screen chapters that slide over one another like curtains as the reader scrolls
@@ -30,6 +31,8 @@ export type Chapter = {
   kicker?: string;
   /** A small drawn mark matching what the rider is doing. */
   cue?: "bow";
+  /** A frame drawn in code instead of a photograph (Desert Ancestry scene 02, 30 Nov 2026). */
+  art?: "ancestry-map";
 };
 
 /** Recurve bow at full draw, arrow on the string: the cue for mounted archery frames. */
@@ -73,10 +76,12 @@ function Drift({ progress, i, total, on, children }: { progress: MotionValue<num
   );
 }
 
-function Frame({ c, i, total, timeNote }: { c: Chapter; i: number; total: number; timeNote?: string }) {
+function Frame({ c, i, total, timeNote, progress }: { c: Chapter; i: number; total: number; timeNote?: string; progress?: MotionValue<number> }) {
   return (
     <>
-      {c.photo ? (
+      {c.art === "ancestry-map" ? (
+        <AncestryMap progress={progress} start={i / total} end={(i + 1) / total} />
+      ) : c.photo ? (
         <Image src={c.photo.src} alt="" fill sizes="100vw" className="object-cover [filter:var(--grade-deep)]" style={{ objectPosition: c.photo.position }} />
       ) : c.image ? (
         <FilmImage name={c.image} grade="deep" sizes="100vw" />
@@ -232,7 +237,7 @@ function Stage({ chapters, progress, timeNote, transition = "curtain", drift = f
             <div ref={(el) => { inners.current[i] = el; }} className="h-full w-full overflow-hidden">
               <div ref={(el) => { images.current[i] = el; }} className="absolute inset-0">
                 <Drift progress={progress} i={i} total={chapters.length} on={drift}>
-                  <Frame c={c} i={i} total={chapters.length} timeNote={timeNote} />
+                  <Frame c={c} i={i} total={chapters.length} timeNote={timeNote} progress={progress} />
                 </Drift>
               </div>
             </div>

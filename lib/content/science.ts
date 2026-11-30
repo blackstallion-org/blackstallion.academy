@@ -64,6 +64,8 @@ export const comparison = {
     { k: "Nervous system", a: "Rhythmic, three-dimensional motion that steadies and settles", b: "High arousal and competitive adrenaline spikes" },
   ],
   note: "What each activity asks of a child's body, breath and mind in the same twenty minutes.",
+  /** Owner, 29 Nov 2026: the classroom carryover, directly under the table (verbatim). */
+  carryover: "Twenty minutes of attentive horsemanship trains posture, breath, and calm focus that carry straight back into the classroom.",
 };
 
 /**
@@ -153,6 +155,8 @@ export const why = {
     "A horse does not care about your title, your marks or your family name. It cannot be bought or flattered. It answers only the truth of how you feel.",
     "To command the horse, the cadet must first command themselves.",
   ],
+  /** Owner, 29 Nov 2026: the grounding line between the checklist and the Sovereign Truth (verbatim). */
+  anchor: "A screen rewards speed and distraction; a horse demands presence, patience, and self-command.",
   train: {
     inscription: "What we",
     voice: "train for.",

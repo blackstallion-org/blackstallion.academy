@@ -1270,6 +1270,7 @@ instructor tack-fit still (`public/media/equipment-tack-fit.webp`, owner's exact
 | Claim | Status | Use on site | Source / note |
 | --- | --- | --- | --- |
 | Rathores expelled from Kannauj in 1193; selective breeding from the 12th century | Supported | Yes | Marwari horse literature (e.g. Wikipedia "Marwari horse", breed society histories) |
+| Arabian ancestry of the Marwari (Desert Ancestry, /legend and /about, 30 Nov 2026) | Tradition and trade only | Yes, as tradition | Arabian horses reached India by sea and overland (the Ain-i-Akbari lists horses from Arabia beside India's own); the Arabian-to-Marwar union is told "as Marwar's horsemen tell it", with the debate stated. Never as settled genetics, never with percentages (breed writers find little Arab influence: PRELAUNCH-FACT-CHECK #1). |
 | Ears curve inward, tips touch, rotate 180° | Supported | Yes | Same |
 | More than 50,000 Marwar cavalry under Akbar's suzerainty (late 16th c.) | Supported | Yes | Same (the source video says "Mongol empire"; it was the Mughal period) |
 | Leaves the field only in victory, death or carrying its rider | Supported as belief | Yes, as belief | Same |

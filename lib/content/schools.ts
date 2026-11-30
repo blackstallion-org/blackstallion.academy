@@ -5,7 +5,7 @@ import type { MediaKey } from "./media";
  * Reel 10 · The Citadel (school boards). Blueprint R10, revised per the
  * Pan-India Regional Architecture Directive. Funding model corrected by the owner on 16 Nov 2026:
  * the SCHOOL finances, builds and provides the arena and its infrastructure; BSAH provides the equestrian programme,
- * training expertise, operational guidance and programme management under the partnership agreement; the school shares in the tuition.
+ * training expertise, operational guidance and programme management under the partnership agreement; the commercial terms are gated (below).
  * 29 Nov 2026 (founder's launch directive): the exact revenue-share slabs, the host-school vs BSAH obligations and the yield calculator are
  * kept out of the public pages; they live in `boardBrief` in ./board-terms.ts (server only), shown only inside the gated School Board & Partnership Brief (/schools/access).
  * No claims of signed contracts with named schools anywhere in this file.
@@ -38,9 +38,9 @@ export const partnership = {
 };
 
 export const model = [
-  { n: "01", title: "The School Builds to Spec", line: "Your institution provides the demarcated campus footprint and builds the riding arena and 6-stall block to BSAH's safety and civil specification." },
+  { n: "01", title: "The School Builds to Spec", line: "Your institution provides the demarcated campus footprint and builds the riding arena and 6-stall block to BSAH’s safety and civil specification." },
   { n: "02", title: "BSAH Runs the Programme", line: "Ex-cavalry instructors, certified school-master horses, daily veterinary care, tack, safety gear, and STPCI/EFI curriculum delivery." },
-  { n: "03", title: "Gated Commercial Terms", line: "Institutional revenue-share slabs and campus yield projections are unlocked strictly inside the School Board & Partnership Brief via your school's Board Access Code." },
+  { n: "03", title: "Gated Commercial Terms", line: "Institutional revenue-share slabs and campus yield projections are unlocked strictly inside the School Board & Partnership Brief via your school’s Board Access Code." },
 ];
 
 export const seals = [
@@ -66,7 +66,7 @@ export const sixStall = {
   inscription: "The Standard 6-Stall Citadel",
   voice: "Built to Fit Your Campus. Engineered for Discipline.",
   intro:
-    "Every partner school begins with BSAH's proven 6-Stall Foundation Blueprint—compact enough to sit seamlessly alongside existing school sports fields (~7,500 – 9,000 sq. ft. / ~0.18 – 0.21 acres total footprint), yet engineered to ex-cavalry safety and equine welfare standards for 60 to 100 active cadets.",
+    "Every partner school begins with BSAH’s proven 6-Stall Foundation Blueprint—compact enough to sit seamlessly alongside existing school sports fields (~7,500 – 9,000 sq. ft. / ~0.18 – 0.21 acres total footprint), yet engineered to ex-cavalry safety and equine welfare standards for 60 to 100 active cadets.",
   options: [
     {
       id: "square",
@@ -84,7 +84,7 @@ export const sixStall = {
       area: "~2,827 sq. ft.",
       sub: "Continuous Rhythm & Corner-Free Balance",
       quote: "No corners to hide in—just pure balance, rhythm, and trust.",
-      body: "Ideal for tighter urban school footprints, the 60 ft diameter circular arena creates a natural, flowing arc that supports young riders' seat stability, lunge-line progression, and calm equine focus. Engineered with the same multi-layer cushioned sand footing, smooth rounded timber/steel perimeter wall, and floodlit evening readiness.",
+      body: "Ideal for tighter urban school footprints, the 60 ft diameter circular arena creates a natural, flowing arc that supports young riders’ seat stability, lunge-line progression, and calm equine focus. Engineered with the same multi-layer cushioned sand footing, smooth rounded timber/steel perimeter wall, and floodlit evening readiness.",
     },
   ],
   infrastructureTitle: "Essential Stable & Support Infrastructure Included in the 6-Stall Base",
@@ -109,7 +109,7 @@ export const sixStallBase: Tier = {
   acres: "0.18–0.21 acre",
   cadets: "60–100",
   capexLakh: 8.5,
-  capexLabel: "~₹8.5–11.5 Lakhs",
+  capexLabel: "~₹8.5 Lakhs – ₹11.5 Lakhs",
   includes: ["6 loose boxes", "a 60 ft square arena or round pen", "tack room", "feed store", "syce room and wash bay", "4 LED floodlights"],
 };
 
@@ -142,7 +142,7 @@ export const network: Zone[] = [
     subzones: [
       { code: "02A", name: "Golf Course Road & Cyber City Belt (Gurugram)" },
       { code: "02B", name: "Noida Expressway & Knowledge Park Axis (Greater Noida)" },
-      { code: "02C", name: "Chanakyapuri & Lutyens' Institutional Zone (New Delhi)" },
+      { code: "02C", name: "Chanakyapuri & Lutyens’ Institutional Zone (New Delhi)" },
     ],
   },
   {
@@ -210,7 +210,7 @@ export const network: Zone[] = [
 export const benchmark = {
   lines: [
     "Equestrian excellence has historically been the sole privilege of select, century-old heritage academies.",
-    "BSAH democratizes and elevates this sovereign infrastructure: ex-cavalry managed programmes on school-built arenas, STPCI-sanctioned national competition and revenue-sharing partnerships, brought directly to prospective premier campuses across India's leading educational corridors.",
+    "BSAH democratizes and elevates this sovereign infrastructure: ex-cavalry managed programmes on school-built arenas, STPCI-sanctioned national competition and long-term school partnerships, brought directly to prospective premier campuses across India's leading educational corridors.",
   ],
 };
 
@@ -248,7 +248,7 @@ export type Hub = {
  */
 export const hubs: Hub[] = [
   {
-    slug: "zone-01a-financial-district", status: "prospect", name: "Zone 01A · Financial District & Narsingi Corridor", short: "Zone 01A · Narsingi", area: "Financial District", tier: "signature",
+    slug: "zone-01a-financial-district", status: "prospect", name: "Zone 01A · Financial District & Narsingi Corridor", short: "Zone 01A · Narsingi", area: "Financial District", tier: "standard",
     stallions: 6, cadets: 100, image: "schoolAerial", note: "Proposed flagship corridor and candidate host venue for the Sovereign Governor's Cup (subject to STPCI confirmation).",
     pin: { x: 58, y: 66 },
     batches: [
@@ -258,7 +258,7 @@ export const hubs: Hub[] = [
     ],
   },
   {
-    slug: "zone-01b-begumpet", status: "prospect", name: "Zone 01B · Begumpet, Jubilee Hills & Gachibowli Academic Axis", short: "Zone 01B · Jubilee Hills", area: "Jubilee Hills", tier: "royal",
+    slug: "zone-01b-begumpet", status: "prospect", name: "Zone 01B · Begumpet, Jubilee Hills & Gachibowli Academic Axis", short: "Zone 01B · Jubilee Hills", area: "Jubilee Hills", tier: "standard",
     stallions: 6, cadets: 100, image: "hubStandard", note: "Proposed corridor across Begumpet, Jubilee Hills and Gachibowli; candidate host for the Junior Lancers Invitational.",
     pin: { x: 54, y: 32 },
     batches: [
