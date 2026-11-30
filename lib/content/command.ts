@@ -185,7 +185,7 @@ export const knowledge: Entry[] = [
 export const homeQuestions = knowledge.slice(0, 17).map((e) => e.ask);
 
 export const fallback =
-  "This demo has no scripted answer for that question, and questions are not saved. Try one of the suggested questions, or email the Office of the Chairman.";
+  "There is no published answer to that question yet. Try one of the suggested questions, or email the Office of the Chairman at contact@blackstallion.academy.";
 
 export function answer(query: string): Entry | null {
   const q = query.toLowerCase();

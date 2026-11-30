@@ -149,6 +149,11 @@ const nextConfig = {
       // 29 Nov 2026: the printed weekly insert cards (KGN Xerox job sheet 02) say "blackstallion.academy/passport"; it opens the
       // signed-in cadet dashboard with the passport code and QR. Temporary, so the target can change without cached redirects.
       { source: "/passport", destination: "/sovereign", permanent: false },
+      // Chapter 16 directive (30 Nov 2026): the inaugural fixtures lost their dates, and their addresses lost the years
+      // (lib/content/records.ts `retiredTournamentSlugs`; tests/act3-close.test.mjs keeps the two lists in step).
+      { source: "/tournaments/governors-cup-2026", destination: "/tournaments/governors-cup", permanent: true },
+      { source: "/tournaments/hyderabad-interschool-2026", destination: "/tournaments/hyderabad-interschool", permanent: true },
+      { source: "/tournaments/junior-lancers-2027", destination: "/tournaments/junior-lancers", permanent: true },
     ];
   },
 };

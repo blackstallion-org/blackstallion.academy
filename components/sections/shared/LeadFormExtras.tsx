@@ -115,7 +115,7 @@ export function LeadFormExtras({ gate, hub, error, className }: { gate: string; 
           I agree that BSAH may use these details only to reply to this enquiry. If the enquiry concerns a child, I am their
           parent, guardian or an authorised school representative.{" "}
           <Link href="/privacy" className="underline decoration-line underline-offset-2 hover:text-bone">
-            Privacy notice (draft, pending legal review)
+            Privacy notice
           </Link>
         </span>
       </label>

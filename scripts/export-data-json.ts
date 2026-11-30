@@ -180,9 +180,9 @@ const exportData = {
     hubs: schools.hubs,
   }),
   tournaments_and_circuit: sanitize({
-    league_standings: records.standings,
+    qualifying_disciplines: records.qualifyingDisciplines,
     tournaments_list: records.tournaments,
-    champions_roll: records.champions,
+    governors_laurels: records.laurels,
   }),
   credentials_and_verification: sanitize({
     sample_credentials: records.credentials,

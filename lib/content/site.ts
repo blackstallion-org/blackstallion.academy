@@ -300,6 +300,10 @@ export const hq = {
   name: "Registered Headquarters",
   place: "Hyderabad",
   area: "Hyderabad, Telangana, India",
+  /** The /contact command desk block (founder's Chapter 18 directive, 30 Nov 2026), verbatim. */
+  note: "Hyderabad, Telangana, India. Partner hubs operate on demarcated school campuses.",
+  office: "Office of the Executive Chairman",
+  hours: "Monday – Saturday, 09:00 – 18:00 IST",
 } as const;
 
 /** The three public inboxes (owner's blueprint, 28 Nov 2026). Every public address on the site is one of these (privacy@ only on /privacy). */

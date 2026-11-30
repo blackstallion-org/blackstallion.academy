@@ -39,7 +39,7 @@ Locally, without Supabase keys, the sign-in-gated forms (`/enroll`, `/account`, 
 | 13 | The Citadel (`/schools`, 200) | — | `/command`, `/schools/access`, `/schools/zone-01a-financial-district`, `/schools/zone-01b-begumpet` | 52 pages |
 | 14 | The Studbook (`/fleet`, 200) | — | — | 52 pages |
 | 15 | The Director (`/director`, 200) | — | — | 52 pages |
-| 16 | The Circuit (`/tournaments`, 200) | The Council · STPCI (`/stpci`, 200) | `/schools/zone-01a-financial-district`, `/schools/zone-01b-begumpet`, `/tournaments/governors-cup-2026`, `/tournaments/hyderabad-interschool-2026`, `/tournaments/junior-lancers-2027` | 52 pages |
+| 16 | The Circuit (`/tournaments`, 200) | The Council · STPCI (`/stpci`, 200) | `/schools/zone-01a-financial-district`, `/schools/zone-01b-begumpet`, `/tournaments/governors-cup`, `/tournaments/hyderabad-interschool`, `/tournaments/junior-lancers` | 52 pages |
 | 17 | The Sovereign Ledger (`/sovereign-ledger`, 200) | — | `/schools/access`, `/schools/access#request-code` | 52 pages |
 | 18 | The Gate & Command (`/contact`, 200) | The Command Terminal (`/command`, 200)<br>The Seal · Verify a Passport (`/verify`, 200) | — | 52 pages |
 
@@ -55,9 +55,9 @@ Locally, without Supabase keys, the sign-in-gated forms (`/enroll`, `/account`, 
 - `/login` · linked from 1 page(s)
 - `/schools/zone-01a-financial-district` · linked from 2 page(s)
 - `/schools/zone-01b-begumpet` · linked from 2 page(s)
-- `/tournaments/governors-cup-2026` · linked from 1 page(s)
-- `/tournaments/hyderabad-interschool-2026` · linked from 1 page(s)
-- `/tournaments/junior-lancers-2027` · linked from 1 page(s)
+- `/tournaments/governors-cup` · linked from 1 page(s)
+- `/tournaments/hyderabad-interschool` · linked from 1 page(s)
+- `/tournaments/junior-lancers` · linked from 1 page(s)
 - `/verify/BSAH-2026-HYD-017` · linked from 1 page(s)
 - `/verify/BSAH-2026-HYD-042` · linked from 1 page(s)
 - `/verify/BSAH-2026-HYD-088` · linked from 1 page(s)

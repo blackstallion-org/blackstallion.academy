@@ -29,8 +29,8 @@ type Props = {
 };
 
 const BOOT: Line[] = [
-  { who: "sys", text: "BSAH INFORMATION DESK · DEMO MODE" },
-  { who: "sys", text: "Published answers only. Not connected to live records or live data." },
+  { who: "sys", text: "BSAH INFORMATION DESK" },
+  { who: "sys", text: "Answers from the academy's published information." },
 ];
 
 /**
@@ -179,7 +179,6 @@ export function Terminal({ chips, visibleChips, opening, tall = false, className
           </div>
         )}
 
-        <p className={styles.deskDisclaimer}>Demo: published answers only. Not connected to live data. Questions are not saved.</p>
       </div>
     );
   }

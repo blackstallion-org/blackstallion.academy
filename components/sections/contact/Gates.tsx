@@ -8,7 +8,7 @@ import { ReelMark } from "@/components/film/Marks";
 import { LeadForm, type Field } from "@/components/sections/shared/LeadForm";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
-import { inr, priceLabel, total } from "@/lib/content/pricing";
+import { gateCopy, type GateId } from "@/lib/content/gates";
 import { network } from "@/lib/content/schools";
 import { reelNo } from "@/lib/content/site";
 
@@ -42,25 +42,16 @@ export function GateTitle() {
   );
 }
 
-type GateId = "parents" | "schools" | "audit";
-
 /** Target regional zones (Pan-India Directive): all 17 corridor codes, grouped by circuit. Proposed corridors, not operating campuses. */
 const zoneGroups = network.map((z) => ({
   label: `Zone ${z.code} · ${z.name}`,
   options: z.subzones.map((s) => `${s.code} · ${s.name}`),
 }));
 
-/** Onboarding gate logic (Directive 04 §4 / Master Directive Layer 16). Headers, fields and buttons as specified. */
-const gates: { id: GateId; title: string; header: string; sub: string; line: string; pricing?: string[]; email: string; fields: Field[]; submit: string }[] = [
+/** Onboarding gate logic (Directive 04 §4 / Master Directive Layer 16). The copy is in lib/content/gates.ts; the fields are the form's. */
+const gateFields: { id: GateId; fields: Field[] }[] = [
   {
     id: "parents",
-    title: "Enrol a cadet",
-    header: "Enrol a Cadet",
-    sub: "Sovereign Character Academy",
-    line: "Cadet enrolment portal for parents and guardians.",
-    pricing: [`Core Cadets: ${priceLabel.core} per month (${inr(total.monthly)})`, `Welcome Kit, paid once: ${priceLabel.kit} (${inr(total.kit)})`, `First month with kit: ${inr(total.firstMonth)}`],
-    email: "parents@blackstallion.academy",
-    submit: "SUBMIT CADET APPLICATION",
     fields: [
       { name: "name", label: "Parent / Guardian Name", required: true, autoComplete: "name" },
       { name: "student", label: "Student Name & Age", required: true, hint: "e.g. Aarav, 11" },
@@ -72,12 +63,6 @@ const gates: { id: GateId; title: string; header: string; sub: string; line: str
   },
   {
     id: "schools",
-    title: "Partner your campus",
-    header: "Partner Your Campus",
-    sub: "Equestrian programme partnership",
-    line: "Campus partnership portal. Proposed model: the school finances and builds the arena; BSAH runs the programme; the school shares in the tuition under a signed agreement.",
-    email: "partners@blackstallion.academy",
-    submit: "REQUEST CAMPUS BLUEPRINT",
     fields: [
       { name: "name", label: "Trustee / Principal Name", required: true, autoComplete: "name" },
       { name: "organisation", label: "Institution Name & Location", required: true, autoComplete: "organization", wide: true },
@@ -90,12 +75,6 @@ const gates: { id: GateId; title: string; header: string; sub: string; line: str
   },
   {
     id: "audit",
-    title: "Schedule an inaugural showcase",
-    header: "Schedule an Inaugural Showcase",
-    sub: "Inaugural Assembly Horsemanship Showcase",
-    line: "A live Inaugural Assembly Horsemanship Showcase for your students and parents, with a formal presentation to your board.",
-    email: "partners@blackstallion.academy",
-    submit: "REQUEST INAUGURAL SHOWCASE",
     fields: [
       { name: "name", label: "Board Member Name", required: true, autoComplete: "name" },
       { name: "designation", label: "Designation", required: true },
@@ -107,6 +86,7 @@ const gates: { id: GateId; title: string; header: string; sub: string; line: str
     ],
   },
 ];
+const gates = gateFields.map((g) => ({ ...g, ...gateCopy[g.id] }));
 
 /** §1 · S60 three corridors: a restrained editorial selector (top rules, short copy, address); the chosen corridor's form opens beneath. */
 export function Gates() {

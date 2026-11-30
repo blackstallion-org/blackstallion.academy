@@ -126,7 +126,10 @@ export function CinematicStoryReel({
       const HOLD_TIME = 2.4;
       const ZOOM_TIME = 1.8;
       const FADE_TIME = 0.7;
+      const TITLE_ZOOM = 1.35;
+      const TITLE_FADE = 0.6;
       const activeDuration = HOLD_TIME + ZOOM_TIME; // 4.2s
+      const TITLE_OUT_END = activeDuration - 0.6; // 3.6s: the outgoing title is fully gone before the 3.85s handoff
 
       const prefersReducedMotion =
         typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -158,17 +161,19 @@ export function CinematicStoryReel({
       // Subtle initial background drift during readable hold
       tl.to(currentBg, { scale: 1.08, duration: HOLD_TIME, ease: "sine.out" }, 0);
 
-      // 2. Forward-Zoom Effect: text and image scale forward together toward viewer
-      tl.to(currentTitle, { scale: 4.2, duration: ZOOM_TIME, ease: "power2.in" }, HOLD_TIME);
-      tl.to(currentSub, { scale: 2.2, duration: ZOOM_TIME, ease: "power2.in" }, HOLD_TIME);
+      // 2. Forward-Zoom Effect: the photograph pushes in; the title leans forward a little (capped so it never grows past its own
+      // frame) and is gone before the next slide arrives. Chapter 16 directive (30 Nov 2026): at 4.2x the outgoing title was still
+      // fading when the next one appeared, so LANCES DOWN sat over GRANDSTAND TURN. Only one title is ever visible now.
+      tl.to(currentTitle, { scale: TITLE_ZOOM, duration: ZOOM_TIME, ease: "power2.in" }, HOLD_TIME);
+      tl.to(currentSub, { scale: 1.15, duration: ZOOM_TIME, ease: "power2.in" }, HOLD_TIME);
       tl.to(currentBg, { scale: 1.48, duration: ZOOM_TIME, ease: "power2.in" }, HOLD_TIME);
 
-      // 3. Fade out near end of zoom
+      // 3. The title fades out first (done by TITLE_OUT_END); the photograph follows near the end of the zoom.
+      tl.to([currentTitle, currentSub], { opacity: 0, duration: TITLE_FADE, ease: "power2.in" }, TITLE_OUT_END - TITLE_FADE);
       const fadeStartTime = HOLD_TIME + ZOOM_TIME - FADE_TIME;
-      tl.to([currentTitle, currentSub], { opacity: 0, duration: FADE_TIME, ease: "power2.in" }, fadeStartTime);
       tl.to(currentBg, { opacity: 0, duration: FADE_TIME, ease: "power2.inOut" }, fadeStartTime);
 
-      // 4. Fluid handoff to next slide
+      // 4. Handoff: the next photograph cross-fades in, and its title fades in only after the outgoing title has gone.
       const handoffTime = activeDuration - 0.35;
       tl.call(
         () => {
@@ -190,7 +195,7 @@ export function CinematicStoryReel({
       tl.to(
         [nextTitle, nextSub],
         { scale: 1.0, opacity: 1, duration: 0.65, ease: "power2.out" },
-        handoffTime + 0.05
+        Math.max(handoffTime + 0.2, TITLE_OUT_END + 0.15)
       );
     },
     [totalSlides]
@@ -394,7 +399,7 @@ export function CinematicStoryReel({
               ref={(el) => {
                 slidesRef.current[idx] = el;
               }}
-              className={`slide absolute inset-0 w-full h-full overflow-visible pointer-events-none ${
+              className={`slide absolute inset-0 w-full h-full overflow-hidden pointer-events-none ${
                 idx === 0 ? "is-active" : ""
               } ${isLeft ? "slide--left" : "slide--right"}`}
               style={{
@@ -431,7 +436,7 @@ export function CinematicStoryReel({
 
               {/* Vertically Centered Text Container */}
               <div
-                className={`slide-content absolute inset-0 flex flex-col justify-center px-[clamp(2rem,8.5vw,9.5rem)] z-[2] overflow-visible pointer-events-none ${
+                className={`slide-content absolute inset-0 flex flex-col justify-center px-[clamp(2rem,8.5vw,9.5rem)] z-[2] overflow-hidden pointer-events-none ${
                   isLeft ? "items-start text-left" : "items-end text-right"
                 }`}
               >

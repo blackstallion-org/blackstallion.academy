@@ -26,10 +26,10 @@ export default function ContactPage() {
         <p className="label text-brass">Headquarters</p>
         <h2 id="hq-h" className="mt-3">
           <span className="t-inscribe block text-[clamp(1.6rem,3vw,2.4rem)] tracking-[0.08em] text-bone">{hq.name.toUpperCase()}</span>
-          <span className="t-voice block text-[clamp(1.6rem,3vw,2.4rem)] text-gold">{hq.place}.</span>
+          <span className="t-voice block text-[clamp(1.6rem,3vw,2.4rem)] text-gold">{hq.area}.</span>
         </h2>
         <p className="t-story mt-4 max-w-xl text-lg text-sand">
-          {hq.area}. Partner hubs operate on school campuses.
+          {hq.note}
         </p>
         <ul className="mt-10 grid gap-px bg-line md:grid-cols-3" aria-label="Public inboxes">
           {corridors.map((c) => (
@@ -46,8 +46,8 @@ export default function ContactPage() {
         <dl className="grid gap-px bg-line md:grid-cols-3">
           {[
             ["City", entity.city],
-            ["Office", "Office of the Executive Chairman"],
-            ["Hours", "Mon–Sat · 09:00–18:00 IST (sample)"],
+            ["Office", hq.office],
+            ["Desk hours", hq.hours],
           ].map(([k, v]) => (
             <div key={k} className="bg-night p-6">
               <dt className="label text-dust">{k}</dt>

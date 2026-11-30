@@ -316,7 +316,7 @@ Treatments (not archetypes; may repeat): **FilmNoise** (projected-film grain/dus
 ├── /verify               11 The Seal
 │   └── /verify/[code]    Credential + printable diploma
 ├── /tournaments          12 The Circuit
-│   └── /tournaments/[slug]  governors-cup-2026, hyderabad-interschool-2026, junior-lancers-2027
+│   └── /tournaments/[slug]  governors-cup, hyderabad-interschool, junior-lancers (inaugural season; old dated slugs redirect)
 ├── /command              13 Command AI
 ├── /journal              14 The Chronicle
 │   └── /journal/[slug]   six stories (Part 6, R14)
@@ -1067,9 +1067,9 @@ Template: hero (image, name, date) → plate (venue, format, age groups, entries
 
 | Slug | Name | Date | Venue | Format | Image |
 | --- | --- | --- | --- | --- | --- |
-| governors-cup-2026 | Sovereign Governor's Cup | 14 Nov 2026 | DPS Hyderabad Campus Hub | National qualifier: tent pegging (individual & team), barrel racing | `tournCrowd` |
-| hyderabad-interschool-2026 | Hyderabad Interschool Tent Pegging | 12 Dec 2026 | Oakridge International Hub | League round: tent pegging, mounted target | `schoolArenaNight` |
-| junior-lancers-2027 | Junior Lancers Invitational | 23 Jan 2027 | The Hyderabad Public School | Under-14: walk-trot tent pegging, mounted archery demo | `tournCup` |
+| governors-cup | Sovereign Governor's Cup | Inaugural season · announcing soon | Zone 01 · Hyderabad Circuit | National qualifier: tent pegging (individual & team), barrel racing | `tournCrowd` |
+| hyderabad-interschool | Hyderabad Interschool Tent Pegging Meet | Inaugural season · announcing soon | Zone 01 · Hyderabad Circuit | League round: tent pegging, mounted target | `schoolArenaNight` |
+| junior-lancers | Junior Lancers Invitational | Inaugural season · announcing soon | Pan-India Qualifying Hubs | Under-14: walk-trot tent pegging, mounted archery demo | `tournCup` |
 
 ---
 
