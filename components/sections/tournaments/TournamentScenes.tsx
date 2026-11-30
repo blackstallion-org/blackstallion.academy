@@ -6,13 +6,13 @@ import { asset } from "@/lib/content/asset";
 import { ScrollRevealText } from "@/components/motion/ScrollRevealText";
 
 import Link from "next/link";
-import { motion, useInView } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
 import { Arrow, Label, ReelMark } from "@/components/film/Marks";
-import { CountUp } from "@/components/motion/CountUp";
-import { champions, standings, tournaments } from "@/lib/content/records";
+import { Reveal } from "@/components/film/Reveal";
+import { council } from "@/lib/content/council";
+import { fixtureStatusLabel, laurels, qualifyingDisciplines, tournaments } from "@/lib/content/records";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import { CinematicStoryReel, type ReelSlide } from "@/components/film/CinematicStoryReel";
@@ -31,11 +31,13 @@ export function CircuitTitle() {
         style={{ background: "radial-gradient(ellipse 42% 46% at 50% 44%, color-mix(in srgb, var(--color-gold) 20%, transparent), transparent 72%)" }}
       />
       <div className="gutter relative flex min-h-[100svh] flex-col items-center justify-center gap-6 pb-[7vh] pt-28 text-center md:gap-8 md:pt-32">
+        {/* Chapter 16 directive (30 Nov 2026): the medal fades in on opacity alone (no scale), on its own compositing layer; the GLB is
+            preloaded by the page, so the flat seal hands over to the turning medal without a jump. */}
         <motion.figure
-          className="relative"
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.8, ease: ease.citadel }}
+          className="relative [transform:translateZ(0)] [will-change:opacity]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, ease: ease.citadel }}
         >
           <ModelPlate
             src={asset("/models/stpci-medal.glb")}
@@ -47,7 +49,7 @@ export function CircuitTitle() {
           />
         </motion.figure>
         <Headline id="circuit-title" as="h1" size="2" animate="mount" delay={0.5} className="text-center" inscription="Lances down." voice="Zones on the circuit." />
-        <p className="label text-dust">Sanctioned by the School Tent Pegging Council of India</p>
+        <p className="label text-dust">Sanctioned by the {council.name} ({council.short})</p>
       </div>
       <div className="editorial-details gutter flex flex-wrap items-center justify-between gap-x-12 gap-y-8 pb-16">
         <div className="min-w-0 max-w-2xl">
@@ -59,86 +61,65 @@ export function CircuitTitle() {
   );
 }
 
-/** §1 · S11 race lanes (full). */
-export function StandingsLanes() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.3 });
-  const max = Math.max(...standings.map((s) => s.points));
+/**
+ * §1 · The governing council (Chapter 16 directive, 30 Nov 2026): the charter of the council that sanctions the circuit, directly
+ * under the title card, for principals, parents and officials. The council's duties and federation pathway stay on /stpci.
+ */
+export function CouncilCharter() {
+  const c = council.charter;
   return (
-    <section aria-labelledby="standings-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
-      <Label>Season 2026–27 · sample</Label>
-      <Headline id="standings-h" className="mt-4" inscription="STPCI" voice="standings." />
-      <div ref={ref} tabIndex={0} role="region" aria-label="Tournament standings table" className="relative mt-12 overflow-x-auto">
-        <table className="w-full min-w-[720px] border-collapse text-left">
-          <caption className="sr-only">STPCI league standings (sample, from the client brief)</caption>
-          <thead>
-            <tr className="border-b border-line">
-              {["Pos", "Hub", "Lane", "Points", "Gold", "Governor's Cup"].map((h) => (
-                <th key={h} scope="col" className="label py-3 pr-4 font-semibold text-dust">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {standings.map((s, i) => (
-              <tr key={s.hub} className="border-b border-line">
-                <td className="font-mono py-6 pr-4 text-lg text-gold">0{s.pos}</td>
-                <th scope="row" className="t-voice pr-4 text-2xl font-semibold text-bone">
-                  {s.hub}
-                </th>
-                <td className="w-[30%] pr-6">
-                  <div className="relative h-2 bg-line">
-                    <motion.div className="absolute inset-y-0 left-0 bg-gold" initial={{ width: 0 }} animate={inView ? { width: `${(s.points / max) * 100}%` } : {}} transition={{ duration: 1.8, ease: ease.citadel, delay: i * 0.2 }} />
-                  </div>
-                </td>
-                <td className="font-mono pr-4 text-xl text-bone">{inView ? <CountUp value={s.points} /> : 0}</td>
-                <td className="font-mono pr-4 text-gold">{s.gold}</td>
-                <td className="t-ui text-sm text-sand">{s.cup}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <section id="council" aria-labelledby="council-h" className="relative scroll-mt-24 bg-umber py-[clamp(5rem,12vh,9rem)]">
+      <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <div>
+          <Label>{c.label}</Label>
+          <h2 id="council-h" className="t-voice mt-4 max-w-[18ch] text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.08] text-bone">{c.heading}</h2>
+        </div>
+        <div className="border-l-2 border-gold pl-6 md:pl-10">
+          <p className="t-story text-[clamp(1.15rem,1.6vw,1.4rem)] leading-relaxed text-sand">{c.body}</p>
+          <Link
+            href={c.link.href}
+            className="label mt-8 inline-flex min-h-11 items-center gap-3 text-gold hover:text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          >
+            {c.link.label} <Arrow />
+          </Link>
+        </div>
       </div>
     </section>
   );
 }
 
-const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ";
-
-/** One flip-board cell: letters cycle and settle on the real text. */
-function Flip({ text, delay = 0 }: { text: string; delay?: number }) {
-  const [shown, setShown] = useState(text);
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  useEffect(() => {
-    if (!inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    const total = 14;
-    let id = window.setTimeout(function tick() {
-      frame++;
-      setShown(
-        text
-          .split("")
-          .map((ch, i) => (ch === " " || frame > total - (text.length - i) * 0.2 ? ch : ALPHA[Math.floor(Math.random() * ALPHA.length)]))
-          .join(""),
-      );
-      if (frame < total + 4) id = window.setTimeout(tick, 45);
-      else setShown(text);
-    }, delay);
-    return () => window.clearTimeout(id);
-  }, [inView, text, delay]);
+/**
+ * §2 · The inaugural circuit's qualifying disciplines (Chapter 16 directive, 30 Nov 2026). Replaces the former standings table: the circuit
+ * has not run, so there are no points or positions to publish.
+ */
+export function QualifyingDisciplines() {
   return (
-    <span ref={ref} aria-label={text}>
-      <span aria-hidden>{shown}</span>
-    </span>
+    <section aria-labelledby="disciplines-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
+      <Label>Inaugural circuit</Label>
+      <Headline id="disciplines-h" className="mt-4" inscription="Qualifying" voice="disciplines." />
+      <ol className="mt-14 grid gap-px bg-line md:grid-cols-3">
+        {qualifyingDisciplines.map((d, i) => (
+          <Reveal as="li" key={d.n} delay={i * 0.08} className="flex flex-col bg-night p-6 md:p-8">
+            <span aria-hidden className="t-inscribe text-[clamp(3rem,5vw,4.5rem)] leading-none text-gold">{d.n}</span>
+            <h3 className="t-voice mt-6 text-[clamp(1.45rem,2vw,1.9rem)] leading-tight text-bone">
+              <span className="sr-only">{d.n} · </span>
+              {d.title}
+            </h3>
+            <p className="mt-4 max-w-[40ch] leading-relaxed text-sand">{d.line}</p>
+          </Reveal>
+        ))}
+      </ol>
+    </section>
   );
 }
 
-/** §2 · S58 departure board. Signature: the letters flip like a station board before settling. */
-/** One grid for the header and every row, so the column labels sit over their columns; the status column fits "ENTRIES OPEN →". */
-const FIXTURE_COLS = "md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)_11rem]";
+/** One grid for the header and every row, so the column labels sit over their columns. */
+const FIXTURE_COLS = "md:grid-cols-[11rem_minmax(0,1fr)_minmax(0,1fr)_12rem]";
 
+/**
+ * §3 · S58 departure board: the inaugural season's fixtures. Chapter 16 directive (30 Nov 2026): no dates and no open entries until
+ * STPCI announces each fixture, and the text renders at once (the letter-scramble that briefly showed garbled characters is gone).
+ */
 export function FixtureBoard() {
   return (
     <section aria-labelledby="fixtures-h" className="tone-dark surface-leather relative py-[clamp(6rem,14vh,12rem)]">
@@ -146,24 +127,26 @@ export function FixtureBoard() {
         <Label>Fixtures</Label>
         <Headline id="fixtures-h" className="mt-4" inscription="Next" voice="on the circuit." />
         <ol className="plate mt-12 font-mono">
-          <li className={cn("hidden gap-4 border-b border-line px-5 py-3 text-[0.65rem] uppercase tracking-[0.18em] text-dust md:grid", FIXTURE_COLS)}>
-            <span>Date</span>
+          <li aria-hidden className={cn("hidden gap-4 border-b border-line px-5 py-3 text-[0.65rem] uppercase tracking-[0.18em] text-dust md:grid", FIXTURE_COLS)}>
+            <span>Window</span>
             <span>Fixture</span>
-            <span>Venue</span>
+            <span>Circuit zone</span>
             <span>Status</span>
           </li>
-          {tournaments.map((t, i) => (
+          {tournaments.map((t) => (
             <li key={t.slug}>
-              <Link href={`/tournaments/${t.slug}`} className={cn("group grid gap-2 border-b border-line px-5 py-5 uppercase tracking-[0.08em] transition-colors hover:bg-umber/70 md:gap-4", FIXTURE_COLS)}>
-                <span className="text-gold">
-                  <Flip text={t.dateLabel} delay={i * 200} />
-                </span>
-                <span className="text-bone">
-                  <Flip text={t.name.toUpperCase()} delay={i * 200 + 100} />
-                </span>
-                <span className="text-sand">{t.venue.toUpperCase()}</span>
-                <span className={cn("whitespace-nowrap", t.status === "open" ? "font-semibold text-gold" : "text-dust")}>
-                  {t.status === "open" ? "ENTRIES OPEN" : "SOON"} <Arrow className="ml-1 inline h-2 w-4 transition-transform group-hover:translate-x-1" />
+              <Link
+                href={`/tournaments/${t.slug}`}
+                className={cn(
+                  "group grid gap-2 border-b border-line px-5 py-5 uppercase tracking-[0.08em] transition-colors hover:bg-umber/70 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold md:gap-4",
+                  FIXTURE_COLS,
+                )}
+              >
+                <span className="text-gold">{t.window}</span>
+                <span className="text-bone">{t.name}</span>
+                <span className="text-sand">{t.zone}</span>
+                <span className="whitespace-nowrap text-dust">
+                  {fixtureStatusLabel[t.status]} <Arrow className="ml-1 inline h-2 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
             </li>
@@ -222,27 +205,29 @@ export function TournamentActionGallery() {
   );
 }
 
-/** §4 · podium: hall of champions. */
-export function Podium() {
+/**
+ * §4 · The Governor's Laurels (Chapter 16 directive, 30 Nov 2026): the three honours awaiting their inaugural recipients, beside the
+ * medal photograph. No winner is named until the circuit has run.
+ */
+export function Laurels() {
   return (
-    <section aria-labelledby="podium-h" className="relative overflow-hidden py-[clamp(6rem,14vh,12rem)]">
+    <section aria-labelledby="laurels-h" className="relative overflow-hidden py-[clamp(6rem,14vh,12rem)]">
       <div className="gutter grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center">
         <div className="relative">
           <div className="relative aspect-[16/10] overflow-hidden">
             <FilmImage name="tournPodium" sizes="(min-width: 1024px) 60vw, 100vw" />
           </div>
-          {/* R17 (2 Nov 2026): the trophy plate that sat over this photograph is gone; the podium stands on its own. */}
         </div>
         <div>
-          <Label>Hall of champions · 2025–26 · sample</Label>
-          <Headline id="podium-h" className="mt-4" inscription="On the" voice="podium." />
+          <Label>Championship honours</Label>
+          <Headline id="laurels-h" className="mt-4" inscription="The Governor’s laurels" voice="inaugural honours." />
           <ol className="mt-10 flex flex-col">
-            {champions.map((c, i) => (
-              <li key={c.title} className="grid grid-cols-[3rem_1fr] items-baseline gap-4 border-b border-line py-5">
+            {laurels.map((l, i) => (
+              <li key={l.title} className="grid grid-cols-[3rem_1fr] items-baseline gap-4 border-b border-line py-5">
                 <span className="t-inscribe text-3xl text-gold">{i + 1}</span>
                 <span>
-                  <span className="label block text-dust">{c.title}</span>
-                  <span className="t-voice mt-1 block text-xl text-bone">{c.who}</span>
+                  <span className="t-voice block text-xl leading-snug text-bone">{l.title}</span>
+                  <span className="mt-2 block text-sand">{l.line}</span>
                 </span>
               </li>
             ))}

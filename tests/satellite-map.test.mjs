@@ -37,10 +37,19 @@ test("ids are unique and the tour visits every hub once", () => {
 
 test("no marker is worded as an operating campus or a signed agreement", () => {
   for (const p of data.allPlaces) {
-    assert.match(p.status, /proposed|planned|heritage|not /i, `${p.id}: status "${p.status}" must say what it is not`);
+    assert.match(p.status, /proposed|planned|heritage|not |forming/i, `${p.id}: status "${p.status}" must say what it is not`);
     assert.doesNotMatch(`${p.status} ${p.body}`, /\b(operating campus|now open|enrolling|signed partner)\b/i, p.id);
   }
+ claude/practical-curie-sbo0ds
+  // Chapter 16 directive (30 Nov 2026): hub cards carry the public line ("… Partner School Hubs Forming"), not the CRM lifecycle; the body
+  // still says the corridor is proposed.
+  for (const p of data.hubPlaces) {
+    assert.equal(p.status, "Target Academic Corridor · Partner School Hubs Forming");
+    assert.match(p.body, /proposed/i, `${p.id}: the card body still says the corridor is proposed`);
+  }
+
   for (const p of data.hubPlaces) assert.match(p.status, /^Planned corridor · not a campus · Proposed/, `${p.id}: a hub pin is a planned corridor first`);
+main
   for (const p of data.allPlaces) assert.doesNotMatch(`${p.eyebrow} ${p.title}`, /Royal Pavilion|Signature Hub|Standard Hub/, `${p.id} shows a retired tier`);
 });
 

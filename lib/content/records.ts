@@ -2,7 +2,7 @@ import type { RankId } from "./curriculum";
 import type { HubSlug } from "./fleet";
 
 /**
- * Sealed records, standings and tournaments. All SAMPLE, from the client docs (Blueprint R11, R12).
+ * Sealed records (SAMPLE credentials, from the client docs, Blueprint R11), the inaugural circuit and its honours.
  * Field names match the Supabase tables (cadets, ranks_and_milestones, stpci_league_standings).
  */
 
@@ -59,31 +59,39 @@ export const credentials: Credential[] = [
 export const credentialByCode = (code: string) =>
   credentials.find((c) => c.code.toLowerCase() === decodeURIComponent(code).trim().toLowerCase());
 
-/** Circuit standings by zone codename (Pan-India Directive: no school names under live hub statuses). */
-export const standings = [
-  { pos: 1, hub: "01 · Financial District Hub", short: "Zone 01A", points: 1420, gold: 12, cup: "Qualified for national finals" },
-  { pos: 2, hub: "02 · Golf Course Road Belt", short: "Zone 02A", points: 1280, gold: 9, cup: "Semi-finals qualified" },
-  { pos: 3, hub: "04 · BKC & South Mumbai Circuit", short: "Zone 04A", points: 1150, gold: 7, cup: "Regional contender" },
-];
+/**
+ * The inaugural circuit's three qualifying disciplines (Chapter 16 directive, 30 Nov 2026). They replace the sample STPCI standings:
+ * the circuit has not run yet, so no points, positions or results are published.
+ */
+export const qualifyingDisciplines = [
+  { n: "01", title: "Interscholastic Tent Pegging (Individual & Squad)", line: "Precision lance control, straight-line gallop discipline, and clean peg carry under STPCI safety rules." },
+  { n: "02", title: "Timed Barrel & Gymkhana Equitation", line: "Agile corner balance, clean rein transitions, and controlled pace through technical arena patterns." },
+  { n: "03", title: "Ground & Mounted Archery Pathway", line: "Breath stillness, posture alignment, and calm focus progressed safely from ground range to moving mount." },
+] as const;
 
+/**
+ * The inaugural season's fixtures (Chapter 16 directive, 30 Nov 2026). No dates and no open entries until STPCI announces each
+ * fixture; the order of the day on each fixture page is indicative.
+ */
 export type Tournament = {
   slug: string;
   name: string;
-  date: string;
-  dateLabel: string;
-  venue: string;
+  window: "Inaugural season";
+  zone: string;
   format: string;
   ages: string;
-  status: "open" | "soon";
+  status: "announcing";
   events: string[];
   schedule: { time: string; item: string }[];
   image: "tournCrowd" | "schoolArenaNight" | "tournCup";
 };
 
+export const fixtureStatusLabel: Record<Tournament["status"], string> = { announcing: "Announcing soon" };
+
 export const tournaments: Tournament[] = [
   {
-    slug: "governors-cup-2026", name: "Sovereign Governor's Cup", date: "2026-11-14", dateLabel: "14 NOV 2026",
-    venue: "Zone 01A Arena · Financial District", format: "National qualifier", ages: "Under-14 · Under-18", status: "open", image: "tournCrowd",
+    slug: "governors-cup", name: "Sovereign Governor's Cup", window: "Inaugural season",
+    zone: "Zone 01 · Hyderabad Circuit", format: "National qualifier", ages: "Under-14 · Under-18", status: "announcing", image: "tournCrowd",
     events: ["Tent pegging, individual", "Tent pegging, team of four", "Barrel racing", "Mounted archery exhibition"],
     schedule: [
       { time: "07:00", item: "Vet inspection and horse draw" },
@@ -95,33 +103,41 @@ export const tournaments: Tournament[] = [
     ],
   },
   {
-    slug: "hyderabad-interschool-2026", name: "Hyderabad Interschool Tent Pegging", date: "2026-12-12", dateLabel: "12 DEC 2026",
-    venue: "Zone 01B Arena · Jubilee Hills", format: "League round", ages: "Under-16", status: "open", image: "schoolArenaNight",
+    slug: "hyderabad-interschool", name: "Hyderabad Interschool Tent Pegging Meet", window: "Inaugural season",
+    zone: "Zone 01 · Hyderabad Circuit", format: "League round", ages: "Under-16", status: "announcing", image: "schoolArenaNight",
     events: ["Tent pegging, lance", "Mounted target (pellet)", "Ring tilting"],
     schedule: [
       { time: "15:30", item: "Vet inspection" },
       { time: "16:30", item: "Lance rounds under lights" },
       { time: "18:30", item: "Mounted target" },
-      { time: "19:30", item: "Results and league table" },
+      { time: "19:30", item: "Results" },
     ],
   },
   {
-    slug: "junior-lancers-2027", name: "Junior Lancers Invitational", date: "2027-01-23", dateLabel: "23 JAN 2027",
-    venue: "Zone 01B Pavilion · Begumpet", format: "Invitational", ages: "Under-14", status: "soon", image: "tournCup",
+    slug: "junior-lancers", name: "Junior Lancers Invitational", window: "Inaugural season",
+    zone: "Pan-India Qualifying Hubs", format: "Invitational", ages: "Under-14", status: "announcing", image: "tournCup",
     events: ["Walk-trot tent pegging", "Pole bending", "Mounted archery demonstration"],
     schedule: [
       { time: "08:00", item: "Horse draw and warm-up" },
       { time: "09:00", item: "Walk-trot tent pegging" },
       { time: "11:00", item: "Pole bending" },
-      { time: "12:30", item: "Presentation in the pavilion" },
+      { time: "12:30", item: "Presentation" },
     ],
   },
 ];
 
+/** Fixture addresses before the inaugural-season rewrite; next.config.mjs redirects them. */
+export const retiredTournamentSlugs: Record<string, string> = {
+  "governors-cup-2026": "governors-cup",
+  "hyderabad-interschool-2026": "hyderabad-interschool",
+  "junior-lancers-2027": "junior-lancers",
+};
+
 export const tournamentBySlug = (slug: string) => tournaments.find((t) => t.slug === slug);
 
-export const champions = [
-  { title: "Governor's Cup 2025–26", who: "Zone 01A · Financial District Hub" },
-  { title: "Mounted archery", who: "Cadet Bravo · Zone 01B" },
-  { title: "Best young rider", who: "Cadet Charlie · Zone 01B" },
-];
+/** The Governor's Laurels: the three honours awaiting their inaugural recipients (Chapter 16 directive, 30 Nov 2026). No winners yet. */
+export const laurels = [
+  { title: "The Governor’s Cup (Perpetual School Shield)", line: "Awarded to the top-scoring partner school delegation across precision tent pegging and equitation." },
+  { title: "The Sovereign Archer’s Laurel", line: "Recognising composite accuracy, calm breath control, and posture in interscholastic archery." },
+  { title: "Best Young Rider & Horsemanship Medal", line: "Presented to the cadet demonstrating exemplary equine welfare, turnout, and arena discipline." },
+] as const;

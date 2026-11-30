@@ -9,7 +9,7 @@ import dynamic from "next/dynamic";
 import { useLenis } from "lenis/react";
 import { Headline } from "@/components/film/Headline";
 import { Arrow, Cta, Label, ReelMark } from "@/components/film/Marks";
-import { benchmark, hubs, hubStatusLabel, model, network, partnership } from "@/lib/content/schools";
+import { benchmark, hubPublicLine, hubs, model, network, partnership } from "@/lib/content/schools";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import { StaticImageReel, type StaticImageReelItem } from "@/components/sections/shared/StaticImageReel";
@@ -213,7 +213,7 @@ export function HubMap() {
                         {h.name}
                       </span>
                       <span className="t-ui mt-1 block text-sm text-dust">
-                        Planned corridor · 6-stall base · {hubStatusLabel[h.status]}
+                        {hubPublicLine}
                       </span>
                     </span>
                     <Arrow className={cn("text-gold transition-transform", isActive ? "translate-x-1" : "group-hover:translate-x-1")} />

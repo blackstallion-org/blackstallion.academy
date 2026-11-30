@@ -2134,6 +2134,39 @@ progress in another session. Not tested: Safari and a real phone.
   - Checked: typecheck, lint (0 errors), 388 unit tests, build, e2e 23/23 (board-term scan clean); map framing at 1366/1440/1920/390,
     zoom-out, overlap and scroll measured in Playwright (map imagery stubbed: no MapTiler key in this container); screenshots in
     `docs/screenshots/2026-11-29-ch13/`.
+ claude/practical-curie-sbo0ds
+- [x] **Session 30 Nov 2026 · Act III close-out: Chapter 16 The Circuit, 17 The Sovereign Ledger, 18 The Gate & Command** (founder's two
+  directives, 30 Nov 2026).
+  - **/tournaments:** the medal enters on opacity only (the 0.92→1 scale caused the load pop) on its own layer, and the GLB is preloaded with
+    the HTML (`preload()` in the page). Eyebrow names STPCI. New `CouncilCharter` under the title card (charter verbatim, `council.charter`;
+    links to /stpci, which stays, owner's answer). Sample standings → `QualifyingDisciplines` (three disciplines verbatim). Fixture board:
+    the letter-scramble `Flip` is gone; Window · Fixture · Circuit zone · Status, every fixture "Inaugural season · Announcing soon", no dates.
+    Fixture slugs lost their years (`governors-cup`, `hyderabad-interschool`, `junior-lancers`; the old addresses 308 to them); fixture pages
+    show the window, zone and an indicative order of the day. Hall of champions → `Laurels` (The Governor's Laurels, three honours
+    verbatim, no winners). Hub cards and the map's hub cards read "Target Academic Corridor · Partner School Hubs Forming" (`hubPublicLine`; the
+    "Planned corridor" eyebrow and "Proposed · not contracted" status are gone; tests/satellite-map.test.mjs now requires the public line
+    and that each card's body still says the corridor is proposed). Peg run, showcases and doctrine unchanged.
+  - **Reel overlap (shared `CinematicStoryReel`, also /curriculum and /fleet):** title zoom capped at 1.35× (was 4.2×), slide frames
+    clip, the outgoing title is gone (3.6 s) before the handoff (3.85 s) and the next title fades in after it. Measured: one visible title
+    at every 100 ms sample across all three handoffs.
+  - **Scroll:** `/tournaments` (and its fixture pages) scroll natively: Lenis is not mounted there (`lib/motion/native-scroll.ts`). Nothing on
+    the page pins; PegRun keeps its tabs, arrow keys and Play the run.
+  - **/sovereign-ledger:** new hero and subcopy verbatim (no tuition-share wording), the four pillars as a ruled register
+    (`LedgerPillars`, `lib/content/ledger.ts`), hall of champions removed; ModelFlow and the board-brief strip kept.
+  - **/contact:** corridor copy moved to `lib/content/gates.ts` with the directive's lines (fees from `pricing.ts`: ₹12,500 + GST =
+    ₹14,750, kit ₹5,000 + GST = ₹5,900, first month ₹20,650). The desk's "Demo…" note and DEMO MODE boot lines are gone (shared Terminal,
+    so also / and /command); the no-answer fallback no longer says "demo". HQ: "Hyderabad, Telangana, India." with the location note;
+    "Monday – Saturday, 09:00 – 18:00 IST" without "(sample)". The form's link reads "Privacy notice"; /privacy keeps its draft banner
+    until counsel supplies the retention period and grievance officer (owner's answer).
+  - Checked: typecheck, lint (0 errors), 418 unit tests (new tests/act3-close.test.mjs), build; screenshots of /tournaments,
+    /tournaments/governors-cup, /sovereign-ledger and /contact at 1440 and 390; reel, medal and reduced motion measured in Playwright.
+    The map's satellite imagery cannot be checked here (no MapTiler key in this container).
+  - **Review pass (same day):** an independent review of the diff found the map's hub cards still showing the sales wording and the
+    desk's "How do schools compete?" answer still citing standings and a "sample" fixture; both fixed. The Laurels label no longer repeats
+    "inaugural honours"; the HQ coordinates drop the repeated City cell. Verified: 126/126 rendered-page checks on a fresh production build
+    (every directive line, removals, fixture redirects, one model download, one visible reel title per frame on /tournaments, /curriculum
+    and /fleet, reduced motion, focus rings, nav clearance), 418 unit tests, typecheck, lint 0 errors, build.
+=======
 - [x] **30 Nov 2026 · Chapter 14 · The Studbook (/fleet): founder's master directive.** *(Superseded: PR #32's implementation is the one on main; PR #35 took main's version when it merged main, and keeps only its tests, adapted to main, and the portrait batch.)*
   Checklist: `docs/FLEET_CH14_CHECKLIST.md`.
   - **Roster:** the directive's twelve, verbatim (7 Marwari, 5 Kathiawari). Chetak IX, Veer, Tofan, Bahadur and Kala Bhairav are
@@ -2254,3 +2287,4 @@ progress in another session. Not tested: Safari and a real phone.
     e2e 25/25 (51 routes, no page errors or CSP violations), all five mega-menus open and close with CLOSE ×, all 42 menu links
     answer 200, no "Mokila".
 
+main

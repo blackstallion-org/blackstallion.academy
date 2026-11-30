@@ -170,7 +170,7 @@ export const knowledge: Entry[] = [
     ask: "How do schools compete?",
     keywords: ["tournament", "compete", "competition", "cup", "governor", "league", "circuit"],
     answer:
-      "Hubs compete on the STPCI interscholastic circuit in tent pegging, barrel racing and mounted archery, with standings kept by regional zone. The Sovereign Governor's Cup fixture shown on the site is a sample, pending confirmation.",
+      "Partner schools will compete on the STPCI interscholastic circuit in three qualifying disciplines: tent pegging (individual and squad), timed barrel and gymkhana equitation, and the ground-to-mounted archery pathway. The inaugural season's fixtures, starting with the Sovereign Governor's Cup on the Zone 01 Hyderabad circuit, are announcing soon.",
   },
   {
     id: "verify",
@@ -185,7 +185,7 @@ export const knowledge: Entry[] = [
 export const homeQuestions = knowledge.slice(0, 17).map((e) => e.ask);
 
 export const fallback =
-  "This demo has no scripted answer for that question, and questions are not saved. Try one of the suggested questions, or email the Office of the Chairman.";
+  "There is no published answer to that question yet. Try one of the suggested questions, or email the Office of the Chairman at contact@blackstallion.academy.";
 
 export function answer(query: string): Entry | null {
   const q = query.toLowerCase();

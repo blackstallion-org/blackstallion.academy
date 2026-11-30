@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Cta, Hoof, Label } from "@/components/film/Marks";
-import { tournamentBySlug, tournaments } from "@/lib/content/records";
+import { fixtureStatusLabel, tournamentBySlug, tournaments } from "@/lib/content/records";
 
 // Unknown slugs: wait for the static result (which calls notFound()) instead of streaming the fallback shell with a
 // 200 status first. Next 16 docs: route-segment-config/ensureStatic → "Dynamic route parameters".
@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/tournaments/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const t = tournamentBySlug(slug);
-  return t ? { alternates: { canonical: `/tournaments/${slug}` }, title: t.name, description: `${t.name} · ${t.dateLabel} · ${t.venue}. ${t.format}.` } : {};
+  return t ? { alternates: { canonical: `/tournaments/${slug}` }, title: t.name, description: `${t.name} · ${t.window} · ${t.zone}. ${t.format}. ${fixtureStatusLabel[t.status]}.` } : {};
 }
 
 export default async function TournamentPage({ params }: PageProps<"/tournaments/[slug]">) {
@@ -37,7 +37,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
           <Link href="/tournaments" className="label text-sand hover:text-gold">
             ← The Circuit
           </Link>
-          <p className="font-mono mt-8 text-lg text-gold">{t.dateLabel}</p>
+          <p className="font-mono mt-8 text-lg uppercase text-gold">{t.window} · {fixtureStatusLabel[t.status]}</p>
           <h1 id="t-h" className="mt-3 text-display-1">
             <span className="t-inscribe block text-[0.5em] text-bone">{words.slice(0, cut).join(" ")}</span>
             <span className="t-voice block text-gold">{words.slice(cut).join(" ")}</span>
@@ -46,17 +46,17 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
         </div>
       </div>
 <div className="tone-light editorial-details gutter"><ScrollRevealText className="t-story mt-4 text-sand">
-            {t.format} · {t.venue}
+            {t.format} · {t.zone}
           </ScrollRevealText></div>
 </section>
 
       <section aria-label="Details" className="gutter py-16">
         <dl className="grid grid-cols-2 gap-px bg-line md:grid-cols-4">
           {[
-            ["Date", t.dateLabel],
-            ["Venue", t.venue],
+            ["Window", t.window],
+            ["Circuit zone", t.zone],
             ["Age groups", t.ages],
-            ["Entries", t.status === "open" ? "Open" : "Opening soon"],
+            ["Status", fixtureStatusLabel[t.status]],
           ].map(([k, v]) => (
             <div key={k} className="bg-night p-6">
               <dt className="label text-dust">{k}</dt>
@@ -82,7 +82,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
           </ul>
         </div>
         <div>
-          <Label>Order of the day</Label>
+          <Label>Indicative order of the day</Label>
           <h2 className="t-voice mt-3 text-display-3 text-bone">Schedule</h2>
           <ol className="mt-8 border-l border-line">
             {t.schedule.map((s) => (
@@ -93,7 +93,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
               </li>
             ))}
           </ol>
-          <p className="t-ui mt-4 text-xs text-dust">Sample schedule; STPCI publishes the final order of the day.</p>
+          <p className="t-ui mt-4 text-xs text-dust">Indicative order of the day; STPCI publishes the final schedule when the fixture is announced.</p>
         </div>
         <div className="lg:col-span-2">
           <p className="max-w-2xl text-sand">Schools enter teams through the School Tent Pegging Council of India. Hubs register cadets by rank; horses are drawn on the morning of the event after vet inspection.</p>

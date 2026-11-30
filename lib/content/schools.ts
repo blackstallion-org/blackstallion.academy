@@ -225,6 +225,12 @@ export const hubStatusLabel: Record<HubStatus, string> = {
   closed: "Closed",
 };
 
+/**
+ * The public line under a Zone 01 hub (Chapter 16 directive, 30 Nov 2026): the planning status in words for parents and principals.
+ * The commercial lifecycle (`hubStatusLabel`) stays for the back office and is not shown on the public hub cards or map.
+ */
+export const hubPublicLine = "Target Academic Corridor · Partner School Hubs Forming";
+
 export type Hub = {
   slug: HubSlug;
   status: HubStatus;
