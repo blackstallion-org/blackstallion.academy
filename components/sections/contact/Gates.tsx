@@ -44,7 +44,7 @@ export function GateTitle() {
 
 type GateId = "parents" | "schools" | "audit";
 
-/** Target regional zones (Pan-India Directive): all 17 corridor codes, grouped by circuit. Proposed corridors, not operating campuses. */
+/** Target regional zones: every corridor code in `network` (ten circuits, Chapter 13 directive), grouped by circuit. Proposed corridors, not operating campuses. */
 const zoneGroups = network.map((z) => ({
   label: `Zone ${z.code} · ${z.name}`,
   options: z.subzones.map((s) => `${s.code} · ${s.name}`),

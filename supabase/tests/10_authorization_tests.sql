@@ -101,7 +101,12 @@ begin
   -- seed data
   perform t.eq('seed: 13 pillars', (select count(*)::text from public.curriculum_pillars), '13');
   perform t.eq('seed: pillars per phase command/crucible/foundation = 4/6/3', (select string_agg(c::text, '/' order by phase) from (select phase, count(*) c from public.curriculum_pillars group by phase) q), '4/6/3');
-  perform t.eq('seed: 6 zones', (select count(*)::text from public.regional_zones), '6');
+  perform t.eq('seed: 10 zones (Chapter 13: ten circuits)', (select count(*)::text from public.regional_zones), '10');
+  perform t.eq('seed: zone 03 is the Rajasthan circuit', (select name from public.regional_zones where code = '03'), 'Rajasthan Royal Heritage & Boarding Circuit');
+  perform t.eq('seed: zone 10 is the Eastern India circuit', (select name from public.regional_zones where code = '10'), 'Eastern India Institutional Circuit');
+  perform t.eq('seed: hub 01B renamed', (select display_name from public.school_hubs where code = '01B'), 'Begumpet, Jubilee Hills & Gachibowli Academic Axis');
+  perform t.eq('seed: hub 01C is the Vijayawada corridor', (select display_name || ' / ' || location_label from public.school_hubs where code = '01C'), 'Vijayawada–Amaravati Educational Corridor / Vijayawada, Andhra Pradesh');
+  perform t.eq('seed: hub 01C still in zone 01', (select z.code from public.school_hubs h join public.regional_zones z on z.id = h.zone_id where h.code = '01C'), '01');
   perform t.eq('seed: three prospect hubs only', (select count(*)::text from public.school_hubs where status = 'prospect'), '3');
   perform t.eq('seed: no cadets/partners beyond fixtures', (select count(*)::text from public.school_hubs where status <> 'prospect'), '0');
 

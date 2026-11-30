@@ -2078,3 +2078,26 @@ progress in another session. Not tested: Safari and a real phone.
   - Checked: typecheck, lint (0 errors), 388 unit tests, build, e2e 23/23 (board-term scan clean); map framing at 1366/1440/1920/390,
     zoom-out, overlap and scroll measured in Playwright (map imagery stubbed: no MapTiler key in this container); screenshots in
     `docs/screenshots/2026-11-29-ch13/`.
+- [x] **Session 30 Nov 2026 · Chapter 13 re-review and re-verification (with evidence).**
+  - **Gaps found and fixed:**
+    - The school application refused the 6-stall base (minimum 0.5 acre; the number field accepted only whole numbers). It is now
+      0.15 acre and `step="any"`, with a test that 0.2 passes and 0.1 fails.
+    - Database reference data was still six zones with 01C = Gachibowli. New migration `20261129001000_ten_circuits.sql`: ten
+      circuits upserted by code (ids kept), 01B renamed, 01C = the Vijayawada–Amaravati corridor. Applying it to the live project is
+      the owner's step.
+    - Public revenue pitches the PDF keeps behind the code: the Chapter 17 blurb (Chapters drawer and footer on every page) said
+      "the 25% / 30% model"; /sovereign-ledger said "the school shares in the tuition"; the network intro said "revenue-sharing
+      partnerships". All reworded. The guards are widened (site.ts and /sovereign-ledger in the strict list, a share-pattern scan
+      across app/components/lib, and "25% / 30%" in the e2e scan), and each is proven to catch the old blurb.
+    - Curly apostrophes as in the PDF.
+  - **Evidence** (`docs/screenshots/2026-11-29-ch13-verify/`, `evidence-report.json`):
+    - All 51 owner-copy phrases, including the 25 corridors pulled from the PDF itself, appear in the PDF and on /schools.
+    - Removals scan: 0 hits on 6 pages.
+    - All 10 /schools images are modern campus scenes (contact sheet).
+    - Zone selects on /contact and /parents: 10 zones, 25 corridors.
+    - Board code: wrong code refused; right code opens the brief with no errors; Lock closes it.
+    - Map at 1366/1440/1920/390: every pin framed, no overlaps; the scroll lands exactly.
+  - Checked: typecheck, lint (0 errors), 407 unit tests, Supabase suite 219/219 (the migration is re-runnable, zone ids
+    unchanged), build, e2e 25/25.
+  - **Not verifiable from the container:** blackstallion.academy returned 502 through the proxy even once allowed (no public
+    DNS, or unreachable), and the Vercel team that deploys it is outside this session's Vercel connection.
