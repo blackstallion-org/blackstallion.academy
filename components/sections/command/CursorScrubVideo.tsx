@@ -171,28 +171,46 @@ export function CursorScrubVideo({ className, objectPosition = "50% 50%", fit = 
     // The whole film is downloaded once and played from memory, so every seek lands on data that is already here. Streaming
     // it made seeks into parts not yet downloaded stall (the heads froze, and only a reload with the file cached fixed it).
     // Interaction waits for the metadata (the duration) of the in-memory copy.
+    // The guide also appears far down the home page and on /contact (30 Nov 2026), so the film (about 5.6 MB) is only fetched
+    // once the stage comes within a screen or so of the viewport; until then the poster (the middle frame) is all that loads.
     video.pause();
     let objectUrl = "";
     const ctrl = new AbortController();
-    fetch(SRC, { signal: ctrl.signal })
-      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
-      .then((blob) => {
-        if (disposed) return;
-        objectUrl = URL.createObjectURL(blob);
-        video.addEventListener("loadedmetadata", enable, { once: true });
-        video.src = objectUrl;
-        video.load();
-      })
-      .catch(() => {
-        // Fall back to streaming: interaction still works, a little less smoothly until the file has arrived.
-        if (disposed) return;
-        video.addEventListener("loadedmetadata", enable, { once: true });
-        video.preload = "auto";
-        video.src = SRC;
-        video.load();
-      });
+    const load = () => {
+      fetch(SRC, { signal: ctrl.signal })
+        .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+        .then((blob) => {
+          if (disposed) return;
+          objectUrl = URL.createObjectURL(blob);
+          video.addEventListener("loadedmetadata", enable, { once: true });
+          video.src = objectUrl;
+          video.load();
+        })
+        .catch(() => {
+          // Fall back to streaming: interaction still works, a little less smoothly until the file has arrived.
+          if (disposed) return;
+          video.addEventListener("loadedmetadata", enable, { once: true });
+          video.preload = "auto";
+          video.src = SRC;
+          video.load();
+        });
+    };
+    let observer: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver === "undefined") load();
+    else {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          observer?.disconnect();
+          load();
+        },
+        { rootMargin: "100% 0px" },
+      );
+      observer.observe(stage);
+    }
     return () => {
       disposed = true;
+      observer?.disconnect();
       ctrl.abort();
       video.removeEventListener("loadedmetadata", enable);
       detach?.();

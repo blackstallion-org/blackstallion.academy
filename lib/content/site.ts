@@ -239,7 +239,7 @@ export const navMenus: NavMenu[] = [
     lead: "The corps, its passports and its circuit, and how a child joins it.",
     columns: [
       column("The Corps", ["/cadets", "/verify", { label: "Your riding journey", href: "/account" }]),
-      column("The Circuit", ["/motion-lab", "/tournaments", "/stpci", { label: "Horse Shoes & Equipment", href: "/equipment" }]),
+      column("The Circuit", ["/motion-lab", "/tournaments", { label: "Horse Shoes & Equipment", href: "/equipment" }]),
       column("Join the Corps", [
         { label: "Enrol a cadet", href: "/enroll" },
         { label: "Your applications", href: "/enroll/status" },

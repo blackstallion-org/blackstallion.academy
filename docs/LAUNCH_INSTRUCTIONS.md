@@ -57,7 +57,7 @@ domain is protected too, so steps 2–3 can be finished before launch.
 | G6 | Five `@test.com` seed accounts restricted or removed | public | owner approves, assistant executes | all five exist; none ever signed in | `docs/SECURITY_AUDIT.md` S8 |
 | G7 | Synthetic QA rows and the test PDF removed | public | owner approves a listed set | listed in the final approval request | `docs/TEST_RESULTS.md` |
 | G8 | Resend and Supabase secret keys rotated (both were pasted in a chat) | public | owner creates the new keys and pastes them into Vercel; assistant verifies | not started | `docs/ENVIRONMENT_VARIABLES.md`, rotation procedure |
-| G9 | Privacy notice corrected: storage region (Seoul, not Mumbai — D5), retention, grievance officer (D6); the `privacy@` mailbox exists | public | owner and counsel | notice still marked draft | `docs/BUSINESS_LEGAL_REVIEW.md` §5 |
+| G9 | Privacy notice corrected: storage region (Seoul, not Mumbai — D5), retention, grievance officer (D6); the `privacy@` mailbox exists | public | owner and counsel | copy finalised 30 Nov 2026 (Seoul, retention, grievance desk); `privacy@` mailbox still to confirm | `docs/BUSINESS_LEGAL_REVIEW.md` §5 |
 | G10 | Business and legal decisions D1–D4, D7, D8, D10–D12 answered; D9 (terms, refunds, registration details) before any payment | public | owner and counsel | none answered | same file, §0 |
 | G11 | Vercel **Pro** ($20 per user per month; Hobby is non-commercial only) | public | owner | on Hobby | same file, §10 |
 | G12 | Supabase plan decision: Pro from $25 per month per organisation (daily backups, no pausing) or documented manual dumps; one restore rehearsal into a scratch project | public | owner | not decided | runbook §8.2, §8.5 |

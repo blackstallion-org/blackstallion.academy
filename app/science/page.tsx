@@ -7,11 +7,12 @@ import { ComparisonLedger, ScienceTitle } from "@/components/sections/science/Sc
 import { claims, comparison } from "@/lib/content/science";
 import { PageCurtain } from "@/components/sections/shared/PageCurtain";
 import { EditorialGallery } from "@/components/film/EditorialGallery";
+import { BenefitsList, SaddleQuotes } from "@/components/sections/science/SaddleBenefits";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/science" },
   title: "What the Saddle Does",
-  description: "What twenty minutes in the saddle asks of a child's brain, spine, muscles and heart, and how sure we are of each claim.",
+  description: "What twenty minutes in the saddle asks of a child's brain, spine, muscles and heart, and what riding builds in a growing child.",
 };
 
 export default function SciencePage() {
@@ -29,17 +30,18 @@ export default function SciencePage() {
         </Link>
       </section>
       <PageCurtain page="science" />
-      <EditorialGallery page="science" />
-
+      {/* Order per the owner's benefits directive (30 Nov 2026): four frames, twenty minutes, every stride, quotes, benefits. */}
       <ComparisonLedger cols={comparison.cols} rows={comparison.rows} note={comparison.note} carryover={comparison.carryover} />
+      <EditorialGallery page="science" />
+      <SaddleQuotes />
 
       {/* §4 · S30 footnote ledger */}
-      <section aria-labelledby="claims-h" className="gutter relative pb-[clamp(6rem,14vh,12rem)]">
+      <section aria-labelledby="claims-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
           <div className="lg:sticky motion-reduce:lg:static lg:top-28 lg:self-start">
             <Label>The honest part</Label>
             <Headline id="claims-h" className="mt-4" inscription="What we can" voice="stand behind." />
-            <p className="mt-6 max-w-sm text-sand">Every health claim on this site is listed here with its source. Where the evidence is still being gathered, the claim says so. If we cannot source it, we do not say it.</p>
+            <p className="mt-6 max-w-sm text-sand">Physical strength, a steadier heart and a calmer mind: what time in the saddle builds in a growing child, with the sources behind it.</p>
           </div>
           <ol className="border-t border-line">
             {claims.map((c, i) => (
@@ -61,6 +63,7 @@ export default function SciencePage() {
             ))}
           </ol>
         </div>
+        <BenefitsList />
       </section>
 
     </>
