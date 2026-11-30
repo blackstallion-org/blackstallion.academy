@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MarwariJourney } from "@/components/sections/legend/journey/MarwariJourney";
 import { MarwariOrigins } from "@/components/sections/legend/MarwariOrigins";
+import { DesertAncestry } from "@/components/sections/legend/DesertAncestry";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/legend" },
@@ -18,6 +19,8 @@ export default function LegendPage() {
   return (
     <>
       <MarwariOrigins />
+      {/* The Desert Ancestry (founder's directive, 30 Nov 2026): after the origins timeline, before the painted journey. */}
+      <DesertAncestry />
       <MarwariJourney afterPoster />
       {/* 17 Nov 2026 (owner): the "Gentle by nature" photograph gallery (mare and foal, nose to nose, an old friend) was removed from this page. */}
     </>

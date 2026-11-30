@@ -87,7 +87,7 @@ export function Registry() {
           {groups.map(({ family, horses }) => (
             <tbody key={family}>
               <tr>
-                <th scope="colgroup" colSpan={5} className="label pb-2 pt-8 text-left text-brass">
+                <th scope="rowgroup" colSpan={5} className="label pb-2 pt-8 text-left text-brass">
                   {family} · {horses.length} stallions
                 </th>
               </tr>

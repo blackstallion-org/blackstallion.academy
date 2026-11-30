@@ -2104,6 +2104,34 @@ progress in another session. Not tested: Safari and a real phone.
   - Checked: typecheck, lint (0 errors), 388 unit tests, build, e2e 23/23 (board-term scan clean); map framing at 1366/1440/1920/390,
     zoom-out, overlap and scroll measured in Playwright (map imagery stubbed: no MapTiler key in this container); screenshots in
     `docs/screenshots/2026-11-29-ch13/`.
+- [x] **30 Nov 2026 · Chapter 14 · The Studbook (/fleet): founder's master directive.** *(Superseded: PR #32's implementation is the one on main; PR #35 took main's version when it merged main, and keeps only its tests, adapted to main, and the portrait batch.)*
+  Checklist: `docs/FLEET_CH14_CHECKLIST.md`.
+  - **Roster:** the directive's twelve, verbatim (7 Marwari, 5 Kathiawari). Chetak IX, Veer, Tofan, Bahadur and Kala Bhairav are
+    retired.
+  - **Microchips:** no invented numbers; every stallion reads "Microchipped · ISO 11784" (owner's decision).
+  - **Registry:**
+    - grouped by breed under the All / Marwari / Kathiawari tabs, with the closing line under the table;
+    - the drawer shows the description, with no sample pedigree;
+    - every SAMPLE line is gone from /fleet.
+  - **Renames:**
+    - the spotlight eyebrow reads "The Stallion Registry · Marwari & Kathiawari Lineage";
+    - the spotlight titles are kept off the horses' faces (`titleSafe` on `CinematicStoryReel`);
+    - the bloodlines heading reads "Foundation lines & temperament. One standard."
+  - **Copy:**
+    - the app bridge sits above the stall-cams;
+    - the stable log moves hydration to 16:30 and the vet round to 07:00.
+  - **Frames and gallery:**
+    - frame III shows its grounded still; the 3D composite is gone;
+    - gallery cards I, II, III and VII are removed.
+  - **Portraits: waiting on image credits** (Higgsfield 0.25, Lupa 0).
+    - `docs/reference/generation/PORTRAITS.md` and `portrait-batch.json` hold the owner's prompts per horse, one fixed backdrop,
+      licensed Commons references and the install steps.
+    - Until then, six stallions use matching studbook stills and six show a coat swatch.
+  - **Checked:**
+    - lint (0 errors), typecheck, 417 unit tests, build, e2e;
+    - WCAG audit on /fleet and the hubs: 0 failures;
+    - link map: 0 broken links;
+    - screenshots in `docs/screenshots/2026-11-29-ch14/`.
 - [x] **Session 30 Nov 2026 · Chapter 13 re-review and re-verification (with evidence).**
   - **Gaps found and fixed:**
     - The school application refused the 6-stall base (minimum 0.5 acre; the number field accepted only whole numbers). It is now
@@ -2127,3 +2155,11 @@ progress in another session. Not tested: Safari and a real phone.
     unchanged), build, e2e 25/25.
   - **Not verifiable from the container:** blackstallion.academy returned 502 through the proxy even once allowed (no public
     DNS, or unreachable), and the Vercel team that deploys it is outside this session's Vercel connection.
+
+- [x] **30 Nov 2026 · PR #35 merged with main (PRs #32 and #34).** Main's Chapter 14 (PR #32) is kept; PR #35's duplicate
+  Chapter 14 is dropped.
+  - `tests/fleet-ch14.test.mjs` now checks main's version against the directive.
+  - Fixed in main's version: the registry's group headers use `scope="rowgroup"`.
+  - Fixed in main's /about film text: "as Marwar's horsemen tell it" on the Arabian line, matching the owner's
+    framing-as-tradition decision.
+  - Kept from PR #35: the Desert Ancestry, the passport system and the review fixes.

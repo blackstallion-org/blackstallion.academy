@@ -1,11 +1,21 @@
 /**
- * Minimal QR Code encoder (ISO/IEC 18004): byte mode, error-correction level M, versions 1–10,
+ * Minimal QR Code encoder (ISO/IEC 18004): byte mode, error-correction levels L, M, Q and H (default M), versions 1–10,
  * automatic mask selection. Enough for short verification URLs; no dependency.
  * Algorithm after Project Nayuki's reference implementation (MIT), reduced to what we need.
  */
 
-const ECC_CODEWORDS_PER_BLOCK_M = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
-const NUM_BLOCKS_M = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+/** Error-correction level: L ≈ 7 %, M ≈ 15 %, Q ≈ 25 %, H ≈ 30 % of codewords recoverable. */
+export type QrEcl = "L" | "M" | "Q" | "H";
+
+/** Per level: the 2-bit format-information code (ISO/IEC 18004 table 12), and for versions 1–10 (index 0 unused)
+ *  the error-correction codewords per block and the number of blocks (table 9). */
+const LEVELS: Record<QrEcl, { formatBits: number; eccPerBlock: number[]; numBlocks: number[] }> = {
+  L: { formatBits: 0b01, eccPerBlock: [-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18], numBlocks: [-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4] },
+  M: { formatBits: 0b00, eccPerBlock: [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], numBlocks: [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5] },
+  Q: { formatBits: 0b11, eccPerBlock: [-1, 13, 22, 18, 26, 18, 24, 18, 22, 20, 24], numBlocks: [-1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 8] },
+  H: { formatBits: 0b10, eccPerBlock: [-1, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28], numBlocks: [-1, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8] },
+};
+export const QR_MAX_VERSION = 10;
 
 function numRawDataModules(ver: number): number {
   let result = (16 * ver + 128) * ver + 64;
@@ -16,7 +26,13 @@ function numRawDataModules(ver: number): number {
   }
   return result;
 }
-const numDataCodewords = (ver: number) => Math.floor(numRawDataModules(ver) / 8) - ECC_CODEWORDS_PER_BLOCK_M[ver] * NUM_BLOCKS_M[ver];
+const numDataCodewords = (ver: number, ecl: QrEcl) =>
+  Math.floor(numRawDataModules(ver) / 8) - LEVELS[ecl].eccPerBlock[ver] * LEVELS[ecl].numBlocks[ver];
+
+/** Largest byte-mode payload (in UTF-8 bytes) that fits a version at a level. */
+export function qrByteCapacity(ver: number, ecl: QrEcl = "M"): number {
+  return Math.floor((numDataCodewords(ver, ecl) * 8 - 4 - (ver < 10 ? 8 : 16)) / 8);
+}
 
 /* ------------------------------------------------ Reed–Solomon over GF(256) */
 function rsMul(x: number, y: number): number {
@@ -53,14 +69,17 @@ function rsRemainder(data: number[], divisor: number[]): number[] {
 /* ------------------------------------------------ matrix */
 export type QrMatrix = boolean[][];
 
-export function encodeQr(text: string): QrMatrix {
+/** Encodes `text` (UTF-8, byte mode) in the smallest version 1–10 that fits at the chosen level (default M). */
+export function encodeQr(text: string, { ecl = "M" }: { ecl?: QrEcl } = {}): QrMatrix {
+  if (!Object.hasOwn(LEVELS, ecl)) throw new Error(`Unknown QR error-correction level: ${String(ecl)}`);
   const bytes = Array.from(new TextEncoder().encode(text));
   let ver = 1;
-  for (; ver <= 10; ver++) {
+  for (; ver <= QR_MAX_VERSION; ver++) {
     const bits = 4 + (ver < 10 ? 8 : 16) + bytes.length * 8;
-    if (bits <= numDataCodewords(ver) * 8) break;
+    if (bits <= numDataCodewords(ver, ecl) * 8) break;
   }
-  if (ver > 10) throw new Error("QR payload too long");
+  if (ver > QR_MAX_VERSION)
+    throw new Error(`QR payload too long: ${bytes.length} bytes; level ${ecl} holds at most ${qrByteCapacity(QR_MAX_VERSION, ecl)} (version ${QR_MAX_VERSION})`);
 
   // data bits
   const bb: number[] = [];
@@ -70,7 +89,7 @@ export function encodeQr(text: string): QrMatrix {
   append(0x4, 4);
   append(bytes.length, ver < 10 ? 8 : 16);
   bytes.forEach((b) => append(b, 8));
-  const cap = numDataCodewords(ver) * 8;
+  const cap = numDataCodewords(ver, ecl) * 8;
   append(0, Math.min(4, cap - bb.length));
   append(0, (8 - (bb.length % 8)) % 8);
   for (let pad = 0xec; bb.length < cap; pad ^= 0xec ^ 0x11) append(pad, 8);
@@ -78,8 +97,8 @@ export function encodeQr(text: string): QrMatrix {
   for (let i = 0; i < bb.length; i += 8) data.push(parseInt(bb.slice(i, i + 8).join(""), 2));
 
   // blocks + ecc, interleaved
-  const numBlocks = NUM_BLOCKS_M[ver];
-  const eccLen = ECC_CODEWORDS_PER_BLOCK_M[ver];
+  const numBlocks = LEVELS[ecl].numBlocks[ver];
+  const eccLen = LEVELS[ecl].eccPerBlock[ver];
   const rawCodewords = Math.floor(numRawDataModules(ver) / 8);
   const numShort = numBlocks - (rawCodewords % numBlocks);
   const shortLen = Math.floor(rawCodewords / numBlocks);
@@ -138,7 +157,7 @@ export function encodeQr(text: string): QrMatrix {
   }
   // reserve format + version areas (filled later)
   const drawFormat = (mask: number) => {
-    const dataBits = (0 << 3) | mask; // level M = 0b00
+    const dataBits = (LEVELS[ecl].formatBits << 3) | mask;
     let rem = dataBits;
     for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
     const bits = ((dataBits << 10) | rem) ^ 0x5412;

@@ -236,7 +236,7 @@ Natural, grounded close-up photograph of a cadet's gloved hand (fitted brown lea
 ### 14 · Scene 01 · The Arabian sands, "Forged in silence."
 
 - **Client requirement:** "Lineage & Heritage" founder's directive (30 Nov 2026), Part 03 · the five-scene film: painterly and historically grounded; no garbled map text, no plastic CGI sheen, no genetic percentages, no mention of Mokila. Scene 02 is the map drawn in code and is not generated. The founder's prompt, verbatim. Page not recorded.
-- **Website section:** /legend#desert-ancestry · The Desert Ancestry film (`lib/content/desert-ancestry.ts`, arriving with PR #35); the on-page credit stays "Illustration"
+- **Website section:** /legend#desert-ancestry · The Desert Ancestry film (`lib/content/desert-ancestry.ts`); the on-page credit stays "Illustration"
 - **Aspect ratio:** 16:9 · **Return as:** `ancestry-01-arabian-sands-v2.png` · **Ships as:** `public/images/desert-ancestry/01-arabian-sands-v2.webp` (+ `.avif`)
 - **Upload first:**
   - Interim art it replaces: `REF-F-style-ancestry-scene01-interim.jpg` ([repo](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/dune-silhouette.webp))
@@ -250,7 +250,7 @@ Painterly historical editorial illustration in warm ochre, burnt umber, and twil
 ### 15 · Scene 03 · The union in Marwar, "Crowned in Marwar."
 
 - **Client requirement:** "Lineage & Heritage" founder's directive (30 Nov 2026), Part 03 · the five-scene film: painterly and historically grounded; no garbled map text, no plastic CGI sheen, no genetic percentages, no mention of Mokila. Scene 02 is the map drawn in code and is not generated. Same style; composition from the directive. Page not recorded.
-- **Website section:** /legend#desert-ancestry · The Desert Ancestry film (`lib/content/desert-ancestry.ts`, arriving with PR #35); the on-page credit stays "Illustration"
+- **Website section:** /legend#desert-ancestry · The Desert Ancestry film (`lib/content/desert-ancestry.ts`); the on-page credit stays "Illustration"
 - **Aspect ratio:** 16:9 · **Return as:** `ancestry-03-marwar-union-v2.png` · **Ships as:** `public/images/desert-ancestry/03-marwar-union-v2.webp` (+ `.avif`)
 - **Upload first:**
   - Interim art it replaces: `REF-G-style-ancestry-scene03-interim.jpg` ([repo](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/images/history/marwar/scenes/01-horsemen-composite.webp))
@@ -264,7 +264,7 @@ Painterly historical editorial illustration in warm ochre, burnt umber, and twil
 ### 16 · Scene 04 · Brotherhood in the saddle, "One lineage of courage."
 
 - **Client requirement:** "Lineage & Heritage" founder's directive (30 Nov 2026), Part 03 · the five-scene film: painterly and historically grounded; no garbled map text, no plastic CGI sheen, no genetic percentages, no mention of Mokila. Scene 02 is the map drawn in code and is not generated. Same style; no banners, insignia, raised weapons or battle. Page not recorded.
-- **Website section:** /legend#desert-ancestry · The Desert Ancestry film (`lib/content/desert-ancestry.ts`, arriving with PR #35); the on-page credit stays "Illustration"
+- **Website section:** /legend#desert-ancestry · The Desert Ancestry film (`lib/content/desert-ancestry.ts`); the on-page credit stays "Illustration"
 - **Aspect ratio:** 16:9 · **Return as:** `ancestry-04-brotherhood-v2.png` · **Ships as:** `public/images/desert-ancestry/04-brotherhood-v2.webp` (+ `.avif`)
 - **Upload first:**
   - Interim art it replaces: `REF-H-style-ancestry-scene04-interim.jpg` ([repo](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/fleet-world-cavalry-manuscript.webp))
@@ -278,10 +278,10 @@ Painterly historical editorial illustration in warm ochre, burnt umber, and twil
 ### 17 · Scene 05 · The BSAH connection, "The living lineage."
 
 - **Client requirement:** "Lineage & Heritage" founder's directive (30 Nov 2026), Part 03 · the five-scene film: painterly and historically grounded; no garbled map text, no plastic CGI sheen, no genetic percentages, no mention of Mokila. Scene 02 is the map drawn in code and is not generated. Same style; the cadet wears the navy uniform. Page not recorded.
-- **Website section:** /legend#desert-ancestry · The Desert Ancestry film (`lib/content/desert-ancestry.ts`, arriving with PR #35); the on-page credit stays "Illustration"
+- **Website section:** /legend#desert-ancestry · The Desert Ancestry film (`lib/content/desert-ancestry.ts`); the on-page credit stays "Illustration"
 - **Aspect ratio:** 16:9 · **Return as:** `ancestry-05-cadet-dawn-v2.png` · **Ships as:** `public/images/desert-ancestry/05-cadet-dawn-v2.webp` (+ `.avif`)
 - **Upload first:**
-  - Interim art it replaces: `REF-I-style-ancestry-scene05-interim.jpg` (on the Chapter 14 / PR #35 branch)
+  - Interim art it replaces: `REF-I-style-ancestry-scene05-interim.jpg` ([repo](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/images/desert-ancestry/05-cadet-facing.webp))
   - Ear shape: `REF-D-marwari-ear-closeup.jpg` ([repo](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp))
   - Uniform: `REF-B-uniform-navy-standing.jpg` ([repo](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/images/academy-uniforms/navy-standing.webp)) and `REF-C-uniform-navy-detail.jpg`
   - Helmet: `REF-A-uniform-navy-mounted.jpg` (copy the helmet only; ignore that horse's hooked ears)

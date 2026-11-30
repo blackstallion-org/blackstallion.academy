@@ -95,6 +95,15 @@ Earlier work this builds on: staff console (`/admin`), prepared shared-schema ha
 performance pass, the 410-run route audit and its fixes, QR verification, monitoring and CI, the zod upgrade, the Auth
 redirect allow-list, and the effects integration (reviewed and fixed).
 
+## 4b. Passports, arena attendance and stall CCTV (30 Nov 2026)
+- **Schema:** written and tested in CI (`supabase/live/tests/run.sh`), but **not applied**:
+  `supabase/live/migrations/20261130002000_passport_tokens.sql`. Apply it after 001800, with owner approval.
+- **Website:** `/p/[token]`, the activation form, the instructor action sheet with the offline clip queue,
+  `/api/stream-token` and `/api/stream-jwks`.
+- **Print package:** `scripts/passport-batch.mjs`.
+- **Docs:** `docs/PASSPORT_SYSTEM.md` and `docs/CCTV_MEDIAMTX.md`.
+- **Until applied:** `/p/<token>` reports that the registry is not connected yet.
+
 ## 5. Blockers and approvals (exact asks in the final message)
 
 Type: **A** approval, **B** owner signs in or enters a secret personally, **C** business, legal or expert sign-off,
