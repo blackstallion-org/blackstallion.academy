@@ -19,7 +19,7 @@ export default function ContactPage() {
       <GateBondScene />
 
       {/* §2 · The Command Terminal: questions answered on the spot (Chapter 18 · The Gate & Command, owner's directive 29 Nov 2026) */}
-      <CommandExperience />
+      <CommandExperience guide />
 
       {/* §3 · The registered headquarters and the three public inboxes */}
       <section id="hq" aria-labelledby="hq-h" className="gutter relative scroll-mt-24 pb-[clamp(6rem,14vh,12rem)]">

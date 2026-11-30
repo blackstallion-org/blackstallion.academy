@@ -1,3 +1,4 @@
+import { Chronicles } from "@/components/sections/about/Chronicles";
 import { ScrollRevealText } from "@/components/motion/ScrollRevealText";
 import { AcademyRibbon } from "@/components/sections/about/AcademyRibbon";
 import type { Metadata } from "next";
@@ -14,6 +15,7 @@ import { house, letter, truths } from "@/lib/content/academy";
 import { entity } from "@/lib/content/site";
 import { IllustratedFilm } from "@/components/sections/about/IllustratedFilm";
 import { EditorialGallery } from "@/components/film/EditorialGallery";
+import { DesertAncestryTribute } from "@/components/sections/legend/DesertAncestry";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -73,6 +75,8 @@ export default function AboutPage() {
 
       {/* 17 Nov 2026 (owner): the illustrated film, the website's first opening film, lives here now */}
       <IllustratedFilm />
+      {/* Owner, 29 Nov 2026 (Chapter 15, Part 03): India's cavalry heritage across its communities, after the illustrated film. */}
+      <Chronicles />
 
       {/* §2 · S32 six truths (second use) */}
       <Truths label="Six truths we stand behind" lines={truths} />
@@ -80,6 +84,8 @@ export default function AboutPage() {
       {/* §2a · S69 depth ribbon */}
       <AcademyRibbon />
       <EditorialGallery page="about" />
+      {/* Desert Ancestry tribute beside "The Thar — Born of the desert" (founder's directive, 30 Nov 2026); the full section is on /legend. */}
+      <DesertAncestryTribute />
 
       {/* §2b · Masked line reveal & sequenced kinetic telemetry stage */}
       <MandateKineticStage />

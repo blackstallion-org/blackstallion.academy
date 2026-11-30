@@ -54,6 +54,10 @@ export type SatellitePlace = {
   hubId?: HubId;
   /** Put the pill on the left of the marker where neighbours crowd the right (Hyderabad beside Vijayawada, Bengaluru beside Chennai, Marwar beside Jaipur). */
   labelSide?: "left";
+  /** Phones only: the pill hides (the pin and its card stay), as heritage pills do, where the national view is too tight for it. */
+  labelHideNarrow?: boolean;
+  /** Phones only: a left pill goes back to the right (Hyderabad, once 01C's pill is hidden). */
+  labelNarrowRight?: boolean;
 };
 
 export const hubPlaces: SatellitePlace[] = hubs.map((h) => {
@@ -65,9 +69,10 @@ export const hubPlaces: SatellitePlace[] = hubs.map((h) => {
     lonLat: c.lonLat,
     eyebrow: `Zone ${c.id} · 6-stall base`,
     title: h.name.replace(/^Zone \w+ · /, ""),
-    location: `${h.area}, Hyderabad`,
+    location: `${h.area}, Hyderabad`,<<<<<<< claude/practical-curie-sbo0ds
     // Chapter 16 directive (30 Nov 2026): the public line, not the commercial lifecycle ("Proposed · not contracted").
     status: hubPublicLine,
+    status: `Planned corridor · not a campus · ${hubStatusLabel[h.status]}`, main
     body: h.note,
     facts: [
       { k: "Stallions", v: `${h.stallions} (planning figure)` },
@@ -100,6 +105,7 @@ const circuitPlaces: SatellitePlace[] = network.map((zone) => {
     facts: zone.subzones.map((s) => ({ k: s.code, v: s.name })),
     link: zone.code === "01" ? { label: "See the Hyderabad corridors", href: "#hubs" } : undefined,
     labelSide: zone.code === "01" || zone.code === "05" ? "left" : undefined,
+    labelNarrowRight: zone.code === "01" || undefined,
   };
 });
 
@@ -108,6 +114,7 @@ const vijayawadaPlace: SatellitePlace = {
   id: "circuit-01C",
   kind: "circuit",
   label: "01C Vijayawada",
+  labelHideNarrow: true,
   lonLat: VIJAYAWADA,
   eyebrow: "Zone 01C · Andhra Pradesh",
   title: zone01c.name.replace(/ \(Andhra Pradesh\)$/, ""),
@@ -141,11 +148,12 @@ export const nationalPlaces: SatellitePlace[] = [...circuitPlaces, vijayawadaPla
 export const allPlaces: SatellitePlace[] = [...hubPlaces, ...nationalPlaces];
 
 /**
- * Camera presets. The India view frames the network itself, Dehradun, Shimla and Jodhpur down to Kerala, Kolkata to Mumbai (founder's
- * Chapter 13 directive: "All India / Reset view" must show the whole map, not cut its top off); the Hyderabad view frames the two corridors.
+ * Camera presets. The India view frames the whole country, Ladakh to Kerala and Gujarat to the North-East (founder's Chapter 13
+ * directive: "All India / Reset view" must frame "the entire Indian subcontinent", not cut its top off; the wide maxBounds in
+ * SatelliteZoneMap make that possible at every screen shape). The Hyderabad view frames the two corridors.
  */
 export const views = {
-  india: { bounds: [[67.8, 7.4], [97.4, 32.6]] as [[number, number], [number, number]] },
+  india: { bounds: [[68.0, 6.5], [97.4, 35.6]] as [[number, number], [number, number]] },
   hyderabad: { bounds: [[78.3, 17.35], [78.48, 17.47]] as [[number, number], [number, number]] },
 };
 

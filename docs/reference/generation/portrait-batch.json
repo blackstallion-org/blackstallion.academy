@@ -1,0 +1,319 @@
+{
+ "note": "Chapter 14 portrait batch. Run with Higgsfield generate_image_batch once credits exist: first media_import_url each reference.commons file (its original-file URL) and put the returned media_id in params.medias[0].value. Prompts are the owner's two templates verbatim, coat filled in, plus one fixed backdrop sentence so the twelve match.",
+ "requests": [
+  {
+   "index": 1,
+   "id": "kesar",
+   "name": "Kesar",
+   "title": "The Warrior",
+   "family": "Marwari",
+   "reference": {
+    "commons": "https://commons.wikimedia.org/wiki/File:Marwari_Ears.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Rashvin.wiki"
+   },
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "4:5",
+    "quality": "high",
+    "resolution": "2k",
+    "prompt": "Editorial portrait photograph of a skewbald (ablak) chestnut-and-white Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "<media_id from media_import_url of the reference>"
+     }
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "id": "arbudh",
+   "name": "Arbudh",
+   "title": "The Pillar",
+   "family": "Marwari",
+   "reference": {
+    "commons": "https://commons.wikimedia.org/wiki/File:Marwari_Stallion.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Eklerean"
+   },
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "4:5",
+    "quality": "high",
+    "resolution": "2k",
+    "prompt": "Editorial portrait photograph of a light bay with four white stockings Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "<media_id from media_import_url of the reference>"
+     }
+    ]
+   }
+  },
+  {
+   "index": 3,
+   "id": "zilzal",
+   "name": "Zilzal",
+   "title": "The Tempest",
+   "family": "Marwari",
+   "reference": {
+    "commons": "https://commons.wikimedia.org/wiki/File:Humayun,_Marwari_Stallion_of_Virendra_Kankariya.jpg",
+    "licence": "Public domain",
+    "author": "Virendra.kankariya"
+   },
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "4:5",
+    "quality": "high",
+    "resolution": "2k",
+    "prompt": "Editorial portrait photograph of a jet black Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "<media_id from media_import_url of the reference>"
+     }
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "id": "dhananjay",
+   "name": "Dhananjay",
+   "title": "The Archer",
+   "family": "Marwari",
+   "reference": {
+    "commons": "https://commons.wikimedia.org/wiki/File:Marwari_(2134271556).jpg",
+    "licence": "CC BY 2.0",
+    "author": "Christopher Macsurak"
+   },
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "4:5",
+    "quality": "high",
+    "resolution": "2k",
+    "prompt": "Editorial portrait photograph of a deep mahogany bay Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "<media_id from media_import_url of the reference>"
+     }
+    ]
+   }
+  },
+  {
+   "index": 5,
+   "id": "shoorveer",
+   "name": "Shoorveer",
+   "title": "The Fearless",
+   "family": "Marwari",
+   "reference": {
+    "commons": "https://commons.wikimedia.org/wiki/File:Marwari_Mare_with_owner.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Kuldeep Singh Deep"
+   },
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "4:5",
+    "quality": "high",
+    "resolution": "2k",
+    "prompt": "Editorial portrait photograph of a dark bay with a clean white blaze Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "<media_id from media_import_url of the reference>"
+     }
+    ]
+   }
+  },
+  {
+   "index": 6,
+   "id": "gajraj",
+   "name": "Gajraj",
+   "title": "The Commander",
+   "family": "Marwari",
+   "reference": {
+    "commons": "https://commons.wikimedia.org/wiki/File:Grey_Rajasthan_horse_(Marwari),_village_east_of_Jodhpur.jpg",
+    "licence": "CC BY-SA 2.0",
+    "author": "T. L. Thompson"
+   },
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "4:5",
+    "quality": "high",
+    "resolution": "2k",
+    "prompt": "Editorial portrait photograph of a dapple grey Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "<media_id from media_import_url of the reference>"
+     }
+    ]
+   }
+  },
+  {
+   "index": 7,
+   "id": "pratap",
+   "name": "Pratap",
+   "title": "The Glory",
+   "family": "Marwari",
+   "reference": {
+    "commons": "https://commons.wikimedia.org/wiki/File:Jumping_Marwari_Stallion_-Rihtik.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Scmehta64"
+   },
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "4:5",
+    "quality": "high",
+    "resolution": "2k",
+    "prompt": "Editorial portrait photograph of a golden dun with dark points Marwari stallion in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on a 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "<media_id from media_import_url of the reference>"
+     }
+    ]
+   }
+  },
+  {
+   "index": 8,
+   "id": "ranbanka",
+   "name": "Ranbanka",
+   "title": "The Valiant",
+   "family": "Kathiawari",
+   "reference": {
+    "commons": "https://commons.wikimedia.org/wiki/File:Kathi_breed.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Raghvendra99674010"
+   },
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "4:5",
+    "quality": "high",
+    "resolution": "2k",
+    "prompt": "Editorial portrait photograph of a warm chestnut gold Kathiawari horse in three-quarter profile, compact athletic neck and distinctive inward-curving ear tips, natural coat sheen with fine hair detail and subtle natural imperfections, steady calm expression. Shot on an 85mm lens, soft directional natural-style studio light, matching clean muted neutral background across the series, realistic candid equestrian portrait, sharp focus on eyes and mane, no artificial glow, no plastic skin, no CGI. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "<media_id from media_import_url of the reference>"
+     }
+    ]
+   }
+  },
+  {
+   "index": 9,
+   "id": "suryavanshi",
+   "name": "Suryavanshi",
+   "title": "The Sunborn",
+   "family": "Kathiawari",
+   "reference": {
+    "commons": "https://commons.wikimedia.org/wiki/File:Kathiawadi_Horse.jpg",
+    "licence": "CC0",
+    "author": "Apurba Biswas"
+   },
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "4:5",
+    "quality": "high",
+    "resolution": "2k",
+    "prompt": "Editorial portrait photograph of a bright sunlit chestnut Kathiawari horse in three-quarter profile, compact athletic neck and distinctive inward-curving ear tips, natural coat sheen with fine hair detail and subtle natural imperfections, steady calm expression. Shot on an 85mm lens, soft directional natural-style studio light, matching clean muted neutral background across the series, realistic candid equestrian portrait, sharp focus on eyes and mane, no artificial glow, no plastic skin, no CGI. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "<media_id from media_import_url of the reference>"
+     }
+    ]
+   }
+  },
+  {
+   "index": 10,
+   "id": "vajra",
+   "name": "Vajra",
+   "title": "The Thunderbolt",
+   "family": "Kathiawari",
+   "reference": {
+    "commons": "https://commons.wikimedia.org/wiki/File:Kathiawari_1.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Raghvendra99674010"
+   },
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "4:5",
+    "quality": "high",
+    "resolution": "2k",
+    "prompt": "Editorial portrait photograph of a deep bay with black points Kathiawari horse in three-quarter profile, compact athletic neck and distinctive inward-curving ear tips, natural coat sheen with fine hair detail and subtle natural imperfections, steady calm expression. Shot on an 85mm lens, soft directional natural-style studio light, matching clean muted neutral background across the series, realistic candid equestrian portrait, sharp focus on eyes and mane, no artificial glow, no plastic skin, no CGI. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "<media_id from media_import_url of the reference>"
+     }
+    ]
+   }
+  },
+  {
+   "index": 11,
+   "id": "abhimanyu",
+   "name": "Abhimanyu",
+   "title": "The Prince",
+   "family": "Kathiawari",
+   "reference": {
+    "commons": "https://commons.wikimedia.org/wiki/File:Kathiawari_2.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Raghvendra99674010"
+   },
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "4:5",
+    "quality": "high",
+    "resolution": "2k",
+    "prompt": "Editorial portrait photograph of a dark liver chestnut Kathiawari horse in three-quarter profile, compact athletic neck and distinctive inward-curving ear tips, natural coat sheen with fine hair detail and subtle natural imperfections, steady calm expression. Shot on an 85mm lens, soft directional natural-style studio light, matching clean muted neutral background across the series, realistic candid equestrian portrait, sharp focus on eyes and mane, no artificial glow, no plastic skin, no CGI. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "<media_id from media_import_url of the reference>"
+     }
+    ]
+   }
+  },
+  {
+   "index": 12,
+   "id": "yuvraj",
+   "name": "Yuvraj",
+   "title": "The Heir",
+   "family": "Kathiawari",
+   "reference": {
+    "commons": "https://commons.wikimedia.org/wiki/File:Kanayo_kathiawari_stallion.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Raghvendra99674010"
+   },
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "4:5",
+    "quality": "high",
+    "resolution": "2k",
+    "prompt": "Editorial portrait photograph of a light bay Kathiawari horse in three-quarter profile, compact athletic neck and distinctive inward-curving ear tips, natural coat sheen with fine hair detail and subtle natural imperfections, steady calm expression. Shot on an 85mm lens, soft directional natural-style studio light, matching clean muted neutral background across the series, realistic candid equestrian portrait, sharp focus on eyes and mane, no artificial glow, no plastic skin, no CGI. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical in every portrait of the series; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "<media_id from media_import_url of the reference>"
+     }
+    ]
+   }
+  },
+  {
+   "index": 13,
+   "id": "covenant-touch",
+   "name": "Frame III · A touch on velvet.",
+   "family": null,
+   "reference": null,
+   "params": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "prompt": "Natural, grounded close-up photograph of a cadet's gloved hand (fitted brown leather riding glove, navy jacket cuff with a brass button) resting gently on the neck of a calm bay Marwari stallion just behind the jaw; shallow depth of field, soft warm stable light from one side, real coat hair and glove grain in sharp focus, quiet documentary equestrian photography, one continuous scene, not a composite, no floating parts, no smoke, not CGI, not 3D render."
+   }
+  }
+ ]
+}

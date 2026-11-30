@@ -26,8 +26,16 @@ export default function SovereignLedgerPage() {
     <>
       <header className="gutter relative pb-[clamp(3rem,7vh,5rem)] pt-[clamp(7rem,14vh,10rem)]">
         <ReelMark n={reelNo("/sovereign-ledger")} />
+ claude/practical-curie-sbo0ds
         <Headline id="ledger-title" as="h1" size="2" animate="mount" className="mt-8 max-w-5xl" inscription={ledgerHero.inscription} voice={ledgerHero.voice} />
         <p className="t-story mt-8 max-w-2xl text-xl leading-relaxed text-sand">{ledgerHero.sub}</p>
+        <Headline id="ledger-title" as="h1" size="1" animate="mount" className="mt-8" inscription="The sovereign" voice="ledger." />
+        <p className="t-story mt-8 max-w-2xl text-xl leading-relaxed text-sand">
+          The academy&rsquo;s roll of honour, and the brief for school boards: your campus builds the arena to BSAH&rsquo;s
+          specification, and BSAH commands the standard. The commercial terms, the yield calculator and the draft MOU are in the
+          School Board &amp; Partnership Brief, opened with a board access code.
+      </p>
+ main
         <div className="mt-8 flex flex-wrap gap-4">
           {ledgerHero.ctas.map((c, i) => (
             <Cta key={c.href} href={c.href} variant={i === 0 ? "solid" : undefined}>

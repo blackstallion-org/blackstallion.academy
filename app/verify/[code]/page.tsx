@@ -10,6 +10,8 @@ import { Verifier } from "@/components/sections/verify/Verifier";
 import { ranks } from "@/lib/content/curriculum";
 import { credentialByCode, credentials } from "@/lib/content/records";
 import { lookupCredentialCore } from "@/lib/verify/lookup";
+import { redirect } from "next/navigation";
+import { normalizeToken } from "@/lib/passport/token";
 
 export function generateStaticParams() {
   return credentials.map((c) => ({ code: c.code }));
@@ -33,6 +35,10 @@ export default function RecordPage({ params }: PageProps<"/verify/[code]">) {
 
 async function Record({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
+  // A Sovereign Passport token (BSAH-HYD-26-XXXXXX, engineering directive 30 Nov 2026) opens its own page: activation, the instructor's
+  // action sheet or the verification seal.
+  const token = normalizeToken(code);
+  if (token) redirect(`/p/${token}`);
   const c = credentialByCode(code);
 
   // Not one of the labelled SAMPLE records: ask the live registry (the passport's QR seal opens this address).

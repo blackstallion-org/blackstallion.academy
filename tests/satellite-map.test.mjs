@@ -40,18 +40,24 @@ test("no marker is worded as an operating campus or a signed agreement", () => {
     assert.match(p.status, /proposed|planned|heritage|not |forming/i, `${p.id}: status "${p.status}" must say what it is not`);
     assert.doesNotMatch(`${p.status} ${p.body}`, /\b(operating campus|now open|enrolling|signed partner)\b/i, p.id);
   }
+ claude/practical-curie-sbo0ds
   // Chapter 16 directive (30 Nov 2026): hub cards carry the public line ("… Partner School Hubs Forming"), not the CRM lifecycle; the body
   // still says the corridor is proposed.
   for (const p of data.hubPlaces) {
     assert.equal(p.status, "Target Academic Corridor · Partner School Hubs Forming");
     assert.match(p.body, /proposed/i, `${p.id}: the card body still says the corridor is proposed`);
   }
+
+  for (const p of data.hubPlaces) assert.match(p.status, /^Planned corridor · not a campus · Proposed/, `${p.id}: a hub pin is a planned corridor first`);
+main
   for (const p of data.allPlaces) assert.doesNotMatch(`${p.eyebrow} ${p.title}`, /Royal Pavilion|Signature Hub|Standard Hub/, `${p.id} shows a retired tier`);
 });
 
 test("the India view frames Dehradun to Kerala, and the map can zoom out past it", async () => {
   const [[w, s], [e, n]] = data.views.india.bounds;
   for (const p of data.nationalPlaces) assert.ok(inBox(p.lonLat, [w, s, e, n]), `${p.id} falls outside the All India view`);
+  assert.ok(inBox([77.58, 34.16], [w, s, e, n]), "Leh (Ladakh) is inside the All India view: the whole country, not only the network");
+  assert.ok(inBox([76.95, 8.52], [w, s, e, n]), "Thiruvananthapuram is inside the All India view");
   const src = await read("components/sections/schools/SatelliteZoneMap.tsx");
   assert.doesNotMatch(src, /maxBounds: \[\[52, -8\], \[112, 46\]\]/, "the old bounds clipped the top of India on wide screens");
 });

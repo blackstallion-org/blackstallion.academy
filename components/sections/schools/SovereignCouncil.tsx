@@ -6,9 +6,10 @@ const seats = [
 ];
 
 /**
- * The Sovereign Council: one large portrait per proposed seat, role and responsibility beneath it.
- * Until each seat is confirmed it shows a neutral default profile silhouette, not a stock face (owner, 10 Nov 2026), so no
- * likeness is mistaken for a member. No name, appointment or endorsement is represented as confirmed.
+ * The Sovereign Council: four typographic governance cards, one per proposed seat (founder's Chapter 13 directive, part 03 #3:
+ * "present the four advisory pillars cleanly as typographic governance cards without empty placeholder avatars"; the grey
+ * silhouettes and their placeholder captions are gone). ARCHIVED: hidden behind `council.visible` in lib/content/schools.ts until
+ * the delegates formally onboard (owner, 29 Nov 2026). No name, appointment or endorsement is represented as confirmed.
  */
 export function SovereignCouncil() {
   return (
@@ -20,18 +21,9 @@ export function SovereignCouncil() {
       </p>
       <ul className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
         {seats.map((seat) => (
-          <li key={seat.name}>
-            <figure>
-              <div className="relative aspect-[4/5] overflow-hidden bg-umber">
-                <svg viewBox="0 0 160 200" className="h-full w-full" role="img" aria-label={`Default profile picture for the proposed ${seat.name.toLowerCase()} seat; member not yet confirmed`}>
-                  <rect width="160" height="200" fill="var(--color-umber)" />
-                  <circle cx="80" cy="78" r="34" fill="var(--color-dust)" fillOpacity="0.55" />
-                  <path d="M18 200c4-44 31-70 62-70s58 26 62 70z" fill="var(--color-dust)" fillOpacity="0.55" />
-                </svg>
-              </div>
-              <figcaption className="t-ui mt-3 text-xs text-dust">Portrait to follow · seat unconfirmed</figcaption>
-            </figure>
-            <h3 className="t-voice mt-5 text-[1.6rem] leading-snug text-bone">{seat.name}</h3>
+          <li key={seat.name} className="border-t border-gold pt-6">
+            <p aria-hidden className="t-inscribe text-3xl tracking-[0.12em] text-gold">{seat.initials}</p>
+            <h3 className="t-voice mt-4 text-[1.6rem] leading-snug text-bone">{seat.name}</h3>
             <p className="label mt-3 text-brass">{seat.role}</p>
             <p className="t-story mt-3 text-sm leading-relaxed text-sand">{seat.detail}</p>
           </li>

@@ -4,7 +4,7 @@ import { ScrollRevealText } from "@/components/motion/ScrollRevealText";
 
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/lib/motion/reduced";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
 import { Hoof, Label, ReelMark } from "@/components/film/Marks";
@@ -145,6 +145,24 @@ export function Glass() {
   );
 }
 
+/**
+ * Clean joins in the comparison table (owner, 29 Nov 2026). The display face's italic has no visible slash (it rendered
+ * "EFI/STPCI" as "EFI STPCI"), so a slash is set in the body serif; a hyphenated pair ("Tech-neck") never breaks at its hyphen.
+ */
+function unbroken(text: string) {
+  return text.split(" ").map((word, i) => (
+    <Fragment key={i}>
+      {i > 0 && " "}
+      {word.split("/").map((part, j) => (
+        <Fragment key={j}>
+          {j > 0 && <span className="font-[family-name:var(--font-serif)]">/</span>}
+          {/-/.test(part) && part.length <= 12 ? <span className="whitespace-nowrap">{part}</span> : part}
+        </Fragment>
+      ))}
+    </Fragment>
+  ));
+}
+
 /** §2 · S05 full-screen slider + metric table. */
 export function BigSlider() {
   const [pct, setPct] = useState(50);
@@ -154,7 +172,8 @@ export function BigSlider() {
       <div className="gutter">
         <Headline id="slider-h" inscription={why.slider.inscription} voice={why.slider.voice} />
       </div>
-      <CompareSlider left="whyCrisis" right="whyCure" leftLabel="Digital crisis" rightLabel="Sovereign cure" onChange={setPct} className="mt-10 h-[78svh] w-full" />
+      {/* 29 Nov 2026 (owner): the cure framed on the rider, helmet to stirrup, at every width and divider position. */}
+      <CompareSlider left="whyCrisis" right="whyCure" rightPosition="26% 28%" leftLabel="Digital crisis" rightLabel="Sovereign cure" onChange={setPct} className="mt-10 h-[78svh] w-full" />
       <div className="gutter mt-10">
         <div className="grid grid-cols-[6rem_1fr_1fr] gap-4 border-b border-line pb-3 md:grid-cols-[10rem_1fr_1fr]">
           <span />
@@ -162,13 +181,26 @@ export function BigSlider() {
           <span className="label text-gold">Sovereign cure</span>
         </div>
         {why.slider.table.map((row) => (
-          <div key={row.k} className="grid grid-cols-[6rem_1fr_1fr] gap-4 border-b border-line py-5 md:grid-cols-[10rem_1fr_1fr]">
-            <span className="label pt-1 text-brass">{row.k}</span>
-            <span className={cn("transition-colors duration-700 md:text-lg", cured ? "text-frost/40 line-through decoration-1" : "text-frost")}>{row.a}</span>
-            <span className={cn("t-voice transition-colors duration-700 md:text-xl", cured ? "text-gold" : "text-bone/70")}>{row.b}</span>
+          // 29 Nov 2026 (owner): clean word spacing and joins. Rows align on the baseline; the cure column drops the display face's
+          // negative tracking (it fused "EFI/STPCI-verified"), and both columns wrap as balanced, unbroken phrases.
+          <div key={row.k} className="grid grid-cols-[6rem_1fr_1fr] items-baseline gap-4 border-b border-line py-5 md:grid-cols-[10rem_1fr_1fr]">
+            <span className="label text-brass">{row.k}</span>
+            <span className={cn("text-pretty leading-snug transition-colors duration-700 md:text-lg", cured ? "text-frost/40 line-through decoration-1" : "text-frost")}>{unbroken(row.a)}</span>
+            <span className={cn("t-voice text-pretty leading-snug tracking-normal [word-spacing:0.06em] transition-colors duration-700 md:text-xl", cured ? "text-gold" : "text-bone/70")}>{unbroken(row.b)}</span>
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+/** The grounding line between the checklist and the Sovereign Truth (owner, 29 Nov 2026). */
+export function AnchorLine() {
+  return (
+    <section aria-label="The difference" className="gutter py-[clamp(4rem,10vh,7rem)]">
+      <Reveal as="p" className="t-story mx-auto max-w-3xl text-balance text-center text-[clamp(1.35rem,1.1rem+1vw,1.9rem)] italic leading-snug text-bone">
+        {why.anchor}
+      </Reveal>
     </section>
   );
 }
@@ -231,14 +263,51 @@ export function SovereignCrucible() {
             ))}
           </ol>
         </div>
-        <div className="mt-20 max-w-3xl">
+        {/* The three manifesto lines, set in the home page's numbered cadence (01 · 02 · 03, gold hairlines; owner, 30 Nov 2026). */}
+        <ol aria-label="From the saddle to society" className="mt-20 max-w-4xl">
+          <li aria-hidden className="hairline list-none" />
           {crucible.closing.map((line, i) => (
-            <Reveal key={line} delay={i * 0.15}>
-              <p className={cn("t-voice mt-3 text-display-3", i === 2 ? "text-gold" : "text-bone")}>{line}</p>
+            <Reveal as="li" key={line} delay={i * 0.15} className="list-none">
+              <div className="grid grid-cols-[2.5rem_1fr] items-baseline gap-4 py-7 md:grid-cols-[3.5rem_1fr] md:gap-6">
+                <span className="font-mono text-xs tracking-[0.14em] text-gold">{String(i + 1).padStart(2, "0")}</span>
+                <p className={cn("t-voice text-[clamp(1.5rem,2.8vw,2.5rem)] leading-tight", i === 2 ? "text-gold" : "text-bone")}>{line}</p>
+              </div>
+              <div aria-hidden className="hairline" />
             </Reveal>
           ))}
-        </div>
+        </ol>
       </div>
+    </section>
+  );
+}
+
+/**
+ * §4b Holistic development (owner's cross-chapter directive, 30 Nov 2026), right below "What we train for".
+ * Three numbered columns in the home page's Difference grammar. Signature: each column's rule draws in from the left.
+ */
+export function HealthBenefits() {
+  const h = why.health;
+  return (
+    <section aria-labelledby="health-h" className="gutter relative bg-umber/40 py-[clamp(6rem,14vh,12rem)]">
+      <Label>{h.label}</Label>
+      <Headline id="health-h" className="mt-4 max-w-5xl" inscription={h.inscription} voice={h.voice} />
+      <ol className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
+        {h.items.map((it, i) => (
+          <Reveal as="li" key={it.t} delay={i * 0.12} className="relative pt-6">
+            <motion.span
+              aria-hidden
+              className="absolute inset-x-0 top-0 h-px origin-left bg-brass/60"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.1, ease: ease.citadel, delay: 0.1 + i * 0.12 }}
+            />
+            <p className="font-mono text-xs tracking-[0.14em] text-gold">{String(i + 1).padStart(2, "0")}</p>
+            <h3 className="t-voice mt-3 text-[clamp(1.5rem,2.2vw,2rem)] leading-tight text-bone">{it.t}</h3>
+            <p className="t-story mt-4 max-w-[38ch] text-lg leading-relaxed text-sand">{it.d}</p>
+          </Reveal>
+        ))}
+      </ol>
     </section>
   );
 }

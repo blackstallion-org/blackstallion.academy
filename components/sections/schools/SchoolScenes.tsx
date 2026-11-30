@@ -104,7 +104,7 @@ export function SchoolArenaShowcase() {
     {
       image: "schoolCircuitHub",
       title: "National Circuit Hub",
-      copy: "A competition-ready arena with spectator railings and a scoring pavilion.",
+      copy: "A competition-ready arena with spectator railings; a scoring pavilion is a bespoke addition.",
       cta: "Circuit calendar",
       href: "/tournaments",
     },
@@ -115,7 +115,7 @@ export function SchoolArenaShowcase() {
       cta: "Studbook registry",
       href: "/fleet",
     },
-    { image: "bgPavilion", title: "Arrival pavilion", copy: "A clear threshold from campus life to the riding ground." },
+    { image: "bgPavilion", title: "Spectator pavilion (bespoke)", copy: "Tailored with each school during the campus visit; not part of the 6-stall base." },
     { image: "schoolTrainingGround", title: "Training ground", copy: "A considered arena where each group has room to learn." },
   ];
 
@@ -124,7 +124,7 @@ export function SchoolArenaShowcase() {
       id="arena-showcase"
       label="CAMPUS ARCHITECTURAL PLATES"
       title="Campus, in six views."
-      intro="Six existing Higgsfield studies, shown as undistorted stills with their captions kept clear of the image."
+      intro="Six illustrative views of a partner campus. Spectator stands and pavilions are bespoke, shaped with each school during the campus visit."
       items={arenaImages}
     />
   );

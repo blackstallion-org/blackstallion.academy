@@ -50,7 +50,7 @@ export const reels: Reel[] = [
   { n: 14, href: "/fleet", act: "ledger", title: "The Studbook", inscription: "Twenty-one", voice: "stallions.", blurb: "The 21-stallion registry, school-master profiles, daily workload caps and veterinary standards.", image: "bgStable" },
   { n: 15, href: "/director", act: "ledger", title: "The Director", inscription: "The", voice: "director.", blurb: "The Founder & Executive Chairman's mandate and the academy's ex-cavalry instructional leadership.", image: "contactGate" },
   { n: 16, href: "/tournaments", act: "ledger", title: "The Circuit", inscription: "Lances down.", voice: "Zones on the circuit.", blurb: "Metropolitan school hubs, Inaugural Assembly Showcases and Summer Leadership Bootcamps.", image: "bgCharge" },
-  { n: 17, href: "/sovereign-ledger", act: "ledger", title: "The Sovereign Ledger", inscription: "The sovereign", voice: "ledger.", blurb: "The roll of honour and the School Board & Partnership Brief: the 25% / 30% model and the yield calculator.", image: "bgPassport", badge: "Board Brief" },
+  { n: 17, href: "/sovereign-ledger", act: "ledger", title: "The Sovereign Ledger", inscription: "The sovereign", voice: "ledger.", blurb: "The roll of honour and the School Board & Partnership Brief: the commercial terms and the yield calculator, opened with a board access code.", image: "bgPassport", badge: "Board Brief" },
   { n: 18, href: "/contact", act: "ledger", title: "The Gate & Command", inscription: "The arena", voice: "is open.", blurb: "Enrolment for parents and cadets, the partnership desk for principals, and the Command Terminal.", image: "contactGate" },
 ];
 
@@ -239,7 +239,7 @@ export const navMenus: NavMenu[] = [
     lead: "The corps, its passports and its circuit, and how a child joins it.",
     columns: [
       column("The Corps", ["/cadets", "/verify", { label: "Your riding journey", href: "/account" }]),
-      column("The Circuit", ["/motion-lab", "/tournaments", "/stpci", { label: "Horse Shoes & Equipment", href: "/equipment" }]),
+      column("The Circuit", ["/motion-lab", "/tournaments", { label: "Horse Shoes & Equipment", href: "/equipment" }]),
       column("Join the Corps", [
         { label: "Enrol a cadet", href: "/enroll" },
         { label: "Your applications", href: "/enroll/status" },

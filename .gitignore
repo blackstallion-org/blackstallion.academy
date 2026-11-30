@@ -97,3 +97,6 @@ next-env.d.ts
 
 # Supabase CLI local cache (linked project, CLI version)
 /supabase/.temp/
+
+# Gemini image masters (scripts/gemini-image.mjs); the shipped WebP/AVIF copies are committed
+/output/gemini/

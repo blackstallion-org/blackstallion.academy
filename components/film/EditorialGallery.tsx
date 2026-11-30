@@ -28,7 +28,8 @@ export function EditorialGallery({ page, className }: { page: EditorialPage; cla
       <p className="mt-6 max-w-2xl text-lede leading-relaxed text-sand">{g.lede}</p>
     </>
   );
-  const credit = <p className="mt-12 max-w-2xl text-sm text-dust">{g.credit}</p>;
+  const note = "credit" in g ? g.credit : undefined;
+  const credit = note ? <p className="mt-12 max-w-2xl text-sm text-dust">{note}</p> : null;
 
   return (
     <section id={g.id} aria-labelledby={headingId} className={cn("bg-night py-20 md:py-28", className)}>

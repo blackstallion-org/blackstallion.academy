@@ -21,23 +21,12 @@ test("every media key resolves to a shipped file or a remote URL when local medi
   assert.deepEqual(missing, []);
 });
 
-// The stills that exist only on the image provider's CDN are 2K PNG masters of about 7.5 MB each. Until they are
-// downloaded and shipped as WebP they must go through the provider's resizer (about 0.2 MB), never straight to the master.
-// 14 Nov 2026: the four peg-run stills were shipped locally, which leaves the four academy-day stills on the CDN.
-test("CDN-only stills are requested through the resizer as WebP, not as the PNG master", async () => {
-  delete process.env.NEXT_PUBLIC_LOCAL_MEDIA;
-  delete process.env.NEXT_PUBLIC_MEDIA_BASE_URL;
-  const { media, mediaSrc } = await loadTs("lib/content/media.ts");
-  const cdnOnly = Object.keys(media).filter((k) => media[k].file === "" && /^https:\/\//.test(media[k].remote || ""));
-  assert.ok(cdnOnly.length >= 4, `expected the four academy-day stills, found ${cdnOnly.length}`);
-  for (const key of cdnOnly) {
-    const src = mediaSrc(key);
-    const u = new URL(src);
-    assert.equal(u.origin, "https://images.higgs.ai", `${key} does not use the resizer`);
-    assert.equal(u.searchParams.get("output"), "webp", `${key} is not requested as WebP`);
-    assert.ok(Number(u.searchParams.get("w")) <= 1920, `${key} is not limited to 1920 px`);
-    assert.match(u.searchParams.get("url") || "", /^https:\/\/d8j0ntlcm91z4\.cloudfront\.net\/user_[A-Za-z0-9]+\/hf_[\w-]+\.png$/, `${key} source is not a CDN master`);
-  }
+// 30 Nov 2026: the last four CDN-only stills (the academy day) are shipped locally, so every still is self-hosted (G13).
+// A key with no local file would load a ~7.5 MB master from a third-party CDN that can lapse; keep it that way.
+test("every still is self-hosted: no key is CDN-only", async () => {
+  const { media } = await loadTs("lib/content/media.ts");
+  const cdnOnly = Object.keys(media).filter((k) => media[k].file === "");
+  assert.deepEqual(cdnOnly, []);
 });
 
 test("shippedFile swaps only /media stills to WebP", async () => {

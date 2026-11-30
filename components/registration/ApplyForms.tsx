@@ -52,7 +52,7 @@ function Input({ spec, defaultValue, invalid }: { spec: FieldSpec; defaultValue?
       ) : spec.type === "textarea" ? (
         <textarea {...common} defaultValue={defaultValue} maxLength={spec.max} rows={4} className={cn(field, "resize-y")} />
       ) : (
-        <input {...common} type={spec.type} defaultValue={defaultValue} maxLength={spec.max} autoComplete={spec.autoComplete ?? "off"} inputMode={spec.type === "number" ? "decimal" : undefined} className={field} />
+        <input {...common} type={spec.type} defaultValue={defaultValue} maxLength={spec.max} autoComplete={spec.autoComplete ?? "off"} inputMode={spec.type === "number" ? "decimal" : undefined} step={spec.type === "number" ? "any" : undefined} className={field} />
       )}
       {spec.hint && <span id={`${id}-hint`} className="t-ui text-xs text-dust">{spec.hint}</span>}
     </label>

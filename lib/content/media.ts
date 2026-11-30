@@ -21,21 +21,6 @@ const m = (file: string, id: string | null, alt: string, focus?: string): Media 
   focus,
 });
 
-/**
- * The provider's own image resizer (already allowed by the CSP and used by LithosHero). The CDN master of each of the
- * eight new stills is a ~7.5 MB 2K PNG; through the resizer the same still is a ~0.2 MB WebP at 1920 px. Interim only:
- * the real fix is to download the masters, ship WebP copies in git and switch to `m(...)` (docs/LAUNCH_INSTRUCTIONS.md, G13).
- */
-const RESIZER = "https://images.higgs.ai/?default=1&output=webp&q=82&w=1920&url=";
-
-/** A still that exists only on the CDN so far (no local master, no shipped WebP yet). */
-const cdnOnly = (id: string, alt: string, focus?: string): Media => ({
-  file: "",
-  remote: `${RESIZER}${encodeURIComponent(`${CDN}${id}`)}`,
-  alt,
-  focus,
-});
-
 export const media = {
   /* ---------------------------------------------------- first set (9 Oct 2026) */
   heroDust: m("hero-dust.png", "hf_20261009_002316_a9ac0234-9080-4a64-8d92-cf0705055f6b.png", "A Marwari stallion emerging from a towering cloud of golden dust", "62% 45%"),
@@ -87,8 +72,8 @@ export const media = {
   currBarrel: m("curr-barrel.png", "hf_20261009_135529_999194db-d45f-44f3-92b9-14705f8a541b.png", "A rider turning tightly around a barrel in spraying sand"),
   currTentpeg: m("curr-tentpeg.png", "hf_20261009_135919_5cdba949-174d-44b4-a0e3-8711c8804e35.png", "A lance tip piercing a wooden peg at full gallop"),
   currBatch: m("curr-batch.png", "hf_20261009_135918_ea6a7908-2bc9-4820-b462-887cf11ddfc2.png", "A batch of cadets standing with their horses at dusk"),
-  fleetChetak: m("fleet-chetak.png", "hf_20261009_135918_8c0e7aab-156d-44e1-a197-f7562ec9938a.png", "Chetak IX, a dark bay Marwari with a white blaze"),
-  fleetVeer: m("fleet-veer.png", "hf_20261009_135918_2230edd8-75d6-4133-9449-ca7c6e1b1fee.png", "Veer, a chestnut-gold Kathiawari stallion"),
+  fleetChetak: m("fleet-chetak.png", "hf_20261009_135918_8c0e7aab-156d-44e1-a197-f7562ec9938a.png", "Shoorveer, a dark bay Marwari with a white blaze"),
+  fleetVeer: m("fleet-veer.png", "hf_20261009_135918_2230edd8-75d6-4133-9449-ca7c6e1b1fee.png", "Ranbanka, a chestnut-gold Kathiawari stallion"),
   fleetKesar: m("fleet-kesar.png", "hf_20261009_140621_aeee0f2d-2fd4-4714-867f-a68aaf3e58c1.png", "Kesar, a skewbald Marwari stallion"),
   fleetArbudh: m("fleet-arbudh.png", "hf_20261009_140620_a883058c-4b10-47ea-a035-0d79c6a905fc.png", "Arbudh, a light bay Marwari with four white socks"),
   fleetStallcam: m("fleet-stallcam.png", "hf_20261009_140621_67cfc158-a653-43d8-9256-4947c0d8f059.png", "Night-vision view of a horse resting in its stall"),
@@ -123,19 +108,19 @@ export const media = {
 
   /* 14 Nov 2026: the four peg-run stages are shipped as local WebP (public/media/peg-*.webp, 1920 px), so the WebGL morph between
      them is no longer blocked by the CDN's CORS and the run dissolves smoothly instead of snapping.
-     Session 24 Oct 2026: peg-run stages and the academy day. CDN-only until localised: run
-     `sh scripts/fetch-media.sh` on the Mac, convert to WebP (scripts/fetch-media.sh prints the command),
-     then swap `cdnOnly(...)` for `m("<file>.png", ...)` so deployments ship the WebP copy. */
+     Session 24 Oct 2026: peg-run stages and the academy day. 30 Nov 2026: the four academy-day masters were downloaded from
+     the CDN and shipped as WebP + AVIF (public/media/day-*.webp, 2048 px), so no still depends on the provider's CDN any more
+     (launch gate G13); the CDN id stays so scripts/fetch-media.sh can re-fetch the master. */
   pegApproach: m("peg-approach.webp", null, "A cadet gallops a black Marwari down the tent-pegging lane, lance upright, the peg ahead"),
   pegAlign: m("peg-align.webp", null, "At the gallop, a cadet lowers the lance point to the peg", "55% 50%"),
   // 17 Nov 2026 (owner: the sepia close-up did not match the other three stages): bsah-2026-masters/tournament-03-carry.png, the
   // same school arena and light as Approach, Align and Carry; the peg rides the lance tip as sand falls from it.
   pegLift: m("peg-lift-arena.png", null, "A cadet in a helmet and white shirt gallops a bay Marwari past a school stand, the lifted peg on the tip of his lance and sand falling from it", "40% 40%"),
   pegCarry: m("peg-carry.webp", null, "A cadet rides past the line with the peg carried high on the lance", "60% 50%"),
-  dayTack: cdnOnly("hf_20261023_203352_a7760386-3847-4ed6-bc9f-3d7efe70d9da.png", "A girl cadet tightens the girth on a bay Marwari at dawn", "55% 40%"),
-  dayWalk: cdnOnly("hf_20261023_203351_4fc9f9c0-0a42-440b-aa8b-4af5cc6777cc.png", "Cadets lead their horses along a sandy path to the arena in the early morning"),
-  dayBrief: cdnOnly("hf_20261023_203029_e66b7be6-0324-4bc9-b409-5bc170280fea.png", "A former cavalry instructor points down the lane while cadets stand by their horses", "45% 40%"),
-  dayGroom: cdnOnly("hf_20261023_203028_bea6d903-f6d7-45e0-82fd-b9a0ca3cf91a.png", "A young cadet brushes the neck of a black Marwari in the stable", "40% 40%"),
+  dayTack: m("day-tack.png", "hf_20261023_203352_a7760386-3847-4ed6-bc9f-3d7efe70d9da.png", "A girl cadet tightens the girth on a bay Marwari at dawn", "55% 40%"),
+  dayWalk: m("day-walk.png", "hf_20261023_203351_4fc9f9c0-0a42-440b-aa8b-4af5cc6777cc.png", "Cadets lead their horses along a sandy path to the arena in the early morning"),
+  dayBrief: m("day-brief.png", "hf_20261023_203029_e66b7be6-0324-4bc9-b409-5bc170280fea.png", "A former cavalry instructor points down the lane while cadets stand by their horses", "45% 40%"),
+  dayGroom: m("day-groom.png", "hf_20261023_203028_bea6d903-f6d7-45e0-82fd-b9a0ca3cf91a.png", "A young cadet brushes the neck of a black Marwari in the stable", "40% 40%"),
 
   /* Preserved supplemental assets */
   curriculumHeroStatue: {

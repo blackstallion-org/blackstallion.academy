@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { angleTrace, anglesOf, estimateGait, gaitTimeline, GAIT_WINDOW_S, limbTrace, mainAnimal, sampleAt, samplesOf, summarize, summarizeAnimals, trackIds, visibleCount, frameCount } from "@/lib/motion-lab/analysis";
-import { drawAnimals, drawChart as drawChartInto, readPalette, type DrawAnimal, type Series } from "@/lib/motion-lab/draw";
+import { drawAnimals, drawChart as drawChartInto, lightPalette, readPalette, type DrawAnimal, type Series } from "@/lib/motion-lab/draw";
+import { getServerTheme, getTheme, subscribeTheme } from "@/lib/theme/theme";
 import { buildAnimalReport, buildSummaryReport, download, safeName, toCsv, toJson } from "@/lib/motion-lab/export";
 import { ModelsMissingError, MotionEstimator, type AnimalFrame, type FrameResult, type Status } from "@/lib/motion-lab/runtime";
 import { SPECIES, type SpeciesKey } from "@/lib/motion-lab/species";
@@ -565,8 +566,12 @@ export function MotionLab() {
 
   // ---------------------------------------------------------------- charts
   const sessionMs = useMemo(() => (replay && replay.samples.length ? replay.samples[replay.samples.length - 1].t - replay.samples[0].t : 0), [replay]);
+  // The charts read their colours from the theme, so they redraw when the visitor switches light and dark mode.
+  const theme = useSyncExternalStore(subscribeTheme, getTheme, getServerTheme);
   const chartData = useMemo(() => {
-    const pal = readPalette();
+    // Light on the server and during hydration (the server cannot read the theme), the theme's own tokens after: so a returning
+    // dark-mode visitor's legend swatches are re-rendered with the dark values rather than kept from the server's HTML.
+    const pal = theme === "dark" ? readPalette() : lightPalette();
     const samples = mode === "replay" && replay ? (replayInfo?.byId.get(live.sel?.id ?? replayInfo.animals[0]?.id ?? 1) ?? []) : chartSamples;
     const endT = mode === "replay" ? cursor : samples.length ? samples[samples.length - 1].t : 0;
     const dur = mode === "replay" && replay ? sessionMs : 0;
@@ -591,7 +596,7 @@ export function MotionLab() {
         { ...sc("lat", "Frame time ÷ 100 ms", pal.chart[2], win.map((s) => [s.t, s.totalMs / 100] as [number, number])), dash: true },
       ],
     };
-  }, [chartSamples, mode, replay, replayInfo, live.sel, cursor, sessionMs]);
+  }, [chartSamples, mode, replay, replayInfo, live.sel, cursor, sessionMs, theme]);
 
   // ---------------------------------------------------------------- session actions
   /** `which`: an animal's ID for that animal's report, "summary" for the session overview. */
@@ -608,7 +613,8 @@ export function MotionLab() {
       }
       const animal = animals.find((a) => a.id === which);
       if (!animal) return;
-      const pal = readPalette();
+      // The PDF is printed on a light page, so its charts use the light palette whatever the screen's theme.
+      const pal = lightPalette();
       const ss = samplesOf(s.samples, animal.id);
       const t0 = ss.length ? ss[0].t : 0, t1 = ss.length ? ss[ss.length - 1].t : 1000;
       const mk = (title: string, series: Series[], y0: number, y1: number) => {
@@ -675,15 +681,15 @@ export function MotionLab() {
             <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
             {!active && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
-                <p className="t-voice text-[clamp(1.4rem,3vw,2.2rem)] text-ivory">Point a camera at a horse, dog or cat, or upload a video.</p>
+                <p className="t-voice text-[clamp(1.4rem,3vw,2.2rem)] text-offwhite">Point a camera at a training session, or upload a short riding clip.</p>
                 <p className="t-ui max-w-md text-sm text-sandline">Detection and tracking run on this device. Nothing is uploaded unless you save a session to your account.</p>
               </div>
             )}
-            {loadingModels && <div role="status" className="absolute inset-x-0 bottom-0 bg-charcoal/80 px-4 py-2 text-center"><p className="label text-ivory">{load.message}…</p></div>}
+            {loadingModels && <div role="status" className="absolute inset-x-0 bottom-0 bg-charcoal/80 px-4 py-2 text-center"><p className="label text-offwhite">{load.message}…</p></div>}
             {active && (
               <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2">
-                <span className={`label px-2.5 py-1 ${live.detected ? "bg-gold text-night" : "bg-charcoal/80 text-ivory"}`}>{analyzing ? "Analysing" : replaying ? "Replay" : live.detected ? (live.animals.length > 1 ? `${live.animals.length} animals` : `${live.sel?.name ?? "Animal"} detected`) : "Searching for an animal"}</span>
-                {recording && <span className="label flex items-center gap-2 bg-charcoal/80 px-2.5 py-1 text-ivory"><span aria-hidden className={`inline-block h-2 w-2 rounded-full ${recUi.state === "on" ? "bg-blood" : "bg-sandline"}`} />{recUi.state === "on" ? "REC" : "Paused"} {clock(recUi.ms)}</span>}
+                <span className={`label px-2.5 py-1 ${live.detected ? "bg-gold text-night" : "bg-charcoal/80 text-offwhite"}`}>{analyzing ? "Analysing" : replaying ? "Replay" : live.detected ? (live.animals.length > 1 ? `${live.animals.length} animals` : `${live.sel?.name ?? "Animal"} detected`) : "Searching for an animal"}</span>
+                {recording && <span className="label flex items-center gap-2 bg-charcoal/80 px-2.5 py-1 text-offwhite"><span aria-hidden className={`inline-block h-2 w-2 rounded-full ${recUi.state === "on" ? "bg-blood" : "bg-sandline"}`} />{recUi.state === "on" ? "REC" : "Paused"} {clock(recUi.ms)}</span>}
               </div>
             )}
             {progress && <div className="absolute inset-x-0 bottom-0 h-1 bg-charcoal/60"><div className="h-full bg-gold transition-[width] duration-150" style={{ width: `${(progress.done / Math.max(1, progress.total)) * 100}%` }} /></div>}
@@ -726,7 +732,7 @@ export function MotionLab() {
 
         <aside aria-label="Live tracking status" className="grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-1">
           <div className="plate flex flex-col gap-2 p-4">
-            <p className="label text-dust">Animal</p>
+            <p className="label text-dust">Animal observation</p>
             <p className="t-voice text-[clamp(1.6rem,2.6vw,2.2rem)] leading-none text-bone" aria-live="polite">{!active ? "No camera" : live.sel ? live.sel.name : "None in view"}</p>
             {live.sel && <p className="t-ui text-xs text-sand">{live.sel.species ? `${SPECIES[live.sel.species].label}${live.sel.supported ? "" : ": detected only, no skeleton or movement estimate for this species yet"}` : "Species unsure: the detector's votes are split, so it is not named"}</p>}
             {live.animals.length > 1 && (

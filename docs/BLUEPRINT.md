@@ -1258,11 +1258,19 @@ All images are AI placeholders and must be replaced with commissioned photograph
 
 ---
 
+### 8.4 Owner's directives, 30 Nov 2026 (Gemini, supplied by the owner's team)
+
+Five cadet-with-horse frames for /science "Every stride" (`public/images/marwari-editorial/science-cadet-01..05.webp`), a
+four-piece studio tack set for the /equipment carousel and palette tiles (`public/images/equipment/studio-*.webp`) and the
+instructor tack-fit still (`public/media/equipment-tack-fit.webp`, owner's exact prompt). Prompts, target paths and aspects:
+`docs/IMAGE_PROMPTS_2026-11-30.md`. Until a file lands the current image stays in place.
+
 ## 9. Claims ledger (what we can stand behind)
 
 | Claim | Status | Use on site | Source / note |
 | --- | --- | --- | --- |
 | Rathores expelled from Kannauj in 1193; selective breeding from the 12th century | Supported | Yes | Marwari horse literature (e.g. Wikipedia "Marwari horse", breed society histories) |
+| Arabian ancestry of the Marwari (Desert Ancestry, /legend and /about, 30 Nov 2026) | Tradition and trade only | Yes, as tradition | Arabian horses reached India by sea and overland (the Ain-i-Akbari lists horses from Arabia beside India's own); the Arabian-to-Marwar union is told "as Marwar's horsemen tell it", with the debate stated. Never as settled genetics, never with percentages (breed writers find little Arab influence: PRELAUNCH-FACT-CHECK #1). |
 | Ears curve inward, tips touch, rotate 180° | Supported | Yes | Same |
 | More than 50,000 Marwar cavalry under Akbar's suzerainty (late 16th c.) | Supported | Yes | Same (the source video says "Mongol empire"; it was the Mughal period) |
 | Leaves the field only in victory, death or carrying its rider | Supported as belief | Yes, as belief | Same |
