@@ -1,70 +1,81 @@
 import type { MediaKey } from "./media";
 
-/** Reel 06 · The Studbook. SAMPLE profiles from the client's fleet schema (Blueprint R06). */
+/**
+ * Chapter 14 · The Studbook (/fleet). The sovereign roster from the founder's Chapter 14 directive (Part 02, 29 Nov 2026): seven
+ * Marwari and five Kathiawari stallions, each with a heritage name, an English title, a coat and the studbook description, verbatim.
+ * The fleet is 21 stallions (FLEET_TOTAL); these twelve are the ones shown.
+ *
+ * Owner decisions (29 Nov 2026):
+ *  - No invented microchip numbers: every stallion reads "Microchipped · ISO 11784". Real numbers go in `chip` when they exist.
+ *  - Portraits: the directive asks for twelve unified studio portraits (same neutral backdrop, real-photo texture). Until they are
+ *    generated (docs/reference/fleet/PORTRAITS.md), a stallion whose coat matches an existing studbook still uses it, and the others
+ *    show their coat as a swatch. Set `image` when a portrait lands.
+ */
 
 export type HubSlug = "zone-01a-financial-district" | "zone-01b-begumpet";
 export type StallStatus = "rest" | "arena" | "feed";
+export type Family = "Marwari" | "Kathiawari";
 
 export type Stallion = {
   id: string;
+  n: string;
   name: string;
-  breed: "Purebred Marwari" | "Marwari" | "Kathiawari cavalry line";
-  family: "Marwari" | "Kathiawari";
-  chip: string;
-  hub: HubSlug;
-  character: string;
-  quote: string;
-  specialty: string;
-  age: number;
-  hands: string;
+  /** The English title shown under the name, e.g. "The Warrior". */
+  title: string;
+  family: Family;
   coat: string;
+  /** The coat's colour for the swatch; two values for a two-tone coat. */
+  swatch: string | [string, string];
+  description: string;
+  hub: HubSlug;
   status: StallStatus;
-  image: MediaKey;
-  pedigree: { sire: string; dam: string; grandsire: string; granddam: string };
+  /** Real microchip number, when the record exists. None are published yet. */
+  chip?: string;
+  /** Portrait (media key). Missing until the unified portrait is made: the coat swatch shows instead. */
+  image?: MediaKey;
 };
 
 export const statusLabel: Record<StallStatus, string> = { rest: "Rest", arena: "Arena session", feed: "Night feed" };
 
+export const CHIP_LABEL = "Microchipped · ISO 11784";
+
 export const fleet: Stallion[] = [
-  {
-    id: "chetak-ix", name: "Chetak IX", breed: "Purebred Marwari", family: "Marwari", chip: "356 098 112 004 912", hub: "zone-01a-financial-district",
-    character: "The Calm Sovereign", quote: "A fortress of composure. Chetak grounds anxious first-time cadets.",
-    specialty: "Breath calibration & beginner canter", age: 7, hands: "15.2", coat: "Dark bay, white blaze", status: "rest", image: "fleetChetak",
-    pedigree: { sire: "Chetak VIII", dam: "Rani of Badgaon", grandsire: "Vangalia line", granddam: "Kesari" },
-  },
-  {
-    id: "veer", name: "Veer", breed: "Kathiawari cavalry line", family: "Kathiawari", chip: "356 098 112 004 988", hub: "zone-01b-begumpet",
-    character: "The High-Velocity Lancer", quote: "Relentless focus under momentum. Veer answers ten grams of rein.",
-    specialty: "Tent pegging & lance precision", age: 6, hands: "15.0", coat: "Chestnut gold", status: "arena", image: "fleetVeer",
-    pedigree: { sire: "Toofan of Gondal", dam: "Moti", grandsire: "Sultan", granddam: "Heera" },
-  },
-  {
-    id: "zilzal", name: "Zilzal", breed: "Purebred Marwari", family: "Marwari", chip: "356 098 112 005 011", hub: "zone-01b-begumpet",
-    character: "The Stoic Leader", quote: "Commanding presence, unshakable patience. Notices a rider's nerves instantly.",
-    specialty: "Formation drills & vaulting", age: 8, hands: "15.3", coat: "Jet black", status: "rest", image: "legendBlack",
-    pedigree: { sire: "Shyam", dam: "Raat Rani", grandsire: "Kala Bhairav", granddam: "Chandni" },
-  },
-  {
-    id: "tofan", name: "Tofan", breed: "Purebred Marwari", family: "Marwari", chip: "356 098 112 004 991", hub: "zone-01a-financial-district",
-    character: "The Sensitive One", quote: "High sensitivity. Demands absolute rider composure.",
-    specialty: "Advanced lancer speed targets", age: 9, hands: "15.1", coat: "Dappled grey", status: "feed", image: "legendGrey",
-    pedigree: { sire: "Megh", dam: "Dhoop", grandsire: "Indra", granddam: "Saanjh" },
-  },
-  {
-    id: "kesar", name: "Kesar", breed: "Marwari", family: "Marwari", chip: "356 098 112 005 027", hub: "zone-01b-begumpet",
-    character: "The Showman", quote: "Steps lightly and loves an audience.",
-    specialty: "Mounted archery", age: 8, hands: "14.3", coat: "Skewbald", status: "rest", image: "fleetKesar",
-    pedigree: { sire: "Rangeela", dam: "Kesar Kali", grandsire: "Nachan", granddam: "Pari" },
-  },
-  {
-    id: "arbudh", name: "Arbudh", breed: "Marwari", family: "Marwari", chip: "356 098 112 005 034", hub: "zone-01b-begumpet",
-    character: "The Endurance Horse", quote: "Never the fastest. Never the first to tire.",
-    specialty: "Distance & terrain transitions", age: 10, hands: "15.0", coat: "Light bay, four white socks", status: "arena", image: "fleetArbudh",
-    pedigree: { sire: "Durga", dam: "Thar Rani", grandsire: "Abu", granddam: "Retila" },
-  },
+  { id: "kesar", n: "01", name: "Kesar", title: "The Warrior", family: "Marwari", coat: "Skewbald / Ablak", swatch: ["#efe6d8", "#7a4a2a"], hub: "zone-01b-begumpet", status: "rest", image: "fleetKesar",
+    description: "Striking dual-tone coat paired with steady, courageous discipline; helps developing riders read balance and cadence clearly." },
+  { id: "arbudh", n: "02", name: "Arbudh", title: "The Pillar", family: "Marwari", coat: "Light Bay, 4 Socks", swatch: "#a8723f", hub: "zone-01b-begumpet", status: "arena", image: "fleetArbudh",
+    description: "Four white stockings and calm, unshakeable poise; a patient foundational mount that teaches cadets trust and steady posture." },
+  { id: "zilzal", n: "03", name: "Zilzal", title: "The Tempest", family: "Marwari", coat: "Jet Black", swatch: "#141211", hub: "zone-01b-begumpet", status: "rest", image: "legendBlack",
+    description: "Deep raven coat and proud inward-curving lyre ears; channels high athletic spirit into whisper-light arena control." },
+  { id: "dhananjay", n: "04", name: "Dhananjay", title: "The Archer", family: "Marwari", coat: "Mahogany Bay", swatch: "#5a2e1c", hub: "zone-01a-financial-district", status: "arena",
+    description: "Sure-footed rhythm and keen focus; anchors mounted archery and precision drills with unhurried composure." },
+  { id: "shoorveer", n: "05", name: "Shoorveer", title: "The Fearless", family: "Marwari", coat: "Dark Bay, Blaze", swatch: "#2f1d14", hub: "zone-01a-financial-district", status: "rest", image: "fleetChetak",
+    description: "Broad-chested desert lineage known for bold heart, clean transitions, and steady nerve under the lance." },
+  { id: "gajraj", n: "06", name: "Gajraj", title: "The Commander", family: "Marwari", coat: "Dapple Grey", swatch: "#8f8a84", hub: "zone-01a-financial-district", status: "feed", image: "legendGrey",
+    description: "Silver-dappled conformation with commanding presence and measured stride; sets the pace for senior squad formations." },
+  { id: "pratap", n: "07", name: "Pratap", title: "The Glory", family: "Marwari", coat: "Golden Dun", swatch: "#c49a5c", hub: "zone-01b-begumpet", status: "rest",
+    description: "Hardy Marwar endurance and noble carriage; rewards quiet hands, breath control, and respectful ground-to-saddle partnership." },
+  { id: "ranbanka", n: "08", name: "Ranbanka", title: "The Valiant", family: "Kathiawari", coat: "Chestnut Gold", swatch: "#9a5a26", hub: "zone-01b-begumpet", status: "arena", image: "fleetVeer",
+    description: "Alert Kathiawari profile with crisp lateral balance and clean corner geometry for intermediate arena schooling." },
+  { id: "suryavanshi", n: "09", name: "Suryavanshi", title: "The Sunborn", family: "Kathiawari", coat: "Bright Chestnut", swatch: "#b0602a", hub: "zone-01a-financial-district", status: "rest",
+    description: "Sunlit coat and agile, sure-footed movement; responds immediately to subtle seat weight and disciplined rein contact." },
+  { id: "vajra", n: "10", name: "Vajra", title: "The Thunderbolt", family: "Kathiawari", coat: "Deep Bay", swatch: "#4a2817", hub: "zone-01a-financial-district", status: "arena",
+    description: "Explosive athleticism governed by calm obedience; bridges foundational arena work with competitive readiness." },
+  { id: "abhimanyu", n: "11", name: "Abhimanyu", title: "The Prince", family: "Kathiawari", coat: "Dark Chestnut", swatch: "#5e2f1a", hub: "zone-01b-begumpet", status: "rest",
+    description: "Disciplined stamina and youthful spirit; guides intermediate cadets through collected trot and canter transitions." },
+  { id: "yuvraj", n: "12", name: "Yuvraj", title: "The Heir", family: "Kathiawari", coat: "Light Bay", swatch: "#b07a45", hub: "zone-01b-begumpet", status: "feed",
+    description: "Approachable, intelligent temperament that builds quiet confidence in cadets stepping into the stirrups for the first time." },
 ];
 
 export const FLEET_TOTAL = 21;
+
+/** The directive's closing line under the registry table (Chapter 14, Part 01 §3.2), verbatim. */
+export const registryClosing = "More in the registered registry — you will see them in your school arena soon.";
+
+export const stallionById = (id: string) => fleet.find((s) => s.id === id);
+
+/** CSS background for a stallion's coat swatch (a diagonal split for a two-tone coat). */
+export const swatchBackground = (s: Pick<Stallion, "swatch">) =>
+  Array.isArray(s.swatch) ? `linear-gradient(135deg, ${s.swatch[0]} 0 50%, ${s.swatch[1]} 50% 100%)` : s.swatch;
 
 /** Traditional Marwar colour names (Master Refinement §5). Not an official registry: white horses cannot be registered as Marwari (checked 4 Nov 2026, docs/audits/PRELAUNCH-FACT-CHECK.md). */
 export const coatRegistry = [
@@ -77,35 +88,44 @@ export const coatRegistry = [
 ];
 
 export const feeds = [
-  { cam: "CAM 01", horse: "Chetak IX", place: "Stall 3", status: "REST" },
-  { cam: "CAM 02", horse: "Veer", place: "Arena", status: "SESSION" },
+  { cam: "CAM 01", horse: "Shoorveer", place: "Stall 3", status: "REST" },
+  { cam: "CAM 02", horse: "Ranbanka", place: "Arena", status: "SESSION" },
   { cam: "CAM 03", horse: "Zilzal", place: "Stall 7", status: "REST" },
-  { cam: "CAM 04", horse: "Tofan", place: "Stall 1", status: "NIGHT FEED" },
+  { cam: "CAM 04", horse: "Gajraj", place: "Stall 1", status: "NIGHT FEED" },
 ];
 
-/** SAMPLE stable log. */
+/**
+ * The bridge into the stall-cams (Chapter 14 §6, verbatim): placed directly above "On camera, all night." so visitors are not dropped
+ * into the night-vision feed without context.
+ */
+export const stableLogBridge = {
+  title: "The Sovereign Stable Log",
+  subtitle: "Connected to the BSAH Parent & Cadet App",
+  body: "Every mount’s daily feed, veterinary round, workload cap, and evening rest check is logged digitally and synced with our academy roster—giving parents and school coordinators transparent visibility into how BSAH cares for its horses around the clock.",
+} as const;
+
+/** The daily stable routine (Chapter 14 §7: the afternoon hydration check moved to 16:30, after the heat). */
 export const careLog = [
   { time: "05:30", item: "Water check", detail: "All stalls", result: "OK" },
   { time: "06:00", item: "Feed", detail: "Oats, lucerne, salt", result: "Logged" },
-  { time: "06:20", item: "Hoof inspection", detail: "21 of 21", result: "Tofan front-left stone bruise · rested" },
-  { time: "09:00", item: "Vet round", detail: "Temperatures, eyes, gait", result: "Clear" },
-  { time: "14:00", item: "Hydration log", detail: "Afternoon heat protocol", result: "Logged" },
+  { time: "06:20", item: "Hoof inspection", detail: "21 of 21", result: "Logged" },
+  { time: "07:00", item: "Vet round", detail: "Temperatures, eyes, gait", result: "Clear" },
   { time: "15:30", item: "Tack check", detail: "Before sessions", result: "OK" },
+  { time: "16:30", item: "Hydration log", detail: "Afternoon heat protocol", result: "Logged" },
   { time: "18:30", item: "Cool-down", detail: "Walk out, rugs on", result: "Done" },
   { time: "21:00", item: "Night feed", detail: "On camera", result: "Live" },
 ];
 
-/** The eight foundation bloodlines, as a plain index on /fleet (it replaced the bento studbook, 30 Oct 2026). Names and coats only. */
-export const bloodlines = [
-  { name: "Chetak IX", breed: "Purebred Marwari", coat: "Dark bay, blaze", trait: "The calm sovereign" },
-  { name: "Veer", breed: "Kathiawari cavalry line", coat: "Chestnut gold", trait: "The lancer" },
-  { name: "Kesar", breed: "Marwari ablak", coat: "Skewbald", trait: "The mounted archer" },
-  { name: "Arbudh", breed: "Marwari endurance line", coat: "Light bay, four socks", trait: "The desert pillar" },
-  { name: "Zilzal", breed: "Purebred Marwari", coat: "Black", trait: "The stoic leader" },
-  { name: "Tofan", breed: "Purebred Marwari", coat: "Dappled grey", trait: "The tempest" },
-  { name: "Bahadur", breed: "Purebred Marwari", coat: "Mahogany bay", trait: "The ridge sentinel" },
-  { name: "Kala Bhairav", breed: "Purebred Marwari", coat: "Midnight black", trait: "The sovereign knight" },
-] as const;
+/**
+ * "Foundation lines & temperament. One standard." (Chapter 14 §4, 29 Nov 2026: it replaced "Eight bloodlines. One ledger.", so the
+ * emphasis is calm disposition, soundness and trainability, not pedigree). The index lists the roster's twelve, name and title.
+ */
+export const foundationLines = {
+  label: "Chapter VI · Foundation lines",
+  inscription: "Foundation lines & temperament.",
+  voice: "One standard.",
+  lede: "Every horse in the studbook is chosen for calm disposition, structural soundness and how well it teaches a cadet.",
+} as const;
 
 /**
  * R32 (2 Nov 2026): the opening of /fleet puts the academy's one rigged Marwari into three places it belongs, chosen with buttons.

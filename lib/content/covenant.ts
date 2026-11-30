@@ -24,8 +24,9 @@ export const covenant = {
     { image: "covenantStillness", mark: "I · Stillness", line: "Two wills meet.", drift: { x: -1.2, y: -0.6 },
       model: { src: asset("/models/touch-black-horse.glb"), label: "A black Marwari stallion's head, in bronze-dark relief, with a cadet's open hand reaching toward its muzzle" } },
     { image: "covenantEye", mark: "II · The eye", line: "Unbroken spirit.", drift: { x: 1.2, y: -0.8 } },
-    { image: "covenantTouch", mark: "III · The touch", line: "A touch on velvet.", drift: { x: -1, y: 0.8 },
-      model: { src: asset("/models/touch-bay-horse.glb"), label: "A bay Marwari stallion's head with a white blaze, and a cadet's hand reaching toward its muzzle", yaw: -14, swing: 0.2 } },
+    /* Chapter 14 §5 (29 Nov 2026): the floating 3D head-and-arm composite is off frame III; the grounded still of a hand resting on
+       the muzzle shows instead. The directive's gloved-hand close-up replaces the still when generated (docs/reference/fleet/PORTRAITS.md). */
+    { image: "covenantTouch", mark: "III · The touch", line: "A touch on velvet.", drift: { x: -1, y: 0.8 } },
     { image: "covenantProfile", mark: "IV · One breath", line: "Forged in silence.", drift: { x: 0.8, y: -0.6 } },
   ] satisfies CovenantFrame[],
 };

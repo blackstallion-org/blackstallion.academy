@@ -77,19 +77,17 @@ export const editorialGalleries = {
   },
   fleet: {
     id: "studbook-portraits",
+    /* Chapter 14 directive (29 Nov 2026): the carpet cutouts I Tassels of red, II Night and day, III Turquoise and VII On green are
+       removed; the twelve unified roster portraits are the studbook's own faces (lib/content/fleet.ts). */
     layout: "studbook",
     label: "Portraits of the breed",
     inscription: "Every one",
     voice: "a face you remember.",
     lede: "Studio portraits made on old carpets: the blaze, the lyre ears, the bright, wary eye. Photographs of the breed, not of the academy's own stallions.",
     photos: [
-      f("fleet-01", 1080, 1346, "Tassels of red", "A black Marwari with a wide blaze wears a red-tasselled silver necklace against a patterned carpet."),
-      f("fleet-02", 1080, 1346, "Night and day", "A black and a white Marwari stand side by side against a woven carpet."),
-      f("fleet-03", 1080, 1346, "Turquoise", "A white Marwari with turquoise tassels turns its head against a carpet."),
       f("fleet-04", 1080, 1346, "The long blaze", "A dark bay Marwari with a long white blaze, close against a gold carpet."),
       f("fleet-05", 1080, 1346, "Piebald", "A black-and-white Marwari tosses its mane against a patterned carpet."),
       f("fleet-06", 1080, 1346, "In white", "A white Marwari faces the camera, ears curved inward, against a carpet."),
-      f("fleet-07", 1300, 1138, "On green", "A black Marwari with a blaze turns, mane flying, against a mottled green backdrop."),
     ],
     credit: PERMISSION,
   },

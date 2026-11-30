@@ -32,6 +32,11 @@ export interface CinematicStoryReelProps {
   exploreLabel?: string;
   heightClass?: string;
   className?: string;
+  /**
+   * Keep the title off the subject (Chapter 14 directive, 29 Nov 2026: "large display text never sits across a horse's face or eyes").
+   * The title drops to the lower edge, at a smaller size and a third of the width, on a side gradient. For centred portraits.
+   */
+  titleSafe?: boolean;
 }
 
 
@@ -44,6 +49,7 @@ export function CinematicStoryReel({
   exploreLabel = "Explore chronicle",
   heightClass = "h-[85vh] min-h-[580px] max-h-[960px]",
   className = "",
+  titleSafe = false,
 }: CinematicStoryReelProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const slidesRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -427,11 +433,11 @@ export function CinematicStoryReel({
                 ) : bg;
               })()}
 
-              {slide.shade && <div aria-hidden className={`absolute inset-0 z-[1] pointer-events-none ${isLeft ? "shade-l" : "shade-r"}`} />}
+              {(slide.shade || titleSafe) && <div aria-hidden className={`absolute inset-0 z-[1] pointer-events-none ${isLeft ? "shade-l" : "shade-r"}`} />}
 
               {/* Vertically Centered Text Container */}
               <div
-                className={`slide-content absolute inset-0 flex flex-col justify-center px-[clamp(2rem,8.5vw,9.5rem)] z-[2] overflow-visible pointer-events-none ${
+                className={`slide-content absolute inset-0 flex flex-col ${titleSafe ? "justify-end pb-[clamp(5.5rem,14vh,8rem)] px-[clamp(1.5rem,5vw,5rem)]" : "justify-center px-[clamp(2rem,8.5vw,9.5rem)]"} z-[2] overflow-visible pointer-events-none ${
                   isLeft ? "items-start text-left" : "items-end text-right"
                 }`}
               >
@@ -439,7 +445,7 @@ export function CinematicStoryReel({
 
                 {/* Light Editorial Headline */}
                 <h2
-                  className="slide-title font-serif font-light text-[clamp(2rem,4.5vw,4.2rem)] leading-[1.08] tracking-[-0.01em] uppercase text-[#FAF7F0] [text-shadow:0_2px_14px_rgba(0,0,0,0.75)] will-change-transform inline-block w-fit max-w-3xl m-0"
+                  className={`slide-title font-serif font-light ${titleSafe ? "text-[clamp(1.5rem,2.6vw,2.6rem)] max-w-[min(28rem,80vw)] md:max-w-[30vw]" : "text-[clamp(2rem,4.5vw,4.2rem)] max-w-3xl"} leading-[1.08] tracking-[-0.01em] uppercase text-[#FAF7F0] [text-shadow:0_2px_14px_rgba(0,0,0,0.75)] will-change-transform inline-block w-fit m-0`}
                   style={{
                     fontFamily:
                       'var(--font-display)',

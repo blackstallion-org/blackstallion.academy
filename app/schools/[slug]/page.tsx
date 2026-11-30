@@ -6,7 +6,7 @@ import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
 import { Label, StatusDot } from "@/components/film/Marks";
 import { LeadForm } from "@/components/sections/shared/LeadForm";
-import { fleet, statusLabel } from "@/lib/content/fleet";
+import { fleet, statusLabel, swatchBackground } from "@/lib/content/fleet";
 import { hubBySlug, hubStatusLabel, hubs } from "@/lib/content/schools";
 
 // Unknown slugs: wait for the static result (which calls notFound()) instead of streaming the fallback shell with a
@@ -95,9 +95,10 @@ export default async function HubPage({ params }: PageProps<"/schools/[slug]">) 
               {horses.map((s) => (
                 <li key={s.id}>
                   <div className="relative aspect-[3/4] overflow-hidden">
-                    <FilmImage name={s.image} sizes="(min-width: 1024px) 20vw, 45vw" />
+                    {s.image ? <FilmImage name={s.image} sizes="(min-width: 1024px) 20vw, 45vw" /> : <span aria-hidden className="absolute inset-0" style={{ background: swatchBackground(s) }} />}
                     <div aria-hidden className="absolute inset-0 shade-b" />
                     <p className="t-voice absolute bottom-3 left-3 text-xl text-bone">{s.name}</p>
+                    <span className="sr-only">, {s.title}, {s.coat}</span>
                   </div>
                   <p className="label mt-2 flex items-center gap-2 text-sand">
                     <StatusDot status={s.status} />
