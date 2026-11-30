@@ -24,8 +24,8 @@ plate uses the existing helmet-and-gloves still until a new image can be made (t
   (files deleted from `public/images/marwari-editorial/`).
 - [x] Replaced by one studio plate beside an interactive five-step checklist (I. The stall at dusk → V. Tacked up): hover, focus or
   click opens each step's pre-ride check; buttons with `aria-expanded`, visible focus; reduced motion fades without travel.
-- [ ] The plate shows the helmet-and-gloves studio still for now. A clean saddle-room still-life (no horse) replaces it later:
-  change the `FilmImage` key in `components/sections/safety/StableCare.tsx`.
+- [x] The plate is the clean saddle-room still-life (no horse) since 30 Nov 2026 (`safetySaddleRoom`, generated in Gemini); this also
+  removes one of the page's helmet repeats.
 
 ## 04 Orders of the day
 - [x] The eight tack-room rules replaced verbatim (01 Certified helmet… to 08 Same-day digital log…); section kept in place.

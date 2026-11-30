@@ -64,7 +64,7 @@ export function HorseEquipmentSection() {
             <Label>Tack, read from the horse</Label>
             <p className="t-voice mt-4 text-3xl text-bone">The horse tells you if it fits.</p>
             <p className="t-story mt-4 text-sand">
-              Before a cadet tacks up alone, a groom shows where the saddle sits behind the shoulder, how two fingers slide under the
+              Before a cadet tacks up alone, an instructor shows where the saddle sits behind the shoulder, how two fingers slide under the
               girth, and how the bridle lies without pinching. Then they watch the horse: a soft eye, a swinging tail and an even
               stride say the kit is right.
             </p>

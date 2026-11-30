@@ -60,10 +60,14 @@ export const desertAncestry = {
   more: { label: "The full story on Chapter 01 · The Marwari", href: "/legend#desert-ancestry" },
 } as const;
 
-/** The five-scene film (Part 03): captions verbatim; scene 02 is drawn in code so every label is spelled cleanly. */
+/**
+ * The five-scene film (Part 03): captions verbatim; scene 02 is drawn in code so every label is spelled cleanly. 30 Nov 2026: scenes
+ * 01, 03, 04 and 05 are the directive's keyframes, generated in Gemini from the founder's prompts (docs/reference/generation/
+ * ANCESTRY.md); painted illustrations, so the credit stays "Illustration".
+ */
 export const ancestryScenes: Chapter[] = [
   {
-    image: "duneSilhouette",
+    photo: { src: asset("/images/desert-ancestry/01-arabian-sands-v2.webp"), alt: "", position: "43% 45%" },
     time: "Scene 01",
     kicker: "The Arabian sands",
     title: "Forged in silence.",
@@ -79,7 +83,7 @@ export const ancestryScenes: Chapter[] = [
     credit: "Map drawn for this page · routes indicative, no borders",
   },
   {
-    photo: { src: asset("/images/history/marwar/scenes/01-horsemen-composite.webp"), alt: "", position: "55% 40%" },
+    photo: { src: asset("/images/desert-ancestry/03-marwar-union-v2.webp"), alt: "", position: "59% 45%" },
     time: "Scene 03",
     kicker: "The union in Marwar",
     title: "Crowned in Marwar.",
@@ -87,7 +91,7 @@ export const ancestryScenes: Chapter[] = [
     credit: "Illustration",
   },
   {
-    image: "fleetWorldCavalry",
+    photo: { src: asset("/images/desert-ancestry/04-brotherhood-v2.webp"), alt: "", position: "62% 55%" },
     time: "Scene 04",
     kicker: "Brotherhood in the saddle",
     title: "One lineage of courage.",
@@ -95,7 +99,7 @@ export const ancestryScenes: Chapter[] = [
     credit: "Illustration",
   },
   {
-    photo: { src: asset("/images/desert-ancestry/05-cadet-facing.webp"), alt: "", position: "70% 50%" },
+    photo: { src: asset("/images/desert-ancestry/05-cadet-dawn-v2.webp"), alt: "", position: "46% 50%" },
     time: "Scene 05",
     kicker: "The BSAH connection",
     title: "The living lineage.",
