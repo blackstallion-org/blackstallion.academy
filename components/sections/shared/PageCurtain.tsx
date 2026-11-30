@@ -7,7 +7,9 @@ import { curtains, type CurtainKey } from "@/lib/content/curtains";
  */
 export function PageCurtain({ page }: { page: CurtainKey }) {
   const set = curtains[page];
-  // /safety: a crossfade with a 1.02 drift (founder's Chapter 10 directive, 29 Nov 2026); the other pages keep the curtain.
-  const film = page === "safety" ? ({ transition: "crossfade", drift: true } as const) : {};
+  // /safety: a crossfade with a 1.02 drift (founder's Chapter 10 directive, 29 Nov 2026). /science: the same crossfade, no drift
+  // (Act II directive, 29 Nov 2026: smooth step changes). The other pages keep the curtain.
+  const film =
+    page === "safety" ? ({ transition: "crossfade", drift: true } as const) : page === "science" ? ({ transition: "crossfade" } as const) : {};
   return <CurtainChapters id={`curtain-${page}`} label={set.label} chapters={[...set.chapters]} {...film} />;
 }

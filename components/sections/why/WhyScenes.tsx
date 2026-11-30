@@ -4,7 +4,7 @@ import { ScrollRevealText } from "@/components/motion/ScrollRevealText";
 
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/lib/motion/reduced";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
 import { Hoof, Label, ReelMark } from "@/components/film/Marks";
@@ -145,6 +145,24 @@ export function Glass() {
   );
 }
 
+/**
+ * Clean joins in the comparison table (owner, 29 Nov 2026). The display face's italic has no visible slash (it rendered
+ * "EFI/STPCI" as "EFI STPCI"), so a slash is set in the body serif; a hyphenated pair ("Tech-neck") never breaks at its hyphen.
+ */
+function unbroken(text: string) {
+  return text.split(" ").map((word, i) => (
+    <Fragment key={i}>
+      {i > 0 && " "}
+      {word.split("/").map((part, j) => (
+        <Fragment key={j}>
+          {j > 0 && <span className="font-[family-name:var(--font-serif)]">/</span>}
+          {/-/.test(part) && part.length <= 12 ? <span className="whitespace-nowrap">{part}</span> : part}
+        </Fragment>
+      ))}
+    </Fragment>
+  ));
+}
+
 /** §2 · S05 full-screen slider + metric table. */
 export function BigSlider() {
   const [pct, setPct] = useState(50);
@@ -154,7 +172,8 @@ export function BigSlider() {
       <div className="gutter">
         <Headline id="slider-h" inscription={why.slider.inscription} voice={why.slider.voice} />
       </div>
-      <CompareSlider left="whyCrisis" right="whyCure" leftLabel="Digital crisis" rightLabel="Sovereign cure" onChange={setPct} className="mt-10 h-[78svh] w-full" />
+      {/* 29 Nov 2026 (owner): the cure framed on the rider, helmet to stirrup, at every width and divider position. */}
+      <CompareSlider left="whyCrisis" right="whyCure" rightPosition="26% 28%" leftLabel="Digital crisis" rightLabel="Sovereign cure" onChange={setPct} className="mt-10 h-[78svh] w-full" />
       <div className="gutter mt-10">
         <div className="grid grid-cols-[6rem_1fr_1fr] gap-4 border-b border-line pb-3 md:grid-cols-[10rem_1fr_1fr]">
           <span />
@@ -162,13 +181,26 @@ export function BigSlider() {
           <span className="label text-gold">Sovereign cure</span>
         </div>
         {why.slider.table.map((row) => (
-          <div key={row.k} className="grid grid-cols-[6rem_1fr_1fr] gap-4 border-b border-line py-5 md:grid-cols-[10rem_1fr_1fr]">
-            <span className="label pt-1 text-brass">{row.k}</span>
-            <span className={cn("transition-colors duration-700 md:text-lg", cured ? "text-frost/40 line-through decoration-1" : "text-frost")}>{row.a}</span>
-            <span className={cn("t-voice transition-colors duration-700 md:text-xl", cured ? "text-gold" : "text-bone/70")}>{row.b}</span>
+          // 29 Nov 2026 (owner): clean word spacing and joins. Rows align on the baseline; the cure column drops the display face's
+          // negative tracking (it fused "EFI/STPCI-verified"), and both columns wrap as balanced, unbroken phrases.
+          <div key={row.k} className="grid grid-cols-[6rem_1fr_1fr] items-baseline gap-4 border-b border-line py-5 md:grid-cols-[10rem_1fr_1fr]">
+            <span className="label text-brass">{row.k}</span>
+            <span className={cn("text-pretty leading-snug transition-colors duration-700 md:text-lg", cured ? "text-frost/40 line-through decoration-1" : "text-frost")}>{unbroken(row.a)}</span>
+            <span className={cn("t-voice text-pretty leading-snug tracking-normal [word-spacing:0.06em] transition-colors duration-700 md:text-xl", cured ? "text-gold" : "text-bone/70")}>{unbroken(row.b)}</span>
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+/** The grounding line between the checklist and the Sovereign Truth (owner, 29 Nov 2026). */
+export function AnchorLine() {
+  return (
+    <section aria-label="The difference" className="gutter pb-[clamp(4rem,10vh,7rem)]">
+      <Reveal as="p" className="t-story mx-auto max-w-3xl text-balance text-center text-[clamp(1.35rem,1.1rem+1vw,1.9rem)] italic leading-snug text-bone">
+        {why.anchor}
+      </Reveal>
     </section>
   );
 }

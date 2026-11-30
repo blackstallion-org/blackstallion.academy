@@ -4,8 +4,8 @@ import { fleet } from "./fleet";
 /**
  * Reel 06 · The Studbook, scene "Light the stable". Three stallions from the studbook, each a studio portrait on a
  * dark ground that the pointer lights like a stable lantern. The effect is the Codrops "Relighting Images" shader on
- * a neural depth map made from each photograph (Depth Anything V2 Small, scripts/make-depth.py). Studbook profiles are
- * SAMPLE data.
+ * a neural depth map made from each photograph (Depth Anything V2 Small, scripts/make-depth.py). Names and titles are the
+ * owner's roster (Chapter 14 directive, 29 Nov 2026).
  */
 /** Copy for a relit scene (components/sections/shared/RelightScene). */
 export type RelightCopy = {
@@ -33,9 +33,8 @@ export const relightScene: RelightCopy = {
   hintKeys: "Or focus the picture and use the arrow keys.",
   stageLabel: "A lantern you move over the portrait. Use the arrow keys to move it.",
   unsupported: "This device cannot draw the relit portrait, so the lantern is a simple glow over the photograph.",
-  note: "The relighting is a shader working from a depth map made from the photograph, not a second photograph. Studbook profiles are sample data.",
+  note: "The relighting is a shader working from a depth map made from the photograph, not a second photograph.",
   tablist: "Stallions in the stable",
-  sample: "Sample profile",
 };
 
 const byId = (id: string) => {
@@ -58,8 +57,8 @@ export type RelightItem = {
 
 /** Photographs are the studbook's own portraits; depth maps are in public/images/relight. */
 export const relightHorses: RelightItem[] = [
-  { ...pick("chetak-ix", "fleet-chetak", "chetak"), alt: "Chetak IX, a dark bay Marwari with a white blaze, in a dark stable." },
-  { ...pick("veer", "fleet-veer", "veer"), alt: "Veer, a chestnut-gold stallion, rim-lit against darkness." },
+  { ...pick("shoorveer", "fleet-chetak", "chetak"), alt: "Shoorveer, a dark bay Marwari with a white blaze, in a dark stable." },
+  { ...pick("ranbanka", "fleet-veer", "veer"), alt: "Ranbanka, a chestnut-gold Kathiawari stallion, rim-lit against darkness." },
   { ...pick("zilzal", "fleet-zilzal", "zilzal"), alt: "Zilzal, a black Marwari stallion, in a dark stable." },
 ];
 
@@ -68,7 +67,7 @@ function pick(id: string, file: string, depth: string) {
   return {
     id: s.id,
     name: s.name,
-    character: s.character,
+    character: s.title,
     coat: s.coat,
     image: asset(`/images/fleet/${file}.webp`),
     depth: asset(`/images/relight/${depth}-depth.webp`),

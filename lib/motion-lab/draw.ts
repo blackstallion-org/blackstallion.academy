@@ -3,14 +3,27 @@ import { EDGES, KP_COUNT, VISIBLE_SCORE } from "./skeleton";
 /** Colours come from the site's own tokens at draw time, so the overlay follows the palette (and a future theme) without hex codes here. */
 export type Palette = { head: string; spine: string; fore: string; hind: string; joint: string; box: string; grid: string; axis: string; text: string; chart: [string, string, string, string] };
 
+/**
+ * The overlay drawn on the video uses fixed light brand colours (the video is the ground in both themes); chart colours use the
+ * theme's own tokens, so they swap with light and dark mode (owner, 29 Nov 2026: every label legible in both themes). Before,
+ * the skeleton's spine used --color-ivory, which turns near-black in dark mode and vanished on the video.
+ */
 export function readPalette(): Palette {
   const s = typeof document !== "undefined" ? getComputedStyle(document.documentElement) : null;
   const v = (name: string, fallback: string) => (s?.getPropertyValue(name).trim() || fallback);
   return {
-    head: v("--color-antique", "#c9a66b"), spine: v("--color-ivory", "#f3ede2"), fore: v("--color-caramel", "#b88a62"),
+    head: v("--color-antique", "#c9a66b"), spine: v("--color-offwhite", "#faf7f0"), fore: v("--color-caramel", "#b88a62"),
     hind: v("--color-parch", "#e8dece"), joint: v("--color-offwhite", "#faf7f0"), box: v("--color-antique", "#c9a66b"),
-    grid: v("--color-sandline", "#d4c3ad"), axis: v("--color-dust", "#6f5b4b"), text: v("--color-sand", "#4d3c30"),
-    chart: [v("--color-chestnut", "#78472f"), v("--color-caramel", "#b88a62"), v("--color-bone", "#30251e"), v("--color-brass", "#7b5636")],
+    grid: v("--color-line", "#d4c3ad"), axis: v("--color-dust", "#6f5b4b"), text: v("--color-sand", "#4d3c30"),
+    chart: [v("--color-gold", "#78472f"), v("--color-caramel", "#b88a62"), v("--color-bone", "#30251e"), v("--color-brass", "#7b5636")],
+  };
+}
+
+/** The light palette, whatever the screen's theme: for exports printed on a light page (the PDF report). */
+export function lightPalette(): Palette {
+  return {
+    head: "#c9a66b", spine: "#faf7f0", fore: "#b88a62", hind: "#e8dece", joint: "#faf7f0", box: "#c9a66b",
+    grid: "#d4c3ad", axis: "#6f5b4b", text: "#4d3c30", chart: ["#78472f", "#b88a62", "#30251e", "#7b5636"],
   };
 }
 
