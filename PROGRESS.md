@@ -69,6 +69,10 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - **Not image generation (left to the owner):** the /about illustrated film's lettering (video), commissioned documentary
   photography (/safety curtain, Kala and Nukra portraits), the clean-ear uniform photo the Act II directive says the owner
   supplies, /fleet cards IV–VI, BnF/IWM licences.
+- **OpenRouter as the alternative provider:** `--provider openrouter` sends the same jobs through OpenRouter (Gemini names gain
+  `google/`; `--model` overrides, e.g. `bytedance-seed/seedream-5-5` at $0.008 a still for the studio still-lifes). The ledger
+  records OpenRouter's real charge. The owner's key works (spending cap $5, $0 used), but the account has no purchased credit
+  and OpenRouter requires a $1.00 balance before any image output, so it is blocked too. Nothing was charged.
 - Checks: typecheck, `npm test` 407/407, media manifest regenerated.
 
 ## Session 29 Nov 2026 · Specimen Plate 02: zoom blur and dullness (PDF page 1), on the owner's 1080p clip
