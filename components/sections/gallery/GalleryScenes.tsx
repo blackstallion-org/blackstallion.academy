@@ -14,7 +14,7 @@ export function GalleryTitle({ count }: { count: number }) {
       <p className="mt-6 max-w-xl text-sand leading-relaxed">
         {count > 0
           ? "Photographs, films and 3D studies added by the academy. Each file is checked by its contents before it appears here."
-          : "Nothing has been added yet. Photographs, films and 3D studies will appear here as the academy publishes them."}
+          : "The visual chronicle of BSAH—documenting inaugural school arena assemblies, Marwari and Kathiawari fleet studies, and cadet milestones as each partner hub opens across India."}
       </p>
     </section>
   );

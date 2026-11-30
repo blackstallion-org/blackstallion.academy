@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HorsePlate } from "@/components/sections/why/HorsePlate";
 import { BreathCue } from "@/components/film/BreathCue";
-import { AnchorLine, BigSlider, Glass, SovereignCrucible, TrainList, WhyTitle } from "@/components/sections/why/WhyScenes";
+import { AnchorLine, BigSlider, Glass, HealthBenefits, SovereignCrucible, TrainList, WhyTitle } from "@/components/sections/why/WhyScenes";
 import { ReplayHeadline } from "@/components/motion/ReplayHeadline";
 
 export const metadata: Metadata = {
@@ -20,6 +20,7 @@ export default function WhyPage() {
       <SovereignCrucible />
       <BigSlider />
       <TrainList />
+      <HealthBenefits />
       <AnchorLine />
       <ReplayHeadline typeface="condensed" id="why-replay" label="The sovereign truth" text="A horse cannot be deceived by an algorithm." tone="dark" defaultMode="words" />
     </>
