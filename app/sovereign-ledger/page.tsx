@@ -26,9 +26,9 @@ export default function SovereignLedgerPage() {
         <ReelMark n={reelNo("/sovereign-ledger")} />
         <Headline id="ledger-title" as="h1" size="1" animate="mount" className="mt-8" inscription="The sovereign" voice="ledger." />
         <p className="t-story mt-8 max-w-2xl text-xl leading-relaxed text-sand">
-          The academy&rsquo;s roll of honour, and the brief for school boards: the school provides the arena, BSAH runs the
-          programme, and the school shares in the tuition. The terms, the yield calculator and the draft MOU are in the School
-          Board &amp; Partnership Brief, opened with a board access code.
+          The academy&rsquo;s roll of honour, and the brief for school boards: your campus builds the arena to BSAH&rsquo;s
+          specification, and BSAH commands the standard. The commercial terms, the yield calculator and the draft MOU are in the
+          School Board &amp; Partnership Brief, opened with a board access code.
         </p>
         <div className="mt-8 flex flex-wrap gap-4">
           <Cta href="/schools/access" variant="solid">Open the board brief</Cta>

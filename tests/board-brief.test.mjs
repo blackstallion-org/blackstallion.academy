@@ -58,8 +58,19 @@ test("the terms are written only in board-terms.ts", () => {
 });
 
 test("public copy carries no revenue-share percentages", () => {
-  for (const file of ["lib/content/home.ts", "lib/content/command.ts", "lib/content/schools.ts", "lib/content/mou.ts", "components/sections/schools/SchoolScenes.tsx", "components/sections/contact/Gates.tsx", "components/sections/home/Doors.tsx", "app/schools/page.tsx"]) {
+  // site.ts feeds the Chapters drawer and the footer on every page (29 Nov 2026 review: its chapter 17 blurb read "the 25% / 30% model").
+  for (const file of ["lib/content/home.ts", "lib/content/command.ts", "lib/content/schools.ts", "lib/content/mou.ts", "lib/content/site.ts", "components/sections/schools/SchoolScenes.tsx", "components/sections/contact/Gates.tsx", "components/sections/home/Doors.tsx", "app/schools/page.tsx", "app/sovereign-ledger/page.tsx"]) {
     assert.doesNotMatch(readFileSync(file, "utf8"), /2[57](\.5)?\s*(–|-|to)\s*30\s*%|\b(25|30)%/, file);
+  }
+});
+
+test("no public source pairs a percentage with the revenue share (CSS positions like \"30%\" are allowed)", () => {
+  const SHARE = /\b(25|30)\s*%\s*(\/|or|and|–|-)\s*(25|30)\s*%|\b(25|30)\s*%\s+(model|share|slab|of (the )?(net )?tuition|revenue)/i;
+  for (const dir of ["lib/content", "components", "app"]) {
+    for (const file of sourceFiles(dir)) {
+      if (/board-terms\.ts$|app\/schools\/access\/|app\/schools\/mou\//.test(file)) continue; // the gated brief itself
+      assert.doesNotMatch(readFileSync(file, "utf8"), SHARE, file);
+    }
   }
 });
 
