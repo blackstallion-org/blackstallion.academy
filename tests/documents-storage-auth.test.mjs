@@ -73,7 +73,7 @@ test("MOU PDF uses exactly the same clauses as the on-page draft", async () => {
   const d = mouDraft(draft, mouTerms);
   assert.equal(d.paragraphs.length, 6);
   assert.match(d.paragraphs[1].text, /Standard 6-Stall Citadel specification/);
-  assert.match(d.paragraphs[2].text, /indicative cost ~₹8\.5–11\.5 Lakhs/, "clause 2 fills {capex} with the owner's estimate");
+  assert.match(d.paragraphs[2].text, /indicative cost ~₹8\.5 Lakhs – ₹11\.5 Lakhs/, "clause 2 fills {capex} with the owner's estimate");
   assert.doesNotMatch(d.paragraphs.map((p) => p.text).join(" "), /15\.50|20\.70/, "never the retired ₹15.50–20.70 L figure");
   assert.match(d.paragraphs[4].text, /expected 180 cadets/);
   assert.match(d.paragraphs[4].text, /25% .* up to 75 active cadets, and 30% from 76/);

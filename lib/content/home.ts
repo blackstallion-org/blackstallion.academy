@@ -85,7 +85,7 @@ export const schoolsTeaser = {
   inscription: "Your campus",
   voice: "becomes a citadel.",
   // 29 Nov 2026 (founder's launch directive): no revenue-share figures in public; the terms are in the gated board brief.
-  body: "The school builds the arena; BSAH brings the programme, the training and the management, and shares the tuition with the school.",
+  body: "Your campus builds the arena to BSAH’s specification; BSAH brings the programme, the training and the management.",
 };
 
 export const command = {

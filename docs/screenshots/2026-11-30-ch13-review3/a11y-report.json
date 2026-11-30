@@ -1,0 +1,181 @@
+{
+ "contrast": [
+  {
+   "theme": "light",
+   "path": "/schools",
+   "checked": 235,
+   "fails": 0,
+   "worst": []
+  },
+  {
+   "theme": "light",
+   "path": "/schools/access",
+   "checked": 19,
+   "fails": 0,
+   "worst": []
+  },
+  {
+   "theme": "light",
+   "path": "/sovereign-ledger",
+   "checked": 44,
+   "fails": 0,
+   "worst": []
+  },
+  {
+   "theme": "light",
+   "path": "/contact",
+   "checked": 85,
+   "fails": 0,
+   "worst": []
+  },
+  {
+   "theme": "light",
+   "path": "/schools/zone-01b-begumpet",
+   "checked": 56,
+   "fails": 0,
+   "worst": []
+  },
+  {
+   "theme": "dark",
+   "path": "/schools",
+   "checked": 235,
+   "fails": 0,
+   "worst": []
+  },
+  {
+   "theme": "dark",
+   "path": "/schools/access",
+   "checked": 19,
+   "fails": 0,
+   "worst": []
+  },
+  {
+   "theme": "dark",
+   "path": "/sovereign-ledger",
+   "checked": 44,
+   "fails": 0,
+   "worst": []
+  },
+  {
+   "theme": "dark",
+   "path": "/contact",
+   "checked": 85,
+   "fails": 0,
+   "worst": []
+  },
+  {
+   "theme": "dark",
+   "path": "/schools/zone-01b-begumpet",
+   "checked": 56,
+   "fails": 0,
+   "worst": []
+  }
+ ],
+ "keyboard": {
+  "stops": 70,
+  "withoutRing": [],
+  "notScrolledIntoView": 0,
+  "sample": [
+   "Skip to content",
+   "The Black Stallion Academy of Horsemansh",
+   "Academy",
+   "Cadets",
+   "Training",
+   "Programs",
+   "Heritage",
+   "Staff sign-in",
+   "Switch to dark mode",
+   "Sound: on. Choose what plays.",
+   "Enrol a cadet",
+   "Chapters: all pages",
+   "Map",
+   "01 Hyderabad. Planned corridor · not a c",
+   "02 New Delhi. Planned corridor · not a c",
+   "03 Jaipur. Planned corridor · not a camp",
+   "04 Mumbai. Planned corridor · not a camp",
+   "05 Bengaluru. Planned corridor · not a c",
+   "06 Chennai. Planned corridor · not a cam",
+   "07 Kochi. Planned corridor · not a campu",
+   "08 Dehradun. Planned corridor · not a ca",
+   "09 Indore. Planned corridor · not a camp",
+   "10 Kolkata. Planned corridor · not a cam",
+   "01C Vijayawada. Planned corridor · not a",
+   "Marwar. Heritage · not an academy site.",
+   "Zoom in",
+   "Zoom out",
+   "All India",
+   "Replay tour",
+   "Reset view",
+   "School Board & Partnership Brief",
+   "10 circuits mapped",
+   "Campus specifications",
+   "Arena specifications",
+   "Circuit calendar",
+   "Studbook registry",
+   "01AZone 01A · Financial District & Narsi",
+   "Open the Zone 01A · Narsingi hub page",
+   "01BZone 01B · Begumpet, Jubilee Hills & ",
+   "Open the Zone 01B · Jubilee Hills hub pa"
+  ]
+ },
+ "links": {
+  "checked": 35,
+  "bad": []
+ },
+ "top80": [
+  {
+   "w": 1440,
+   "path": "/schools",
+   "inNavBand": []
+  },
+  {
+   "w": 1440,
+   "path": "/schools/access",
+   "inNavBand": []
+  },
+  {
+   "w": 1440,
+   "path": "/sovereign-ledger",
+   "inNavBand": []
+  },
+  {
+   "w": 1440,
+   "path": "/contact",
+   "inNavBand": []
+  },
+  {
+   "w": 1440,
+   "path": "/schools/zone-01b-begumpet",
+   "inNavBand": []
+  },
+  {
+   "w": 390,
+   "path": "/schools",
+   "inNavBand": []
+  },
+  {
+   "w": 390,
+   "path": "/schools/access",
+   "inNavBand": []
+  },
+  {
+   "w": 390,
+   "path": "/sovereign-ledger",
+   "inNavBand": []
+  },
+  {
+   "w": 390,
+   "path": "/contact",
+   "inNavBand": []
+  },
+  {
+   "w": 390,
+   "path": "/schools/zone-01b-begumpet",
+   "inNavBand": []
+  }
+ ],
+ "reduced": {
+  "lenisOff": true,
+  "translucentTextInView": 1
+ }
+}

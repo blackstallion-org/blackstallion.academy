@@ -285,7 +285,7 @@ export function SatelliteZoneMap({ focus = null, highlightHubId = null, onSelect
       for (const place of allPlaces) {
         const el = document.createElement("button");
         el.type = "button";
-        el.className = `bsah-pin bsah-pin--${place.kind}${place.labelSide === "left" ? " bsah-pin--label-left" : ""}`;
+        el.className = `bsah-pin bsah-pin--${place.kind}${place.labelSide === "left" ? " bsah-pin--label-left" : ""}${place.labelHideNarrow ? " bsah-pin--label-wide-only" : ""}${place.labelNarrowRight ? " bsah-pin--narrow-right" : ""}`;
         el.setAttribute("aria-label", `${place.label}. ${place.status}.`);
         el.innerHTML =
           '<span class="bsah-pin__ring" aria-hidden="true"></span><span class="bsah-pin__halo" aria-hidden="true"></span><span class="bsah-pin__dot" aria-hidden="true"></span><span class="bsah-pin__label"></span>';
@@ -372,7 +372,7 @@ export function SatelliteZoneMap({ focus = null, highlightHubId = null, onSelect
             {/* View switch, tour and reset */}
             <div className={cn("absolute left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2", hero ? "top-24 md:top-28" : "top-3")}>
               <div className="bsah-seg" role="group" aria-label="Map view">
-                {(["india"] as const).map((v) => (
+                {(hero ? (["india"] as const) : (["india", "hyderabad"] as const)).map((v) => (
                   <button
                     key={v}
                     type="button"

@@ -5,7 +5,7 @@ import type { MediaKey } from "./media";
  * Reel 10 · The Citadel (school boards). Blueprint R10, revised per the
  * Pan-India Regional Architecture Directive. Funding model corrected by the owner on 16 Nov 2026:
  * the SCHOOL finances, builds and provides the arena and its infrastructure; BSAH provides the equestrian programme,
- * training expertise, operational guidance and programme management under the partnership agreement; the school shares in the tuition.
+ * training expertise, operational guidance and programme management under the partnership agreement; the commercial terms are gated (below).
  * 29 Nov 2026 (founder's launch directive): the exact revenue-share slabs, the host-school vs BSAH obligations and the yield calculator are
  * kept out of the public pages; they live in `boardBrief` in ./board-terms.ts (server only), shown only inside the gated School Board & Partnership Brief (/schools/access).
  * No claims of signed contracts with named schools anywhere in this file.
@@ -109,7 +109,7 @@ export const sixStallBase: Tier = {
   acres: "0.18–0.21 acre",
   cadets: "60–100",
   capexLakh: 8.5,
-  capexLabel: "~₹8.5–11.5 Lakhs",
+  capexLabel: "~₹8.5 Lakhs – ₹11.5 Lakhs",
   includes: ["6 loose boxes", "a 60 ft square arena or round pen", "tack room", "feed store", "syce room and wash bay", "4 LED floodlights"],
 };
 
@@ -248,7 +248,7 @@ export type Hub = {
  */
 export const hubs: Hub[] = [
   {
-    slug: "zone-01a-financial-district", status: "prospect", name: "Zone 01A · Financial District & Narsingi Corridor", short: "Zone 01A · Narsingi", area: "Financial District", tier: "signature",
+    slug: "zone-01a-financial-district", status: "prospect", name: "Zone 01A · Financial District & Narsingi Corridor", short: "Zone 01A · Narsingi", area: "Financial District", tier: "standard",
     stallions: 6, cadets: 100, image: "schoolAerial", note: "Proposed flagship corridor and candidate host venue for the Sovereign Governor's Cup (subject to STPCI confirmation).",
     pin: { x: 58, y: 66 },
     batches: [
@@ -258,7 +258,7 @@ export const hubs: Hub[] = [
     ],
   },
   {
-    slug: "zone-01b-begumpet", status: "prospect", name: "Zone 01B · Begumpet, Jubilee Hills & Gachibowli Academic Axis", short: "Zone 01B · Jubilee Hills", area: "Jubilee Hills", tier: "royal",
+    slug: "zone-01b-begumpet", status: "prospect", name: "Zone 01B · Begumpet, Jubilee Hills & Gachibowli Academic Axis", short: "Zone 01B · Jubilee Hills", area: "Jubilee Hills", tier: "standard",
     stallions: 6, cadets: 100, image: "hubStandard", note: "Proposed corridor across Begumpet, Jubilee Hills and Gachibowli; candidate host for the Junior Lancers Invitational.",
     pin: { x: 54, y: 32 },
     batches: [
