@@ -32,7 +32,7 @@ export const FIELDS: Record<ApplicationKind, readonly FieldSpec[]> = {
     { name: "student_strength", label: "Students on roll", type: "number", required: true },
     { name: "city", label: "City", type: "text", required: true, max: 80, autoComplete: "address-level2" },
     { name: "state", label: "State", type: "text", required: true, max: 80, autoComplete: "address-level1" },
-    { name: "campus_area_acres", label: "Open campus area (acres)", type: "number", required: true, hint: "An approximate figure is fine." },
+    { name: "campus_area_acres", label: "Open campus area (acres)", type: "number", required: true, hint: "An approximate figure is fine; the 6-stall base needs about 0.18–0.21 acre." },
     { name: "representative_designation", label: "Your designation", type: "text", required: true, max: 100, autoComplete: "organization-title" },
     { name: "representative_phone", label: "Your phone", type: "tel", required: true, max: 20, autoComplete: "tel" },
     { name: "official_email", label: "Official school e-mail", type: "email", required: true, max: 160, hint: "We confirm the school through this address." },

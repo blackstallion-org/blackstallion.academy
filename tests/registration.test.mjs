@@ -79,6 +79,9 @@ test("each kind's answers are validated, and unknown fields are dropped", () => 
   assert.equal(s.value.student_strength, 1800);
   assert.equal("role" in s.value, false, "a smuggled field never reaches the database");
   assert.equal(m.parsePayload("school", { ...school, authorised: undefined }).ok, false, "a representative must confirm authority");
+  // Chapter 13: the 6-stall base fits ~0.18–0.21 acre, so a school with 0.2 acre must be able to apply; 0.1 is still too small.
+  assert.equal(m.parsePayload("school", { ...school, campus_area_acres: "0.2" }).ok, true, "a 0.2-acre campus can apply for the 6-stall base");
+  assert.equal(m.parsePayload("school", { ...school, campus_area_acres: "0.1" }).field, "campus_area_acres");
   assert.equal(m.parsePayload("school", { ...school, official_email: "not-an-email" }).field, "official_email");
   const staff = { position: "riding_instructor", years_experience: "12", phone: "9848012345", city: "Jaipur", ex_service: "yes", availability: "one_month", statement: "Twelve years teaching young riders in the cavalry school." };
   assert.equal(m.parsePayload("staff", staff).ok, true);
