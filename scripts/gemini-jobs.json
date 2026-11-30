@@ -103,9 +103,9 @@
   {
    "id": "covenant-touch-glove",
    "group": "fleet",
-   "suffix": "photo",
+   "suffix": "none",
    "aspect": "16:9",
-   "prompt": "Close documentary photograph: a young cadet's hand in a white riding glove rests flat and still on the neck of a calm bay Marwari horse, just behind the jaw, in natural stable-door light; only the gloved hand, a navy sleeve cuff with a thin gold braid, and the horse's neck and cheek are in frame, the horse's eye soft. No props.",
+   "prompt": "Natural, grounded close-up photograph of a cadet's gloved hand (fitted brown leather riding glove, navy jacket cuff with a brass button) resting gently on the neck of a calm bay Marwari stallion just behind the jaw; shallow depth of field, soft warm stable light from one side, real coat hair and glove grain in sharp focus, quiet documentary equestrian photography, one continuous scene, not a composite, no floating parts, no smoke, not CGI, not 3D render.",
    "out": "public/media/covenant-touch-glove.webp"
   },
   {
@@ -187,7 +187,8 @@
    "suffix": "none",
    "aspect": "1:1",
    "refs": [
-    "public/images/academy-uniforms/navy-mounted.webp"
+    "public/images/academy-uniforms/navy-standing.webp",
+    "public/media/eye.webp"
    ],
    "prompt": "A young cadet in rising trot on a black Marwari horse in a sand arena, the horse's forelegs lifting, golden dust rising, the cadet's back upright and hands quiet on the reins, morning side-light. The Marwari's ears curve inward at the tips. The cadet is an Indian boy or girl aged 11-15 in the BSAH riding uniform shown in the reference photograph: navy bandhgala riding jacket with gold embroidery and brass buttons, cream breeches, tall black boots, and a black riding helmet with its chin strap fastened. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
    "out": "public/images/marwari-editorial/science-cadet-01.webp"
@@ -198,7 +199,8 @@
    "suffix": "none",
    "aspect": "3:4",
    "refs": [
-    "public/images/academy-uniforms/navy-mounted.webp"
+    "public/images/academy-uniforms/navy-standing.webp",
+    "public/media/eye.webp"
    ],
    "prompt": "Close portrait of a cadet standing at a black Marwari's head, the horse's dark eye and silver bridle in sharp focus beside the cadet's calm face, the two looking the same way, stable doorway light. The Marwari's ears curve inward at the tips. The cadet is an Indian boy or girl aged 11-15 in the BSAH riding uniform shown in the reference photograph: navy bandhgala riding jacket with gold embroidery and brass buttons, cream breeches, tall black boots, and a black riding helmet with its chin strap fastened. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
    "out": "public/images/marwari-editorial/science-cadet-02.webp"
@@ -209,7 +211,8 @@
    "suffix": "none",
    "aspect": "1:1",
    "refs": [
-    "public/images/academy-uniforms/navy-mounted.webp"
+    "public/images/academy-uniforms/navy-standing.webp",
+    "public/media/eye.webp"
    ],
    "prompt": "A cadet in balanced sitting trot on a black Marwari in full extension along the rail of a sand arena, posture tall, heels down, soft contact, a pink sandstone wall behind. The Marwari's ears curve inward at the tips. The cadet is an Indian boy or girl aged 11-15 in the BSAH riding uniform shown in the reference photograph: navy bandhgala riding jacket with gold embroidery and brass buttons, cream breeches, tall black boots, and a black riding helmet with its chin strap fastened. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
    "out": "public/images/marwari-editorial/science-cadet-03.webp"
@@ -220,7 +223,8 @@
    "suffix": "none",
    "aspect": "1:1",
    "refs": [
-    "public/images/academy-uniforms/navy-mounted.webp"
+    "public/images/academy-uniforms/navy-standing.webp",
+    "public/media/eye.webp"
    ],
    "prompt": "A cadet cantering a black Marwari straight toward the camera through drifting arena dust, seat deep and upright, eyes forward, both hands even on the reins. The Marwari's ears curve inward at the tips. The cadet is an Indian boy or girl aged 11-15 in the BSAH riding uniform shown in the reference photograph: navy bandhgala riding jacket with gold embroidery and brass buttons, cream breeches, tall black boots, and a black riding helmet with its chin strap fastened. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
    "out": "public/images/marwari-editorial/science-cadet-04.webp"
@@ -231,7 +235,8 @@
    "suffix": "none",
    "aspect": "1:1",
    "refs": [
-    "public/images/academy-uniforms/navy-mounted.webp"
+    "public/images/academy-uniforms/navy-standing.webp",
+    "public/media/eye.webp"
    ],
    "prompt": "A cadet on foot leading a black Marwari through a calm turn on a dusty track before green trees, lead rein loose, the horse's ears turned toward the child: ground care and trust. The Marwari's ears curve inward at the tips. The cadet is an Indian boy or girl aged 11-15 in the BSAH riding uniform shown in the reference photograph: navy bandhgala riding jacket with gold embroidery and brass buttons, cream breeches, tall black boots, and a black riding helmet with its chin strap fastened. Editorial documentary photograph, natural warm light, real skin and coat texture, authentic 85mm lens, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
    "out": "public/images/marwari-editorial/science-cadet-05.webp"
