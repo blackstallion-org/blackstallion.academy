@@ -263,12 +263,13 @@ grant execute on function app_private.generate_passport_tokens(text, integer, in
 -- The seal never carries phone, e-mail, address, date of birth, medical notes, payment or the guardian.
 -- riding_hours: training_sessions has no duration column, so every logged session counts as 45 minutes
 -- (count x 45 / 60, two decimals).
--- Rate limit: 120 lookups per 10 minutes per client address; requests without one share a bucket of 1000. A server that
--- calls this with the anon key for many visitors counts as ONE client: call it from the browser, or raise the limits.
+-- Rate limit: 1000 lookups per 10 minutes per client address (the most consume_rate_limit allows). The website calls this from
+-- its server, so every visitor shares the server's address here; the website therefore limits each visitor itself (30 per 10
+-- minutes, lib/passport/server.ts) and this limit is only the ceiling (review, 30 Nov 2026).
 create or replace function public.passport_token_status(p_code text) returns jsonb
 language plpgsql volatile security definer set search_path = '' as $$
 declare
-  c_client_limit constant integer := 120;
+  c_client_limit constant integer := 1000;
   c_shared_limit constant integer := 1000;  -- consume_rate_limit caps a limit at 1000
   c_window constant integer := 600;
   v_code text := upper(btrim(coalesce(p_code, '')));
@@ -369,6 +370,11 @@ begin
     return jsonb_build_object('ok', false, 'error', 'HUB_INVALID');
   end if;
   if tok.school_hub_id is not null and tok.school_hub_id <> p_hub then
+    return jsonb_build_object('ok', false, 'error', 'HUB_MISMATCH');
+  end if;
+  -- A card printed for one city (BSAH-HYD-…) is activated only at a hub of that city, when the hub has a city code (review).
+  if exists (select 1 from public.school_hubs h where h.id = p_hub and h.city_code is not null
+             and h.city_code <> split_part(tok.token_code, '-', 2)) then
     return jsonb_build_object('ok', false, 'error', 'HUB_MISMATCH');
   end if;
   if exists (select 1 from public.cadets c where c.passport_code = tok.token_code) then

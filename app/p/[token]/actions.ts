@@ -130,12 +130,23 @@ export async function prepareClip(raw: z.input<typeof Clip>): Promise<{ ok: true
   const c = await instructorCadet(token);
   if ("error" in c) return { ok: false, message: c.error as string };
   const path = `cadets/${c.cadetId}/sessions/${parsed.data.attendanceId}.mp4`;
+  // The attendance row must belong to this cadet and be writable by this instructor (RLS: the instructor who logged it). An update
+  // that changes no row is a refusal, not a success (review, 30 Nov 2026): the clip then stays queued instead of being orphaned.
+  const { data: rows, error: rowError } = await c.supabase
+    .from("session_attendance")
+    .update({ clip_path: path, clip_status: "PENDING_UPLOAD" })
+    .eq("id", parsed.data.attendanceId)
+    .eq("cadet_id", c.cadetId)
+    .select("id");
+  if (rowError || !rows || rows.length !== 1) {
+    if (rowError) logAdminError("passport.clip_row_failed", rowError);
+    return { ok: false, message: "This clip belongs to a session logged by another instructor. Sign in as that instructor to send it; it stays on this device." };
+  }
   const { data, error } = await c.supabase.storage.from("session-clips").createSignedUploadUrl(path, { upsert: true });
   if (error || !data) {
     logAdminError("passport.clip_sign_failed", error);
     return { ok: false, message: "The upload could not be prepared. The clip stays queued on this device." };
   }
-  await c.supabase.from("session_attendance").update({ clip_path: path, clip_status: "PENDING_UPLOAD" }).eq("id", parsed.data.attendanceId);
   return { ok: true, url: data.signedUrl, path };
 }
 
@@ -148,7 +159,12 @@ export async function finishClip(rawToken: string, attendanceId: string): Promis
   const file = `${attendanceId}.mp4`;
   const { data } = await c.supabase.storage.from("session-clips").list(dir, { search: file, limit: 5 });
   if (!data?.some((o) => o.name === file)) return { ok: false, message: "The clip did not arrive. It stays queued on this device." };
-  const { error } = await c.supabase.from("session_attendance").update({ clip_status: "UPLOADED" }).eq("id", attendanceId);
-  if (error) return { ok: false, message: "The clip arrived but could not be marked. Please try again." };
+  const { data: rows, error } = await c.supabase
+    .from("session_attendance")
+    .update({ clip_status: "UPLOADED" })
+    .eq("id", attendanceId)
+    .eq("cadet_id", c.cadetId)
+    .select("id");
+  if (error || !rows || rows.length !== 1) return { ok: false, message: "The clip arrived but could not be marked. It stays queued and will try again." };
   return { ok: true };
 }

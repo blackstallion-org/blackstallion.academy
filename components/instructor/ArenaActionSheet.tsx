@@ -49,7 +49,14 @@ export function ArenaActionSheet({ sheet }: { sheet: ActionSheet }) {
     } catch {
       return;
     }
-    for (const c of list) if (navigator.onLine) await upload(c);
+    for (const c of list) {
+      if (!navigator.onLine) break;
+      try {
+        await upload(c);
+      } catch {
+        /* a flaky connection: this clip stays queued; try the next one */
+      }
+    }
     setPending((await pendingClips().catch(() => [])).length);
   }, []);
 
@@ -101,16 +108,23 @@ export function ArenaActionSheet({ sheet }: { sheet: ActionSheet }) {
       setRecording(null);
       const blob = new Blob(chunks, { type: "video/mp4" });
       const clip: QueuedClip = { attendanceId: attendance.id, token: sheet.tokenCode, cadet: sheet.name, recordedAt: new Date().toISOString(), bytes: blob.size, blob };
+      let queued = true;
       try {
         await queueClip(clip);
       } catch {
-        /* no IndexedDB: try the upload directly */
+        queued = false; // no IndexedDB (private browsing, or the device is full): only a direct upload can save it
       }
       setBusy(true);
       const sent = navigator.onLine ? await upload(clip).catch(() => false) : false;
       setBusy(false);
       setPending((await pendingClips().catch(() => [])).length);
-      setMessage(sent ? "Clip uploaded to the cadet's record." : "No connection: the clip is saved on this iPad and will upload when the connection returns.");
+      setMessage(
+        sent
+          ? "Clip uploaded to the cadet's record."
+          : queued
+            ? "Not sent yet: the clip is saved on this iPad and will upload when the connection returns."
+            : "The clip could not be sent or saved on this iPad (storage unavailable). Please record it again when online.",
+      );
     };
     rec.start(1000);
     setRecording(0);

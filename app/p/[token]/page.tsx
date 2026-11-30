@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import { ArenaActionSheet } from "@/components/instructor/ArenaActionSheet";
 import { ActivatePassportForm } from "@/components/instructor/ActivatePassportForm";
 import { QrSeal } from "@/components/brand/QrSeal";
@@ -128,7 +129,9 @@ function Body({ view }: { view: PassportView }) {
 
 async function Passport({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
-  const view = await resolvePassportView(token);
+  const h = await headers();
+  const client = (h.get("x-forwarded-for")?.split(",")[0] || h.get("x-real-ip") || "unknown").trim().slice(0, 64);
+  const view = await resolvePassportView(token, client);
   return <Body view={view} />;
 }
 

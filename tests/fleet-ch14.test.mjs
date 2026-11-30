@@ -53,7 +53,7 @@ test("the registry closes with the directive's line, groups by breed, and shows 
   assert.equal(fleet.registryClosing, "More in the registered registry — you will see them in your school arena soon.");
   const src = await read("components/sections/fleet/FleetScenes.tsx");
   assert.match(src, /\{registryClosing\}/);
-  assert.match(src, /scope="colgroup"/, "Marwari and Kathiawari each get a group heading");
+  assert.match(src, /scope="rowgroup"/, "Marwari and Kathiawari each get a group heading");
   assert.match(src, /function CoatSwatch/);
   assert.match(src, /s\.chip \?\? CHIP_LABEL/);
   for (const s of fleet.fleet) assert.ok(fleet.swatchBackground(s), `${s.name} has a swatch`);

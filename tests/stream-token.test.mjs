@@ -40,13 +40,15 @@ function client({ user, cadets = [], cameras = [] }) {
     auth: { getUser: async () => ({ data: { user } }) },
     from(table) {
       const f = {};
+      const nn = {};
       const c = {
         select: () => c,
         eq: (k, v) => ((f[k] = v), c),
+        not: (k) => ((nn[k] = true), c),
         limit: () => c,
         maybeSingle: async () => {
           const rows = table === "cadets" ? cadets : cameras;
-          return { data: rows.find((r) => Object.entries(f).every(([k, v]) => r[k] === v)) ?? null };
+          return { data: rows.find((r) => Object.entries(f).every(([k, v]) => r[k] === v) && Object.keys(nn).every((k) => r[k] != null)) ?? null };
         },
       };
       return c;
@@ -67,4 +69,6 @@ test("a viewer gets only their own cadet's stall, in the same hub; nothing when 
   assert.deepEqual(await s.cameraForViewer(client({ user: { id: "p1" }, cadets, cameras: crossHub })), { error: "none" });
   const off = [{ ...cameras[0], is_active: false }];
   assert.deepEqual(await s.cameraForViewer(client({ user: { id: "p1" }, cadets, cameras: off })), { error: "none" });
+  const siblings = [{ id: "c0", parent_id: "p1", hub_id: "hub-a", assigned_horse_id: null }, ...cadets];
+  assert.deepEqual(await s.cameraForViewer(client({ user: { id: "p1" }, cadets: siblings, cameras })), { userId: "p1", path: "hub-01a/stall-03" }, "a sibling without a horse is skipped");
 });

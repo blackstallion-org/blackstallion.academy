@@ -15,7 +15,13 @@ export const TOKEN_PATTERN = new RegExp(`^BSAH-(DEMO-\\d{2}-${SET}{4}|[A-Z]{3}-\
 /** Upper-cases and trims what a person typed or a scanner passed; returns null when it is not a passport token. */
 export function normalizeToken(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
-  const code = decodeURIComponent(raw).trim().toUpperCase();
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    return null; // a malformed escape such as "%E0" is simply not a token (review, 30 Nov 2026)
+  }
+  const code = decoded.trim().toUpperCase();
   return TOKEN_PATTERN.test(code) ? code : null;
 }
 

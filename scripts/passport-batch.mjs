@@ -9,7 +9,8 @@
 //   node scripts/passport-batch.mjs --help            every option
 //
 // Writes <out>/<BATCH>/ (default out: output/passports in the repository, which git ignores):
-//   insert.sql                 one idempotent INSERT … ON CONFLICT (token_code) DO NOTHING into public.passport_tokens
+//   insert.sql                 one transaction that inserts every code into public.passport_tokens, or none: it aborts if any
+//                              code already exists as a card or as a cadet's passport code (so a duplicate is never printed)
 //   batch-001-manifest.csv     serial, token_code, kind, qr_svg, qr_png, url (demo serials D01, D02 …)
 //   qr/<token>.svg             level-H QR of <base>/p/<token>, 4-module quiet zone, black on white, 25 mm, viewBox in modules
 //   qr/<token>.png             the same at 600 DPI, 25 mm (591 px), pure black and white
@@ -196,10 +197,19 @@ async function main() {
 
   const generated = new Date().toISOString();
   const values = items.map((it) => `  ('${it.token}', '${it.batch}', '${it.kind}')`).join(",\n");
+  const codes = items.map((it) => `'${it.token}'`).join(", ");
+  // All or nothing (review, 30 Nov 2026): a code that already exists, as a card or as a cadet's passport code, aborts the whole
+  // batch, so no card is ever printed with a duplicate code. Generate a fresh batch if it does.
   const sql =
     `-- Passport tokens for batch ${opts.batch}: ${cadet.length} cadet${demo.length ? ` and ${demo.length} demo (batch ${demoBatch})` : ""}.\n` +
-    `-- Generated ${generated} by scripts/passport-batch.mjs. Run once in the Supabase SQL editor; running it again changes nothing.\n` +
-    `insert into public.passport_tokens (token_code, batch_code, kind) values\n${values}\non conflict (token_code) do nothing;\n`;
+    `-- Generated ${generated} by scripts/passport-batch.mjs. Run once in the Supabase SQL editor. It inserts every code or none:\n` +
+    `-- if any code is already in use it stops with an error; then generate a new batch and print that one instead.\n` +
+    `begin;\n` +
+    `do $$ begin\n  if exists (select 1 from public.passport_tokens where token_code in (${codes}))\n` +
+    `     or exists (select 1 from public.cadets where passport_code in (${codes})) then\n` +
+    `    raise exception 'batch ${opts.batch}: a code is already in use; generate a new batch';\n  end if;\nend $$;\n` +
+    `insert into public.passport_tokens (token_code, batch_code, kind) values\n${values};\n` +
+    `commit;\n`;
   files.set("insert.sql", Buffer.from(sql));
 
   const header = ["serial", "token_code", "kind", "qr_svg", "qr_png", "url"];

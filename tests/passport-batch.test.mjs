@@ -174,10 +174,14 @@ test("end to end: 5 cadet + 2 demo codes, every file read back", async (t) => {
   const dir = path.join(tmp, "BATCH-001-HYD");
 
   const sql = readFileSync(path.join(dir, "insert.sql"), "utf8");
-  const rows = [...sql.matchAll(/^\s+\('(BSAH-[A-Z0-9-]+)', '([A-Z0-9-]+)', '(CADET|DEMO)'\),?$/gm)];
+  const rows = [...sql.matchAll(/^\s+\('(BSAH-[A-Z0-9-]+)', '([A-Z0-9-]+)', '(CADET|DEMO)'\)[,;]?$/gm)];
   assert.equal(rows.length, 7);
   assert.equal((sql.match(/insert into public\.passport_tokens \(token_code, batch_code, kind\) values/g) ?? []).length, 1);
-  assert.match(sql, /on conflict \(token_code\) do nothing;\s*$/);
+  assert.match(sql, /^begin;$/m);
+  assert.match(sql, /raise exception .*already in use/);
+  assert.match(sql, /from public\.cadets where passport_code in \(/);
+  assert.match(sql, /\);\ncommit;\s*$/);
+  assert.doesNotMatch(sql, /on conflict/i, "a duplicate must abort the batch, never be skipped silently");
   assert.equal(rows.filter((r) => r[3] === "CADET" && r[2] === "BATCH-001-HYD").length, 5);
   assert.equal(rows.filter((r) => r[3] === "DEMO" && r[2] === "BATCH-001-HYD-DEMO").length, 2);
 
@@ -237,6 +241,6 @@ test("end to end: 5 cadet + 2 demo codes, every file read back", async (t) => {
   const forced = run([...args, "--force"]);
   assert.equal(forced.status, 0, forced.stderr);
   const sql2 = readFileSync(path.join(dir, "insert.sql"), "utf8");
-  assert.deepEqual([...sql2.matchAll(/'(BSAH-[A-Z0-9-]+)'/g)].map((m) => m[1]), rows.map((r) => r[1]));
+  assert.deepEqual([...sql2.matchAll(/^\s+\('(BSAH-[A-Z0-9-]+)'/gm)].map((m) => m[1]), rows.map((r) => r[1]));
   assert.deepEqual(readdirSync(tmp), ["BATCH-001-HYD"], "no partial folders left behind");
 });

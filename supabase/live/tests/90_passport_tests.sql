@@ -160,6 +160,9 @@ begin
   perform t.eq('claim: a REVOKED card is refused', t.scalar(pb, 'authenticated', format(claim, 'BSAH-HYD-26-RRRRR2', 'Kabir', 'Das', '2014-06-01', hub_b, 'x')), '{"ok": false, "error": "REVOKED"}');
   perform t.eq('claim: an unknown card is refused', t.scalar(pb, 'authenticated', format(claim, 'BSAH-BLR-26-ZZZZZZ', 'Kabir', 'Das', '2014-06-01', hub_b, 'x')), '{"ok": false, "error": "UNKNOWN_TOKEN"}');
   perform t.eq('claim: a card printed for another hub is refused', t.scalar(pb, 'authenticated', format(claim, 'BSAH-BLR-26-MMMMM2', 'Kabir', 'Das', '2014-06-01', hub_a, 'x')), '{"ok": false, "error": "HUB_MISMATCH"}');
+  perform t.dml(null, 'postgres', $q$insert into public.passport_tokens (token_code, kind, batch_code) values ('BSAH-BLR-26-CCCCC2', 'CADET', 'PP-CITY')$q$);
+  perform t.eq('claim: a card of another city is refused at a hub with a city code, even when printed without a hub', t.scalar(pb, 'authenticated', format(claim, 'BSAH-BLR-26-CCCCC2', 'Kabir', 'Das', '2014-06-01', hub_a, 'x')), '{"ok": false, "error": "HUB_MISMATCH"}');
+  perform t.dml(null, 'postgres', $q$delete from public.passport_tokens where token_code = 'BSAH-BLR-26-CCCCC2'$q$);
   perform t.eq('claim: refused claims changed nothing', (select count(*)::text from public.passport_tokens where status = 'CLAIMED'), '1');
   r := t.scalar(pb, 'authenticated', format(claim, 'BSAH-BLR-26-BBBBB2', 'Kabir', 'Das', '2014-06-01', hub_b, 'Someone Else'));
   perform t.eq('claim: a second family claims their own card', case when r like '{%' then r::jsonb ->> 'ok' else r end, 'true');
@@ -194,14 +197,14 @@ begin
   update public.cadets set efi_registration_id = 'EFI-TEST-1' where id = cad_a;
   perform t.eq('seal: EFI registration shows as a yes/no only',
     t.scalar(null, 'anon', $q$select (public.passport_token_status('BSAH-HYD-26-8K4M9P') ->> 'efi_registered') || '/' || (public.passport_token_status('BSAH-HYD-26-8K4M9P')::text like '%EFI-TEST%')$q$), 'true/false');
-  -- per-client limit: 120 lookups per 10 minutes from one address, then RATE_LIMITED; another address is unaffected
+  -- per-client ceiling: 1000 lookups per 10 minutes from one address, then RATE_LIMITED; another address is unaffected (the website limits each visitor more tightly)
   perform t.client('{"x-forwarded-for":"203.0.113.7, 10.0.0.1"}');
   ok := 0;
-  for i in 1..120 loop
+  for i in 1..1000 loop
     if t.scalar(null, 'anon', $q$select public.passport_token_status('BSAH-HYD-26-ZZZZZZ') ->> 'status'$q$) = 'UNKNOWN' then ok := ok + 1; end if;
   end loop;
-  perform t.eq('status: 120 lookups from one address are answered', ok::text, '120');
-  perform t.eq('status: the 121st is rate limited', t.scalar(null, 'anon', $q$select public.passport_token_status('BSAH-HYD-26-8K4M9P')::text$q$), '{"status": "RATE_LIMITED"}');
+  perform t.eq('status: 1000 lookups from one address are answered', ok::text, '1000');
+  perform t.eq('status: the 1001st is rate limited', t.scalar(null, 'anon', $q$select public.passport_token_status('BSAH-HYD-26-8K4M9P')::text$q$), '{"status": "RATE_LIMITED"}');
   perform t.client('{"cf-connecting-ip":"198.51.100.20"}');
   perform t.eq('status: another address still gets answers', t.scalar(null, 'anon', $q$select public.passport_token_status('BSAH-HYD-26-8K4M9P') ->> 'status'$q$), 'CLAIMED');
   perform t.client(null);

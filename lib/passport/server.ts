@@ -1,5 +1,6 @@
 import "server-only";
 import { hubBySlug } from "@/lib/content/schools";
+import { consumeRateLimit } from "@/lib/security/rate-limit";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isDemoToken, normalizeToken } from "./token";
 
@@ -81,9 +82,14 @@ async function instructorSheet(supabase: Client, userId: string, token: string):
   };
 }
 
-export async function resolvePassportView(rawToken: unknown): Promise<PassportView> {
+/**
+ * `clientKey` identifies the visitor (their address). The database's own limit sees only this server's address, so each visitor is
+ * limited here first (the "verify" rule: 30 look-ups per 10 minutes), as /verify does (review, 30 Nov 2026).
+ */
+export async function resolvePassportView(rawToken: unknown, clientKey?: string): Promise<PassportView> {
   const token = normalizeToken(rawToken);
   if (!token) return { kind: "invalid" };
+  if (clientKey !== undefined && !(await consumeRateLimit("verify", `passport:${clientKey}`)).allowed) return { kind: "busy", token };
   const supabase = await createSupabaseServerClient();
   if (!supabase) return { kind: "unconfigured", token };
 

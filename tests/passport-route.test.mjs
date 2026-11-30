@@ -56,6 +56,7 @@ test("token format: the 31-character unambiguous set, cadet and demo shapes", as
   assert.equal(t.normalizeToken("BSAH-DEMO-26-7M2K"), "BSAH-DEMO-26-7M2K");
   for (const bad of ["BSAH-HYD-26-8K4M9O", "BSAH-HYD-26-8K4M9", "BSAH-HYD-2026-8K4M9P", "BSAH-2026-HYD-042", "BSAH-DEMO-26-7M2KL"]) assert.equal(t.normalizeToken(bad), null, bad);
   assert.equal(t.passportUrl(TOKEN), "https://blackstallion.academy/p/BSAH-HYD-26-8K4M9P");
+  for (const broken of ["%", "%E0", "BSAH-%ZZ"]) assert.equal(t.normalizeToken(broken), null, `"${broken}" must not throw (review, 30 Nov 2026)`);
 });
 
 test("no database: an honest 'not connected' page; a malformed code: not recognised", async () => {
@@ -124,4 +125,20 @@ test("the actions use the database's claim function, RLS-checked inserts and the
 test("/verify forwards a passport token to /p/<token>", async () => {
   const src = await readFile(path.join(root, "app/verify/[code]/page.tsx"), "utf8");
   assert.match(src, /if \(token\) redirect\(`\/p\/\$\{token\}`\)/);
+});
+
+test("each visitor is limited before the registry is asked (the database only sees this server's address)", async () => {
+  globalThis.__bsahTest = { supabase: fakeClient({ rpc: { passport_token_status: () => ({ status: "UNCLAIMED", kind: "CADET" }) } }) };
+  const m = await loadTsWith("lib/passport/server.ts", { "@/lib/supabase/server": "tests/helpers/fake-supabase-server.mjs" });
+  const kinds = [];
+  for (let i = 0; i < 31; i++) kinds.push((await m.resolvePassportView(TOKEN, "198.51.100.77")).kind);
+  assert.equal(kinds.filter((k) => k === "activate").length, 30);
+  assert.equal(kinds.at(-1), "busy");
+  assert.equal((await m.resolvePassportView(TOKEN, "198.51.100.78")).kind, "activate", "another visitor is unaffected");
+});
+
+test("clip actions refuse when the attendance row did not change (no orphaned clips)", async () => {
+  const src = await readFile(path.join(root, "app/p/[token]/actions.ts"), "utf8");
+  assert.match(src, /\.eq\("cadet_id", c\.cadetId\)\s*\.select\("id"\);\s*if \(rowError \|\| !rows \|\| rows\.length !== 1\)/);
+  assert.match(src, /if \(error \|\| !rows \|\| rows\.length !== 1\) return \{ ok: false/);
 });

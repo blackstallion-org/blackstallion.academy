@@ -20,7 +20,7 @@ node scripts/passport-batch.mjs --city HYD --year 26 --count 100 --demo 10 --bat
 ```
 
 It writes `output/passports/BATCH-001-HYD/` (not committed), containing:
-- `insert.sql`: the 110 rows for `public.passport_tokens`. Run it in the Supabase SQL editor. It is idempotent.
+- `insert.sql`: the 110 rows for `public.passport_tokens`. Run it once in the Supabase SQL editor. It inserts every code or none: if any code is already in use (as a card or a cadet's passport code) it stops, and you generate a new batch rather than print a duplicate.
 - `batch-001-manifest.csv`: serial 001–100 (demos D01–D10), the token, the QR file names and the URL.
 - `qr/<token>.svg` and `qr/<token>.png`: level H error correction, a white quiet zone, and 600 DPI PNG. Each encodes
   `https://blackstallion.academy/p/<token>`.
@@ -68,6 +68,7 @@ itself: `select app_private.generate_passport_tokens('HYD', 26, 100, 'BATCH-001-
   its rollback applied twice, and the re-apply.
 - **What the database decides:**
   - `passport_token_status` returns the hub's **slug**; the website shows its public codename, never a school name.
-  - `claim_passport` requires a PARENT account.
+  - `claim_passport` requires a PARENT account, and a card printed for one city (`BSAH-HYD-…`) is activated only at a hub whose
+    `city_code` matches (when set).
   - A claimed cadet takes the hub's horse if the card was printed with one.
   - Deleting a cadet removes its card and its attendance rows.

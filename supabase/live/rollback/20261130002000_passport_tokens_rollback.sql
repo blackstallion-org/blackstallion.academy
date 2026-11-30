@@ -4,6 +4,9 @@
 -- Kept: cadets created by claims and their guardian_children records (they are operations / registration records now).
 -- Removed: stall_cameras rows (configuration only) and school_hubs.city_code with its values.
 -- Run it BEFORE rolling back 20261104001400 (the policies below use app_private.is_super_admin()).
+-- One transaction: a failure part-way leaves nothing half removed (review, 30 Nov 2026).
+begin;
+set local lock_timeout = '10s';
 do $$
 declare has_rows boolean := false;
 begin
@@ -47,3 +50,5 @@ end $$;
 
 alter table public.school_hubs drop constraint if exists school_hubs_city_code_format;
 alter table public.school_hubs drop column if exists city_code;
+
+commit;

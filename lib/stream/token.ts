@@ -57,7 +57,8 @@ export async function cameraForViewer(supabase: Client, cadetId?: string): Promi
   const { data: auth } = await supabase.auth.getUser();
   const user = auth?.user;
   if (!user) return { error: "signin" };
-  let q = supabase.from("cadets").select("id, hub_id, assigned_horse_id").eq("parent_id", user.id);
+  // A family's child with an assigned stallion (a sibling without one must not make the camera look missing).
+  let q = supabase.from("cadets").select("id, hub_id, assigned_horse_id").eq("parent_id", user.id).not("assigned_horse_id", "is", null);
   if (cadetId) q = q.eq("id", cadetId);
   const { data: cadet } = await q.limit(1).maybeSingle();
   if (!cadet?.assigned_horse_id) return { error: "none" };
