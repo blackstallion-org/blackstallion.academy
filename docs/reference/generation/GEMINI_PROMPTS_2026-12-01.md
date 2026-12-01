@@ -1,4 +1,4 @@
-# Gemini prompts, 1 Dec 2026 (38 images)
+# Gemini prompts, 1 Dec 2026 (48 images)
 
 Prepared 1 Dec 2026 from the owner's phone-and-laptop review. One prompt per image, ready to paste into the Gemini app; the same jobs are in `scripts/gemini-jobs.json` (ids below) for `node scripts/gemini-image.mjs --only <id>`. Each prompt below already includes its house style and the no-text line, so paste it as it is.
 
@@ -47,12 +47,22 @@ Prepared 1 Dec 2026 from the owner's phone-and-laptop review. One prompt per ima
 | 30 | `backdrop-journal-vow` | 16:9 | `journal-vow.png` | /journal · 'They called the black horse an omen. We call it a vow.' Painted backdrop behind the text. |
 | 31 | `backdrop-story-pratap-afterword` | 16:9 | `story-pratap-afterword.png` | /story/pratap-chetak · the afterword Painted backdrop behind the text. |
 | 32 | `backdrop-story-lakshmibai-afterword` | 16:9 | `story-lakshmibai-afterword.png` | /story/rani-lakshmibai · the afterword Painted backdrop behind the text. |
-| 33 | `pushkar-01-fairground` | 16:9 | `pushkar-01-fairground.png` | /history/pushkar · the Pushkar Fair, miniature plate |
-| 34 | `pushkar-02-dunes` | 4:3 | `pushkar-02-dunes.png` | /history/pushkar · the Pushkar Fair, miniature plate |
-| 35 | `pushkar-03-horse-lines` | 4:3 | `pushkar-03-horse-lines.png` | /history/pushkar · the Pushkar Fair, miniature plate |
-| 36 | `pushkar-04-evening-ride` | 4:3 | `pushkar-04-evening-ride.png` | /history/pushkar · the Pushkar Fair, miniature plate |
-| 37 | `pushkar-05-reading` | 4:3 | `pushkar-05-reading.png` | /history/pushkar · the Pushkar Fair, miniature plate |
+| 33 | `pushkar-01-fairground` | 16:9 | `pushkar-01-fairground.png` | /history/pushkar · storyline 1 of 15, the fairground at dusk |
+| 34 | `pushkar-02-dunes` | 4:3 | `pushkar-02-dunes.png` | /history/pushkar · storyline 3 of 15, the dunes at first light |
+| 35 | `pushkar-03-horse-lines` | 4:3 | `pushkar-03-horse-lines.png` | /history/pushkar · storyline 7 of 15, the horse lines |
+| 36 | `pushkar-04-evening-ride` | 4:3 | `pushkar-04-evening-ride.png` | /history/pushkar · storyline 13 of 15, the evening ride |
+| 37 | `pushkar-05-reading` | 4:3 | `pushkar-05-reading.png` | /history/pushkar · storyline 15 of 15, the lesson |
 | 38 | `map-paper` | 16:9 | `map-paper.png` | /horses-of-india-and-the-world · aged-paper texture laid over the chart drawn in code (it must carry no geography). |
+| 39 | `pushkar-06-road-in` | 16:9 | `pushkar-06-road-in.png` | /history/pushkar · storyline 2 of 15, the road in (not on the page yet) |
+| 40 | `pushkar-07-camp` | 4:3 | `pushkar-07-camp.png` | /history/pushkar · storyline 4 of 15, making camp (not on the page yet) |
+| 41 | `pushkar-08-grooming` | 4:3 | `pushkar-08-grooming.png` | /history/pushkar · storyline 5 of 15, dawn grooming (not on the page yet) |
+| 42 | `pushkar-09-dressing` | 4:3 | `pushkar-09-dressing.png` | /history/pushkar · storyline 6 of 15, dressing the horse (not on the page yet) |
+| 43 | `pushkar-10-ears` | 1:1 | `pushkar-10-ears.png` | /history/pushkar · storyline 8 of 15, the ears (not on the page yet) |
+| 44 | `pushkar-11-trial` | 4:3 | `pushkar-11-trial.png` | /history/pushkar · storyline 9 of 15, the trial (not on the page yet) |
+| 45 | `pushkar-12-bargain` | 4:3 | `pushkar-12-bargain.png` | /history/pushkar · storyline 10 of 15, the bargain (not on the page yet) |
+| 46 | `pushkar-13-farrier` | 4:3 | `pushkar-13-farrier.png` | /history/pushkar · storyline 11 of 15, the farrier (not on the page yet) |
+| 47 | `pushkar-14-judging` | 16:9 | `pushkar-14-judging.png` | /history/pushkar · storyline 12 of 15, the judging (not on the page yet) |
+| 48 | `pushkar-15-night` | 4:3 | `pushkar-15-night.png` | /history/pushkar · storyline 14 of 15, night camp (not on the page yet) |
 
 ---
 
@@ -418,63 +428,174 @@ A woman rider in a nineteenth-century Maratha riding dress sits a horse at a for
 
 ---
 
-## The Pushkar Fair (Rajasthani miniatures)
+## The Pushkar Fair: a storyline in 15 miniatures
 
-### 33 · `pushkar-01-fairground`
+One story, in order: the road in, the camp, the horses made ready, read, tried, bargained for and judged, the evening ride, the night, and the lesson a cadet takes home. Pictures 1, 3, 7, 13 and 15 are the five the page already uses; the other ten are new and wait for the page. Keep one hand across all fifteen: the same Marwar-school palette, gold borders and paper, so they read as one manuscript.
 
-- **Website section:** /history/pushkar · the Pushkar Fair, miniature plate
+### 33 · `pushkar-01-fairground` · story 1 of 15: The fairground at dusk
+
+- **Website section:** /history/pushkar · storyline 1 of 15, the fairground at dusk
 - **Aspect ratio:** 16:9 · **Return as:** `pushkar-01-fairground.png` · **Ships as:** `public/images/pushkar/pushkar-01-fairground.webp` (+ `.avif`)
 - **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
-- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols or religious figures; ears true to breed.
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed.
 
 ```text
 The fairground at Pushkar at dusk: tents, camels and horses on the sand beside a lake, a rider on a decorated white horse in the foreground. No temples, no religious figures. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 16:9, high resolution.
 ```
 
-### 34 · `pushkar-02-dunes`
+### 39 · `pushkar-06-road-in` · story 2 of 15: The road in
 
-- **Website section:** /history/pushkar · the Pushkar Fair, miniature plate
+- **Website section:** /history/pushkar · storyline 2 of 15, the road in (not on the page yet)
+- **Aspect ratio:** 16:9 · **Return as:** `pushkar-06-road-in.png` · **Ships as:** `public/images/pushkar/pushkar-06-road-in.webp` (+ `.avif`)
+- **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed.
+
+```text
+The road in: a long caravan of camels and Marwari horses led by herders in bright turbans crosses open sand toward the town of Pushkar, the low Aravalli ridge behind, dust gold in the afternoon light. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 16:9, high resolution.
+```
+
+### 34 · `pushkar-02-dunes` · story 3 of 15: The dunes at first light
+
+- **Website section:** /history/pushkar · storyline 3 of 15, the dunes at first light
 - **Aspect ratio:** 4:3 · **Return as:** `pushkar-02-dunes.png` · **Ships as:** `public/images/pushkar/pushkar-02-dunes.webp` (+ `.avif`)
 - **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
-- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols or religious figures; ears true to breed.
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed.
 
 ```text
 Tents and herds of camels across the dunes outside Pushkar at first light, herders in bright turbans walking the lines. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 4:3, high resolution.
 ```
 
-### 35 · `pushkar-03-horse-lines`
+### 40 · `pushkar-07-camp` · story 4 of 15: Making camp
 
-- **Website section:** /history/pushkar · the Pushkar Fair, miniature plate
+- **Website section:** /history/pushkar · storyline 4 of 15, making camp (not on the page yet)
+- **Aspect ratio:** 4:3 · **Return as:** `pushkar-07-camp.png` · **Ships as:** `public/images/pushkar/pushkar-07-camp.webp` (+ `.avif`)
+- **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed.
+
+```text
+Making camp at the fair: herders pitch a striped cloth tent on the sand, a boy tethers two Marwari horses to pegs, a woman tends a small cooking fire, camels resting behind, dusk. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 4:3, high resolution.
+```
+
+### 41 · `pushkar-08-grooming` · story 5 of 15: Dawn grooming
+
+- **Website section:** /history/pushkar · storyline 5 of 15, dawn grooming (not on the page yet)
+- **Aspect ratio:** 4:3 · **Return as:** `pushkar-08-grooming.png` · **Ships as:** `public/images/pushkar/pushkar-08-grooming.webp` (+ `.avif`)
+- **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed.
+
+```text
+Dawn grooming at the fair: a groom washes and brushes a grey Marwari stallion beside a stone water trough, water bright on its coat, other horses waiting at their pegs in the soft early light. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 4:3, high resolution.
+```
+
+### 42 · `pushkar-09-dressing` · story 6 of 15: Dressing the horse
+
+- **Website section:** /history/pushkar · storyline 6 of 15, dressing the horse (not on the page yet)
+- **Aspect ratio:** 4:3 · **Return as:** `pushkar-09-dressing.png` · **Ships as:** `public/images/pushkar/pushkar-09-dressing.webp` (+ `.avif`)
+- **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed.
+
+```text
+Dressing the horse for the fair: two men fit an embroidered saddle cloth, silver ornaments and a tasselled red bridle on a bay Marwari, more trappings laid out on a carpet beside them. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 4:3, high resolution.
+```
+
+### 35 · `pushkar-03-horse-lines` · story 7 of 15: The horse lines
+
+- **Website section:** /history/pushkar · storyline 7 of 15, the horse lines
 - **Aspect ratio:** 4:3 · **Return as:** `pushkar-03-horse-lines.png` · **Ships as:** `public/images/pushkar/pushkar-03-horse-lines.webp` (+ `.avif`)
 - **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
-- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols or religious figures; ears true to breed.
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed.
 
 ```text
 A line of Marwari horses tethered at the fair; a breeder in a white turban lifts a black stallion's head to show its inward-curving ears to a buyer. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 4:3, high resolution.
 ```
 
-### 36 · `pushkar-04-evening-ride`
+### 43 · `pushkar-10-ears` · story 8 of 15: The ears
 
-- **Website section:** /history/pushkar · the Pushkar Fair, miniature plate
+- **Website section:** /history/pushkar · storyline 8 of 15, the ears (not on the page yet)
+- **Aspect ratio:** 1:1 · **Return as:** `pushkar-10-ears.png` · **Ships as:** `public/images/pushkar/pushkar-10-ears.webp` (+ `.avif`)
+- **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed.
+
+```text
+A close study of a black Marwari stallion's head in profile against a plain gold ground, the inward-curving ear tips almost touching, a decorated headstall, the eye calm and alert. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 1:1, high resolution.
+```
+
+### 44 · `pushkar-11-trial` · story 9 of 15: The trial
+
+- **Website section:** /history/pushkar · storyline 9 of 15, the trial (not on the page yet)
+- **Aspect ratio:** 4:3 · **Return as:** `pushkar-11-trial.png` · **Ships as:** `public/images/pushkar/pushkar-11-trial.webp` (+ `.avif`)
+- **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed.
+
+```text
+The trial: a handler leads a chestnut Marwari out at a brisk trot along a sand lane between tents while a buyer in a white turban and his son watch closely from the side. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 4:3, high resolution.
+```
+
+### 45 · `pushkar-12-bargain` · story 10 of 15: The bargain
+
+- **Website section:** /history/pushkar · storyline 10 of 15, the bargain (not on the page yet)
+- **Aspect ratio:** 4:3 · **Return as:** `pushkar-12-bargain.png` · **Ships as:** `public/images/pushkar/pushkar-12-bargain.webp` (+ `.avif`)
+- **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed; no money shown.
+
+```text
+The bargain: a breeder and a buyer sit facing each other on a patterned carpet under a cloth awning, their hands clasped to seal the deal, the bay Marwari standing behind them; no money shown. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 4:3, high resolution.
+```
+
+### 46 · `pushkar-13-farrier` · story 11 of 15: The farrier
+
+- **Website section:** /history/pushkar · storyline 11 of 15, the farrier (not on the page yet)
+- **Aspect ratio:** 4:3 · **Return as:** `pushkar-13-farrier.png` · **Ships as:** `public/images/pushkar/pushkar-13-farrier.webp` (+ `.avif`)
+- **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed.
+
+```text
+The farrier at the fair: a farrier crouches to fit a shoe to a horse's hind hoof on a small anvil, a boy holds the halter of the patient Marwari, tools laid on a cloth beside him. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 4:3, high resolution.
+```
+
+### 47 · `pushkar-14-judging` · story 12 of 15: The judging
+
+- **Website section:** /history/pushkar · storyline 12 of 15, the judging (not on the page yet)
+- **Aspect ratio:** 16:9 · **Return as:** `pushkar-14-judging.png` · **Ships as:** `public/images/pushkar/pushkar-14-judging.webp` (+ `.avif`)
+- **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed.
+
+```text
+The judging: decorated Marwari horses are presented one by one in an open sand ring before a row of seated judges under an awning, spectators standing along the rope around the ring. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 16:9, high resolution.
+```
+
+### 36 · `pushkar-04-evening-ride` · story 13 of 15: The evening ride
+
+- **Website section:** /history/pushkar · storyline 13 of 15, the evening ride
 - **Aspect ratio:** 4:3 · **Return as:** `pushkar-04-evening-ride.png` · **Ships as:** `public/images/pushkar/pushkar-04-evening-ride.webp` (+ `.avif`)
 - **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
-- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols or religious figures; ears true to breed.
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed.
 
 ```text
 Riders on decorated Marwari horses parade through the fairground at sunset, crowds and tents on either side. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 4:3, high resolution.
 ```
 
-### 37 · `pushkar-05-reading`
+### 48 · `pushkar-15-night` · story 14 of 15: Night camp
 
-- **Website section:** /history/pushkar · the Pushkar Fair, miniature plate
-- **Aspect ratio:** 4:3 · **Return as:** `pushkar-05-reading.png` · **Ships as:** `public/images/pushkar/pushkar-05-reading.webp` (+ `.avif`)
+- **Website section:** /history/pushkar · storyline 14 of 15, night camp (not on the page yet)
+- **Aspect ratio:** 4:3 · **Return as:** `pushkar-15-night.png` · **Ships as:** `public/images/pushkar/pushkar-15-night.webp` (+ `.avif`)
 - **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp)
-- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols or religious figures; ears true to breed.
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed.
+
+```text
+Night camp at the fair: lanterns glow among the tents, Marwari horses rest at their pegs, a herder sits by a small fire under a sky full of stars, a camel asleep nearby. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 4:3, high resolution.
+```
+
+### 37 · `pushkar-05-reading` · story 15 of 15: The lesson
+
+- **Website section:** /history/pushkar · storyline 15 of 15, the lesson
+- **Aspect ratio:** 4:3 · **Return as:** `pushkar-05-reading.png` · **Ships as:** `public/images/pushkar/pushkar-05-reading.webp` (+ `.avif`)
+- **Upload first:** [`eye.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/media/eye.webp), [`navy-mounted.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/images/academy-uniforms/navy-mounted.webp), [`navy-detail.webp`](https://github.com/blackstallion-org/blackstallion.academy/blob/main/public/images/academy-uniforms/navy-detail.webp)
+- **Reject if not:** the Marwar-school miniature look (flat perspective, gold, aged paper); no temples, idols, ghats or religious figures; ears true to breed; the rider in the navy BSAH jacket.
 
 ```text
 An old breeder and a young rider in a navy jacket stand at a Marwari's head; the breeder points to the horse's ear. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 4:3, high resolution.
 ```
-
 
 ---
 

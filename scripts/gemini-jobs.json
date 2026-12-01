@@ -683,6 +683,118 @@
    "prompt": "An old breeder and a young rider in a navy jacket stand at a Marwari's head; the breeder points to the horse's ear. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
    "out": "public/images/pushkar/pushkar-05-reading.webp",
    "refs": [
+    "public/media/eye.webp",
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp"
+   ]
+  },
+  {
+   "id": "pushkar-06-road-in",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "16:9",
+   "prompt": "The road in: a long caravan of camels and Marwari horses led by herders in bright turbans crosses open sand toward the town of Pushkar, the low Aravalli ridge behind, dust gold in the afternoon light. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-06-road-in.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-07-camp",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "Making camp at the fair: herders pitch a striped cloth tent on the sand, a boy tethers two Marwari horses to pegs, a woman tends a small cooking fire, camels resting behind, dusk. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-07-camp.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-08-grooming",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "Dawn grooming at the fair: a groom washes and brushes a grey Marwari stallion beside a stone water trough, water bright on its coat, other horses waiting at their pegs in the soft early light. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-08-grooming.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-09-dressing",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "Dressing the horse for the fair: two men fit an embroidered saddle cloth, silver ornaments and a tasselled red bridle on a bay Marwari, more trappings laid out on a carpet beside them. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-09-dressing.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-10-ears",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "1:1",
+   "prompt": "A close study of a black Marwari stallion's head in profile against a plain gold ground, the inward-curving ear tips almost touching, a decorated headstall, the eye calm and alert. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-10-ears.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-11-trial",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "The trial: a handler leads a chestnut Marwari out at a brisk trot along a sand lane between tents while a buyer in a white turban and his son watch closely from the side. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-11-trial.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-12-bargain",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "The bargain: a breeder and a buyer sit facing each other on a patterned carpet under a cloth awning, their hands clasped to seal the deal, the bay Marwari standing behind them; no money shown. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-12-bargain.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-13-farrier",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "The farrier at the fair: a farrier crouches to fit a shoe to a horse's hind hoof on a small anvil, a boy holds the halter of the patient Marwari, tools laid on a cloth beside him. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-13-farrier.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-14-judging",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "16:9",
+   "prompt": "The judging: decorated Marwari horses are presented one by one in an open sand ring before a row of seated judges under an awning, spectators standing along the rope around the ring. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-14-judging.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-15-night",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "Night camp at the fair: lanterns glow among the tents, Marwari horses rest at their pegs, a herder sits by a small fire under a sky full of stars, a camel asleep nearby. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-15-night.webp",
+   "refs": [
     "public/media/eye.webp"
    ]
   },
