@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { asset } from "@/lib/content/asset";
 import { historyAsset } from "@/lib/content/history/assets";
@@ -96,9 +97,9 @@ export function SceneReading({ scene, heading: H, next }: ReadingProps) {
       {scene.qualification && <p className="hs-qual">{scene.qualification}</p>}
       {scene.more && (
         <p className="mt-5">
-          <a className="hs-link font-[family-name:var(--font-sans)] text-[0.86rem]" href={scene.more.href}>
+          <Link className="hs-link font-[family-name:var(--font-sans)] text-[0.86rem]" href={scene.more.href}>
             {scene.more.label}
-          </a>
+          </Link>
         </p>
       )}
       {/* Sources stay in the content files as the record; the page reads as an uninterrupted chronicle (owner, 29 Nov 2026). */}

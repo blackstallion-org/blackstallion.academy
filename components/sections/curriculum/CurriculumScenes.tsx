@@ -194,6 +194,8 @@ export function ThreeStamps() {
       <div ref={ref} className="mt-14 grid gap-10 sm:grid-cols-3">
         {assessment.map((a, i) => (
           <div key={a.name} className="mx-auto flex max-w-xs flex-col items-center">
+            {/* The grade's name as real text: the stamp's own label stays hidden from screen readers until it is pressed. */}
+            <h3 className="sr-only">{a.name}</h3>
             <AcademyStamp
               label={a.name.toUpperCase()}
               pressed={(reduced && inView ? assessment.length : pressed) > i}

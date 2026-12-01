@@ -56,13 +56,14 @@ function Quote({ className }: { className?: string }) {
 /**
  * The Arabian horse beside the narrative (owner, 1 Dec 2026): a rearing Arabian stallion in the shimmering "Portrait art" dither
  * (lib/content/backdrops.ts `desert-ancestry`). No text sits on it. Sticky beside the paragraphs on wide screens (not under reduced
- * motion); above them, wider, on phones.
+ * motion); above them, wider, on phones. The caption describes the picture actually shown (until the Arabian arrives, the interim
+ * Marwari), so a screen reader never names the wrong breed.
  */
-function ArabianPanel({ src, focus }: { src: string; focus: string }) {
+function ArabianPanel({ src, focus, alt }: { src: string; focus: string; alt: string }) {
   return (
     <figure className="tone-photo relative isolate aspect-[4/3] overflow-hidden bg-night lg:sticky lg:top-28 lg:aspect-[4/5] lg:self-start motion-reduce:lg:static">
       <DitherBackdrop src={src} recipe="portraitArt" focus={focus} />
-      <figcaption className="sr-only">An Arabian stallion rears, drawn in shimmering points of light.</figcaption>
+      <figcaption className="sr-only">{alt}, drawn in shimmering points of light.</figcaption>
     </figure>
   );
 }
@@ -75,7 +76,7 @@ export function DesertAncestry() {
         <Label>{d.eyebrow}</Label>
         <Headline id="desert-ancestry-h" className="mt-4 max-w-5xl" inscription={d.inscription} voice={d.voice} />
         <div className={arabian ? "mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] lg:gap-14" : undefined}>
-          {arabian && <ArabianPanel src={arabian.src} focus={arabian.focus} />}
+          {arabian && <ArabianPanel src={arabian.src} focus={arabian.focus} alt={arabian.alt} />}
           <div className={arabian ? "lg:order-first" : undefined}>
             <p className={`t-story max-w-3xl text-xl italic leading-relaxed text-sand ${arabian ? "" : "mt-8"}`}>{d.subtitle}</p>
             <div className="mt-10 grid max-w-3xl gap-6">

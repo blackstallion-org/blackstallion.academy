@@ -18,13 +18,14 @@ type Props<T extends ElementType> = {
 
 const SCRIM: Record<Scrim, string> = {
   left: "painted-scrim-left",
+  right: "painted-scrim-right",
   center: "painted-scrim-center",
   full: "painted-scrim-full",
 };
 
 /**
  * A dark oil painting behind a text-only story section (owner, 1 Dec 2026: "a background image, something like this", after their
- * mock-ups of the Sovereign Creed and "Why we exist"). Server-rendered, no client code.
+ * mock-ups of the Sovereign Creed and "Why we exist"). No hooks or state: it renders on the server, and inside the client sections that import it.
  *
  * Until the slot's painting is delivered (lib/content/backdrops.ts `ready`) it renders exactly the element the section had, so a
  * section changes only when its own picture arrives and no picture repeats. Once painted: photo tokens (.tone-photo) for light ink,

@@ -5,8 +5,9 @@ import { asset } from "./asset";
  * 16 Nov 2026: the ring, courtyard and school-ring files are the olive-khaki instructor set (output/imagegen/instructor-uniform-v2,
  * school-campus-v2). 17 Nov 2026 (owner): instructors wear olive only, so the two navy portraits were removed; the campus band
  * is output/imagegen/bsah-2026-masters/schools-02-regulation-arena (a modern school, not a palace).
- * All nine are AI-generated concept illustrations with fictional people and horses. They are never presented as academy
- * staff, families, cadets, facilities or fleet horses, and no face here is an identity photograph.
+ * All nine are AI-generated concept illustrations with fictional people and horses. Since 1 Dec 2026 (owner) the page no longer
+ * says so in a visible note, so no caption may name a person in them as academy staff, a family or a cadet, or name the ring as
+ * a particular academy facility; no face here is an identity photograph.
  */
 const c = (name: string) => asset(`/images/campaign/trainer-parent/${name}.webp`);
 

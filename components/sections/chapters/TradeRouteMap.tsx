@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef } from "react";
 import { Headline } from "@/components/film/Headline";
 import { Label } from "@/components/film/Marks";
 import { r } from "@/components/film/range";
@@ -29,13 +29,13 @@ const LAND = [
 ];
 const LABELS: { text: string; x: number; y: number; kind: "region" | "place" | "sea" }[] = [
   { text: "Arabia", x: 470, y: 520, kind: "region" },
-  { text: "Persia", x: 820, y: 150, kind: "region" },
+  { text: "Persia", x: 700, y: 150, kind: "region" },
   { text: "Arabian Sea", x: 960, y: 690, kind: "sea" },
   { text: "Aden", x: 230, y: 830, kind: "place" },
   { text: "Muscat", x: 700, y: 440, kind: "place" },
   { text: "Hormuz", x: 640, y: 255, kind: "place" },
   { text: "Qandahar", x: 1010, y: 95, kind: "place" },
-  { text: "Kabul", x: 1130, y: 40, kind: "place" },
+  { text: "Kabul", x: 1250, y: 30, kind: "place" },
   { text: "Sindh", x: 1090, y: 330, kind: "place" },
   { text: "Gujarat", x: 1390, y: 480, kind: "place" },
   { text: "Marwar", x: 1330, y: 350, kind: "place" },
@@ -62,28 +62,35 @@ function Road({ d, progress, from, to, land, reduced }: { d: string; progress: M
   );
 }
 
-/** A dhow, the boat that carried the horses, sails the first sea road as the chart draws. */
+/**
+ * A dhow, the boat that carried the horses, sails the first sea road as the chart draws. Its position is written straight to the
+ * SVG (no React render per scroll frame) and set once on mount, so a reload part-way down the page shows it where it should be.
+ */
 function Rider({ progress, reduced }: { progress: MotionValue<number>; reduced: boolean }) {
   const path = useRef<SVGPathElement>(null);
-  const [at, setAt] = useState<{ x: number; y: number } | null>(null);
+  const boat = useRef<SVGGElement>(null);
+  const total = useRef(0);
   const along = useTransform(progress, r(0.12, 0.5), [0, 1]);
-  useMotionValueEvent(along, "change", (v) => {
+  const place = useCallback((v: number) => {
     const el = path.current;
-    if (!el) return;
-    const p = el.getPointAtLength(el.getTotalLength() * Math.min(1, Math.max(0, v)));
-    setAt({ x: p.x, y: p.y });
+    const g = boat.current;
+    if (!el || !g) return;
+    total.current ||= el.getTotalLength();
+    const p = el.getPointAtLength(total.current * Math.min(1, Math.max(0, v)));
+    g.setAttribute("transform", `translate(${p.x} ${p.y - 6})`);
+  }, []);
+  useMotionValueEvent(along, "change", (v) => {
+    if (!reduced) place(v);
   });
-  const point = reduced ? { x: 1304, y: 457 } : at;
+  useEffect(() => place(reduced ? 1 : along.get()), [reduced, along, place]);
   return (
     <>
       <path ref={path} d={SEA[0]} fill="none" stroke="none" />
-      {point && (
-        <g transform={`translate(${point.x} ${point.y - 6})`} fill="var(--color-leather)">
-          <path d="M-30,8 Q0,24 30,8 Z" />
-          <path d="M-3,6 L-3,-40 L26,4 Z" opacity={0.85} />
-          <path d="M-5,4 L-5,-30 L-24,2 Z" opacity={0.6} />
-        </g>
-      )}
+      <g ref={boat} transform="translate(200 774)" fill="var(--color-leather)">
+        <path d="M-30,8 Q0,24 30,8 Z" />
+        <path d="M-3,6 L-3,-40 L26,4 Z" opacity={0.85} />
+        <path d="M-5,4 L-5,-30 L-24,2 Z" opacity={0.6} />
+      </g>
     </>
   );
 }
@@ -158,9 +165,9 @@ export function TradeRouteMap() {
                 aria-hidden
                 className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[color:var(--color-ink)] ${
                   l.kind === "region"
-                    ? "t-inscribe text-[clamp(0.9rem,1.7vw,1.5rem)] tracking-[0.18em]"
+                    ? "t-inscribe text-[clamp(0.75rem,1.7vw,1.5rem)] tracking-[0.18em]"
                     : l.kind === "sea"
-                      ? "t-voice text-[clamp(0.95rem,1.8vw,1.6rem)]"
+                      ? "t-voice text-[clamp(0.85rem,1.8vw,1.6rem)]"
                       : "t-story text-[clamp(0.7rem,1.1vw,1rem)]"
                 }`}
                 style={{ left: `${(l.x / W) * 100}%`, top: `${(l.y / H) * 100}%` }}

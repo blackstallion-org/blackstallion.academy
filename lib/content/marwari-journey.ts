@@ -8,7 +8,8 @@ import { asset } from "./asset";
  * docs/marwari-scroll/STORY_SOURCE.txt and lib/content/legend.ts, with their qualifications kept:
  *  - `status` says what the PAINTING is: "illustration" (an evocation of the period), "reconstruction" (a scene no record shows
  *    as painted), "folklore" (a story told in Marwar, not a verified event) or "interpretive" (an imagined vignette of a told
- *    anecdote). It is rendered as HTML next to the reading copy, never inside the painting.
+ *    anecdote). Since 1 Dec 2026 (owner: no "reconstruction" labels) only the folklore status is shown, as HTML next to the
+ *    reading copy, never inside the painting; the others stay as a record for editors.
  *  - The Kutch shipwreck stays a legend about Kutch and the Kathiawari, not the Marwari's origin.
  */
 

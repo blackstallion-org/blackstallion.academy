@@ -38,7 +38,7 @@ export type Scene = {
   body: string[];
   /** What the scene cannot claim: tradition, debate or reconstruction. Always shown beside the narrative. */
   qualification?: string;
-  /** A reconstructed everyday scene, labelled as an artistic interpretation. */
+  /** A reconstructed everyday scene. Kept as a record for editors; not labelled on the page since 1 Dec 2026 (owner). */
   interpretation?: boolean;
   sources: SourceRef[];
   /** A page that tells this scene in full (1 Dec 2026: the Pushkar Fair). */

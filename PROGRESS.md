@@ -2320,3 +2320,19 @@ progress in another session. Not tested: Safari and a real phone.
     that repeated /why's, the chart paper); new `painted` and `dither` house styles in scripts/gemini-image.mjs.
   - Checked: typecheck, lint (0 errors), 488 unit tests (new dither, backdrops and visual-pass-1201 tests), build; screenshots at 1440
     and 390 of every touched section; nav clearance on the new pages.
+
+- [x] **Session 1 Dec 2026 · Verify and review of the visual pass** (`/verify and review`; commits 1065ef1, a873187 and this one).
+  - **Painted backdrops, AA before any painting lands:** five slots were switched on with a stand-in painting and measured (text made
+    transparent, p95 background under each box, coloured child spans hidden too). Before: 1.5–3.9:1. After: stronger scrims, a new
+    `right` scrim for the right-set /legend beats, side scrims become a full 84 % wash under 768 px, and `.painted.tone-photo` lifts the
+    bronze labels and grey captions to the antique gold and warm grey (unlayered, so it beats `.tone-photo`). Every text ≥ 5.9:1, large
+    headlines ≥ 3.7:1, at 1440 and 390, light and dark theme. The /about creed and /safety doctrine take the full scrim (text runs across
+    three columns). The probe was reverted: every painted slot is still `ready: false`.
+  - **Review fixes:** the Arabian panel's hidden caption describes the picture actually shown (the interim is a Marwari); /history/marwar
+    plates no longer state as fact an event they only evoke (treaty plate "Marwar and the Company", Haifa plate keeps "the records name the
+    regiment, not the breed", the officer plate points to Sir Pratap Singh's own photographs) and the page note says the colour plates were
+    painted for the page; grade names on /curriculum are real (sr-only h3) before the stamps press; Pushkar copy trimmed to what is
+    established; chart labels re-placed (no overlap at 390); the dhow writes its transform directly and is placed on mount; the dither reads
+    the latest observer entry, holds 24.0 fps (was 20), handles a failed load and stops resizing after a CORS failure, and cancels its
+    download on unmount; `preload` for `priority`, no `sizes` without `srcSet`, `Link` for the India scroll's Pushkar link; leftovers
+    (reconstruction tag CSS, stale comments) cleared.

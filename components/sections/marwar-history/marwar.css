@@ -31,7 +31,6 @@
 .mw-tag::before { content: ""; width: 0.55rem; height: 0.55rem; border: 1px solid currentColor; }
 .mw-tag[data-kind="photograph"]::before { background: currentColor; }
 .mw-tag[data-kind="painting"]::before { border-radius: 999px; }
-.mw-tag[data-kind="reconstruction"]::before { transform: rotate(45deg); }
 
 /* ---------------------------------------------------------------- chapters */
 .mw-ch { position: relative; padding-block: clamp(5rem, 13vh, 9rem); scroll-margin-top: 5rem; }

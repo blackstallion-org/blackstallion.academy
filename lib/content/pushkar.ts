@@ -7,7 +7,7 @@ import { asset } from "./asset";
  * The copy grows from the India scroll's own Pushkar scene (lib/content/history/india.ts IN09) and says only what is well
  * established: the fair falls each autumn around the full moon of Kartik, at Pushkar near Ajmer, on the edge of the Thar; camels and
  * cattle are the main trade, and horses, Marwaris among them, are shown, judged and sold; decorated horses are ridden through the
- * fairground in the evening. Its early history is poorly documented, and the page says so. No religious imagery is asked of the
+ * fairground, and there are contests for horses and riders. Its early history is poorly documented, and the page says so. No religious imagery is asked of the
  * plates (Blueprint Part 8).
  *
  * Plates: five Rajasthani miniatures from the 1 Dec Gemini pack (docs/reference/generation/GEMINI_PROMPTS_2026-12-01.md), shipped as
@@ -47,7 +47,7 @@ export const pushkar = {
       inscription: "On the edge",
       voice: "of the Thar.",
       body: [
-        "Pushkar lies west of Ajmer, where the Aravalli hills give way to the sand. For the days of the fair the dunes outside the town become a market: tents, herds and cooking fires spread across them, and buyers walk the lines from first light.",
+        "Pushkar lies just north-west of Ajmer, beyond a ridge of the Aravalli hills, on the edge of the Thar. For the days of the fair the sandy ground outside the town becomes a market of tents, herds and cooking fires.",
       ],
       plate: plate("pushkar-02-dunes", "A Rajasthani miniature: tents and herds of camels across the dunes outside Pushkar at first light, herders in bright turbans walking the lines."),
     },
@@ -57,7 +57,7 @@ export const pushkar = {
       inscription: "The horse",
       voice: "lines.",
       body: [
-        "Horses are tethered in rows, groomed and dressed for the buyers. A Marwari is read the way its breeders have always read it: first the ears, curving inward until the tips nearly meet, then the head, the neck, the bone, and the way the horse carries itself when it moves.",
+        "Horses are tethered in rows, groomed and dressed for the buyers. With a Marwari the eye goes first to the ears, curving inward until the tips nearly meet; then to the head, the neck, the bone, and the way the horse carries itself when it moves.",
       ],
       plate: plate("pushkar-03-horse-lines", "A Rajasthani miniature: a line of Marwari horses tethered at the fair, a breeder in a white turban lifting a black stallion's head to show its curving ears to a buyer."),
     },
@@ -67,7 +67,7 @@ export const pushkar = {
       inscription: "The ride",
       voice: "at evening.",
       body: [
-        "In the evening light decorated horses are ridden through the fairground, their paces shown to the crowd. Breeders, dealers and families come for days; it is one of the places where the breed is still seen, judged and talked about in public.",
+        "Decorated horses are ridden through the fairground to show their paces, and there are competitions for horses and riders. Breeders, dealers and families come for days; it is one of the places where the breed is still seen in public.",
       ],
       plate: plate("pushkar-04-evening-ride", "A Rajasthani miniature: riders on decorated Marwari horses parade through the fairground at sunset, crowds and tents on either side."),
     },
@@ -77,7 +77,7 @@ export const pushkar = {
       inscription: "What a cadet",
       voice: "learns from it.",
       body: [
-        "To look at a horse the way its breeders do: ears, eye, bone and temper before speed. The judging at Pushkar is the same patient reading every cadet is taught at the academy before the first ride, an open hand, a pause, and attention to what the horse is saying.",
+        "To look at a horse the way its breeders do: ears, eye, bone and temper before speed. It is the habit the academy asks of every cadet from the first quiet hello: patience, an open hand, and attention to what the horse is saying.",
       ],
       plate: plate("pushkar-05-reading", "A Rajasthani miniature: an old breeder and a young rider in a navy jacket stand at a Marwari's head, the breeder pointing to the horse's ear."),
     },

@@ -24,12 +24,13 @@ function Miniature({ children, className }: { children: ReactNode; className?: s
   );
 }
 
-function Plate({ plate, sizes }: { plate: PushkarPlate; sizes: string }) {
+/** One plate: a single WebP with its AVIF twin (no width set to choose from, so no `sizes`). */
+function Plate({ plate }: { plate: PushkarPlate }) {
   const src = plateSrc(plate);
   return (
     <picture>
       <source srcSet={src.avif} type="image/avif" />
-      <img src={src.webp} alt={plate.alt} loading="lazy" decoding="async" sizes={sizes} className="aspect-[4/3] h-auto w-full object-cover" />
+      <img src={src.webp} alt={plate.alt} loading="lazy" decoding="async" className="aspect-[4/3] h-auto w-full object-cover" />
     </picture>
   );
 }
@@ -50,10 +51,10 @@ export default function PushkarPage() {
         <p className="t-story mt-8 max-w-3xl text-xl leading-relaxed text-sand">{pushkar.lede}</p>
         <Miniature className="mt-12">
           {t.ready ? (
-            <Plate plate={t} sizes="100vw" />
+            <Plate plate={t} />
           ) : (
             <div className="relative aspect-[16/9]">
-              <Image src={t.interim.background} alt={t.interim.alt} fill priority sizes="100vw" className="object-cover" />
+              <Image src={t.interim.background} alt={t.interim.alt} fill preload sizes="100vw" className="object-cover" />
               <Image
                 src={t.interim.subject}
                 alt=""
@@ -93,7 +94,7 @@ export default function PushkarPage() {
               </Reveal>
               {painted && (
                 <Miniature>
-                  <Plate plate={s.plate} sizes="(min-width: 1024px) 45vw, 100vw" />
+                  <Plate plate={s.plate} />
                 </Miniature>
               )}
             </section>

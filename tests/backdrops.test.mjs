@@ -71,6 +71,20 @@ test("a dither interim is never a picture its own page already shows", async () 
   }
 });
 
+test("every scrim exists, phones get a full scrim, and painted sections lift their labels to AA", async () => {
+  const css = await read("app/globals.css");
+  for (const [, s] of painted) assert.ok(css.includes(`.painted-scrim-${s.scrim} {`), `scrim ${s.scrim}`);
+  assert.match(css, /@media \(max-width: 47\.99rem\) \{\s*\.painted-scrim-left,\s*\.painted-scrim-right \{/);
+  // unlayered, so it wins over .tone-photo's bronze and grey (measured 1 Dec 2026: every text ≥ 5.9:1, large ≥ 3.7:1)
+  const lift = css.slice(css.indexOf(".painted.tone-photo {"));
+  assert.ok(css.indexOf(".painted.tone-photo {") < css.indexOf("@layer base"), "the lift sits outside the layers");
+  assert.match(lift, /--color-brass: var\(--color-gold\);\s*--color-dust: var\(--color-sand\);/);
+});
+
+test("the Arabian panel's caption names the picture actually shown", () => {
+  assert.match(b.ditherFor("desert-ancestry").alt, b.dither["desert-ancestry"].ready ? /Arabian/ : /Marwari/);
+});
+
 test("every painted slot is wired to its section", async () => {
   const sources = (
     await Promise.all(

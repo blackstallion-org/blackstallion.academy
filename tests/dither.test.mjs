@@ -82,4 +82,8 @@ test("the component is decorative, pauses itself and respects the reader", async
     assert.ok(src.includes(s), s);
   }
   assert.match(src, /try \{\s*pixels = sctx\.getImageData/, "getImageData is guarded");
+  assert.ok(src.includes("entries[entries.length - 1].isIntersecting"), "the observer reads the latest entry");
+  assert.match(src, /last = now - \(\(now - last\) % interval\)/, "the frame cap keeps its remainder");
+  assert.ok(src.includes("picture.onerror"), "a failed load is handled");
+  assert.match(src, /unreadable = true;\s*resize\.disconnect\(\)/, "an unreadable picture stops rebuilding on resize");
 });

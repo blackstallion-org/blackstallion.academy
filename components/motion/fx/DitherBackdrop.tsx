@@ -43,7 +43,8 @@ function drawCover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, w: numb
  *
  * Nothing is fetched until the frame is within a screen of the viewport; the loop runs only while it is on screen and the tab is
  * visible, capped at `fps`. Reduced motion: one still frame. Data Saver: nothing is fetched (the section's dark ground shows).
- * A picture that cannot be read back (a remote file without CORS) falls back to the plain photograph, dimmed.
+ * A picture that cannot be read back (a remote file without CORS) falls back to the plain photograph, dimmed; one that fails to load
+ * leaves the section's dark ground.
  */
 export function DitherBackdrop({ src, recipe = "inkGarden", maxLuma = 1, focus = "50% 50%", fps = 24, className }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -65,6 +66,7 @@ export function DitherBackdrop({ src, recipe = "inkGarden", maxLuma = 1, focus =
     let raf = 0;
     let onScreen = false;
     let last = 0;
+    const interval = 1000 / fps;
     const started = performance.now();
 
     const draw = (now: number) => {
@@ -76,8 +78,9 @@ export function DitherBackdrop({ src, recipe = "inkGarden", maxLuma = 1, focus =
     const loop = (now: number) => {
       raf = 0;
       if (disposed || reduced || !onScreen || document.hidden) return;
-      if (now - last >= 1000 / fps) {
-        last = now;
+      if (now - last >= interval) {
+        // Keep the remainder so a 24 fps cap does not fall to 20 fps on a 60 or 120 Hz screen.
+        last = now - ((now - last) % interval);
         draw(now);
       }
       raf = requestAnimationFrame(loop);
@@ -86,8 +89,9 @@ export function DitherBackdrop({ src, recipe = "inkGarden", maxLuma = 1, focus =
       if (!raf && !reduced && onScreen && !document.hidden && cells) raf = requestAnimationFrame(loop);
     };
 
+    let unreadable = false;
     const build = () => {
-      if (!img || disposed) return;
+      if (!img || disposed || unreadable) return;
       const w = host.clientWidth;
       const h = host.clientHeight;
       if (w < 2 || h < 2) return;
@@ -104,6 +108,8 @@ export function DitherBackdrop({ src, recipe = "inkGarden", maxLuma = 1, focus =
       try {
         pixels = sctx.getImageData(0, 0, sample.width, sample.height).data;
       } catch {
+        unreadable = true;
+        resize.disconnect();
         setFallback(true);
         return;
       }
@@ -120,8 +126,9 @@ export function DitherBackdrop({ src, recipe = "inkGarden", maxLuma = 1, focus =
       start();
     };
 
-    const visibility = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
+    const visibility = new IntersectionObserver((entries) => {
+      // The last entry is the current state when an enter and an exit were queued together.
+      onScreen = entries[entries.length - 1].isIntersecting;
       if (onScreen) start();
     });
     visibility.observe(host);
@@ -133,22 +140,33 @@ export function DitherBackdrop({ src, recipe = "inkGarden", maxLuma = 1, focus =
       resizeFrame = requestAnimationFrame(build);
     });
 
+    let picture: HTMLImageElement | null = null;
     const cancelNear = whenNearViewport(host, () => {
-      const picture = new Image();
+      picture = new Image();
       const cors = mediaCrossOrigin(src);
       if (cors) picture.crossOrigin = cors;
       picture.decoding = "async";
       picture.onload = () => {
-        if (disposed) return;
+        if (disposed || !picture) return;
         img = picture;
         build();
-        resize.observe(host);
+        if (!unreadable) resize.observe(host);
+      };
+      // A missing file leaves the dark ground (and the section's scrim) rather than a broken image.
+      picture.onerror = () => {
+        picture = null;
       };
       picture.src = src;
     });
 
     return () => {
       disposed = true;
+      if (picture && !img) {
+        // Still downloading: stop it.
+        picture.onload = null;
+        picture.onerror = null;
+        picture.src = "";
+      }
       cancelNear();
       cancelAnimationFrame(raf);
       cancelAnimationFrame(resizeFrame);

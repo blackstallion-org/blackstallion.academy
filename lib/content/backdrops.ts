@@ -1,5 +1,5 @@
 import { asset } from "./asset";
-import { mediaSrc, type MediaKey } from "./media";
+import { media, mediaSrc, type MediaKey } from "./media";
 import type { RecipeName } from "@/lib/motion/dither";
 
 /**
@@ -31,6 +31,8 @@ export type DitherSlot = {
   interim: MediaKey | null;
   /** A supplied photograph instead of a generated one (the Arabian horse): its credit and licence. */
   credit?: string;
+  /** What the delivered picture shows, where the section describes it (the Arabian panel's caption). */
+  alt?: string;
 };
 
 export const dither = {
@@ -41,20 +43,24 @@ export const dither = {
   "fleet-replay": { slug: "fleet-registry", route: "/fleet", section: "Beyond the registry · No two horses tell the same story.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 38%", ready: false, interim: "ledgerBond" },
   "cadets-replay": { slug: "cadets-hello", route: "/cadets", section: "The first lesson, remembered · Confidence begins with a quiet hello.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 50%", ready: false, interim: "bondField" },
   "parents-replay": { slug: "parents-vow", route: "/parents", section: "The guardian vow · You watch them discover who they are.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 30%", ready: false, interim: "cadetZayd" },
-  "desert-ancestry": { slug: "legend-arabian", route: "/legend", section: "The Desert Ancestry · Before the crest of Marwar, there was the wind of Arabia.", recipe: "portraitArt", maxLuma: 1, focus: "66% 45%", ready: false, interim: "rearing" },
+  "desert-ancestry": { slug: "legend-arabian", route: "/legend", section: "The Desert Ancestry · Before the crest of Marwar, there was the wind of Arabia.", recipe: "portraitArt", maxLuma: 1, focus: "66% 45%", ready: false, interim: "rearing", alt: "An Arabian stallion rearing" },
 } satisfies Record<string, DitherSlot>;
 
 export type DitherId = keyof typeof dither;
 
-/** The picture a quotation (or the Arabian panel) dithers, or null while it has none. */
-export function ditherFor(id: string): { src: string; recipe: RecipeName; maxLuma: number; focus: string } | null {
+/**
+ * The picture a quotation (or the Arabian panel) dithers, or null while it has none. `alt` describes the picture actually shown:
+ * the delivered one's own description, or the interim's (so the Arabian panel never announces a breed it is not showing).
+ */
+export function ditherFor(id: string): { src: string; recipe: RecipeName; maxLuma: number; focus: string; alt: string } | null {
   const slot = (dither as Record<string, DitherSlot>)[id];
   if (!slot) return null;
   const src = slot.ready ? asset(`/images/backdrops/dither/${slot.slug}.webp`) : slot.interim ? mediaSrc(slot.interim) : null;
-  return src ? { src, recipe: slot.recipe, maxLuma: slot.maxLuma, focus: slot.focus } : null;
+  const alt = (slot.ready ? slot.alt : slot.interim ? media[slot.interim].alt : undefined) ?? slot.section;
+  return src ? { src, recipe: slot.recipe, maxLuma: slot.maxLuma, focus: slot.focus, alt } : null;
 }
 
-export type Scrim = "left" | "center" | "full";
+export type Scrim = "left" | "right" | "center" | "full";
 
 export type PaintedSlot = {
   slug: string;
@@ -63,7 +69,7 @@ export type PaintedSlot = {
   /** The painting has been delivered (public/images/backdrops/<slug>.webp + .avif). */
   ready: boolean;
   focus: string;
-  /** Where the darkness sits: "left" for left-set text, "center" for centred text, "full" for long or two-column text. */
+  /** Where the darkness sits: "left"/"right" for text set on that side, "center" for centred text, "full" for text across the width. */
   scrim: Scrim;
   /** Pin the painting while a long section scrolls over it (not under reduced motion). */
   sticky?: boolean;
@@ -82,10 +88,10 @@ const p = (slug: string, route: string, section: string, scrim: Scrim, extra: Pa
 /** Seventeen sections (no more than two painted in a row on any page; paper documents and UI-heavy sections are left as they are). */
 export const painted = {
   "home-difference": p("home-difference", "/", "Why we exist · Not a recreational riding club. A character crucible.", "full"),
-  "about-creed": p("about-creed", "/about", "The Sovereign Creed · Master yourself first. Then the horse.", "left"),
-  "safety-doctrine": p("safety-doctrine", "/safety", "Cavalry shield doctrine · Safety is never the absence of challenge.", "left"),
-  "legend-1193": p("legend-1193", "/legend", "1193 · Out of Kannauj, into the Thar.", "left"),
-  "legend-1576": p("legend-1576", "/legend", "1576 · The horse that would not leave the field.", "left"),
+  "about-creed": p("about-creed", "/about", "The Sovereign Creed · Master yourself first. Then the horse.", "full"),
+  "safety-doctrine": p("safety-doctrine", "/safety", "Cavalry shield doctrine · Safety is never the absence of challenge.", "full"),
+  "legend-1193": p("legend-1193", "/legend", "1193 · Out of Kannauj, into the Thar.", "right", { focus: "30% 50%" }),
+  "legend-1576": p("legend-1576", "/legend", "1576 · The horse that would not leave the field.", "right", { focus: "30% 50%" }),
   "legend-eight-hundred": p("legend-eight-hundred", "/legend", "Eight hundred years, handed to your child.", "full"),
   "why-crucible": p("why-crucible", "/why", "The Sovereign Crucible", "full", { sticky: true }),
   "why-train": p("why-train", "/why", "What we train for.", "left"),

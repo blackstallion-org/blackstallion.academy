@@ -49,8 +49,13 @@ test("the archive's real photographs and period paintings keep their credits", a
   assert.match(story, /Every picture, credited\./);
   const marwar = await loadTs("lib/content/history/marwar.ts");
   assert.match(marwar.page.note, /genuine records, credited in full/);
-  // a painted officer is never named as the real Sir Pratap Singh
-  assert.doesNotMatch(marwar.scenes.commander.caption, /Pratap/);
+  assert.match(marwar.page.note, /colour plates were painted for this page/);
+  // a painted officer never reads as the real Sir Pratap Singh: the caption points to his own photographs
+  assert.match(marwar.scenes.commander.caption, /Sir Pratap Singh's own photographs/);
+  // the Haifa plate keeps the claims-ledger line: no breed is claimed for Haifa
+  assert.match(marwar.scenes.lancers.caption, /not the breed/);
+  // the treaty plate does not stage the signing it then says happened elsewhere
+  assert.doesNotMatch(marwar.scenes.arrival.caption, /receives/);
 });
 
 test("the curriculum stamps are the academy's crest stamp, pressed one after another", async () => {
