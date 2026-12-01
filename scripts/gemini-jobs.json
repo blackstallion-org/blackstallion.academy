@@ -502,7 +502,7 @@
   {
    "id": "backdrop-legend-1193",
    "group": "backdrops",
-   "suffix": "painted",
+   "suffix": "paintedLeft",
    "aspect": "16:9",
    "prompt": "A long column of twelfth-century Rajput horsemen and their families crossing the dunes of the Thar at dusk, horses with inward-curving ears, a dust cloud lit by the low sun. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
    "out": "public/images/backdrops/legend-1193.webp"
@@ -510,7 +510,7 @@
   {
    "id": "backdrop-legend-1576",
    "group": "backdrops",
-   "suffix": "painted",
+   "suffix": "paintedLeft",
    "aspect": "16:9",
    "prompt": "A Rajput horseman on a grey stallion galloping clear of a hillside battle through smoke and dust in the Aravalli hills, the horse straining forward; no blood, no wounds shown, no weapons raised toward the viewer. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
    "out": "public/images/backdrops/legend-1576.webp"

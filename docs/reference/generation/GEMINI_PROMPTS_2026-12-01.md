@@ -274,20 +274,20 @@ An instructor checks a young cadet's helmet strap beside a calm saddled horse in
 
 - **Website section:** /legend · '1193 · Out of Kannauj, into the Thar.' Painted backdrop behind the text.
 - **Aspect ratio:** 16:9 · **Return as:** `legend-1193.png` · **Ships as:** `public/images/backdrops/legend-1193.webp` (+ `.avif`)
-- **Reject if not:** the left two thirds dark and calm (text sits there); the subject in the right third; no text, no gore.
+- **Reject if not:** the right two thirds dark and calm (text sits there); the subject in the left third; no text, no gore.
 
 ```text
-A long column of twelfth-century Rajput horsemen and their families crossing the dunes of the Thar at dusk, horses with inward-curving ears, a dust cloud lit by the low sun. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. A dark oil painting in the manner of a 19th-century academic master: low-key umber and warm sepia, one warm light source, rich brushwork and visible canvas texture, deep soft shadows. The subject sits in the right third of the frame; the left two thirds fall into calm, low-detail shadow where lines of text will be set. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 16:9, high resolution.
+A long column of twelfth-century Rajput horsemen and their families crossing the dunes of the Thar at dusk, horses with inward-curving ears, a dust cloud lit by the low sun. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. A dark oil painting in the manner of a 19th-century academic master: low-key umber and warm sepia, one warm light source, rich brushwork and visible canvas texture, deep soft shadows. The subject sits in the left third of the frame; the right two thirds fall into calm, low-detail shadow where lines of text will be set. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 16:9, high resolution.
 ```
 
 ### 20 · `backdrop-legend-1576`
 
 - **Website section:** /legend · '1576 · The horse that would not leave the field.' Painted backdrop behind the text.
 - **Aspect ratio:** 16:9 · **Return as:** `legend-1576.png` · **Ships as:** `public/images/backdrops/legend-1576.webp` (+ `.avif`)
-- **Reject if not:** the left two thirds dark and calm (text sits there); the subject in the right third; no text, no gore.
+- **Reject if not:** the right two thirds dark and calm (text sits there); the subject in the left third; no text, no gore.
 
 ```text
-A Rajput horseman on a grey stallion galloping clear of a hillside battle through smoke and dust in the Aravalli hills, the horse straining forward; no blood, no wounds shown, no weapons raised toward the viewer. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. A dark oil painting in the manner of a 19th-century academic master: low-key umber and warm sepia, one warm light source, rich brushwork and visible canvas texture, deep soft shadows. The subject sits in the right third of the frame; the left two thirds fall into calm, low-detail shadow where lines of text will be set. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 16:9, high resolution.
+A Rajput horseman on a grey stallion galloping clear of a hillside battle through smoke and dust in the Aravalli hills, the horse straining forward; no blood, no wounds shown, no weapons raised toward the viewer. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. A dark oil painting in the manner of a 19th-century academic master: low-key umber and warm sepia, one warm light source, rich brushwork and visible canvas texture, deep soft shadows. The subject sits in the left third of the frame; the right two thirds fall into calm, low-detail shadow where lines of text will be set. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 16:9, high resolution.
 ```
 
 ### 21 · `backdrop-legend-eight-hundred`

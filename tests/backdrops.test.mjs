@@ -85,6 +85,14 @@ test("the Arabian panel's caption names the picture actually shown", () => {
   assert.match(b.ditherFor("desert-ancestry").alt, b.dither["desert-ancestry"].ready ? /Arabian/ : /Marwari/);
 });
 
+test("each painting's prompt leaves the dark side where the section sets its text", () => {
+  for (const [, s] of painted) {
+    const job = jobByOut.get(`public/images/backdrops/${s.slug}.webp`);
+    if (s.scrim === "right") assert.equal(job.suffix, "paintedLeft", `${s.slug}: text on the right, subject on the left`);
+    if (s.scrim === "left") assert.equal(job.suffix, "painted", `${s.slug}: text on the left, subject on the right`);
+  }
+});
+
 test("every painted slot is wired to its section", async () => {
   const sources = (
     await Promise.all(
