@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Script from "next/script";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const ATTR = ["path", "hub", "campaign", "qr", "referrer", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
@@ -57,7 +57,7 @@ function readAttribution(hub?: string): Record<string, string> {
  * survives retries (so a double click or a timeout retry cannot create two leads), and Turnstile when configured.
  * Values are written to the hidden inputs after hydration, so server HTML and client HTML match.
  */
-export function LeadFormExtras({ gate, hub, error, className }: { gate: string; hub?: string; error?: string; className?: string }) {
+export function LeadFormExtras({ gate, hub, error, className, consentLabel }: { gate: string; hub?: string; error?: string; className?: string; consentLabel?: ReactNode }) {
   const keyRef = useRef<HTMLInputElement>(null);
   const attrRefs = useRef<Partial<Record<(typeof ATTR)[number], HTMLInputElement | null>>>({});
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -112,8 +112,12 @@ export function LeadFormExtras({ gate, hub, error, className }: { gate: string; 
           className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-gold)]"
         />
         <span>
-          I agree that BSAH may use these details only to reply to this enquiry. If the enquiry concerns a child, I am their
-          parent, guardian or an authorised school representative.{" "}
+          {consentLabel ?? (
+            <>
+              I agree that BSAH may use these details only to reply to this enquiry. If the enquiry concerns a child, I am their
+              parent, guardian or an authorised school representative.
+            </>
+          )}{" "}
           <Link href="/privacy" className="underline decoration-line underline-offset-2 hover:text-bone">
             Privacy notice
           </Link>

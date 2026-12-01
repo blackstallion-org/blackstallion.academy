@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Headline } from "@/components/film/Headline";
 import { Reveal } from "@/components/film/Reveal";
 import { MarwariFilm } from "@/components/sections/legend/MarwariFilm";
+import { HeroFilm } from "@/components/sections/home/HeroFilm";
+import { MARWARI_FILM } from "@/lib/content/hero-films";
 import { asset } from "@/lib/content/asset";
 import { film, origins } from "@/lib/content/marwari-origins";
 import { reelNo } from "@/lib/content/site";
@@ -32,18 +34,21 @@ export function MarwariOrigins() {
           <p className="t-story mt-6 max-w-xl text-lg leading-relaxed text-sand md:text-xl">{origins.lede}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             {/* Two clear modes (owner's directive, 29 Nov 2026, Fix 4): the dated timeline, and the four-act painted chronicle. */}
-            <a href="#origins" className="label inline-flex min-h-11 items-center rounded-full bg-gold px-5 text-night hover:bg-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+            <a href="#origins" className="brass-trace label inline-flex min-h-11 items-center rounded-full bg-gold px-5 text-night hover:bg-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
               Historical Timeline
             </a>
-            <a href="#journey-start" className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+            <a href="#journey-start" className="brass-trace label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
               Illustrated Chronicle
             </a>
-            <a href="#origins-film" className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+            <a href="#origins-film" className="brass-trace label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
               Watch the film
             </a>
           </div>
         </div>
       </section>
+
+      {/* 1b · The Marwari film, full width (owner, 1 Dec 2026: moved here from the home page, untrimmed with its own end card) */}
+      <HeroFilm film={MARWARI_FILM} />
 
       {/* 2 · The film */}
       <section id="origins-film" aria-labelledby="film-h" className="gutter relative scroll-mt-24 py-[clamp(5rem,12vh,9rem)]">

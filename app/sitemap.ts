@@ -16,6 +16,8 @@ const STATIC_ROUTES = [
   "/story/pratap-chetak", "/story/rani-lakshmibai", "/story/alexander-bucephalus", "/history/marwar", "/history/india", "/history/world",
   // 29 Nov 2026: the chapters directive's new pages, and Motion Lab (chapter 09)
   "/icons-of-valour", "/horses-of-india-and-the-world", "/sovereign-ledger", "/motion-lab", "/stpci",
+  // 1 Dec 2026: the student vote for the Meta campaign (a landing page outside the chapter menus)
+  "/vote",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

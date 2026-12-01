@@ -37,13 +37,22 @@ function PublicNav() {
   const pathname = usePathname();
   const { scrollY } = useScroll();
 
+  // 1 Dec 2026 (owner, phone review): the header used to flip on every 1-px change of direction, so anything that nudged the
+  // scroll position (a readout re-wrapping, momentum bounce) made it slide away and back. It now needs a run of scrolling: 24 px
+  // down to hide, 12 px up to show, so a small back-and-forth never hides it.
+  const run = useRef(0);
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
     // 29 Nov 2026 (owner, Fix 5): while a sticky bar sits under the header (the /journal lore tabs), the header stays put, so
     // the bar never overlaps it and no strip of page shows above the bar.
     const loreBar = document.querySelector(".lore-index");
     const barStuck = loreBar ? loreBar.getBoundingClientRect().top <= 81 : false;
-    setHidden(y > 240 && y > prev && !open && mega === null && !barStuck);
+    if (y <= 240 || open || mega !== null || barStuck) { run.current = 0; setHidden(false); return; }
+    const d = y - prev;
+    if (d === 0) return;
+    run.current = Math.sign(d) === Math.sign(run.current) ? run.current + d : d;
+    if (run.current >= 24) setHidden(true);
+    else if (run.current <= -12) setHidden(false);
   });
 
   // Marks the document while the header is hidden (html[data-nav-hidden]), for anything that needs to follow it.
@@ -149,7 +158,7 @@ function PublicNav() {
             <SoundToggle />
             <Link
               href={navCta.href}
-              className="label hidden whitespace-nowrap border border-line/45 px-4 py-2.5 text-bone transition-colors hover:border-gold hover:text-gold min-[1440px]:inline-block"
+              className="brass-trace label hidden whitespace-nowrap border border-line/45 px-4 py-2.5 text-bone transition-colors hover:border-gold hover:text-gold min-[1440px]:inline-block"
             >
               {navCta.label}
             </Link>

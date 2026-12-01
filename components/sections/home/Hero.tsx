@@ -2,7 +2,6 @@
 
 
 import { Fragment } from "react";
-import { HeroFilm } from "./HeroFilm";
 import { Cta } from "@/components/film/Marks";
 import { hero } from "@/lib/content/home";
 import { LOGO } from "@/lib/content/site";
@@ -18,7 +17,7 @@ export function Hero() {
   return (
     <>
       <HeroContentSection />
-      <HeroFilm />
+      {/* 1 Dec 2026 (owner): the Marwari film moved to /legend, played whole (HeroFilm with MARWARI_FILM). */}
     </>
   );
 }

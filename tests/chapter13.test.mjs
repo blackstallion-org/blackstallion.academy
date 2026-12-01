@@ -49,7 +49,7 @@ test("the /contact school form offers the 6-stall base sizes, not the retired ti
 test("hub pages and pins present a planned corridor, not a working campus", async () => {
   const hub = await read("app/schools/[slug]/page.tsx");
   assert.match(hub, /Planned corridor · not a campus/);
-  assert.match(hub, /6-stall base · sample/);
+  assert.match(hub, /6-stall base\)/);
   assert.doesNotMatch(hub, /"Book a"|voice="hub visit\."/);
   for (const h of schools.hubs) {
     assert.equal(h.tier, "standard", `${h.slug} still carries a retired tier id`);

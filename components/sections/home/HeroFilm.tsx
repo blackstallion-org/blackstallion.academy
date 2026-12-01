@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useLenis } from "lenis/react";
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { saveDataMode } from "@/lib/motion/save-data";
-import { OPENING_FILM, type HeroFilmSpec } from "@/lib/content/hero-films";
+import { MARWARI_FILM, type HeroFilmSpec } from "@/lib/content/hero-films";
 import { useFilmSound } from "@/lib/audio/film-sound";
 import styles from "./HeroFilm.module.css";
 
@@ -21,8 +21,9 @@ const CLOSE_LEAD = 1.2;
  * slowly, its last frame is held (never a cut to black) and the academy's title resolves over it in smoke and warm light; the
  * controls give way to a quiet "Replay film". "Skip intro" goes straight to that closing state, then on to the story below.
  */
-export function HeroFilm({ film = OPENING_FILM }: { film?: HeroFilmSpec } = {}) {
-  const archive = film.id !== OPENING_FILM.id;
+export function HeroFilm({ film = MARWARI_FILM }: { film?: HeroFilmSpec } = {}) {
+  // Only a film at the very top of a page (id "top") is the first-screen film with "Skip intro" and a high-priority poster.
+  const archive = film.id !== "top";
   const endTitle = film.endTitle;
   const videoRef = useRef<HTMLVideoElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);

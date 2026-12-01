@@ -1,7 +1,7 @@
 import { asset } from "./asset";
 
 /**
- * The two films the home page plays in HeroFilm. Every path is already wrapped in asset(), so the player uses them as they are.
+ * The films HeroFilm plays (since 1 Dec 2026 the home page plays none; the Marwari film is on /legend). Every path is already wrapped in asset(), so the player uses them as they are.
  *
  *  - OPENING_FILM: the owner's current hero film, prepared as a browser-friendly 2:1 picture with sound. It is the
  *    first film under the doctrine screen, so the frame fills the band edge to edge.
@@ -28,18 +28,19 @@ export type HeroFilmSpec = {
   endTitle?: { name: string; line: string; replay: string };
 };
 
-export const OPENING_FILM: HeroFilmSpec = {
-  id: "top",
-  label: "Opening Film",
+/**
+ * The Marwari film (1 Dec 2026, owner): moved off the home page to /legend (chapter 01 · The Marwari), and played whole again:
+ * the original 63.3 s files from 15 Nov 2026 (commit 0678965, before the 16 Nov trim), with the film's own end card ("BLACK
+ * STALLION" on smoke and its black tail) restored. The film carries its own title, so the player draws none and loops.
+ */
+export const MARWARI_FILM: HeroFilmSpec = {
+  id: "marwari-film",
+  label: "The Marwari film",
   poster: asset("/video/hero-rider-lesson-poster.webp"),
   posterMobile: asset("/video/hero-rider-lesson-poster-mobile.webp"),
-  desktop: asset("/video/hero-rider-lesson.mp4"),
-  mobile: asset("/video/hero-rider-lesson-mobile.mp4"),
+  desktop: asset("/video/marwari-film-full.mp4"),
+  mobile: asset("/video/marwari-film-full-mobile.mp4"),
   posterAlt: "A black horse in silhouette against a warm sunlit background",
   layout: "full",
   startAt: 0,
-  // 16 Nov 2026 (owner): the film's own end card ("BLACK STALLION" on smoke, then 2.3 s of black, 58.04 s to 63.30 s) was cut
-  // from both files. They now end on the last frame of the white-horse close-up (frame 1390, 57.958 s), with the sound faded out
-  // over the last 1.4 s; originals are in git history. The academy's title is drawn by the player over that held frame instead.
-  endTitle: { name: "The Black Stallion", line: "Academy of Horsemanship", replay: "Replay film" },
 };

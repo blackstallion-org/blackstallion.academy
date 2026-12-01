@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { asset } from "@/lib/content/asset";
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { cn } from "@/lib/utils";
@@ -35,6 +36,10 @@ import { cn } from "@/lib/utils";
  * stage. The markers live in an unscaled layer whose translate moves on the same curve and clock, so they stay on the horse and
  * stay crisp. "Whole horse", Escape, the active point again or the empty stage go back. Reduced motion: a still frame and no zoom.
  * The buttons are above the markers and drop to the bottom corner when the chosen point would sit under them (ears, small stage).
+ *
+ * 1 Dec 2026 (owner, phone review): Play/Pause and Full screen sit OUTSIDE the photo, small, in the caller's `controlsSlot` (the
+ * caption row above the plate), so they never cover the horse or a point. Only "Whole horse" stays on the film; in full screen
+ * (where the slot is not visible) all the controls come back inside the frame.
  */
 
 export type FilmPoint = { id: string; name: string; title: string; x: number; y: number };
@@ -57,6 +62,7 @@ export function StudioFilm({
   onSelect,
   detail,
   className,
+  controlsSlot,
 }: {
   points: FilmPoint[];
   /** "overview" for the whole horse, or a point id. */
@@ -64,6 +70,8 @@ export function StudioFilm({
   onSelect: (id: string) => void;
   detail?: ReactNode;
   className?: string;
+  /** Where Play/Pause and Full screen render outside the frame (the caption row); inside the frame when absent or in full screen. */
+  controlsSlot?: HTMLElement | null;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -156,9 +164,11 @@ export function StudioFilm({
   // when the camera is in, so they move to the bottom-right for that view.
   const activeX = active ? left0 + tx + s * (active.x / 100) * fw : 0;
   const activeY = active ? top0 + ty + s * (active.y / 100) * fh : 0;
+  // Play and Full screen live outside the frame unless it is full screen; then only "Whole horse" sits in the corner.
+  const outside = Boolean(controlsSlot) && !fullscreen;
   // From sm up the buttons sit in one row; on a phone the Full screen button (where supported) makes three, which can wrap.
-  const controlsW = W >= 600 ? 420 : canFullscreen ? 400 : 280;
-  const band = W < 600 && canFullscreen ? 112 : 88;
+  const controlsW = outside ? 150 : W >= 600 ? 420 : canFullscreen ? 400 : 280;
+  const band = outside ? 56 : W < 600 && canFullscreen ? 112 : 88;
   const controlsLow = zoomed && activeY < band + 8 && activeX > W - controlsW;
   /** A point that is not the chosen one and would show from behind the buttons while the camera is in. */
   const underControls = (x: number, y: number) => zoomed && x > W - controlsW && (controlsLow ? y > H - band : y < band);
@@ -167,6 +177,28 @@ export function StudioFilm({
   const feather = filmLeft > 0.5 || filmLeft + s * fw < W - 0.5;
   const mask = feather ? "linear-gradient(90deg, transparent 0, black 7%, black 93%, transparent 100%)" : "none";
   const transition = reduced ? "none" : MOVE;
+
+  const filmButtons = (where: "inside" | "outside") => {
+    const cls =
+      where === "inside"
+        ? "label min-h-11 rounded-full border border-line bg-black/60 px-4 text-[0.62rem] text-sand backdrop-blur-sm transition-colors hover:text-bone"
+        : "label inline-flex h-9 items-center rounded-full border border-line px-3 text-[0.58rem] text-sand transition-colors hover:border-gold hover:text-gold";
+    const focus = " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
+    return (
+      <>
+        {!reduced && (
+          <button type="button" onClick={togglePlay} aria-pressed={paused} className={cls + focus}>
+            {paused ? "Play film" : "Pause film"}
+          </button>
+        )}
+        {canFullscreen && (
+          <button type="button" onClick={toggleFullscreen} aria-pressed={fullscreen} className={cls + " inline-flex items-center" + focus}>
+            {fullscreen ? "Exit full screen" : "Full screen"}
+          </button>
+        )}
+      </>
+    );
+  };
 
   return (
     <div
@@ -255,24 +287,16 @@ export function StudioFilm({
         Choose a point to look closer
       </p>
 
-      {/* controls */}
+      {/* controls on the film: "Whole horse" always; Play and Full screen only when they cannot sit outside (full screen) */}
       <div className={cn("absolute right-4 z-30 flex flex-wrap items-center justify-end gap-2", controlsLow ? "bottom-4" : "top-4")}>
         {zoomed && (
           <button type="button" onClick={() => onSelect("overview")} className="label min-h-11 rounded-full border border-gold/60 bg-black/60 px-4 text-[0.62rem] text-gold backdrop-blur-sm transition-colors hover:bg-gold hover:text-night focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
             Whole horse
           </button>
         )}
-        {!reduced && (
-          <button type="button" onClick={togglePlay} aria-pressed={paused} className="label min-h-11 rounded-full border border-line bg-black/60 px-4 text-[0.62rem] text-sand backdrop-blur-sm transition-colors hover:text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
-            {paused ? "Play film" : "Pause film"}
-          </button>
-        )}
-        {canFullscreen && (
-          <button type="button" onClick={toggleFullscreen} aria-pressed={fullscreen} className="label inline-flex min-h-11 items-center rounded-full border border-line bg-black/60 px-4 text-[0.62rem] text-sand backdrop-blur-sm transition-colors hover:text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
-            {fullscreen ? "Exit full screen" : "Full screen"}
-          </button>
-        )}
+        {!outside && filmButtons("inside")}
       </div>
+      {outside && controlsSlot ? createPortal(filmButtons("outside"), controlsSlot) : null}
 
       {/* detail slot: a side panel from lg up, a bottom sheet in full screen on small screens; below lg the caller shows it under the plate */}
       {detail !== undefined && (

@@ -55,7 +55,14 @@ All imagery is Higgsfield placeholder art keyed in `lib/content/media.ts` (promp
 
 ### Claims
 
-Never publish the "No" rows of the claims ledger (Blueprint Part 9): no "40% cortisol", "300+ muscles", "permanently reverses tech-neck", "zero joint impact". Flag sample data as SAMPLE in code and on the page.
+Never publish the "No" rows of the claims ledger (Blueprint Part 9): no "40% cortisol", "300+ muscles", "permanently reverses tech-neck", "zero joint impact". Flag sample data as SAMPLE in code (comments, data fields), not on the page.
+
+**No internal labels on public pages (owner, 1 Dec 2026).** Visitors never see editorial, review or production notes: no
+"AI placeholder", "placeholder art", "illustration", "sample", "(sample)", "demo data", "illustrative", "flagged for clinical
+review", "scientific review note", "supported evidence", "verified citation" or "to be confirmed". Reword a sample note as a true
+statement (e.g. "Each campus confirms its own timetable") or drop it. Only two places keep a visible SAMPLE stamp, because they
+show made-up records: the /verify demo passport record and the /app demo screens. Gated board documents keep their legal
+"illustrative terms" wording. `tests/public-labels.test.mjs` enforces this.
 
 ### Navigation (owner's standing rules, 14 Nov 2026: do not repeat these mistakes)
 

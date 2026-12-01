@@ -1,4 +1,5 @@
 import { FilmImage } from "@/components/film/FilmImage";
+import { RankPin } from "@/components/motion/RankPin";
 import { Cta, Label } from "@/components/film/Marks";
 import { ranks } from "@/lib/content/curriculum";
 import { passport } from "@/lib/content/home";
@@ -24,8 +25,10 @@ export function HomePassport() {
       {/* The four ranks, left to right */}
       <div className="gutter mt-14">
       <ol className="grid gap-px border border-line/60 bg-line/60 sm:grid-cols-2 lg:grid-cols-4" aria-label="The four cadet ranks">
-        {ranks.map((r) => (
+        {ranks.map((r, i) => (
           <li key={r.id} data-home-detail className="flex flex-col bg-night p-6 md:p-7">
+            {/* each rank's pin: bronze, silver, gold, brass (owner, 1 Dec 2026) */}
+            <RankPin rank={r.id} name={r.name} numeral={r.numeral} delay={i * 0.15} className="mb-5" />
             <p className="font-mono text-xs tracking-[0.14em] text-gold">LEVEL {r.numeral}</p>
             <h3 className="t-inscribe mt-3 text-[clamp(1.35rem,1.9vw,1.75rem)] tracking-[0.08em] text-bone">{r.name.toUpperCase()}</h3>
             <p className="label mt-2 text-brass">{r.short}</p>

@@ -48,7 +48,9 @@ export function MaskedLineKineticStage({ id, label, headline, caption, boxes, to
     list.map((word, i) => (
       // The space sits outside the mask: a trailing space inside an inline-block collapses and glues the words.
       <Fragment key={`${offset + i}-${word}`}>
-        <span className="inline-block overflow-hidden pb-[0.14em] align-bottom">
+        {/* 1 Dec 2026 (owner, /about "yourself"): the italic f hangs past its word box, so the mask has room on both sides
+            (padding, cancelled by an equal negative margin so the words keep their spacing). */}
+        <span className="-mx-[0.18em] inline-block overflow-hidden px-[0.18em] pb-[0.14em] align-bottom">
           <motion.span
             className={cn("inline-block", className)}
             variants={rise}

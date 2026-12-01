@@ -120,7 +120,7 @@ const schemas = {
 };
 
 /** Bump when app/privacy/page.tsx changes; stored with every lead. */
-const PRIVACY_NOTICE_VERSION = "2026-11";
+const PRIVACY_NOTICE_VERSION = "2026-12";
 
 const gateSchema = z.enum(["parents", "schools", "audit", "partners", "hub", "mou", "board_access"]);
 

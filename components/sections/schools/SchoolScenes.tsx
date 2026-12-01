@@ -124,7 +124,7 @@ export function SchoolArenaShowcase() {
       id="arena-showcase"
       label="CAMPUS ARCHITECTURAL PLATES"
       title="Campus, in six views."
-      intro="Six illustrative views of a partner campus. Spectator stands and pavilions are bespoke, shaped with each school during the campus visit."
+      intro="Six views of a partner campus. Spectator stands and pavilions are bespoke, shaped with each school during the campus visit."
       items={arenaImages}
     />
   );

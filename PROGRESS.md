@@ -2285,3 +2285,50 @@ progress in another session. Not tested: Safari and a real phone.
     e2e 25/25 (51 routes, no page errors or CSP violations), all five mega-menus open and close with CLOSE ×, all 42 menu links
     answer 200, no "Mokila".
 
+- [x] **Session 1 Dec 2026 · Raj's phone review (16 photos): 13 numbered changes.** Screenshots for every number, phone (390) and
+  desktop (1440), are in `docs/screenshots/2026-12-01/NN-*.png`.
+  1. **Specimen plate buttons** (home §3 and /anatomy): Play/Pause and Full screen moved out of the photo onto the caption row,
+     small (36 px); only "Whole horse" stays on the film; in full screen all controls come back inside. `StudioFilm.tsx`,
+     `SpecimenPlate.tsx`.
+  2. **/anatomy stride readout no longer shakes the page**: the hooves are four fixed slots (LH LF RH RF) that light up instead
+     of a sentence that changed length 6× a second and re-wrapped. Measured on a phone over 5 s of playback: readout height
+     constant (46.2 px), scroll position constant. `MovementLab.tsx`.
+  3. **Mobile top-bar glitch**: root cause was #2 (each re-wrap nudged the scroll, which flipped the header). The header now
+     also needs a run of scrolling (24 px down to hide, 12 px up to show). Measured: header stayed put during playback.
+     `SiteNav.tsx`.
+  4. **Clinical/review labels removed** from the /anatomy body-systems panel: no "Supported evidence", "Flagged for clinical
+     review", "Scientific review note", "Scientific accuracy audit" or "Verified citation"; Heart badge reads "Systematic
+     review"; the Heart line no longer claims "without exaggerated cardiovascular strain". `public/anatomy/matrix.html` (and the
+     unused `Matrix.tsx`).
+  5. **"AI placeholder" and sample labels removed sitewide**: /cadets photo caption gone, spotlights note reworded; /curriculum
+     footnote now "Each campus confirms its own timetable before launch. Batches of 4 to 6 cadets per arena session." (fixes the
+     old "eight cadets" contradiction); "(sample)" gone from hub pages; "Illustrative" gone from /curriculum and /schools; the
+     /command fleet answer no longer says "sample figures". Kept (by decision): the /verify demo record and /app demo screens.
+     **Standing rule** added to `CLAUDE.md` and the film-direction skill; `tests/public-labels.test.mjs` fails if such labels
+     come back.
+  6. **Weekend Circuit** (Sat & Sun) is now 06:30–09:30 AM · 04:00–06:30 PM on /curriculum, the hub 01A page and the /command
+     timings answer.
+  7. **/safety "The numbers we publish"**: "6 · cadets at most per arena batch" → "100% · safety & tack check before every
+     mount"; the other three tiles unchanged.
+  8. **The broken "f" in "Master yourself first."** (/about): each word's reveal mask clipped the italic f's overhang; the mask
+     now has side room (padding cancelled by negative margin). Fixes every use of `MaskedLineKineticStage`.
+  9. **The Marwari film moved off the home page to /legend, untrimmed**: the 63.3 s originals from 15 Nov (commit 0678965) with
+     the "BLACK STALLION" end card restored are `public/video/marwari-film-full*.mp4` (the trimmed files are removed); the film
+     loops on /legend under the title section. The home page now has no film. Footage/music licence is still unverified
+     (`public/audio/LICENSES.md`).
+  10. **Animated rank pins**: `components/motion/RankPin.tsx`, a round "SOVEREIGN CADET · BSAH" pin with a rearing horse and a
+      ribbon naming the rank, in bronze (Squire), silver (Outrider), gold (Cavalier) and brass (Sovereign Cadet). Stamps in on
+      scroll, then a slow band of light; static under reduced motion. On the home rank cards and the /curriculum rank panel.
+  11. **Gold travelling light on all main buttons**: CSS-only `.brass-trace` (app/globals.css) on every `Cta` (solid and
+      ghost), form submit buttons, the nav "Enrol a cadet", the /legend pills and the finale buttons; faster on hover/focus.
+      The finale's first button keeps its canvas `BrassBorder`.
+  12. **Closing section on phones**: the motto and "Begin at chapter one" sit on the ground below the horse instead of behind
+      it; the three buttons are a little tighter. Desktop unchanged.
+  13. **Student vote page `/vote`** (Meta campaign): anonymous (vote, school, city, optional class; no name, e-mail or phone),
+      UTM tags kept, honeypot + rate limit (3 per 10 min) + Turnstile when configured. Stored by `submit_school_vote`
+      (`supabase/migrations/20261201002100_school_votes.sql`, live copy uses `is_website_staff()`), falling back to the lead
+      webhook/Formspree. Staff tally by school and city on /admin/schools; never shown publicly. Privacy notice gains a
+      "School votes" section (version 2026-12). **The migration still has to be applied in Supabase.**
+  - Checked: typecheck, lint (0 errors), 474 unit tests (new: public labels, vote action), 235 database tests (16 new for the
+    vote), build, e2e 28/28 (film check moved to /legend; new anonymous-vote delivery check), 0 page errors in the screenshot
+    run. `scripts/test-engineering-browser.mjs` still references the old home films (stale before this session).

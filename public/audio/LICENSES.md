@@ -34,7 +34,7 @@ trailer the same day.
 A third Pixabay-licensed candidate was downloaded and not used: "Indian - Epic Indian" (HitsLab, 540948). "India Epic Cinematic
 Music" (414595) became the Marwar Journey film's soundtrack (below).
 
-## Home hero film (`video/hero-rider-lesson*.mp4`, the film under the doctrine screen)
+## The Marwari film (`video/marwari-film-full*.mp4`, on /legend; until 1 Dec 2026 the home hero film `video/hero-rider-lesson*.mp4`)
 
 The owner's edit ("From the beginning of 12 century… the Marwars… known for their… courage and bravery"), committed on 15 Nov 2026 with no
 source page, licence file or credit for its picture or its soundtrack. **Not verified**: the owner should confirm the right to
@@ -46,6 +46,10 @@ Both files now end on the last frame of the white-horse close-up (frame 1390, 57
 (no re-encode), the phone cut is re-encoded with x264 from the desktop file (960×480, CRF 23); the sound is faded out over the last
 1.4 s (AAC 128/96 kb/s). The removed card carried only the academy's name, which the site now sets as a title over the held frame
 (`components/sections/home/HeroFilm.tsx`). Originals are in git history.
+
+1 Dec 2026 (owner): the film moved to /legend and plays whole again: the untrimmed 15 Nov originals (commit 0678965, 63.3 s, end
+card and tail included) are `video/marwari-film-full.mp4` and `-mobile.mp4`; the trimmed files were removed. The licence above is
+still **not verified**.
 
 ## Marwar Journey film soundtrack (`video/marwar-journey*.mp4`, home page and /worlds)
 

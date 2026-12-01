@@ -195,12 +195,13 @@ export const orders = [
  * "The numbers we publish" (29 Nov 2026, owner): only figures that are true today, and no SAMPLE tags. The unverified safety record
  * (14,800 training hours, 0 major injuries) and the ₹10 L cover figure are withdrawn until the records and the policy are final.
  * Each figure is the academy's own protocol, stated elsewhere on the site: the 21-stallion studbook (/fleet), the 45-minute session
- * (curriculum.ts), batches of 4 to 6 cadets (the FAQ) and the ground spotter (order 03 above).
+ * (curriculum.ts), the safety and tack check before every mount (owner, 1 Dec 2026: it replaced the batch-size tile so
+ * the figure does not box in school batch scheduling) and the ground spotter (order 03 above).
  */
 export const record: { value: number; prefix?: string; suffix: string; label: string }[] = [
   { value: 21, suffix: "", label: "stallions vet-checked daily" },
   { value: 45, suffix: "", label: "minutes per supervised session" },
-  { value: 6, suffix: "", label: "cadets at most per arena batch" },
+  { value: 100, suffix: "%", label: "safety & tack check before every mount" },
   { value: 1, suffix: "", label: "ground spotter at every mounted drill" },
 ];
 

@@ -58,8 +58,9 @@ type CtaProps = {
 export function Cta({ href, children, variant = "ghost", className }: CtaProps) {
   const base = "label group inline-flex items-center gap-3 transition-colors duration-300";
   const styles = {
-    solid: "bg-gold px-6 py-4 text-night shadow-[inset_0_0_0_1px_rgb(201_166_107/0.35)] hover:bg-bone",
-    ghost: "border border-line/45 px-6 py-4 text-bone hover:border-gold hover:text-gold",
+    // brass-trace: the travelling gold light on every main call to action (owner, 1 Dec 2026; app/globals.css)
+    solid: "brass-trace bg-gold px-6 py-4 text-night shadow-[inset_0_0_0_1px_rgb(201_166_107/0.35)] hover:bg-bone",
+    ghost: "brass-trace border border-line/45 px-6 py-4 text-bone hover:border-gold hover:text-gold",
     link: "text-gold hover:text-bone",
   }[variant];
   return (

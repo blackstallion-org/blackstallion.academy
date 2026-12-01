@@ -128,7 +128,7 @@ export const batches = [
   { name: "Dawn Patrol", time: "06:15 AM–07:00 AM", days: "Mon · Wed · Fri", who: "High School / Senior Squad", focus: "High-intensity drills, zero class conflict" },
   { name: "Twilight Batch", time: "03:45 PM–04:30 PM", days: "Tue · Thu · Fri", who: "Primary & Middle School", focus: "Post-school transition before bus departures" },
   { name: "Sunset Command", time: "04:45 PM–05:30 PM", days: "Mon–Thu", who: "Sovereign Cadet Squad", focus: "Skill-at-arms, lance runs, barrel racing" },
-  { name: "Weekend Circuit", time: "07:00 AM–07:45 AM · 08:00 AM–08:45 AM", days: "Sat & Sun", who: "Open / Parent-Cadet Batches", focus: "Skill-at-arms, family attendance, monthly trials" },
+  { name: "Weekend Circuit", time: "06:30 AM–09:30 AM · 04:00 PM–06:30 PM", days: "Sat & Sun", who: "Open / Parent-Cadet Batches", focus: "Skill-at-arms, family attendance, monthly trials" },
 ];
 
 export const assessment = [

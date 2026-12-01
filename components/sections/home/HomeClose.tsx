@@ -47,7 +47,7 @@ function FinaleFrame({ inline = false }: { inline?: boolean }) {
         <div data-home-detail className="mt-8 flex flex-wrap justify-center gap-3">
           {finale.ctas.map((c, i) =>
             i === 0 ? (
-              <BrassBorder key={c.href} as={Link} href={c.href} className="tone-dark group bg-night px-5 py-3 text-bone sm:px-7 sm:py-4">
+              <BrassBorder key={c.href} as={Link} href={c.href} className="tone-dark group gap-2 bg-night px-4 py-2.5 text-bone sm:gap-3 sm:px-7 sm:py-4">
                 <span>{c.label}</span>
                 <Arrow className="transition-transform group-hover:translate-x-1" />
               </BrassBorder>
@@ -55,7 +55,7 @@ function FinaleFrame({ inline = false }: { inline?: boolean }) {
               <Link
                 key={c.href}
                 href={c.href}
-                className="tone-dark label group inline-flex items-center gap-3 border border-line bg-night/85 px-5 py-3 text-sand transition-colors hover:border-gold hover:text-bone sm:px-7 sm:py-4"
+                className="brass-trace tone-dark label group inline-flex items-center gap-2 border border-line bg-night/85 px-4 py-2.5 text-sand transition-colors hover:border-gold hover:text-bone sm:gap-3 sm:px-7 sm:py-4"
               >
                 <span>{c.label}</span>
                 <Arrow className="transition-transform group-hover:translate-x-1" />
@@ -64,14 +64,26 @@ function FinaleFrame({ inline = false }: { inline?: boolean }) {
           )}
         </div>
 
-        {/* Motto & chapter one link */}
-        <p className="mt-5 font-serif italic text-xs sm:text-sm text-sand/80 [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">
+        {/* Motto & chapter one link (from md up; on phones they sit on the ground below the horse, see below) */}
+        <p className="mt-5 hidden font-serif italic text-xs sm:text-sm text-sand/80 [text-shadow:0_1px_8px_rgba(0,0,0,0.8)] md:block">
           {entity.motto}. {entity.mottoEn}.
         </p>
         <Link
           href="/legend"
-          className="mt-2 inline-flex min-h-6 items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.22em] text-gold hover:text-bone transition-colors"
+          className="mt-2 hidden min-h-6 items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.22em] text-gold hover:text-bone transition-colors md:inline-flex"
         >
+          <span>Begin at chapter one</span>
+          <Arrow />
+        </Link>
+      </div>
+
+      {/* Phones (owner, 1 Dec 2026): the horse stands in the middle of the frame, so the motto and "Begin at chapter one" move down onto
+          the ground below it instead of running behind it. Same words; the horse and the picture are unchanged. */}
+      <div className="tone-photo absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-1 px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center md:hidden">
+        <p className="font-serif text-xs italic text-bone/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.9)]">
+          {entity.motto}. {entity.mottoEn}.
+        </p>
+        <Link href="/legend" className="inline-flex min-h-11 items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.22em] text-gold transition-colors hover:text-bone [text-shadow:0_1px_8px_rgba(0,0,0,0.9)]">
           <span>Begin at chapter one</span>
           <Arrow />
         </Link>
