@@ -12,8 +12,8 @@ import type { RecipeName } from "@/lib/motion/dither";
  *
  * Every slot's own picture comes from the 1 Dec Gemini pack (docs/reference/generation/GEMINI_PROMPTS_2026-12-01.md, jobs in
  * scripts/gemini-jobs.json) and ships as public/images/backdrops/[dither/]<slug>.webp + .avif. Until a slot's `ready` is true its
- * section renders exactly as before (painted) or on an interim picture the site already has and does not show elsewhere in this
- * form (dither, `interim`). tests/backdrops.test.mjs keeps files, flags, jobs and slugs in step.
+ * section renders exactly as before (painted) or on an interim picture the site already has (dither, `interim`): never one that the
+ * same page already shows, so no page repeats a picture (tests/backdrops.test.mjs). tests/backdrops.test.mjs keeps files, flags, jobs and slugs in step.
  */
 
 export type DitherSlot = {
@@ -37,10 +37,10 @@ export const dither = {
   "why-replay": { slug: "why-truth", route: "/why", section: "The sovereign truth · A horse cannot be deceived by an algorithm.", recipe: "inkGarden", maxLuma: 0.5, focus: "70% 45%", ready: false, interim: "nightField" },
   "why-anchor": { slug: "why-anchor", route: "/why", section: "A screen rewards speed and distraction; a horse demands presence, patience, and self-command.", recipe: "inkGarden", maxLuma: 0.5, focus: "40% 50%", ready: false, interim: "journalRein" },
   "curriculum-replay": { slug: "curriculum-trait", route: "/curriculum", section: "The warrior trait · Every drill maps to a character a leader needs.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 55%", ready: false, interim: "bgArena" },
-  "tournaments-replay": { slug: "tournaments-doctrine", route: "/tournaments", section: "The circuit doctrine · Victory belongs to the disciplined rein.", recipe: "inkGarden", maxLuma: 0.5, focus: "45% 45%", ready: false, interim: "tournCrowd" },
+  "tournaments-replay": { slug: "tournaments-doctrine", route: "/tournaments", section: "The circuit doctrine · Victory belongs to the disciplined rein.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 50%", ready: false, interim: "currTentpeg" },
   "fleet-replay": { slug: "fleet-registry", route: "/fleet", section: "Beyond the registry · No two horses tell the same story.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 38%", ready: false, interim: "ledgerBond" },
   "cadets-replay": { slug: "cadets-hello", route: "/cadets", section: "The first lesson, remembered · Confidence begins with a quiet hello.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 50%", ready: false, interim: "bondField" },
-  "parents-replay": { slug: "parents-vow", route: "/parents", section: "The guardian vow · You watch them discover who they are.", recipe: "inkGarden", maxLuma: 0.5, focus: "62% 50%", ready: false, interim: "parentsRail" },
+  "parents-replay": { slug: "parents-vow", route: "/parents", section: "The guardian vow · You watch them discover who they are.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 30%", ready: false, interim: "cadetZayd" },
   "desert-ancestry": { slug: "legend-arabian", route: "/legend", section: "The Desert Ancestry · Before the crest of Marwar, there was the wind of Arabia.", recipe: "portraitArt", maxLuma: 1, focus: "66% 45%", ready: false, interim: "rearing" },
 } satisfies Record<string, DitherSlot>;
 

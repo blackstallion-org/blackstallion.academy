@@ -2299,7 +2299,8 @@ progress in another session. Not tested: Safari and a real phone.
     shows the flat logo at full size and bsah-emblem.glb is deleted (−1.3 MB).
   - **Dither ("Ink Garden" pulse / "Portrait art" shimmer):** lib/motion/dither.ts + components/motion/fx/DitherBackdrop.tsx (Canvas2D,
     one pixel per 9 px cell scaled by CSS, 24 fps cap, paused offscreen and in hidden tabs, still under reduced motion, nothing fetched on
-    Data Saver). Behind all six ReplayHeadline quotes and the /why anchor line (interim stills the site does not otherwise show;
+    Data Saver). Behind all six ReplayHeadline quotes and the /why anchor line (interim stills that their own page does not show; /parents and
+    /tournaments were moved off their pages' hero and slideshow pictures after the runtime review;
     measured contrast: headlines ≥ 10:1, labels ≥ 5.5:1), and a shimmering Arabian panel in the Desert Ancestry (interim `rearing`:
     Wikimedia and Openverse refused downloads from this network, so the Arabian comes from the Gemini pack). Measured: ~20 fps on screen,
     0 frames offscreen, 0 under reduced motion, no long tasks.

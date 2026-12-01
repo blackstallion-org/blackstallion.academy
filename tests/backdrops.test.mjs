@@ -55,6 +55,22 @@ test("nothing renders before delivery except the dither interims, each a differe
   for (const [id, s] of dither) assert.equal(b.ditherFor(id) === null, !s.ready && !s.interim, id);
 });
 
+test("a dither interim is never a picture its own page already shows", async () => {
+  const pageSources = {
+    "/parents": ["app/parents/page.tsx", "components/sections/parents/ParentScenes.tsx", "lib/content/parents.ts"],
+    "/tournaments": ["app/tournaments/page.tsx", "components/sections/tournaments/TournamentScenes.tsx"],
+    "/cadets": ["app/cadets/page.tsx", "components/sections/cadets/CadetScenes.tsx"],
+    "/curriculum": ["app/curriculum/page.tsx", "components/sections/curriculum/CurriculumScenes.tsx", "lib/content/curriculum.ts"],
+    "/fleet": ["app/fleet/page.tsx", "components/sections/fleet/FleetScenes.tsx"],
+    "/why": ["app/why/page.tsx", "components/sections/why/WhyScenes.tsx"],
+  };
+  for (const [, s] of dither) {
+    if (!s.interim || !pageSources[s.route]) continue;
+    const src = (await Promise.all(pageSources[s.route].map(read))).join("\n");
+    assert.ok(!new RegExp(`["']${s.interim}["']`).test(src), `${s.route} already shows ${s.interim}`);
+  }
+});
+
 test("every painted slot is wired to its section", async () => {
   const sources = (
     await Promise.all(
