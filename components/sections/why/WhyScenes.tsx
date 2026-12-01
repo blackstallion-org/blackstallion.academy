@@ -1,6 +1,8 @@
 "use client";
 
 import { ScrollRevealText } from "@/components/motion/ScrollRevealText";
+import { DitherBackdrop } from "@/components/motion/fx/DitherBackdrop";
+import { ditherFor } from "@/lib/content/backdrops";
 
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/lib/motion/reduced";
@@ -8,6 +10,7 @@ import { Fragment, useState } from "react";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
 import { Hoof, Label, ReelMark } from "@/components/film/Marks";
+import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 import { Reveal } from "@/components/film/Reveal";
 import { CompareSlider } from "@/components/sections/shared/CompareSlider";
 import { entity, reelNo } from "@/lib/content/site";
@@ -194,11 +197,34 @@ export function BigSlider() {
   );
 }
 
-/** The grounding line between the checklist and the Sovereign Truth (owner, 29 Nov 2026). */
+/**
+ * The grounding line between the checklist and the Sovereign Truth (owner, 29 Nov 2026). 1 Dec 2026 (owner): set over an
+ * ordered-dither picture that breathes ("Ink Garden", lib/content/backdrops.ts `why-anchor`), the words on a scrim.
+ */
 export function AnchorLine() {
+  const backdrop = ditherFor("why-anchor");
   return (
-    <section aria-label="The difference" className="gutter py-[clamp(4rem,10vh,7rem)]">
-      <Reveal as="p" className="t-story mx-auto max-w-3xl text-balance text-center text-[clamp(1.35rem,1.1rem+1vw,1.9rem)] italic leading-snug text-bone">
+    <section
+      aria-label="The difference"
+      data-parallax-skip
+      className={cn(
+        "gutter relative isolate overflow-hidden py-[clamp(4rem,10vh,7rem)]",
+        backdrop && "tone-photo flex min-h-[55svh] items-center bg-night",
+      )}
+    >
+      {backdrop && (
+        <>
+          <DitherBackdrop src={backdrop.src} recipe={backdrop.recipe} maxLuma={backdrop.maxLuma} focus={backdrop.focus} className="-z-10" />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,color-mix(in_srgb,var(--color-night)_78%,transparent),color-mix(in_srgb,var(--color-night)_40%,transparent))]"
+          />
+        </>
+      )}
+      <Reveal
+        as="p"
+        className="t-story relative mx-auto max-w-3xl text-balance text-center text-[clamp(1.35rem,1.1rem+1vw,1.9rem)] italic leading-snug text-bone [text-shadow:0_1px_16px_color-mix(in_srgb,var(--color-night)_85%,transparent)]"
+      >
         {why.anchor}
       </Reveal>
     </section>
@@ -208,7 +234,7 @@ export function AnchorLine() {
 /** §4 · S33 hoofprint checklist. Signature: hoofprints stamp down the list like a horse walking past. */
 export function TrainList() {
   return (
-    <section aria-labelledby="train-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
+    <PaintedBackdrop slot="why-train" aria-labelledby="train-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <div>
           <Label>The cure</Label>
@@ -228,7 +254,7 @@ export function TrainList() {
           ))}
         </ol>
       </div>
-    </section>
+    </PaintedBackdrop>
   );
 }
 
@@ -236,7 +262,7 @@ export function TrainList() {
 /** §2b · S32 the Sovereign Crucible. The core narrative engine: desert endurance, the three modern crises, the answer in the saddle. */
 export function SovereignCrucible() {
   return (
-    <section aria-labelledby="crucible-h" className="relative bg-umber/40 py-[clamp(6rem,14vh,12rem)]">
+    <PaintedBackdrop slot="why-crucible" aria-labelledby="crucible-h" className="relative py-[clamp(6rem,14vh,12rem)]" plainClassName="bg-umber/40">
       <div className="gutter">
         <Label>{crucible.label}</Label>
         <Headline id="crucible-h" className="mt-4 max-w-5xl" inscription={crucible.inscription} voice={crucible.voice} />
@@ -277,7 +303,7 @@ export function SovereignCrucible() {
           ))}
         </ol>
       </div>
-    </section>
+    </PaintedBackdrop>
   );
 }
 

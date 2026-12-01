@@ -10,6 +10,7 @@ import { posts } from "@/lib/content/journal";
 import { lore } from "@/lib/content/legend";
 import type { MediaKey } from "@/lib/content/media";
 import { reelNo } from "@/lib/content/site";
+import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/journal" },
@@ -122,13 +123,13 @@ export default function TraditionalLorePage() {
       </section>
 
       {/* The vow */}
-      <section aria-labelledby="vow-h" className="tone-dark surface-leather relative py-[clamp(6rem,14vh,11rem)]">
+      <PaintedBackdrop slot="journal-vow" aria-labelledby="vow-h" className="relative py-[clamp(6rem,14vh,11rem)]" plainClassName="tone-dark surface-leather">
         <div className="gutter">
           <Headline id="vow-h" inscription={lore.vow.inscription} voice={lore.vow.voice} voiceColor="blood" size="2" />
           <p className="t-story mt-6 max-w-xl text-lg text-sand">{lore.vow.text}</p>
-          <p className="font-mono mt-10 text-[0.65rem] tracking-[0.14em] text-dust">FOLKLORE · VARIES BY BREEDER AND REGION · NOT A SCIENTIFIC CLAIM</p>
+          <p className="font-mono mt-10 text-[0.65rem] tracking-[0.14em] text-dust">FOLKLORE · VARIES BY BREEDER AND REGION</p>
         </div>
-      </section>
+      </PaintedBackdrop>
 
       {/* Story index, in the owner's editorial style */}
       <section aria-labelledby="stories-h" className="gutter relative py-[clamp(6rem,14vh,11rem)]">

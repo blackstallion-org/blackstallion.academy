@@ -359,7 +359,7 @@ export function MovementLab({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
         {/* the title: no controls up here */}
         <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <div>
-            <p className="label text-[0.68rem] text-brass">BSAH · Scientific motion study</p>
+            <p className="label text-[0.68rem] text-brass">BSAH · Motion study</p>
             <Headline id="movement-lab-h" as={headingAs} size="3" className="mt-2" inscription="Movement laboratory" voice="horse and rider biomechanics." />
           </div>
           <p className="font-mono text-[0.7rem] uppercase leading-relaxed tracking-[0.08em] text-dust md:text-right md:tracking-[0.14em]">

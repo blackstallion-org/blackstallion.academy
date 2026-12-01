@@ -41,6 +41,8 @@ export type Scene = {
   /** A reconstructed everyday scene, labelled as an artistic interpretation. */
   interpretation?: boolean;
   sources: SourceRef[];
+  /** A page that tells this scene in full (1 Dec 2026: the Pushkar Fair). */
+  more?: { href: string; label: string };
   /** Asset ids for the background plate, the separate subject and the foreground that crosses the next join. */
   layers: { B: string; S: string; F: string };
   subject: { d: Placement; m?: Placement };

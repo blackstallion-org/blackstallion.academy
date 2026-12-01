@@ -88,7 +88,6 @@ export function UniformViewer() {
               Turn right
             </button>
           </div>
-          <p className="mt-8 text-sm text-dust">3D model generated from the academy’s uniform reference. AI-generated.</p>
         </div>
 
         <div

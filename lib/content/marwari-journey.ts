@@ -108,7 +108,7 @@ export const INTRO = {
   inscription: "The Marwari",
   voice: "would not leave the field.",
   sub: "Marwar is often translated as “the land of death”. It gave India a horse that would not die easily, and would not leave the field.",
-  note: "Twenty Rajasthani-style paintings made for this page. They illustrate the story; none of them is a historical record.",
+  note: "Twenty Rajasthani-style paintings made for this page.",
 };
 
 const img = (id: string, layer: "b" | "s" | "f") => asset(`/images/story/marwari/journey/mw${id}-${layer}.webp`);
@@ -263,7 +263,7 @@ export const SCENES: JourneyScene[] = [
       "Certain lines, known as Nachni (“born to dance”), were trained to step and prance to music with high knee action. The tradition varies from breeder to breeder and region to region.",
     ],
     status: "folklore",
-    caveat: "A tradition painted as an imagined procession, not a record of any one wedding.",
+    caveat: "A tradition painted as a procession, not a record of any one wedding.",
     alt: "A night wedding procession: a groom on a white horse under a parasol, musicians and lantern bearers around him.",
     motion: { s: { x: [-3, 3], cadence: { n: 5, amp: 0.7 } }, f: { x: [2, -3] }, fx: "lantern" },
     idle: { head: { at: [53, 43], r: [5, 13] }, pivot: [60, 49], deg: -1.6, barrel: { at: [67, 64], r: [7, 6] } },
@@ -331,7 +331,7 @@ export const SCENES: JourneyScene[] = [
       "Marwar's lancers rode for Sir Pratap Singh in the First World War, near the end of the age of cavalry.",
     ],
     status: "interpretive",
-    caveat: "An imagined period parade; it shows no particular unit, place or battle.",
+    caveat: "A period parade; it shows no particular unit, place or battle.",
     alt: "Mounted lancers in khaki with pennants ride in file past a red sandstone wall.",
     motion: { s: { x: [-7, 5] }, f: { x: [4, -5] } },
     idle: { head: { at: [68, 42], r: [4.5, 11] }, pivot: [63, 55], deg: 1.8 },

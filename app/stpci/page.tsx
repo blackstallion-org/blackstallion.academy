@@ -6,6 +6,7 @@ import { Cta, Label, ReelMark } from "@/components/film/Marks";
 import { asset } from "@/lib/content/asset";
 import { council } from "@/lib/content/council";
 import { reelNo } from "@/lib/content/site";
+import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/stpci" },
@@ -66,7 +67,7 @@ export default function CouncilPage() {
         </ol>
       </section>
 
-      <section id="stpci-pathway" aria-labelledby="stpci-pathway-h" className="relative scroll-mt-24 bg-umber py-[clamp(5rem,12vh,9rem)]">
+      <PaintedBackdrop slot="stpci-pathway" id="stpci-pathway" aria-labelledby="stpci-pathway-h" className="relative scroll-mt-24 py-[clamp(5rem,12vh,9rem)]" plainClassName="bg-umber">
         <div className="gutter">
           <Label>{council.pathway.label}</Label>
           <Headline id="stpci-pathway-h" className="mt-4 max-w-4xl" inscription={council.pathway.inscription} voice={council.pathway.voice} />
@@ -90,7 +91,7 @@ export default function CouncilPage() {
             ))}
           </div>
         </div>
-      </section>
+      </PaintedBackdrop>
     </>
   );
 }

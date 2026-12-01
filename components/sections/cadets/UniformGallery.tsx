@@ -43,7 +43,6 @@ export function UniformGallery() {
           <figcaption className="t-voice mt-4 text-xl text-bone">Shoulder to shoulder</figcaption>
         </figure>
 
-        <p className="mt-10 text-sm text-dust">AI-generated illustrations based on the academy’s visual references.</p>
       </div>
     </section>
   );

@@ -1,12 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useScroll, useTransform } from "motion/react";
+import { AcademyStamp } from "@/components/brand/AcademyStamp";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
 import { Label } from "@/components/film/Marks";
 import { r } from "@/components/film/range";
 import { assessment, classSegments, disciplines, ranks } from "@/lib/content/curriculum";
+import { useReducedMotion } from "@/lib/motion/reduced";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import { r3 } from "@/lib/round";
@@ -171,30 +173,36 @@ function Seg({ i, progress, from, to, C, R, mounted }: { i: number; progress: im
   );
 }
 
-/** §5 · S38 three stamps. Signature: three stamps hit the page one after another. */
+/**
+ * §5 · S38 three stamps. Signature: three stamps hit the page one after another. 1 Dec 2026 (owner): the plain CSS rings became the
+ * academy's own registry stamp (components/brand/AcademyStamp: the BSAH crest inked in red, pressed down once), one per grade.
+ */
 export function ThreeStamps() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
+  const reduced = useReducedMotion();
+  const [pressed, setPressed] = useState(0);
+  useEffect(() => {
+    if (!inView || reduced) return;
+    const timers = assessment.map((_, i) => window.setTimeout(() => setPressed((n) => Math.max(n, i + 1)), 200 + i * 350));
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [inView, reduced]);
   return (
     <section aria-labelledby="graded-h" className="gutter relative overflow-hidden py-[clamp(6rem,14vh,12rem)] text-center">
       <Label className="justify-center">Graded three ways</Label>
       <Headline id="graded-h" className="mx-auto mt-4" inscription="Every session," voice="sealed the same day." />
       <div ref={ref} className="mt-14 grid gap-10 sm:grid-cols-3">
         {assessment.map((a, i) => (
-          <motion.div
-            key={a.name}
-            className="mx-auto flex max-w-xs flex-col items-center"
-            initial={{ opacity: 0, scale: 1.4, rotate: -8 }}
-            animate={inView ? { opacity: 1, scale: 1, rotate: i === 1 ? 3 : -4 } : {}}
-            transition={{ duration: 0.5, ease: ease.citadel, delay: 0.2 + i * 0.35 }}
-          >
-            <div className="grid h-40 w-40 place-items-center rounded-full border-2 border-dashed border-blood/70 text-blood">
-              <div className="grid h-32 w-32 place-items-center rounded-full border border-blood/60">
-                <span className="t-inscribe text-lg tracking-[0.1em]">{a.name}</span>
-              </div>
-            </div>
+          <div key={a.name} className="mx-auto flex max-w-xs flex-col items-center">
+            <AcademyStamp
+              label={a.name.toUpperCase()}
+              pressed={(reduced && inView ? assessment.length : pressed) > i}
+              ink="var(--color-blood)"
+              title={`${a.name}: graded and sealed every session`}
+              className={cn("h-40 w-40", i === 1 ? "rotate-[12deg]" : "rotate-[4deg]")}
+            />
             <p className="mt-6 text-sand">{a.detail}</p>
-          </motion.div>
+          </div>
         ))}
       </div>
       <p className="mx-auto mt-12 max-w-xl text-sand">Grades enter the ledger the same day and appear in the parent app.</p>

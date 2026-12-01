@@ -108,7 +108,6 @@ export const editorialGalleries = {
       f("science-cadet-04", 1024, 1024, "Drive", "A cadet canters a black Marwari straight toward the camera through drifting arena dust, hands even on the reins."),
       f("science-cadet-05", 1024, 1024, "Turn", "A cadet on foot leads a black Marwari on a loose rein along a dusty track before green trees."),
     ],
-    credit: "AI-generated illustrations of the academy concept. The people and horses are fictional.",
   },
   /* /safety "Care before every ride": the five generated stable stills and their disclaimer were removed on 29 Nov 2026 (founder's
      Chapter 10 directive); the section is now components/sections/safety/StableCare.tsx (content: stableCare in academy.ts). */

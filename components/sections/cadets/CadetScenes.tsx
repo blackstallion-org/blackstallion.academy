@@ -34,7 +34,7 @@ export function CadetsTitle() {
           <Image src={asset("/images/academy-uniforms/ceremonial-reference-lyre.webp")} alt="A cadet in navy and gold ceremonial dress standing beside a black Marwari with lyre-curved ears" fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_14%]" />
           {/* Act II directive (29 Nov 2026): the label sits on a dark gradient in the photo scope, legible in both themes. */}
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/75 to-transparent" />
-          <p className="label absolute inset-x-4 bottom-4 text-bone">Sample cadet · AI placeholder</p>
+          <p className="label absolute inset-x-4 bottom-4 text-bone">Sample cadet</p>
         </motion.div>
       </div>
     </section>

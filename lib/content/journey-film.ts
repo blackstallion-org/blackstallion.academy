@@ -17,18 +17,19 @@ import { asset } from "./asset";
  * speed (frame-interpolated) so the arch and the BSAH sign stay on screen about 4 s; its last 2 s are trimmed. 30.8 s. The headline
  * ("From the desert / to the citadel gate.") no longer shows over the film (screen-reader text only).
  *
- * Soundtrack (unchanged licence): "India Epic Cinematic Music" (u_hlhpc1qr1p, Pixabay Content License) with the site's cavalry
- * gallop bed, taken from the previous cut, trimmed to the new length and faded out over the last 1.5 s; AAC 160 kb/s. The film plays
- * muted until the visitor turns its sound on. Licences: public/audio/LICENSES.md.
+ * Soundtrack (v5, 1 Dec 2026, owner): "Desert Rajasthan Folk Music" (alex-morgan, Pixabay Content License; 0:24 to 0:46, the
+ * fuller passage after the opening film's quiet start) with the site's cavalry gallop bed and a neigh at the gate; -16 LUFS, AAC
+ * 160 kb/s. The picture ends on the Black Stallion gate (21.8 s). The film plays muted until the visitor turns its sound on.
+ * Licences: public/audio/LICENSES.md.
  */
 export const journeyFilm = {
   id: "stallion",
   label: "The Marwar Journey",
-  music: { title: "India Epic Cinematic Music", author: "u_hlhpc1qr1p", licence: "Pixabay Content License" },
-  desktop: asset("/video/marwar-journey-v4.mp4"),
-  mobile: asset("/video/marwar-journey-v4-mobile.mp4"),
-  poster: asset("/video/marwar-journey-v4-poster.jpg"),
-  posterMobile: asset("/video/marwar-journey-v4-poster-mobile.jpg"),
+  music: { title: "Desert Rajasthan Folk Music", author: "alex-morgan", licence: "Pixabay Content License" },
+  desktop: asset("/video/marwar-journey-v5.mp4"),
+  mobile: asset("/video/marwar-journey-v5-mobile.mp4"),
+  poster: asset("/video/marwar-journey-v5-poster.jpg"),
+  posterMobile: asset("/video/marwar-journey-v5-poster-mobile.jpg"),
   posterAlt: "A black Marwari canters across the dunes of the Thar, sand lifting at its hooves.",
   inscription: "From the desert",
   voice: "to the citadel gate.",

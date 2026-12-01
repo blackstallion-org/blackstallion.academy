@@ -2285,3 +2285,37 @@ progress in another session. Not tested: Safari and a real phone.
     e2e 25/25 (51 routes, no page errors or CSP violations), all five mega-menus open and close with CLOSE ×, all 42 menu links
     answer 200, no "Mokila".
 
+- [x] **Session 1 Dec 2026 · Visual pass from the owner's phone-and-laptop review** (owner's decisions this session: the film takes
+  the opening film's music; image disclaimers go but real archive credits stay; the Arabian horse from a free-licence photo, else Gemini).
+  - **Marwar Journey film (/legend, /worlds):** v5 cuts at 21.8 s, just after the Black Stallion gate (the run into the palace grounds is
+    gone), 0.6 s fade to black; scored with "Desert Rajasthan Folk Music" (0:24–0:46) plus the gallop bed and a neigh at the gate, at the
+    opening film's −16 LUFS. Caption "The Marwar Journey · The Gate · Black Stallion." (no running time). v4 files removed; credits in
+    public/audio/LICENSES.md, the footer and /worlds.
+  - **Disclaimers removed:** "Artistic reconstruction", "An imagined …", "Artistic interpretation", "Illustration", "AI-generated",
+    "AI placeholder", "generated imagery", "Scientific motion study", "NOT A SCIENTIFIC CLAIM", "none of them is a historical record".
+    Kept: archive photographs' and period paintings' credits on /history/marwar, data/money/legal caveats, "Sample cadet". The painted
+    officer on /history/marwar is captioned "A Rajput officer of the period" (never named as Sir Pratap Singh).
+  - **Stamps & logo:** /curriculum "Graded three ways" uses the academy's crest stamp (AcademyStamp), pressed one after another; /about
+    shows the flat logo at full size and bsah-emblem.glb is deleted (−1.3 MB).
+  - **Dither ("Ink Garden" pulse / "Portrait art" shimmer):** lib/motion/dither.ts + components/motion/fx/DitherBackdrop.tsx (Canvas2D,
+    one pixel per 9 px cell scaled by CSS, 24 fps cap, paused offscreen and in hidden tabs, still under reduced motion, nothing fetched on
+    Data Saver). Behind all six ReplayHeadline quotes and the /why anchor line (interim stills the site does not otherwise show;
+    measured contrast: headlines ≥ 10:1, labels ≥ 5.5:1), and a shimmering Arabian panel in the Desert Ancestry (interim `rearing`:
+    Wikimedia and Openverse refused downloads from this network, so the Arabian comes from the Gemini pack). Measured: ~20 fps on screen,
+    0 frames offscreen, 0 under reduced motion, no long tasks.
+  - **Painted backdrops:** components/film/PaintedBackdrop.tsx + lib/content/backdrops.ts, wired into 17 story sections (home "Why we
+    exist", /about creed, /safety doctrine, /legend 1193 and 1576 beats and "Eight hundred years", /why crucible and train list,
+    /tournaments council, /fleet welfare, /cadets pathway, /director origin, /stpci pathway, /app pillars, /journal vow, the Pratap and
+    Lakshmibai afterwords). Each stays exactly as it was until its painting is delivered (`ready`), then sits on the painting over a
+    token scrim (globals.css `.painted-scrim-*`).
+  - **Chapter 06 · the horse roads into India:** components/sections/chapters/TradeRouteMap.tsx, an antique chart drawn in code (same
+    projection as the Desert Ancestry chart), the sea road then the dotted mountain road drawing with scroll (r()), a dhow sailing the sea
+    road, names in the site's serif; an aged-paper texture from the pack lays over it once delivered (no geography in the texture).
+  - **The Pushkar Fair** (/history/pushkar, a Chapter 06 sub-page; Archive menu, sitemap, linked from the India scroll's tenth scene):
+    a Rajasthani miniature page, copy from the scroll's own sourced scene plus well-established facts, the scroll's Pushkar painting as
+    the interim title plate; four parts whose plates appear as delivered.
+  - **Gemini pack:** docs/reference/generation/GEMINI_PROMPTS_2026-12-01.md + 38 jobs in scripts/gemini-jobs.json (17 painted
+    backdrops, 8 dither subjects incl. the Arabian, 6 curriculum cadets with their horses, 5 Pushkar miniatures, the /journal plate I
+    that repeated /why's, the chart paper); new `painted` and `dither` house styles in scripts/gemini-image.mjs.
+  - Checked: typecheck, lint (0 errors), 488 unit tests (new dither, backdrops and visual-pass-1201 tests), build; screenshots at 1440
+    and 390 of every touched section; nav clearance on the new pages.

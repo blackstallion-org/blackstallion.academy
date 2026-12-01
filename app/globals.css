@@ -416,6 +416,37 @@
     );
   }
 
+  /* Painted backdrops behind story text (owner, 1 Dec 2026; components/film/PaintedBackdrop.tsx). Stronger than the 25 % shades
+     on purpose: paragraph text sits on these paintings and must keep AA, so the darkness is deepest where the words are. */
+  .painted-scrim-left {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-night) 90%, transparent) 0%,
+      color-mix(in srgb, var(--color-night) 78%, transparent) 45%,
+      color-mix(in srgb, var(--color-night) 40%, transparent) 75%,
+      color-mix(in srgb, var(--color-night) 22%, transparent) 100%
+    );
+  }
+  .painted-scrim-center {
+    background: radial-gradient(
+      ellipse 70% 62% at 50% 50%,
+      color-mix(in srgb, var(--color-night) 84%, transparent) 0%,
+      color-mix(in srgb, var(--color-night) 62%, transparent) 65%,
+      color-mix(in srgb, var(--color-night) 36%, transparent) 100%
+    );
+  }
+  .painted-scrim-full {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-night) 82%, transparent) 0%,
+      color-mix(in srgb, var(--color-night) 74%, transparent) 50%,
+      color-mix(in srgb, var(--color-night) 86%, transparent) 100%
+    );
+  }
+  .painted :where(h2, h3, p, li) {
+    text-shadow: 0 1px 14px color-mix(in srgb, var(--color-night) 70%, transparent);
+  }
+
   /* Range input */
   .range-brass {
     appearance: none;

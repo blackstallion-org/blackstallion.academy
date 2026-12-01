@@ -10,7 +10,6 @@ import { asset } from "./asset";
  */
 const c = (name: string) => asset(`/images/campaign/trainer-parent/${name}.webp`);
 
-export const CAMPAIGN_NOTE = "AI-generated illustrations of the academy concept. The people and horses are fictional.";
 
 export type CampaignImage = { src: string; width: number; height: number; alt: string; title?: string; position?: string };
 
@@ -26,7 +25,6 @@ export const trainer = {
   lede: "A proposed uniform for the academy’s instructors: olive khaki shirt and trousers, plain epaulettes, a dark belt and an olive beret, with no badges, ranks or medals. Shown in the ring, where the teaching happens.",
   ring: { src: c("trainer-riding-ring-lesson"), width: 1672, height: 941, title: "In the ring", alt: "An instructor in an olive uniform and beret watches two cadets ride at a walk in a floodlit school arena at dusk." } as CampaignImage,
   courtyard: { src: c("trainer-courtyard-lesson"), width: 1672, height: 941, title: "Teaching a small group", alt: "An instructor in an olive uniform and beret leads a black horse and talks with parents and helmeted cadets on a shaded campus walkway." } as CampaignImage,
-  note: "Illustrations of a proposed instructor uniform, not photographs of academy staff.",
 };
 
 export const parentVisit = {

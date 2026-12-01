@@ -28,15 +28,8 @@ export default function AboutPage() {
     <>
       {/* T17 · Monogram drawn in brass */}
       <section aria-labelledby="about-h" className="gutter relative flex min-h-[100svh] flex-col items-center justify-center pt-24 text-center">
-        {/* The supplied horse-head emblem in relief (4 Nov 2026) where the brass monogram stood; the monogram is its fallback. */}
-        <ModelPlate
-          src={asset("/models/bsah-emblem.glb")}
-          label="The Black Stallion emblem: a horse's head in a shield between two pennants, in bronze relief"
-          mode="sway"
-          fill={0.95}
-          className="h-56 w-56 md:h-72 md:w-72"
-          fallback={<CrestMark size="lg" decorative className="mx-auto h-28 w-28 md:h-36 md:w-36" />}
-        />
+        {/* 1 Dec 2026 (owner): the logo itself, at full size. The 3D emblem (bsah-emblem.glb) blurred the crest's lettering, so it is gone. */}
+        <CrestMark size="lg" className="mx-auto h-56 w-56 md:h-72 md:w-72" />
         <p className="label mt-10 text-brass">Credits · Behind the camera</p>
         <Headline id="about-h" as="h1" size="1" animate="mount" delay={0.8} className="mx-auto mt-4" inscription="Dominus Sui," voice="dominus equi." />
         <ScrollRevealText className="t-story mt-6 text-sand">{entity.mottoEn}.</ScrollRevealText>

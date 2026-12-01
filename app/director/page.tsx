@@ -8,6 +8,7 @@ import { letter, truths } from "@/lib/content/academy";
 import { director } from "@/lib/content/director";
 import { ChapterNote } from "@/components/sections/chapters/ChapterNote";
 import { directorLeadership } from "@/lib/content/chapters";
+import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/director" },
@@ -80,7 +81,7 @@ export default function DirectorPage() {
       </section>
 
       {/* The Origin (owner's founding story, 29 Nov 2026): why the academy exists, between his role and his leadership. */}
-      <section aria-labelledby="origin-h" className="gutter relative border-t border-line py-[clamp(5rem,12vh,9rem)]">
+      <PaintedBackdrop slot="director-origin" aria-labelledby="origin-h" className="gutter relative border-t border-line py-[clamp(5rem,12vh,9rem)]">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
           <div>
             <Label>{director.origin.label}</Label>
@@ -97,7 +98,7 @@ export default function DirectorPage() {
             ))}
           </div>
         </div>
-      </section>
+      </PaintedBackdrop>
 
       {/* Leadership */}
       <section aria-labelledby="lead-h" className="tone-dark surface-leather relative py-[clamp(6rem,14vh,11rem)]">

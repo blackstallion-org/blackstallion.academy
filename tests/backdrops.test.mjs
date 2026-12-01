@@ -1,0 +1,79 @@
+// Pictures behind text (owner, 1 Dec 2026): lib/content/backdrops.ts slots, their files, their Gemini jobs and where they are wired.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readdirSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { loadTs, root } from "./helpers/load-ts.mjs";
+
+const read = (p) => readFile(path.join(root, p), "utf8");
+const b = await loadTs("lib/content/backdrops.ts");
+const jobs = JSON.parse(await read("scripts/gemini-jobs.json")).jobs;
+const jobByOut = new Map(jobs.map((j) => [j.out, j]));
+const painted = Object.entries(b.painted);
+const dither = Object.entries(b.dither);
+
+test("every slot has a Gemini job that ships to its file", () => {
+  for (const [, s] of painted) assert.ok(jobByOut.has(`public/images/backdrops/${s.slug}.webp`), `job for painted ${s.slug}`);
+  for (const [, s] of dither) assert.ok(jobByOut.has(`public/images/backdrops/dither/${s.slug}.webp`), `job for dither ${s.slug}`);
+  assert.ok(jobByOut.has(`public/images/backdrops/${b.mapTexture.slug}.webp`), "job for the chart paper");
+});
+
+test("a ready slot has its WebP and AVIF; a delivered file has its slot switched on", () => {
+  for (const [, s] of painted) {
+    const webp = path.join(root, `public/images/backdrops/${s.slug}.webp`);
+    if (s.ready) {
+      assert.ok(existsSync(webp) && existsSync(webp.replace(/\.webp$/, ".avif")), `${s.slug} files`);
+    } else {
+      assert.ok(!existsSync(webp), `${s.slug} is delivered: set ready: true`);
+    }
+  }
+  for (const [, s] of dither) {
+    const webp = path.join(root, `public/images/backdrops/dither/${s.slug}.webp`);
+    if (s.ready) assert.ok(existsSync(webp), `${s.slug} file`);
+    else assert.ok(!existsSync(webp), `${s.slug} is delivered: set ready: true`);
+  }
+  const folder = path.join(root, "public/images/backdrops");
+  if (existsSync(folder)) {
+    const known = new Set([...painted.map(([, s]) => s.slug), b.mapTexture.slug]);
+    for (const f of readdirSync(folder).filter((f) => f.endsWith(".webp"))) assert.ok(known.has(f.replace(/\.webp$/, "")), `unexpected ${f}`);
+  }
+});
+
+test("slugs are unique; no page carries more than four painted sections", () => {
+  const slugs = [...painted.map(([, s]) => s.slug), ...dither.map(([, s]) => `dither/${s.slug}`)];
+  assert.equal(new Set(slugs).size, slugs.length);
+  const perRoute = {};
+  for (const [, s] of painted) perRoute[s.route] = (perRoute[s.route] ?? 0) + 1;
+  for (const [route, n] of Object.entries(perRoute)) assert.ok(n <= 4, `${route} has ${n}`);
+});
+
+test("nothing renders before delivery except the dither interims, each a different picture", () => {
+  for (const [id] of painted) assert.equal(b.paintedFor(id), null, `${id} renders only once ready`);
+  const interims = dither.map(([, s]) => s.interim).filter(Boolean);
+  assert.equal(new Set(interims).size, interims.length, "no interim picture is used twice");
+  for (const [id, s] of dither) assert.equal(b.ditherFor(id) === null, !s.ready && !s.interim, id);
+});
+
+test("every painted slot is wired to its section", async () => {
+  const sources = (
+    await Promise.all(
+      [
+        "components/sections/home/HomeDifference.tsx", "components/sections/about/MandateKineticStage.tsx", "components/sections/safety/SafetyKineticStage.tsx",
+        "components/sections/legend/MarwariOrigins.tsx", "components/sections/why/WhyScenes.tsx", "components/sections/tournaments/TournamentScenes.tsx",
+        "components/sections/fleet/WelfareEthics.tsx", "app/cadets/page.tsx", "app/director/page.tsx", "app/stpci/page.tsx",
+        "components/sections/app/AppScenes.tsx", "app/journal/page.tsx", "components/history-scroll/HistoryPages.tsx",
+      ].map(read),
+    )
+  ).join("\n");
+  for (const [id] of painted) assert.ok(sources.includes(`"${id}"`), `${id} is used by a section`);
+});
+
+test("the quotations and the Arabian panel read their dither from the slots", async () => {
+  const replay = await read("components/motion/ReplayHeadline.tsx");
+  assert.match(replay, /ditherFor\(id\)/);
+  assert.match(await read("components/sections/why/WhyScenes.tsx"), /ditherFor\("why-anchor"\)/);
+  assert.match(await read("components/sections/legend/DesertAncestry.tsx"), /ditherFor\("desert-ancestry"\)/);
+  assert.equal(b.dither["desert-ancestry"].recipe, "portraitArt");
+  for (const [id, s] of dither) if (id !== "desert-ancestry") assert.equal(s.recipe, "inkGarden", id);
+});

@@ -4,6 +4,7 @@ import { Reveal } from "@/components/film/Reveal";
 import { app } from "@/lib/content/app";
 import { reelNo } from "@/lib/content/site";
 import { PhoneShowcase } from "./PhoneShowcase";
+import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 
 /** Title card · The Sovereign App (Chapter 14, The Guardian). A leather field and the two-voice title; the phone waits for the signature scene below. */
 export function AppTitle() {
@@ -20,7 +21,7 @@ export function AppTitle() {
 /** §1 · Three audiences, one record: an editorial three-column list. */
 export function AppPillars() {
   return (
-    <section aria-labelledby="app-pillars-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
+    <PaintedBackdrop slot="app-pillars" aria-labelledby="app-pillars-h" className="gutter relative py-[clamp(6rem,14vh,12rem)]">
       <Label>Who it serves</Label>
       <Headline id="app-pillars-h" className="mt-4" inscription="One record," voice="three audiences." />
       <ol className="mt-14 grid gap-12 border-t border-line pt-10 md:grid-cols-3 md:gap-10">
@@ -32,7 +33,7 @@ export function AppPillars() {
           </Reveal>
         ))}
       </ol>
-    </section>
+    </PaintedBackdrop>
   );
 }
 
