@@ -52,6 +52,15 @@ const SUFFIX = {
     "Cinematic film still, 35mm anamorphic lens, low-key chiaroscuro, single warm key light from upper left, deep black-brown shadows, warm sepia and antique gold grade, fine dust in the air, heavy film grain, shallow depth of field, photorealistic.",
   plate:
     "An 18th-century Rajput miniature painting of the Marwar school, flat perspective, mineral pigments, burnished gold leaf, fine brushwork, aged paper, dark margins, archival museum photograph of the painting.",
+  // 1 Dec 2026 (owner): dark oil paintings behind story text (components/film/PaintedBackdrop.tsx), and subjects for the
+  // ordered-dither effect behind the quotations (components/motion/fx/DitherBackdrop.tsx).
+  painted:
+    "A dark oil painting in the manner of a 19th-century academic master: low-key umber and warm sepia, one warm light source, rich brushwork and visible canvas texture, deep soft shadows. The subject sits in the right third of the frame; the left two thirds fall into calm, low-detail shadow where lines of text will be set.",
+  // The same painting with the subject on the left, for sections whose text is set on the right (the /legend 1193 and 1576 beats).
+  paintedLeft:
+    "A dark oil painting in the manner of a 19th-century academic master: low-key umber and warm sepia, one warm light source, rich brushwork and visible canvas texture, deep soft shadows. The subject sits in the left third of the frame; the right two thirds fall into calm, low-detail shadow where lines of text will be set.",
+  dither:
+    "A photograph made for an ordered-dither effect: the subject isolated by one hard warm light against a near-black background, strong contrast and clean edges, large areas of pure black, no haze.",
   none: "",
 };
 const NO_TEXT = "No text, no lettering, no numbers, no logos, no signage, no watermark.";

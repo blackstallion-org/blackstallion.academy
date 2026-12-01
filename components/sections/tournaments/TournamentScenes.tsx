@@ -10,6 +10,7 @@ import { motion } from "motion/react";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
 import { Arrow, Label, ReelMark } from "@/components/film/Marks";
+import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 import { Reveal } from "@/components/film/Reveal";
 import { council } from "@/lib/content/council";
 import { fixtureStatusLabel, laurels, qualifyingDisciplines, tournaments } from "@/lib/content/records";
@@ -68,7 +69,7 @@ export function CircuitTitle() {
 export function CouncilCharter() {
   const c = council.charter;
   return (
-    <section id="council" aria-labelledby="council-h" className="relative scroll-mt-24 bg-umber py-[clamp(5rem,12vh,9rem)]">
+    <PaintedBackdrop slot="tournaments-council" id="council" aria-labelledby="council-h" className="relative scroll-mt-24 py-[clamp(5rem,12vh,9rem)]" plainClassName="bg-umber">
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div>
           <Label>{c.label}</Label>
@@ -84,7 +85,7 @@ export function CouncilCharter() {
           </Link>
         </div>
       </div>
-    </section>
+    </PaintedBackdrop>
   );
 }
 

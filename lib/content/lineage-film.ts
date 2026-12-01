@@ -44,6 +44,6 @@ export const lineageChapters = chapterList.map((c) => ({
 }));
 
 export const lineageCredits =
-  "The Lineage: an intro film made for the academy from the website's own paintings (generated imagery in the miniature style) " +
+  "The Lineage: an intro film made for the academy from the website's own paintings in the miniature style " +
   "and one photograph. Music: \"Desert Rajasthan Folk Music\", alex-morgan (Pixabay Content License). Horse sounds: Freesound " +
   "contributors swiftoid and craigsmith (CC0), Pixabay and Mixkit (free licences).";

@@ -46,7 +46,7 @@ const scenes: Scene[] = [
       "His name means 'ox-head', perhaps from a brand or the broad shape of his head. Ancient writers say that once Bucephalus wore his royal trappings he would accept no rider but Alexander. A partnership like that is built in ordinary days of handling, feeding and riding, long before any battle.",
     ],
     interpretation: true,
-    qualification: "The everyday scene is an artistic interpretation; the explanations of his name come from Arrian and others.",
+    qualification: "The explanations of his name come from Arrian and others.",
     sources: [{ label: "Arrian, Anabasis 5.19" }, { label: "Plutarch, Life of Alexander 6, 32" }],
     layers: L("03"),
     side: "left",

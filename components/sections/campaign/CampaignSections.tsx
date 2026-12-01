@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Headline } from "@/components/film/Headline";
-import { CAMPAIGN_NOTE, parentVisit, RING_BACKGROUND, schoolRing, trainer, type CampaignImage } from "@/lib/content/campaign";
+import { parentVisit, RING_BACKGROUND, schoolRing, trainer, type CampaignImage } from "@/lib/content/campaign";
 
 /** A captioned campaign illustration at its own proportions (no crop of heads, ears or the ring). */
 function Plate({ img, sizes, className, eager }: { img: CampaignImage; sizes: string; className?: string; eager?: boolean }) {
@@ -35,7 +35,6 @@ export function TrainerUniformGallery() {
           <Plate img={trainer.courtyard} sizes="(min-width: 1024px) 56vw, 100vw" />
         </div>
 
-        <p className="mt-10 text-sm text-dust">{trainer.note}</p>
       </div>
     </section>
   );
@@ -53,7 +52,6 @@ export function ParentRingVisit() {
           <Plate img={parentVisit.ring} sizes="(min-width: 1024px) 60vw, 100vw" />
           <Plate img={parentVisit.stable} sizes="(min-width: 1024px) 36vw, 100vw" />
         </div>
-        <p className="mt-10 text-sm text-dust">{CAMPAIGN_NOTE}</p>
       </div>
     </section>
   );
@@ -75,7 +73,6 @@ export function SchoolRingProgramme() {
           <Plate img={schoolRing.lesson} sizes="(min-width: 1024px) 60vw, 100vw" />
           <Plate img={schoolRing.care} sizes="(min-width: 1024px) 36vw, 100vw" />
         </div>
-        <p className="mt-10 text-sm text-dust">{CAMPAIGN_NOTE}</p>
       </div>
     </section>
   );

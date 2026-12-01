@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Headline } from "@/components/film/Headline";
+import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 import { Reveal } from "@/components/film/Reveal";
+import type { PaintedId } from "@/lib/content/backdrops";
 import { MarwariFilm } from "@/components/sections/legend/MarwariFilm";
 import { asset } from "@/lib/content/asset";
 import { film, origins } from "@/lib/content/marwari-origins";
@@ -18,6 +20,9 @@ const POSTER_ALT =
  *  3. five moments in the breed's making, each dated, folklore flagged as folklore, then the academy's closing commitment.
  * Facts and sources: lib/content/marwari-origins.ts.
  */
+/** Painted beats (owner, 1 Dec 2026): two of the five, so the timeline keeps a rhythm of light and dark. */
+const BEAT_BACKDROP: Record<string, PaintedId | undefined> = { "1193": "legend-1193", "1576": "legend-1576" };
+
 export function MarwariOrigins() {
   return (
     <>
@@ -66,7 +71,13 @@ export function MarwariOrigins() {
         <p id="timeline-h" className="label mb-6 text-brass">Historical Timeline · 1193 to today</p>
         <ol className="border-t border-line">
           {origins.beats.map((b, i) => (
-            <li key={b.when} className="grid gap-6 border-b border-line py-[clamp(3rem,7vh,5rem)] md:grid-cols-12 md:gap-10">
+            <PaintedBackdrop
+              as="li"
+              slot={BEAT_BACKDROP[b.when]}
+              bleed
+              key={b.when}
+              className="grid gap-6 border-b border-line py-[clamp(3rem,7vh,5rem)] md:grid-cols-12 md:gap-10"
+            >
               <Reveal className="md:col-span-4">
                 <p className="t-inscribe text-[clamp(2.4rem,5vw,4.4rem)] leading-none text-brass">{b.when}</p>
                 <p className="font-mono mt-4 text-[0.65rem] tracking-[0.16em] text-dust">
@@ -92,14 +103,14 @@ export function MarwariOrigins() {
                   </Link>
                 )}
               </Reveal>
-            </li>
+            </PaintedBackdrop>
           ))}
         </ol>
         <p className="t-ui mt-6 max-w-3xl text-xs text-dust">{origins.sources}</p>
       </section>
 
       {/* Closing: the academy carries it forward */}
-      <section aria-labelledby="carry-h" className="surface-paper relative py-[clamp(6rem,14vh,10rem)]">
+      <PaintedBackdrop slot="legend-eight-hundred" aria-labelledby="carry-h" className="relative py-[clamp(6rem,14vh,10rem)]" plainClassName="surface-paper">
         <div className="gutter grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Headline id="carry-h" size="2" inscription={origins.closing.inscription} voice={origins.closing.voice} />
@@ -114,7 +125,7 @@ export function MarwariOrigins() {
             ))}
           </ol>
         </div>
-      </section>
+      </PaintedBackdrop>
     </>
   );
 }

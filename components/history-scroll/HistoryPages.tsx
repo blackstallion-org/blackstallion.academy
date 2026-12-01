@@ -39,6 +39,8 @@ function StatuePhoto({ photo, priority }: { photo: Photo; priority?: boolean }) 
 }
 import { SceneArt, SceneReading } from "./Scene";
 import { StoryPoster } from "@/components/film/StoryPoster";
+import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
+import type { PaintedId } from "@/lib/content/backdrops";
 import "./history-scroll.css";
 
 const SHARED = ["SH01", "SH02", "SH03"];
@@ -223,6 +225,12 @@ export function AnthologyPage({ page }: { page: HistoryPage }) {
 
 /* ------------------------------------------------------------------ personal story: four chapters of two scenes */
 
+/** Painted afterwords (owner, 1 Dec 2026; lib/content/backdrops.ts): plain until each painting is delivered. */
+const AFTERWORD_BACKDROP: Record<string, PaintedId | undefined> = {
+  "/story/pratap-chetak": "story-pratap-afterword",
+  "/story/rani-lakshmibai": "story-lakshmibai-afterword",
+};
+
 export function PersonalStoryPage({ page }: { page: HistoryPage }) {
   const rosette = historyAsset("SH03");
   const nextOf = (ci: number, si: number, scene: Scene) => {
@@ -284,7 +292,7 @@ export function PersonalStoryPage({ page }: { page: HistoryPage }) {
         </section>
       )}
       {page.afterword && (
-        <section id="afterword" aria-labelledby="afterword-h" className="gutter border-t border-[var(--hs-rule)] py-[clamp(4rem,10vh,8rem)]">
+        <PaintedBackdrop slot={AFTERWORD_BACKDROP[page.route]} id="afterword" aria-labelledby="afterword-h" className="gutter border-t border-[var(--hs-rule)] py-[clamp(4rem,10vh,8rem)]">
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
             <div>
               <p className="hs-label">{page.afterword.label}</p>
@@ -301,7 +309,7 @@ export function PersonalStoryPage({ page }: { page: HistoryPage }) {
               ))}
             </div>
           </div>
-        </section>
+        </PaintedBackdrop>
       )}
       {page.covenant && <CovenantBlock covenant={page.covenant} id={`${page.route.split("/").pop()}-covenant`} />}
       <Related page={page} />

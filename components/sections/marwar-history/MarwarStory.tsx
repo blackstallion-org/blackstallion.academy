@@ -8,7 +8,7 @@ import { DriftCanvas } from "@/components/film/DriftCanvas";
 import { Headline } from "@/components/film/Headline";
 import { Cta, ReelMark } from "@/components/film/Marks";
 import { r } from "@/components/film/range";
-import { archive, archiveGaps, reconstructions, type ArchiveItem } from "@/lib/content/history/marwar-archive";
+import { archive, archiveGaps, type ArchiveItem } from "@/lib/content/history/marwar-archive";
 import { archiveSrc, chapters, hotspots, page, pratapDates, scenes, sources, treaty, type ChapterId, type PlateScene } from "@/lib/content/history/marwar";
 import { nextReel, reelNo } from "@/lib/content/site";
 import { useReducedMotion } from "@/lib/motion/reduced";
@@ -174,7 +174,6 @@ function Title() {
         <p className="mw-title-lede">{page.lede}</p>
         <p className="mw-title-note">{page.note}</p>
         <ul className="mw-legend" aria-label="The kinds of picture on this page">
-          <li className="mw-tag" data-kind="reconstruction">Artistic reconstruction</li>
           <li className="mw-tag" data-kind="painting">Period painting</li>
           <li className="mw-tag" data-kind="photograph">Archive photograph</li>
         </ul>
@@ -240,7 +239,6 @@ function Stage({ scene, inset, children }: { scene: PlateScene; inset?: boolean;
         </div>
       </div>
       <figcaption className={cn("mw-caption", !inset && "mw-wrap px-0")}>
-        <span className="mw-tag" data-kind="reconstruction">Artistic reconstruction · 2026</span>
         <span>{scene.caption}</span>
       </figcaption>
     </figure>
@@ -354,10 +352,6 @@ function Credits() {
           </table>
         </div>
         <div className="mw-credits-grid">
-          <div>
-            <h3 className="mw-h3">Reconstructions</h3>
-            <ul className="mw-list">{reconstructions.map((x) => <li key={x.id}>{x.title}. <span className="text-dust">{x.made}</span></li>)}</ul>
-          </div>
           <div>
             <h3 className="mw-h3">Not yet in the archive</h3>
             <ul className="mw-list">{archiveGaps.map((g) => <li key={g.slice(0, 24)}>{g}</li>)}</ul>

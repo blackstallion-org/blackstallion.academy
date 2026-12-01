@@ -1,4 +1,4 @@
-.section { min-height: 70svh; scroll-margin-top: 4rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.5rem, 3vw, 2.5rem); padding: clamp(5rem, 10vw, 9rem) 1.5rem; text-align: center; overflow: hidden; }
+.section { position: relative; isolation: isolate; min-height: 70svh; scroll-margin-top: 4rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.5rem, 3vw, 2.5rem); padding: clamp(5rem, 10vw, 9rem) 1.5rem; text-align: center; overflow: hidden; }
 .light { background: #e2d3c2; color: #30251e; }
 .dark { background: #171513; color: #f3ede2; }
 .label { font: 500 .68rem/1.4 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; }
@@ -6,6 +6,15 @@
 .dark .label { color: #c9a66b; }
 .headline { max-width: min(100%, var(--chapter-measure, 18ch)); font: 400 clamp(3rem, 6vw, 7rem)/var(--chapter-leading, 1.08) var(--chapter-font, var(--font-display)); letter-spacing: var(--chapter-tracking, -.025em); perspective: 800px; font-synthesis: none; padding-block: .15em; overflow-wrap: anywhere; }
 .char { display: inline-block; backface-visibility: hidden; }
+
+/* 1 Dec 2026 (owner): the quotation over an ordered-dither picture. Photo tokens (.tone-photo) in both themes; the scrim is darkest
+   behind the words so the headline and the label keep AA contrast over the brightest inked cells. */
+.photo { background: var(--color-night); color: var(--color-bone); }
+.photo .label { color: var(--color-gold); }
+.photo .label, .photo .headline { position: relative; z-index: 2; text-shadow: 0 1px 18px color-mix(in srgb, var(--color-night) 85%, transparent); }
+.scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 66% 58% at 50% 50%, color-mix(in srgb, var(--color-night) 84%, transparent) 0%, color-mix(in srgb, var(--color-night) 62%, transparent) 64%, color-mix(in srgb, var(--color-night) 34%, transparent) 100%); }
 @media (max-width: 600px) { .section { min-height: 60svh; } .headline { font-size: clamp(2.4rem, 10vw, 4rem); } }
 
 /* Dark mode */

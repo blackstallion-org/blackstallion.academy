@@ -212,6 +212,13 @@
   color-scheme: dark;
 }
 
+/* 1 Dec 2026: over a painting the bronze labels and grey captions fall under AA, so a painted section lifts them to the
+   antique gold and the warm grey of its body copy. Unlayered, like `.tone-photo`, so it wins over it. */
+.painted.tone-photo {
+  --color-brass: var(--color-gold);
+  --color-dust: var(--color-sand);
+}
+
 @layer base {
   html {
     background-color: var(--color-night);
@@ -414,6 +421,48 @@
       rgb(var(--shade-rgb) / var(--shade-mid)) 22%,
       rgb(var(--shade-rgb) / 0) 55%
     );
+  }
+
+  /* Painted backdrops behind story text (owner, 1 Dec 2026; components/film/PaintedBackdrop.tsx). Stronger than the 25 % shades
+     on purpose: paragraph text sits on these paintings and must keep AA, so the darkness is deepest where the words are. */
+  .painted-scrim-left {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-night) 94%, transparent) 0%,
+      color-mix(in srgb, var(--color-night) 88%, transparent) 62%,
+      color-mix(in srgb, var(--color-night) 56%, transparent) 86%,
+      color-mix(in srgb, var(--color-night) 36%, transparent) 100%
+    );
+  }
+  .painted-scrim-right {
+    background: linear-gradient(
+      270deg,
+      color-mix(in srgb, var(--color-night) 94%, transparent) 0%,
+      color-mix(in srgb, var(--color-night) 88%, transparent) 62%,
+      color-mix(in srgb, var(--color-night) 56%, transparent) 86%,
+      color-mix(in srgb, var(--color-night) 36%, transparent) 100%
+    );
+  }
+  .painted-scrim-center {
+    background: radial-gradient(
+      ellipse 72% 66% at 50% 50%,
+      color-mix(in srgb, var(--color-night) 90%, transparent) 0%,
+      color-mix(in srgb, var(--color-night) 74%, transparent) 65%,
+      color-mix(in srgb, var(--color-night) 48%, transparent) 100%
+    );
+  }
+  .painted-scrim-full {
+    background: color-mix(in srgb, var(--color-night) 84%, transparent);
+  }
+  /* On a phone the text runs the full width, so a side scrim would leave half of it on the bare painting. */
+  @media (max-width: 47.99rem) {
+    .painted-scrim-left,
+    .painted-scrim-right {
+      background: color-mix(in srgb, var(--color-night) 84%, transparent);
+    }
+  }
+  .painted :where(h2, h3, p, li, dd, dt) {
+    text-shadow: 0 1px 14px color-mix(in srgb, var(--color-night) 80%, transparent);
   }
 
   /* Range input */

@@ -12,12 +12,12 @@ import { r } from "@/components/film/range";
  * With `progress` (the curtain's pinned scroll) the sea lanes draw during the first half of the frame and the land routes during the
  * second, through `r()`. Without it (reduced motion, or the stacked fallback) every route is drawn in full.
  */
-const W = 1600;
-const H = 900;
+export const W = 1600;
+export const H = 900;
 
 /** Land, as simplified coastlines. Arabia on the left; Persia, Makran, Sindh and India's west coast on the right. */
-const ARABIA = "M0,0 L280,0 L320,198 L400,250 L460,342 L560,330 L652,306 L700,360 L740,410 L792,450 L700,560 L560,648 L360,738 L200,799 L60,780 L0,700 Z";
-const NORTH = "M380,0 L400,180 L460,259 L560,268 L652,281 L760,320 L892,356 L1000,362 L1080,365 L1100,396 L1140,432 L1180,470 L1220,511 L1270,500 L1304,486 L1312,497 L1312,576 L1352,702 L1392,796 L1448,900 L1600,900 L1600,0 Z";
+export const ARABIA = "M0,0 L280,0 L320,198 L400,250 L460,342 L560,330 L652,306 L700,360 L740,410 L792,450 L700,560 L560,648 L360,738 L200,799 L60,780 L0,700 Z";
+export const NORTH = "M380,0 L400,180 L460,259 L560,268 L652,281 L760,320 L892,356 L1000,362 L1080,365 L1100,396 L1140,432 L1180,470 L1220,511 L1270,500 L1304,486 L1312,497 L1312,576 L1352,702 L1392,796 L1448,900 L1600,900 L1600,0 Z";
 
 const SEA_LANES = ["M760,436 C 860,470 980,440 1084,384", "M800,466 C 940,566 1100,552 1206,476"];
 const LAND_ROUTES = ["M1094,376 C 1160,332 1236,300 1318,312", "M1236,462 C 1268,404 1296,360 1318,322", "M560,150 C 760,170 960,240 1090,360"];

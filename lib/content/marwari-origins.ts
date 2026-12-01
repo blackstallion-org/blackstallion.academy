@@ -18,14 +18,18 @@ import { asset } from "./asset";
  *  - Status today: "not at risk" (FAO 2007; DAD-IS 2020). The film's "only five thousand remain" is not repeated.
  * Not used: "national horse of India" (not an official designation), the film's "50,000 horsemen" figure, exact heights.
  */
-/** The film on /legend (owner's directive, 29 Nov 2026): the academy's own Marwar Journey, self-hosted; the YouTube film is gone. */
+/**
+ * The film on /legend (owner's directive, 29 Nov 2026): the academy's own Marwar Journey, self-hosted; the YouTube film is gone.
+ * 1 Dec 2026 (owner): v5 ends on the Black Stallion gate (21.8 s, the run into the palace grounds is cut), scored with the opening
+ * film's "Desert Rajasthan Folk Music"; the caption names the film and the gate only (no running time).
+ */
 export const film = {
   title: "The Marwar Journey",
-  desktop: asset("/video/marwar-journey-v4.mp4"),
-  mobile: asset("/video/marwar-journey-v4-mobile.mp4"),
+  desktop: asset("/video/marwar-journey-v5.mp4"),
+  mobile: asset("/video/marwar-journey-v5-mobile.mp4"),
   poster: asset("/video/stallion-plate-hd-poster.webp"),
   posterAlt: "A black Marwari stallion standing in a dark studio, its ears curving inward.",
-  caption: "The Marwar Journey · the desert, the palace and the gate · about 31 seconds · BSAH.",
+  caption: "The Marwar Journey · The Gate · Black Stallion.",
 };
 
 export const origins = {

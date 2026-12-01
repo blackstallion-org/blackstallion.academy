@@ -68,6 +68,8 @@ export const subpages: { href: string; title: string; chapter: string }[] = [
   { href: "/story/alexander-bucephalus", title: "Alexander & Bucephalus", chapter: "/icons-of-valour" },
   { href: "/history/india", title: "Horses of India", chapter: "/horses-of-india-and-the-world" },
   { href: "/history/world", title: "Horses of the World", chapter: "/horses-of-india-and-the-world" },
+  // 1 Dec 2026 (owner): the Pushkar Fair, a Rajasthani miniature page opened from the India scroll's tenth scene.
+  { href: "/history/pushkar", title: "The Pushkar Fair", chapter: "/horses-of-india-and-the-world" },
   { href: "/science", title: "What the Saddle Does", chapter: "/curriculum" },
   // 29 Nov 2026 (founder's launch directive, part 03): the Sovereign App & Portal showcase, in The Guardian's chapter.
   { href: "/app", title: "The Sovereign App", chapter: "/parents" },
@@ -271,7 +273,7 @@ export const navMenus: NavMenu[] = [
     columns: [
       column("The Marwari", ["/legend", "/anatomy", "/statue", "/history/marwar"]),
       column("Icons of Valour", ["/icons-of-valour", "/story/pratap-chetak", "/story/rani-lakshmibai", "/story/alexander-bucephalus"]),
-      column("The Archive", ["/horses-of-india-and-the-world", "/history/india", "/history/world", "/journal", introFilmEntry]),
+      column("The Archive", ["/horses-of-india-and-the-world", "/history/india", "/history/world", "/history/pushkar", "/journal", introFilmEntry]),
     ],
   },
 ];

@@ -292,3 +292,12 @@
 .hs-title--after-poster {
   padding-top: clamp(3rem, 9vh, 6rem);
 }
+
+/* Painted afterwords (owner, 1 Dec 2026; components/film/PaintedBackdrop.tsx): the scroll's ink turns light over the painting. */
+.hs .painted {
+  --hs-ink: var(--color-bone);
+  --hs-ink-soft: var(--color-sand);
+  --hs-rule: var(--color-line);
+  --hs-vermilion: var(--color-gold);
+  --hs-malachite: var(--color-gold);
+}

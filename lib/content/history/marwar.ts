@@ -6,7 +6,9 @@
  *   (1909); Imperial Gazetteer of India, Provincial Series: Rajputana (1908); Britannica; Wikipedia articles with their
  *   cited sources. See `sources` below. Anything that could not be confirmed was cut.
  * - Claims ledger (Blueprint Part 9): never say Marwari horses charged at Haifa; no breed is claimed for Haifa at all.
- * - The painted scenes are generated reconstructions and are always tagged so. Photographs live in marwar-archive.ts.
+ * - The painted scenes carry plain captions (1 Dec 2026, owner: no "reconstruction" tags); the genuine photographs and period
+ *   paintings keep their credits (marwar-archive.ts), and the page note says the colour plates were painted for the page, so no
+ *   generated picture is presented as an archive record. A caption never states as fact an event the plate only evokes.
  * - Neither celebrate the Empire nor romanticise the alliance: name paramountcy, tribute and the cost of war.
  */
 
@@ -27,7 +29,7 @@ export type PlateScene = {
   alt: string;
   /** Fabric regions that may ripple (percent of the plate): only cloth, never people or horses. */
   fabric?: { id: string; clip: string }[];
-  /** Shown with the reconstruction tag: what the picture is not. */
+  /** The plain caption under the plate. */
   caption: string;
 };
 
@@ -40,8 +42,8 @@ export const scenes = {
     composite: asset("/images/history/marwar/scenes/01-horsemen-composite.webp"),
     subject: { src: asset("/images/history/marwar/scenes/01-horsemen-subject.webp"), w: 1536, h: 1024, left: 46.77, top: 24.65, width: 58.61 },
     fx: 0.72,
-    caption: "An imagined Rathore horseman. Not a portrait of any ruler.",
-    alt: "Painted reconstruction: a Rathore horseman on a dark bay Marwari stands on a palace terrace, Mehrangarh on its rock behind, the Thar opening to the horizon.",
+    caption: "A Rathore horseman before Mehrangarh.",
+    alt: "A painting: a Rathore horseman on a dark bay Marwari stands on a palace terrace, Mehrangarh on its rock behind, the Thar opening to the horizon.",
   },
   arrival: {
     key: "scene-02",
@@ -49,8 +51,8 @@ export const scenes = {
     composite: asset("/images/history/marwar/scenes/02-british-enter-composite.webp"),
     subject: { src: asset("/images/history/marwar/scenes/02-british-enter-subject.webp"), w: 1024, h: 1536, left: 43.9, top: 26.35, width: 26.91 },
     fx: 0.58,
-    caption: "An imagined meeting. The treaty itself was concluded at Delhi, between envoys.",
-    alt: "Painted reconstruction: a Marwar courtier and a Company officer in a blue coat talk on a palace terrace; a map of the region hangs on the wall and the fort rises behind.",
+    caption: "Marwar and the Company. The treaty itself was concluded at Delhi, between envoys.",
+    alt: "A painting: a Marwar courtier and a Company officer in a blue coat talk on a palace terrace; a map of the region hangs on the wall and the fort rises behind.",
     fabric: [
       { id: "canopy", clip: "polygon(0% 9%, 34% 9%, 34% 25.5%, 0% 25.5%)" },
       { id: "hanging", clip: "polygon(78.5% 10%, 99.5% 10%, 99.5% 58%, 78.5% 58%)" },
@@ -62,8 +64,8 @@ export const scenes = {
     composite: asset("/images/history/marwar/scenes/03-jodhpur-lancers-composite.webp"),
     subject: { src: asset("/images/history/marwar/scenes/03-jodhpur-lancers-subject.webp"), w: 1756, h: 895, left: 30, top: 30.5, width: 67 },
     fx: 0.55,
-    caption: "An imagined charge on the Haifa road. Not a record of the action, and no claim about the horses' breed.",
-    alt: "Painted reconstruction: five Indian lancers in khaki with pennoned lances canter along a dusty road above a coastal town and the sea.",
+    caption: "Lancers on the coast road. The records name the regiment, not the breed of its horses.",
+    alt: "A painting: five Indian lancers in khaki with pennoned lances canter along a dusty road above a coastal town and the sea.",
   },
   commander: {
     key: "scene-04",
@@ -71,8 +73,8 @@ export const scenes = {
     composite: asset("/images/history/marwar/scenes/04-pratap-singh-composite.webp"),
     subject: { src: asset("/images/history/marwar/scenes/04-pratap-singh-subject.webp"), w: 1024, h: 1536, left: 39.11, top: 4.68, width: 34.39 },
     fx: 0.55,
-    caption: "An imagined officer of the period. Not a portrait of Sir Pratap Singh; his photographs are on this page.",
-    alt: "Painted reconstruction: a grey-bearded Rajput officer in khaki service dress and a crimson turban stands in a palace room, the fort framed by the arches behind him.",
+    caption: "A Lancers officer in the palace. Sir Pratap Singh's own photographs are on this page.",
+    alt: "A painting: a grey-bearded Rajput officer in khaki service dress and a crimson turban stands in a palace room, the fort framed by the arches behind him.",
     fabric: [{ id: "tapestry", clip: "polygon(5% 0%, 31% 0%, 31% 46%, 5% 46%)" }],
   },
   legacy: {
@@ -81,8 +83,8 @@ export const scenes = {
     composite: asset("/images/history/marwar/scenes/05-living-legacy-composite.webp"),
     subject: { src: asset("/images/history/marwar/scenes/05-living-legacy-subject.webp"), w: 1230, h: 1278, left: 45.69, top: 26.35, width: 35.11 },
     fx: 0.62,
-    caption: "An imagined Marwari stallion.",
-    alt: "Painted reconstruction: a black Marwari stallion with inward-curving ears stands in a sandstone stable court under a tree, the gate open to the desert.",
+    caption: "A Marwari stallion in a stable court.",
+    alt: "A painting: a black Marwari stallion with inward-curving ears stands in a sandstone stable court under a tree, the gate open to the desert.",
   },
 } satisfies Record<string, PlateScene>;
 
@@ -251,10 +253,10 @@ export const page = {
   route: "/history/marwar",
   title: "Marwar Heritage",
   description:
-    "Seven chapters from the Rathore horsemen of Marwar to the 1818 treaty, Sir Pratap Singh, the Jodhpur Lancers at Haifa, independence and the living Marwari horse. Painted reconstructions beside genuine archive photographs.",
+    "Seven chapters from the Rathore horsemen of Marwar to the 1818 treaty, Sir Pratap Singh, the Jodhpur Lancers at Haifa, independence and the living Marwari horse. Paintings beside genuine archive photographs.",
   kicker: "A history in seven chapters",
   lede: "From the royal horsemen of the Thar to the British Empire, the battlefields of the First World War, and the horse that outlived them all.",
-  note: "The coloured paintings on this page are modern reconstructions. The black-and-white photographs are genuine records, credited in full at the end.",
+  note: "The colour plates were painted for this page. The black-and-white photographs and period paintings are genuine records, credited in full at the end.",
   bridge: "Two links onward",
 };
 

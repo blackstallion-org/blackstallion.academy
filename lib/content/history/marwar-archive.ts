@@ -397,15 +397,6 @@ export const archiveGaps = [
   "A high-resolution plate of Marwar from James Tod's Annals and Antiquities of Rajasthan (1829–32).",
 ];
 
-/** Generated art on the page: never presented as a record. */
-export const reconstructions = [
-  { id: "scene-01", title: "A Rathore horseman before Mehrangarh", made: "Generated illustration in the Rajput miniature manner, 2026" },
-  { id: "scene-02", title: "A Marwar court receives a Company officer", made: "Generated illustration in the Rajput miniature manner, 2026" },
-  { id: "scene-03", title: "Lancers on the Haifa road", made: "Generated illustration in the Rajput miniature manner, 2026" },
-  { id: "scene-04", title: "A Rajput officer on a palace terrace", made: "Generated illustration in the Rajput miniature manner, 2026. Not a portrait." },
-  { id: "scene-05", title: "A Marwari stallion in a stable court", made: "Generated illustration in the Rajput miniature manner, 2026" },
-];
-
 export const archiveById = (id: string): ArchiveItem => {
   const item = archive.find((a) => a.id === id);
   if (!item) throw new Error(`Unknown Marwar archive id: ${id}`);

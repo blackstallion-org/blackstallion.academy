@@ -6,6 +6,7 @@ export function SafetyKineticStage() {
   return (
     <MaskedLineKineticStage
       id="safety-kinetic-stage"
+      painted="safety-doctrine"
       label="CAVALRY SHIELD DOCTRINE"
       headline="Safety is never the absence of challenge. It is the presence of absolute composure in the saddle."
       /*

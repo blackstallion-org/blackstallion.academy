@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Headline } from "@/components/film/Headline";
 import { Cta, Label } from "@/components/film/Marks";
+import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 import { Reveal } from "@/components/film/Reveal";
+import type { PaintedId } from "@/lib/content/backdrops";
 import type { ChapterNoteContent } from "@/lib/content/chapters";
 
 type Layout = "columns" | "split" | "ledger";
@@ -12,7 +14,7 @@ type Layout = "columns" | "split" | "ledger";
  * site (Blueprint Part 4): "columns" (items in three columns under the words), "split" (the words left, the items stacked
  * right), "ledger" (items as numbered rows, number and title left, line right).
  */
-export function ChapterNote({ note, layout = "columns" }: { note: ChapterNoteContent; layout?: Layout }) {
+export function ChapterNote({ note, layout = "columns", painted }: { note: ChapterNoteContent; layout?: Layout; painted?: PaintedId }) {
   const RING = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
   const head = (
     <>
@@ -48,7 +50,7 @@ export function ChapterNote({ note, layout = "columns" }: { note: ChapterNoteCon
 
   if (layout === "split") {
     return (
-      <section id={note.id} aria-labelledby={`${note.id}-h`} className="gutter relative scroll-mt-24 py-[clamp(5rem,12vh,9rem)]">
+      <PaintedBackdrop slot={painted} id={note.id} aria-labelledby={`${note.id}-h`} className="gutter relative scroll-mt-24 py-[clamp(5rem,12vh,9rem)]">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div>{head}{cta}</div>
           <ol className="border-t border-line">
@@ -61,12 +63,12 @@ export function ChapterNote({ note, layout = "columns" }: { note: ChapterNoteCon
             ))}
           </ol>
         </div>
-      </section>
+      </PaintedBackdrop>
     );
   }
   if (layout === "ledger") {
     return (
-      <section id={note.id} aria-labelledby={`${note.id}-h`} className="gutter relative scroll-mt-24 py-[clamp(5rem,12vh,9rem)]">
+      <PaintedBackdrop slot={painted} id={note.id} aria-labelledby={`${note.id}-h`} className="gutter relative scroll-mt-24 py-[clamp(5rem,12vh,9rem)]">
         {head}
         <dl className="mt-12 border-t border-line">
           {note.items.map((item, i) => (
@@ -77,11 +79,11 @@ export function ChapterNote({ note, layout = "columns" }: { note: ChapterNoteCon
           ))}
         </dl>
         {cta}
-      </section>
+      </PaintedBackdrop>
     );
   }
   return (
-    <section id={note.id} aria-labelledby={`${note.id}-h`} className="gutter relative scroll-mt-24 py-[clamp(5rem,12vh,9rem)]">
+    <PaintedBackdrop slot={painted} id={note.id} aria-labelledby={`${note.id}-h`} className="gutter relative scroll-mt-24 py-[clamp(5rem,12vh,9rem)]">
       {head}
       <ol className="mt-12 grid gap-10 border-t border-line pt-10 md:grid-cols-3">
         {note.items.map((item, i) => (
@@ -93,6 +95,6 @@ export function ChapterNote({ note, layout = "columns" }: { note: ChapterNoteCon
         ))}
       </ol>
       {cta}
-    </section>
+    </PaintedBackdrop>
   );
 }

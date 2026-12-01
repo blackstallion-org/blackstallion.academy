@@ -27,7 +27,6 @@ export function UniformCollection() {
             </figure>
           ))}
         </div>
-        <p className="mt-8 text-sm text-dust">AI-generated uniform and training illustrations based on the academy’s visual references.</p>
       </div>
     </section>
   );
