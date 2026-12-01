@@ -1,0 +1,14 @@
+{
+ "defaults": { "model": "gemini-3-pro-image", "size": "4K" },
+ "jobs": [
+  {
+   "id": "gallery-hall",
+   "group": "gallery",
+   "suffix": "none",
+   "aspect": "16:9",
+   "refs": ["scripts/gallery/guide.png", "scripts/gallery/sources/00_master_sovereign_gallery.webp", "scripts/gallery/sources/F01_empty_antique_gold_picture_frames.webp", "scripts/gallery/sources/A01_grand_sovereign_gallery_interior.webp"],
+   "out": "output/gallery/hall.webp",
+   "prompt": "Paint the first image, the layout guide, as a grand oil painting in the manner of Giovanni Paolo Panini's picture galleries: a royal equestrian gallery hall in a Rajput palace, seen in strict one-point perspective exactly as the guide draws it. Keep the guide's geometry exactly: the back wall, the two side walls, the floor, the ceiling and every frame stay in the same place, at the same size and the same angle. Every grey shape in the guide is an empty antique gilt picture frame, carved and gold like the frame in the third image, hung on the wall exactly there; inside each frame is a perfectly blank, flat, evenly mid-grey primed canvas with no picture, no marks and no pattern on it. Leave every canvas blank grey. The grey oval in the ceiling is a carved gilt coffer holding a blank grey panel, also left empty. The dark tall shape on the left wall, near the back corner, is a pair of tall carved wooden doors. Walls hung with deep wine-red damask above a carved sandstone dado; warm sandstone pilasters at the corners; a coffered sandstone vault with gilt mouldings; a polished floor of sandstone and marble in a geometric pattern, reflecting the light. Warm golden afternoon light falls from high clerestory windows on the left side of the vault, with soft dust in the beams and deep warm shadows; the light and palette of the second and fourth images: wine red, antique gold, warm sandstone and dark ink. On the floor in the middle distance, small and few: two connoisseurs in Rajput court dress and turbans looking up at the back wall, and one young cadet in a navy riding jacket with brass buttons and white breeches; none of them in front of any frame. Keep the bottom fifth of the floor in the foreground open and empty: no furniture, no people. Rich brushwork, visible canvas texture, museum masterpiece. No text, no lettering, no numbers, no signatures, no logos, no watermark."
+  }
+ ]
+}
