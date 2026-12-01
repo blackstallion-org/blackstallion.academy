@@ -2336,3 +2336,14 @@ progress in another session. Not tested: Safari and a real phone.
     the latest observer entry, holds 24.0 fps (was 20), handles a failed load and stops resizing after a CORS failure, and cancels its
     download on unmount; `preload` for `priority`, no `sizes` without `srcSet`, `Link` for the India scroll's Pushkar link; leftovers
     (reconstruction tag CSS, stale comments) cleared.
+
+- [x] **Session 1 Dec 2026 · The 38 delivered Gemini images installed** (owner's bsah-38-images.zip).
+  - Gemini's visible sparkle (48 px, 96 px in from the bottom-right corner, alpha-blended) is reversed exactly with
+    `scripts/gemini-unmark.py` and the measured alpha map `scripts/gemini-sparkle-alpha.png`; masters in output/gemini/, shipped WebP+AVIF.
+  - Switched on: all 17 painted backdrops, all 8 dither pictures (the Arabian panel now shows the generated Arabian), the chart paper,
+    the five Pushkar plates, /curriculum "Lesson by lesson" (cadets with their horses; the third-party credit line removed there) and
+    /journal plate I (`journalKala`; /why keeps `kalaPortrait`).
+  - Scrims re-chosen on the real paintings (dark, subject right): ten sections moved from the full wash to the left scrim so the
+    painting shows; /fleet welfare and /cadets pathway keep the full wash. Measured on all 24 sections at 1440/390, light/dark:
+    every body text ≥ 4.5:1, large ≥ 3:1; no 4xx under /images or /media.
+

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 /** One plate per pillar: the photograph, its numeral and where to hold the crop. */
 const plates: { image: MediaKey; numeral: string; position?: string }[] = [
-  { image: "kalaPortrait", numeral: "I" },
+  { image: "journalKala", numeral: "I" },
   { image: "legendGrey", numeral: "II" },
   { image: "nukraPortrait", numeral: "III", position: "40% 40%" },
   { image: "legendNachni", numeral: "IV" },

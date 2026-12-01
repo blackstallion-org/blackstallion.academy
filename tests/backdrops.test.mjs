@@ -48,11 +48,18 @@ test("slugs are unique; no page carries more than four painted sections", () => 
   for (const [route, n] of Object.entries(perRoute)) assert.ok(n <= 4, `${route} has ${n}`);
 });
 
-test("nothing renders before delivery except the dither interims, each a different picture", () => {
-  for (const [id] of painted) assert.equal(b.paintedFor(id), null, `${id} renders only once ready`);
+test("every slot is delivered (owner, 1 Dec 2026) and renders its own picture; interims are never repeated", () => {
+  for (const [id, s] of painted) {
+    assert.equal(s.ready, true, `${id} delivered`);
+    assert.ok(b.paintedFor(id)?.webp.endsWith(`/images/backdrops/${s.slug}.webp`), id);
+  }
+  for (const [id, s] of dither) {
+    assert.equal(s.ready, true, `${id} delivered`);
+    assert.ok(b.ditherFor(id)?.src.endsWith(`/images/backdrops/dither/${s.slug}.webp`), id);
+  }
+  assert.equal(b.mapTexture.ready, true);
   const interims = dither.map(([, s]) => s.interim).filter(Boolean);
   assert.equal(new Set(interims).size, interims.length, "no interim picture is used twice");
-  for (const [id, s] of dither) assert.equal(b.ditherFor(id) === null, !s.ready && !s.interim, id);
 });
 
 test("a dither interim is never a picture its own page already shows", async () => {

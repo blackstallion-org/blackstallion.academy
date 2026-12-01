@@ -16,7 +16,8 @@ import { asset } from "./asset";
  */
 export type PushkarPlate = { slug: string; ready: boolean; alt: string };
 
-const plate = (slug: string, alt: string): PushkarPlate => ({ slug, ready: false, alt });
+// 1 Dec 2026: all five delivered (owner, bsah-38-images.zip).
+const plate = (slug: string, alt: string): PushkarPlate => ({ slug, ready: true, alt });
 
 export const plateSrc = (p: PushkarPlate) => ({
   webp: asset(`/images/pushkar/${p.slug}.webp`),

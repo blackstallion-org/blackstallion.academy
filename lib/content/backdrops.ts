@@ -36,14 +36,14 @@ export type DitherSlot = {
 };
 
 export const dither = {
-  "why-replay": { slug: "why-truth", route: "/why", section: "The sovereign truth · A horse cannot be deceived by an algorithm.", recipe: "inkGarden", maxLuma: 0.5, focus: "70% 45%", ready: false, interim: "nightField" },
-  "why-anchor": { slug: "why-anchor", route: "/why", section: "A screen rewards speed and distraction; a horse demands presence, patience, and self-command.", recipe: "inkGarden", maxLuma: 0.5, focus: "40% 50%", ready: false, interim: "journalRein" },
-  "curriculum-replay": { slug: "curriculum-trait", route: "/curriculum", section: "The warrior trait · Every drill maps to a character a leader needs.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 55%", ready: false, interim: "bgArena" },
-  "tournaments-replay": { slug: "tournaments-doctrine", route: "/tournaments", section: "The circuit doctrine · Victory belongs to the disciplined rein.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 50%", ready: false, interim: "currTentpeg" },
-  "fleet-replay": { slug: "fleet-registry", route: "/fleet", section: "Beyond the registry · No two horses tell the same story.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 38%", ready: false, interim: "ledgerBond" },
-  "cadets-replay": { slug: "cadets-hello", route: "/cadets", section: "The first lesson, remembered · Confidence begins with a quiet hello.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 50%", ready: false, interim: "bondField" },
-  "parents-replay": { slug: "parents-vow", route: "/parents", section: "The guardian vow · You watch them discover who they are.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 30%", ready: false, interim: "cadetZayd" },
-  "desert-ancestry": { slug: "legend-arabian", route: "/legend", section: "The Desert Ancestry · Before the crest of Marwar, there was the wind of Arabia.", recipe: "portraitArt", maxLuma: 1, focus: "66% 45%", ready: false, interim: "rearing", alt: "An Arabian stallion rearing" },
+  "why-replay": { slug: "why-truth", route: "/why", section: "The sovereign truth · A horse cannot be deceived by an algorithm.", recipe: "inkGarden", maxLuma: 0.5, focus: "70% 45%", ready: true, interim: "nightField" },
+  "why-anchor": { slug: "why-anchor", route: "/why", section: "A screen rewards speed and distraction; a horse demands presence, patience, and self-command.", recipe: "inkGarden", maxLuma: 0.5, focus: "40% 50%", ready: true, interim: "journalRein" },
+  "curriculum-replay": { slug: "curriculum-trait", route: "/curriculum", section: "The warrior trait · Every drill maps to a character a leader needs.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 55%", ready: true, interim: "bgArena" },
+  "tournaments-replay": { slug: "tournaments-doctrine", route: "/tournaments", section: "The circuit doctrine · Victory belongs to the disciplined rein.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 50%", ready: true, interim: "currTentpeg" },
+  "fleet-replay": { slug: "fleet-registry", route: "/fleet", section: "Beyond the registry · No two horses tell the same story.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 38%", ready: true, interim: "ledgerBond" },
+  "cadets-replay": { slug: "cadets-hello", route: "/cadets", section: "The first lesson, remembered · Confidence begins with a quiet hello.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 50%", ready: true, interim: "bondField" },
+  "parents-replay": { slug: "parents-vow", route: "/parents", section: "The guardian vow · You watch them discover who they are.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 30%", ready: true, interim: "cadetZayd" },
+  "desert-ancestry": { slug: "legend-arabian", route: "/legend", section: "The Desert Ancestry · Before the crest of Marwar, there was the wind of Arabia.", recipe: "portraitArt", maxLuma: 1, focus: "66% 45%", ready: true, interim: "rearing", alt: "An Arabian stallion rearing" },
 } satisfies Record<string, DitherSlot>;
 
 export type DitherId = keyof typeof dither;
@@ -79,7 +79,7 @@ const p = (slug: string, route: string, section: string, scrim: Scrim, extra: Pa
   slug,
   route,
   section,
-  ready: false,
+  ready: true,
   focus: "70% 50%",
   scrim,
   ...extra,
@@ -87,23 +87,23 @@ const p = (slug: string, route: string, section: string, scrim: Scrim, extra: Pa
 
 /** Seventeen sections (no more than two painted in a row on any page; paper documents and UI-heavy sections are left as they are). */
 export const painted = {
-  "home-difference": p("home-difference", "/", "Why we exist · Not a recreational riding club. A character crucible.", "full"),
-  "about-creed": p("about-creed", "/about", "The Sovereign Creed · Master yourself first. Then the horse.", "full"),
-  "safety-doctrine": p("safety-doctrine", "/safety", "Cavalry shield doctrine · Safety is never the absence of challenge.", "full"),
+  "home-difference": p("home-difference", "/", "Why we exist · Not a recreational riding club. A character crucible.", "left"),
+  "about-creed": p("about-creed", "/about", "The Sovereign Creed · Master yourself first. Then the horse.", "left"),
+  "safety-doctrine": p("safety-doctrine", "/safety", "Cavalry shield doctrine · Safety is never the absence of challenge.", "left"),
   "legend-1193": p("legend-1193", "/legend", "1193 · Out of Kannauj, into the Thar.", "right", { focus: "30% 50%" }),
   "legend-1576": p("legend-1576", "/legend", "1576 · The horse that would not leave the field.", "right", { focus: "30% 50%" }),
-  "legend-eight-hundred": p("legend-eight-hundred", "/legend", "Eight hundred years, handed to your child.", "full"),
-  "why-crucible": p("why-crucible", "/why", "The Sovereign Crucible", "full", { sticky: true }),
+  "legend-eight-hundred": p("legend-eight-hundred", "/legend", "Eight hundred years, handed to your child.", "left"),
+  "why-crucible": p("why-crucible", "/why", "The Sovereign Crucible", "left", { sticky: true }),
   "why-train": p("why-train", "/why", "What we train for.", "left"),
-  "tournaments-council": p("tournaments-council", "/tournaments", "The governing council · School Tent Pegging Council of India (STPCI)", "full"),
+  "tournaments-council": p("tournaments-council", "/tournaments", "The governing council · School Tent Pegging Council of India (STPCI)", "left"),
   "fleet-welfare": p("fleet-welfare", "/fleet", "Welfare · the six principles", "full"),
   "cadets-pathway": p("cadets-pathway", "/cadets", "From the school arena to the federation", "full"),
   "director-origin": p("director-origin", "/director", "The Director · origin", "left"),
-  "stpci-pathway": p("stpci-pathway", "/stpci", "The federation pathway · From the school arena to the federation.", "full"),
-  "app-pillars": p("app-pillars", "/app", "One record, three audiences.", "full"),
+  "stpci-pathway": p("stpci-pathway", "/stpci", "The federation pathway · From the school arena to the federation.", "left"),
+  "app-pillars": p("app-pillars", "/app", "One record, three audiences.", "left"),
   "journal-vow": p("journal-vow", "/journal", "They called the black horse an omen. We call it a vow.", "center"),
-  "story-pratap-afterword": p("story-pratap-afterword", "/story/pratap-chetak", "Pratap & Chetak · afterword", "full"),
-  "story-lakshmibai-afterword": p("story-lakshmibai-afterword", "/story/rani-lakshmibai", "Rani Lakshmibai · afterword", "full"),
+  "story-pratap-afterword": p("story-pratap-afterword", "/story/pratap-chetak", "Pratap & Chetak · afterword", "left"),
+  "story-lakshmibai-afterword": p("story-lakshmibai-afterword", "/story/rani-lakshmibai", "Rani Lakshmibai · afterword", "left"),
 } satisfies Record<string, PaintedSlot>;
 
 export type PaintedId = keyof typeof painted;
@@ -126,4 +126,4 @@ export function paintedFor(id: PaintedId): { webp: string; avif: string; focus: 
  * so the chart drawn in code stays exact; until it is delivered the chart sits on the site's parchment.
  */
 const MAP_PAPER = "map-paper";
-export const mapTexture = { slug: MAP_PAPER, ready: false, src: asset(`/images/backdrops/${MAP_PAPER}.webp`) };
+export const mapTexture = { slug: MAP_PAPER, ready: true, src: asset(`/images/backdrops/${MAP_PAPER}.webp`) };

@@ -7,7 +7,7 @@ Prepared 1 Dec 2026 from the owner's phone-and-laptop review. One prompt per ima
 1. In the Gemini app choose **Create image** (the higher-quality image model if offered). Start a **new chat for each image** so earlier pictures do not leak in.
 2. Upload the files under **Upload first** (they are in the repo; open the link and download), then paste the prompt.
 3. Check the result against **Reject if not**. Regenerate rather than accept a near miss: ears, hands and the uniform are where these models fail.
-4. Save the full-size original (PNG or JPG) named as **Return as** and send the files back. I convert them to WebP + AVIF, switch on their slots (`lib/content/backdrops.ts`, `lib/content/pushkar.ts`, the gallery in `lib/content/marwari-editorial.ts`, the /journal plate), check 390 and 1440 px, and merge.
+4. Save the full-size original (PNG or JPG) named as **Return as** and send the files back. (Gemini's small sparkle in the corner is fine: `scripts/gemini-unmark.py` reverses it exactly before install.) I convert them to WebP + AVIF, switch on their slots (`lib/content/backdrops.ts`, `lib/content/pushkar.ts`, the gallery in `lib/content/marwari-editorial.ts`, the /journal plate), check 390 and 1440 px, and merge.
 
 **Rules for every image:** no text, digits, logos or watermarks; cadets are 10–16, in the navy BSAH uniform, helmet on when mounted; Marwari ears curve inward at the tips; Indian settings; no banners, temples, idols, religious figures or mythology; no blood or gore.
 
