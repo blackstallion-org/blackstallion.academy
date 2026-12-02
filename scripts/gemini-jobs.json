@@ -807,6 +807,230 @@
    "out": "public/images/backdrops/map-paper.webp"
   },
   {
+ claude/sleepy-darwin-xob7wb
+   "id": "peg-1-approach",
+   "group": "peg",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "The same scene in every shot of this set: a school tent-pegging lane of packed light-brown sand in the early morning, a plain two-rail wooden fence behind it, neem and gulmohar trees, a low cream-painted school building with a red-brick band far in the background, soft sun from the left. The camera is low and side-on at the rider's chest height, with the rider and horse moving left to right across the frame. The same cadet (a boy of about 14 in the navy BSAH uniform and a black helmet with the strap fastened) rides the same black Marwari stallion with a small white star on the forehead and a plain brown saddle, ears curved inward like a lyre. The lance is a plain wooden lance about nine feet long with a small steel point and no pennant, held underarm in the right hand with the grip near the rear third. The peg is a small plain wooden peg only a few centimetres wide, standing in the sand. The gallop must look natural, with the legs gathered or extended as in a real gallop, never crossed or doubled. Shot: Approach. The horse is in a controlled, balanced gallop, the lance held upright against the right shoulder with its point toward the sky, the rider's eyes on the peg that stands in the sand ahead, toward the right side of the frame. Realistic documentary photograph with natural Indian light; ordinary, lived-in and affordable, never luxury, glossy or CGI; true colours and fine film grain. No text, lettering, numbers, logos, signage or watermark anywhere, including on walls, screens and tack. People are Indian cadets aged 11 to 15 in the BSAH riding uniform: a fitted navy riding jacket with gold braid and brass buttons, cream breeches, tall black boots, and a black riding helmet with the chin strap fastened whenever mounted. Marwari horses have ears that curve inward at the tips until they nearly touch, like a lyre; never straight, never hooked. Every horse has four legs with proper hooves, one head and two ears; every person has five fingers on each hand and natural proportions. No flags, banners, temples, idols, war elephants or mythology.",
+   "out": "public/media/peg-run-approach.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-standing.webp",
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/media/eye.webp"
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "peg-2-align",
+   "group": "peg",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "The same scene in every shot of this set: a school tent-pegging lane of packed light-brown sand in the early morning, a plain two-rail wooden fence behind it, neem and gulmohar trees, a low cream-painted school building with a red-brick band far in the background, soft sun from the left. The camera is low and side-on at the rider's chest height, with the rider and horse moving left to right across the frame. The same cadet (a boy of about 14 in the navy BSAH uniform and a black helmet with the strap fastened) rides the same black Marwari stallion with a small white star on the forehead and a plain brown saddle, ears curved inward like a lyre. The lance is a plain wooden lance about nine feet long with a small steel point and no pennant, held underarm in the right hand with the grip near the rear third. The peg is a small plain wooden peg only a few centimetres wide, standing in the sand. The gallop must look natural, with the legs gathered or extended as in a real gallop, never crossed or doubled. Shot: Align. A few strides later than the Approach: the lance has come down in one smooth line and points at the peg on the sand ahead and a little below, the rider's seat still and the hand quiet, the horse running straight, sand lifting from the hooves. Realistic documentary photograph with natural Indian light; ordinary, lived-in and affordable, never luxury, glossy or CGI; true colours and fine film grain. No text, lettering, numbers, logos, signage or watermark anywhere, including on walls, screens and tack. People are Indian cadets aged 11 to 15 in the BSAH riding uniform: a fitted navy riding jacket with gold braid and brass buttons, cream breeches, tall black boots, and a black riding helmet with the chin strap fastened whenever mounted. Marwari horses have ears that curve inward at the tips until they nearly touch, like a lyre; never straight, never hooked. Every horse has four legs with proper hooves, one head and two ears; every person has five fingers on each hand and natural proportions. No flags, banners, temples, idols, war elephants or mythology.",
+   "out": "public/media/peg-run-align.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-standing.webp",
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/media/eye.webp"
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "peg-3-lift",
+   "group": "peg",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "The same scene in every shot of this set: a school tent-pegging lane of packed light-brown sand in the early morning, a plain two-rail wooden fence behind it, neem and gulmohar trees, a low cream-painted school building with a red-brick band far in the background, soft sun from the left. The camera is low and side-on at the rider's chest height, with the rider and horse moving left to right across the frame. The same cadet (a boy of about 14 in the navy BSAH uniform and a black helmet with the strap fastened) rides the same black Marwari stallion with a small white star on the forehead and a plain brown saddle, ears curved inward like a lyre. The lance is a plain wooden lance about nine feet long with a small steel point and no pennant, held underarm in the right hand with the grip near the rear third. The peg is a small plain wooden peg only a few centimetres wide, standing in the sand. The gallop must look natural, with the legs gathered or extended as in a real gallop, never crossed or doubled. Shot: Lift. The instant the lance point has taken the peg: the peg sits on the lance tip, the lance low and level ahead, grains of sand falling from the peg, the horse's stride unbroken. The camera is slightly lower than in the other shots. Realistic documentary photograph with natural Indian light; ordinary, lived-in and affordable, never luxury, glossy or CGI; true colours and fine film grain. No text, lettering, numbers, logos, signage or watermark anywhere, including on walls, screens and tack. People are Indian cadets aged 11 to 15 in the BSAH riding uniform: a fitted navy riding jacket with gold braid and brass buttons, cream breeches, tall black boots, and a black riding helmet with the chin strap fastened whenever mounted. Marwari horses have ears that curve inward at the tips until they nearly touch, like a lyre; never straight, never hooked. Every horse has four legs with proper hooves, one head and two ears; every person has five fingers on each hand and natural proportions. No flags, banners, temples, idols, war elephants or mythology.",
+   "out": "public/media/peg-run-lift.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-standing.webp",
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/media/eye.webp"
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "peg-4-carry",
+   "group": "peg",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "The same scene in every shot of this set: a school tent-pegging lane of packed light-brown sand in the early morning, a plain two-rail wooden fence behind it, neem and gulmohar trees, a low cream-painted school building with a red-brick band far in the background, soft sun from the left. The camera is low and side-on at the rider's chest height, with the rider and horse moving left to right across the frame. The same cadet (a boy of about 14 in the navy BSAH uniform and a black helmet with the strap fastened) rides the same black Marwari stallion with a small white star on the forehead and a plain brown saddle, ears curved inward like a lyre. The lance is a plain wooden lance about nine feet long with a small steel point and no pennant, held underarm in the right hand with the grip near the rear third. The peg is a small plain wooden peg only a few centimetres wide, standing in the sand. The gallop must look natural, with the legs gathered or extended as in a real gallop, never crossed or doubled. Shot: Carry. The peg is carried high on the lance tip with the lance raised ahead, the rider upright and relaxed, the horse galloping past a plain white line painted across the sand with two small white cones beside it. Realistic documentary photograph with natural Indian light; ordinary, lived-in and affordable, never luxury, glossy or CGI; true colours and fine film grain. No text, lettering, numbers, logos, signage or watermark anywhere, including on walls, screens and tack. People are Indian cadets aged 11 to 15 in the BSAH riding uniform: a fitted navy riding jacket with gold braid and brass buttons, cream breeches, tall black boots, and a black riding helmet with the chin strap fastened whenever mounted. Marwari horses have ears that curve inward at the tips until they nearly touch, like a lyre; never straight, never hooked. Every horse has four legs with proper hooves, one head and two ears; every person has five fingers on each hand and natural proportions. No flags, banners, temples, idols, war elephants or mythology.",
+   "out": "public/media/peg-run-carry.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-standing.webp",
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/media/eye.webp"
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "cctv-1-shoorveer",
+   "group": "cctv",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "A real infrared night-vision CCTV still from a modest Indian school stable block: plastered brick walls, a corrugated metal roof on steel purlins, steel-pipe stall fronts, a concrete floor, straw bedding. Monochrome grey with no colour at all, grainy, a slightly wide-angle lens with a little edge distortion and soft infrared glare, dim and even. The horse is clearly readable. Absolutely no on-screen text, timestamps, camera labels, red dots or overlays (the website adds them). Keep the horse and the action away from the corners and the bottom edge of the frame. (This chapter's monochrome look overrides the true-colours rule.) Camera 1 (Stall 3, resting): Shoorveer, a dark bay Marwari stallion with a white blaze, lies resting in deep straw in a 12 by 12 foot loose box, head down, ears turned inward. Seen from a high corner camera looking down diagonally into the box. Realistic documentary photograph with natural Indian light; ordinary, lived-in and affordable, never luxury, glossy or CGI; true colours and fine film grain. No text, lettering, numbers, logos, signage or watermark anywhere, including on walls, screens and tack. People are Indian cadets aged 11 to 15 in the BSAH riding uniform: a fitted navy riding jacket with gold braid and brass buttons, cream breeches, tall black boots, and a black riding helmet with the chin strap fastened whenever mounted. Marwari horses have ears that curve inward at the tips until they nearly touch, like a lyre; never straight, never hooked. Every horse has four legs with proper hooves, one head and two ears; every person has five fingers on each hand and natural proportions. No flags, banners, temples, idols, war elephants or mythology.",
+   "out": "public/media/cctv-1-shoorveer.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "cctv-2-ranbanka",
+   "group": "cctv",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "A real infrared night-vision CCTV still from a modest Indian school stable block: plastered brick walls, a corrugated metal roof on steel purlins, steel-pipe stall fronts, a concrete floor, straw bedding. Monochrome grey with no colour at all, grainy, a slightly wide-angle lens with a little edge distortion and soft infrared glare, dim and even. The horse is clearly readable. Absolutely no on-screen text, timestamps, camera labels, red dots or overlays (the website adds them). Keep the horse and the action away from the corners and the bottom edge of the frame. (This chapter's monochrome look overrides the true-colours rule.) Camera 2 (Arena, session): Ranbanka, a chestnut-gold Kathiawari horse, is led at a walk around a sand school at night under four LED floodlights on poles by an instructor in a cap; a plain rail fence marks the edge of the school. Seen from a high pole-mounted camera, a wide view, the horse clear in the middle third of the frame. Realistic documentary photograph with natural Indian light; ordinary, lived-in and affordable, never luxury, glossy or CGI; true colours and fine film grain. No text, lettering, numbers, logos, signage or watermark anywhere, including on walls, screens and tack. People are Indian cadets aged 11 to 15 in the BSAH riding uniform: a fitted navy riding jacket with gold braid and brass buttons, cream breeches, tall black boots, and a black riding helmet with the chin strap fastened whenever mounted. Marwari horses have ears that curve inward at the tips until they nearly touch, like a lyre; never straight, never hooked. Every horse has four legs with proper hooves, one head and two ears; every person has five fingers on each hand and natural proportions. No flags, banners, temples, idols, war elephants or mythology.",
+   "out": "public/media/cctv-2-ranbanka.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "cctv-3-zilzal",
+   "group": "cctv",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "A real infrared night-vision CCTV still from a modest Indian school stable block: plastered brick walls, a corrugated metal roof on steel purlins, steel-pipe stall fronts, a concrete floor, straw bedding. Monochrome grey with no colour at all, grainy, a slightly wide-angle lens with a little edge distortion and soft infrared glare, dim and even. The horse is clearly readable. Absolutely no on-screen text, timestamps, camera labels, red dots or overlays (the website adds them). Keep the horse and the action away from the corners and the bottom edge of the frame. (This chapter's monochrome look overrides the true-colours rule.) Camera 3 (Stall 7, resting): Zilzal, a jet-black Marwari stallion, stands quietly in his loose box resting one hind leg, head low, eyes half closed, a stainless automatic waterer on the wall. Seen from a camera mounted above the stall door, looking straight in. Realistic documentary photograph with natural Indian light; ordinary, lived-in and affordable, never luxury, glossy or CGI; true colours and fine film grain. No text, lettering, numbers, logos, signage or watermark anywhere, including on walls, screens and tack. People are Indian cadets aged 11 to 15 in the BSAH riding uniform: a fitted navy riding jacket with gold braid and brass buttons, cream breeches, tall black boots, and a black riding helmet with the chin strap fastened whenever mounted. Marwari horses have ears that curve inward at the tips until they nearly touch, like a lyre; never straight, never hooked. Every horse has four legs with proper hooves, one head and two ears; every person has five fingers on each hand and natural proportions. No flags, banners, temples, idols, war elephants or mythology.",
+   "out": "public/media/cctv-3-zilzal.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "cctv-4-gajraj",
+   "group": "cctv",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "A real infrared night-vision CCTV still from a modest Indian school stable block: plastered brick walls, a corrugated metal roof on steel purlins, steel-pipe stall fronts, a concrete floor, straw bedding. Monochrome grey with no colour at all, grainy, a slightly wide-angle lens with a little edge distortion and soft infrared glare, dim and even. The horse is clearly readable. Absolutely no on-screen text, timestamps, camera labels, red dots or overlays (the website adds them). Keep the horse and the action away from the corners and the bottom edge of the frame. (This chapter's monochrome look overrides the true-colours rule.) Camera 4 (Stall 1, night feed): Gajraj, a dapple-grey Marwari stallion, eats from a swivel feed manger in his loose box during the night feed, a feed scoop on the ledge. Seen from a camera on the side wall, a straight side-on view. Realistic documentary photograph with natural Indian light; ordinary, lived-in and affordable, never luxury, glossy or CGI; true colours and fine film grain. No text, lettering, numbers, logos, signage or watermark anywhere, including on walls, screens and tack. People are Indian cadets aged 11 to 15 in the BSAH riding uniform: a fitted navy riding jacket with gold braid and brass buttons, cream breeches, tall black boots, and a black riding helmet with the chin strap fastened whenever mounted. Marwari horses have ears that curve inward at the tips until they nearly touch, like a lyre; never straight, never hooked. Every horse has four legs with proper hooves, one head and two ears; every person has five fingers on each hand and natural proportions. No flags, banners, temples, idols, war elephants or mythology.",
+   "out": "public/media/cctv-4-gajraj.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "stalls-1-row",
+   "group": "stalls",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "An ordinary, affordable horse stable block on an Indian school campus, the kind a school can build on a modest budget. Plastered brick walls painted off-white on a low concrete plinth; one corrugated galvanised metal-sheet roof, plain and slightly weathered, with a roof extension that shades an 8 foot front corridor on slim steel-pipe columns; steel-pipe stall fronts with a plain wooden lower half-door; a smooth non-slip concrete floor with a shallow drain channel. No louvred clerestory, no designer poured concrete, no timber cladding, no stone, no luxury styling. Bright natural daylight. Shot: the whole block. Six loose boxes in a row, seen from the end of the corridor at a slight angle; two bay Marwari horses look out over the half-doors; a water tap with a bucket, a few neem trees and the edge of a sand school behind, a low school building far back. Realistic documentary photograph with natural Indian light; ordinary, lived-in and affordable, never luxury, glossy or CGI; true colours and fine film grain. No text, lettering, numbers, logos, signage or watermark anywhere, including on walls, screens and tack. People are Indian cadets aged 11 to 15 in the BSAH riding uniform: a fitted navy riding jacket with gold braid and brass buttons, cream breeches, tall black boots, and a black riding helmet with the chin strap fastened whenever mounted. Marwari horses have ears that curve inward at the tips until they nearly touch, like a lyre; never straight, never hooked. Every horse has four legs with proper hooves, one head and two ears; every person has five fingers on each hand and natural proportions. No flags, banners, temples, idols, war elephants or mythology.",
+   "out": "public/media/school-stable-row.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "stalls-2-box",
+   "group": "stalls",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "An ordinary, affordable horse stable block on an Indian school campus, the kind a school can build on a modest budget. Plastered brick walls painted off-white on a low concrete plinth; one corrugated galvanised metal-sheet roof, plain and slightly weathered, with a roof extension that shades an 8 foot front corridor on slim steel-pipe columns; steel-pipe stall fronts with a plain wooden lower half-door; a smooth non-slip concrete floor with a shallow drain channel. No louvred clerestory, no designer poured concrete, no timber cladding, no stone, no luxury styling. Bright natural daylight. Shot: inside one 12 by 12 foot loose box, seen from just inside the door: the bare metal roof underside on steel purlins above, plastered brick walls, a swivel feed manger and a stainless automatic waterer on the wall, deep clean straw, a calm bay Marwari stallion looking toward the camera, daylight falling through the grilled front. Realistic documentary photograph with natural Indian light; ordinary, lived-in and affordable, never luxury, glossy or CGI; true colours and fine film grain. No text, lettering, numbers, logos, signage or watermark anywhere, including on walls, screens and tack. People are Indian cadets aged 11 to 15 in the BSAH riding uniform: a fitted navy riding jacket with gold braid and brass buttons, cream breeches, tall black boots, and a black riding helmet with the chin strap fastened whenever mounted. Marwari horses have ears that curve inward at the tips until they nearly touch, like a lyre; never straight, never hooked. Every horse has four legs with proper hooves, one head and two ears; every person has five fingers on each hand and natural proportions. No flags, banners, temples, idols, war elephants or mythology.",
+   "out": "public/media/school-stable-box.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "poster-india-v3",
+   "group": "held",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "Indian miniature painting in the Rajput and Mughal manner: fine ink contours, opaque watercolour gouache, layered elevated perspective, painted textile patterns, restrained gold highlights, a palette of indigo, malachite green, vermilion, gold and ivory on aged paper. Key-art poster for 'Horses of India', one panorama that tells eight centuries: at the far left edge a sandstone hill fort with riders in Rajput dress on a desert road below it; in the middle a horse doctor of the Shalihotra tradition and his apprentice examining a chestnut horse on a green hill; Marwari horses with inward-curving ears grazing by a wide river; and large in the right-centre foreground a Jodhpur Lancer of 1918 in turban and lance, on a bay horse, leaping the river at full gallop. A night sky of deep indigo with a gold moon. Use the attached poster for painting style and palette only; do not copy its composition. Every horse anatomically complete (four legs, one head, two ears, a tail). The lower-left quarter stays calm and dark enough for a title. No banners, flags, war elephants, battle, text, lettering or border. Highest resolution available.",
+   "out": "output/gemini/guide-only/poster-india-v3.webp",
+   "refs": [
+    "public/images/history/india/poster.webp"
+   ],
+   "size": "4K",
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "poster-world-v3",
+   "group": "held",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "Persian and Mughal manuscript painting manner: fine ink contours, opaque gouache, a lapis sky with a gold sun, layered elevated perspective. Key-art poster for 'Horses of the World', the horse beside every civilisation in one panorama: at the left a Greek headland with a small marble temple and a horseman on the shore; across the middle a camel-and-horse caravan on a silk road through desert dunes; at the upper right a palace with domes and minarets standing below snow mountains (a Persian palace, not an Indian fort); steppe riders beside felt yurts at the far right; and large in the right-centre foreground a running herd of horses of many coats led by a grey stallion at full stretch. Use the attached poster for style and palette only; do not copy its composition. Every horse anatomically complete. The lower-left quarter stays calm and dark enough for a title. No banners, flags, battle, text, lettering or border. Highest resolution available.",
+   "out": "output/gemini/guide-only/poster-world-v3.webp",
+   "refs": [
+    "public/images/history/world/poster.webp"
+   ],
+   "size": "4K",
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "equipment-cavalry-saddle",
+   "group": "held",
+   "suffix": "none",
+   "aspect": "4:3",
+   "prompt": "A cavalry-pattern saddle on a wooden saddle stand: a raised studded cantle, a fur-lined sheepskin seat, canvas and hide panels, brass hardware, hand-stitched seams, polished but used. Studio still life on a warm parchment-and-leather backdrop, soft north-window light from the left, a little brass reflection, with the same camera height, backdrop and colour grade as the attached studio-set picture. Editorial documentary photograph, natural warm light, real material texture, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
+   "out": "public/images/equipment/studio-cavalry-saddle.webp",
+   "refs": [
+    "public/images/equipment/studio-horseshoes.webp",
+    "public/images/equipment/studio-saddle.webp"
+   ],
+   "size": "2K",
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "equipment-stirrups-stainless",
+   "group": "held",
+   "suffix": "none",
+   "aspect": "4:3",
+   "prompt": "A pair of forged stainless-steel stirrup irons, cool silver not brass, with a 12 cm wide tread holding a black shock-absorbing rubber pad, hanging from chestnut leather stirrup leathers with the buckles in focus. Studio still life on a warm parchment-and-leather backdrop, soft north-window light from the left, a little brass reflection, with the same camera height, backdrop and colour grade as the attached studio-set picture. Editorial documentary photograph, natural warm light, real material texture, shallow depth of field, warm ivory, chestnut and antique-gold tones, no CGI, no artificial glow.",
+   "out": "public/images/equipment/studio-stirrups-stainless.webp",
+   "refs": [
+    "public/images/equipment/studio-horseshoes.webp",
+    "public/images/equipment/studio-stirrups.webp"
+   ],
+   "size": "2K",
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "fleet-shoorveer-blaze",
+   "group": "held",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Editorial portrait photograph of a dark bay Marwari stallion with a full white blaze, a clear wide white band running from between the eyes all the way down the face to the muzzle (a full blaze, not a thin stripe), in three-quarter profile, characteristic gracefully curving inward ear tips, arched neck, natural glossy coat with fine individual hairs and subtle skin texture, calm attentive expression. Shot on an 85mm lens, soft natural studio key light, clean muted neutral background with no props or clutter, authentic documentary equestrian photography, realistic lighting, not CGI, not 3D render, not oversmoothed. Background: one seamless studio paper in a muted warm stone grey, evenly lit, identical to the attached backdrop picture; head, neck and chest framed in a 4:5 portrait crop, the horse's eye on the upper third.",
+   "out": "public/images/fleet/portraits/shoorveer-blaze.webp",
+   "refs": [
+    "public/images/fleet/portraits/arbudh.webp",
+    "public/images/fleet/portraits/shoorveer.webp",
+    "public/media/eye.webp"
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "lore-whorls",
+   "group": "sibling",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "A dapple-grey Marwari stallion standing in a lantern-lit sandstone stable, three-quarter view, neck gently turned toward the camera so a long, clear hair whorl running down the crest and side of the neck is plainly visible in the dappled coat, the swirl of hair catching the light. Lyre-shaped ears curling inward to nearly touch, a dark liquid eye, a traditional silver bridle with small bells at the cheekpieces. Warm low lantern light from the left, soft shadows on carved sandstone walls and an arched doorway, a little straw on the floor, calm and dignified. Vertical 4:5 composition with the head and neck in the upper two thirds and room below. No rider, no people, no other horses. Realistic documentary photograph with natural Indian light; ordinary, lived-in and affordable, never luxury, glossy or CGI; true colours and fine film grain. No text, lettering, numbers, logos, signage or watermark anywhere, including on walls, screens and tack. People are Indian cadets aged 11 to 15 in the BSAH riding uniform: a fitted navy riding jacket with gold braid and brass buttons, cream breeches, tall black boots, and a black riding helmet with the chin strap fastened whenever mounted. Marwari horses have ears that curve inward at the tips until they nearly touch, like a lyre; never straight, never hooked. Every horse has four legs with proper hooves, one head and two ears; every person has five fingers on each hand and natural proportions. No flags, banners, temples, idols, war elephants or mythology.",
+   "out": "public/media/lore-whorls.webp",
+   "refs": [
+    "public/media/legend-grey.webp",
+    "public/media/eye.webp"
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+  },
+  {
+   "id": "curr-formation-v2",
+   "group": "sibling",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "Four young BSAH cadets riding bay and black Marwari horses knee to knee in a perfectly straight line across a sand arena at golden hour, seen from a low front three-quarter angle, one clear rider-length between each pair of horses' heads, all four looking straight ahead with quiet hands and upright backs, matching rhythm, hooves lifting together, low dust drifting at ground level, the horses' lyre-shaped ears turned forward, a pink sandstone arena wall and a warm sky behind. Each cadet is an Indian boy or girl aged 11 to 15 in the navy BSAH riding uniform with a black helmet and the strap fastened. Vertical 4:5 composition, all four riders fully in frame. Realistic documentary photograph with natural Indian light; ordinary, lived-in and affordable, never luxury, glossy or CGI; true colours and fine film grain. No text, lettering, numbers, logos, signage or watermark anywhere, including on walls, screens and tack. People are Indian cadets aged 11 to 15 in the BSAH riding uniform: a fitted navy riding jacket with gold braid and brass buttons, cream breeches, tall black boots, and a black riding helmet with the chin strap fastened whenever mounted. Marwari horses have ears that curve inward at the tips until they nearly touch, like a lyre; never straight, never hooked. Every horse has four legs with proper hooves, one head and two ears; every person has five fingers on each hand and natural proportions. No flags, banners, temples, idols, war elephants or mythology.",
+   "out": "output/gemini/guide-only/curr-formation-v2.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-standing.webp",
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/media/eye.webp",
+    "public/media/curr-formation.webp"
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
+=======
    "id": "map-antique-base",
    "group": "gallery-map",
    "suffix": "none",
@@ -814,6 +1038,7 @@
    "prompt": "An antique engraved sea chart of the Arabian Sea region in the manner of an 18th-century French cartographer: the Arabian peninsula and the Red Sea mouth on the left, Persia and the Persian Gulf across the top, the west coast of India on the right with the Gulf of Cambay and the Thar desert inland. Fine copper-plate engraving in sepia and iron-gall ink on aged cream paper with foxing and soft creases; coastal water-lines following every coast, hachured mountains, tiny dotted deserts; in the open sea two great carved compass roses with rhumb lines, several Arab dhows with lateen sails and a few European carracks under sail, a sea serpent and a whale; a double-ruled border with degree ticks. Leave the cartouche panels and every label empty. Geography must read clearly: Arabia on the left, India on the right, the sea between. No text, no lettering, no numbers, no place names, no logos, no watermark.",
    "out": "public/images/backdrops/map-antique-base.webp",
    "size": "2K"
+>>>
   }
  ]
 }

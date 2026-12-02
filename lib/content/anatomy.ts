@@ -54,7 +54,8 @@ export const instrumentNodes: InstrumentNode[] = [
     legend: "Marwar riders are said to have watched the ears at night, trusting them to turn toward ambushers in the dark.",
   },
   {
-    id: "poll", name: "The Poll & Crest", region: "Balance & Softness", title: "Balance & Softness",
+    // 2 Dec 2026: this card was keyed "poll" while its hotspot is "neck", so the second point had a pin and a pill but no card.
+    id: "neck", name: "The Poll & Crest", region: "Balance & Softness", title: "Balance & Softness",
     anatomy: "The sensitive nerve junction behind the ears, and the arched crest of the neck.",
     teaches: "Responds to soft, elastic rein contact—never pulling or force.",
     benefit: "Soft hands and an upright, stacked carriage.",
@@ -96,6 +97,22 @@ export const instrumentNodes: InstrumentNode[] = [
     legend: "Stories from Marwar say the horses crossed soft sand with no iron shoes at all.",
   },
 ];
+
+/** One point of the plate: its pin, its card, and its 1-based place in the list. */
+export type PlatePoint = { id: string; film: Hotspot["film"]; node: InstrumentNode; n: number; total: number };
+
+/**
+ * The points the plate shows, in order. The pill bar, the pins on the film and the card header all read their number from this
+ * one list, so they cannot disagree (the owner saw a pill at 3/7 over a card at 4/7). A hotspot with no card is left out rather
+ * than shown empty; tests/anatomy-plate.test.mjs fails if that ever happens to one of the seven.
+ */
+export function platePoints(only?: readonly string[]): PlatePoint[] {
+  const shown = hotspots.flatMap((h) => {
+    const node = instrumentNodes.find((n) => n.id === h.id);
+    return node && (!only || only.includes(h.id)) ? [{ id: h.id, film: h.film, node }] : [];
+  });
+  return shown.map((p, i) => ({ ...p, n: i + 1, total: shown.length }));
+}
 
 export const nodeLabels = {
   anatomy: "The part",
