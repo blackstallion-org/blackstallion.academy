@@ -51,7 +51,7 @@ Both files now end on the last frame of the white-horse close-up (frame 1390, 57
 card and tail included) are `video/marwari-film-full.mp4` and `-mobile.mp4`; the trimmed files were removed. The licence above is
 still **not verified**.
 
-## Marwar Journey film soundtrack (`video/marwar-journey*.mp4`, home page and /worlds)
+## Marwar Journey film soundtrack (`video/marwar-journey*.mp4`, /legend and /worlds)
 
 | Part | Source | Licence |
 | --- | --- | --- |
@@ -64,6 +64,18 @@ on "Open Range", whose licence is unverified.
 
 17 Nov 2026: the film's picture was replaced (desert, palace, BSAH gate; `video/marwar-journey-v2*.mp4`). The same mix was carried over,
 trimmed to 28.83 s with a 1.5 s fade out; no new audio source.
+
+1 Dec 2026 (owner, v5: `video/marwar-journey-v5*.mp4`, /legend and /worlds): the picture ends on the Black Stallion gate (cut at
+21.8 s with a 0.6 s fade to black; the run into the palace grounds is gone). New music, the opening film's track:
+
+| Part | Source | Licence |
+| --- | --- | --- |
+| Music | "Desert Rajasthan Folk Music" by alex-morgan, https://pixabay.com/music/folk-desert-rajasthan-folk-music-583283/ (the 0:00 to 1:01 excerpt in `video/audio/`), 0:24 to 0:46 | Pixabay Content License: free for commercial use, no attribution required |
+| Gallop bed, neigh | `ambience/cavalry-gallop.mp3` (32 %, 0 to 19.6 s), `interactions/neigh.mp3` (at 20.2 s, as the horse reaches the gate) | as listed below |
+
+Mixed with ffmpeg (music loudnorm -18 LUFS, 0.8 s fade in, 1.8 s fade out, limiter, final loudnorm to -16.1 LUFS, the opening film's
+level); both cuts re-encoded from the v4 picture (desktop 1920×1080 CRF 22, phone 1280×720 CRF 25), AAC 160/128 kb/s. "India Epic
+Cinematic Music" is no longer used.
 
 ## Intro film soundtrack (`video/the-lineage*.mp4`, /film)
 

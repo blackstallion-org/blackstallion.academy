@@ -10,7 +10,7 @@ nothing is re-sculpted or re-textured.
 | `touch-black-horse.glb` | black horse 3d model (a black Marwari's head, a cadet's hand reaching to its muzzle) | 220 k | `/fleet` covenant frame I · Stillness |
 | `touch-bay-horse.glb` | horse 3d model (a bay head with a white blaze, a hand) | 200 k | `/fleet` covenant frame III · The touch |
 | `stpci-medal.glb` | bronze medal 3d model (the council's medal) | 220 k | `/tournaments`, beside the council line |
-| `bsah-emblem.glb` | horse head emblem 3d model (the crest in relief) | 260 k | `/about`, where the brass monogram stood |
+| `bsah-emblem.glb` | horse head emblem 3d model (the crest in relief) | 260 k | removed 1 Dec 2026 (owner): /about shows the flat logo |
 | `sealed-envelope.glb` | sealed envelope 3d model (burgundy, gold wax seal with the emblem) | 240 k | `/about`, above the Chairman's letter |
 | `cadet-statue.glb` | horse and rider statue 3d model (cadet and rearing Marwari on a plinth) | 300 k | `/statue` and `/lithos` (`STATUE_MODEL_URL`) |
 | `cadet-and-marwari.glb` | horse with rider 3d model (the same pair, no plinth) | 300 k | `/verify` title (`TorchHorseStage`) |

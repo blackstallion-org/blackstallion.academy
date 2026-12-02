@@ -30,7 +30,7 @@ export default function CadetsPage() {
       <TrainerUniformGallery />
       <Spotlights />
       {/* Chapter 12 (29 Nov 2026): intra-school meets, varsity colours and the STPCI/EFI pathway. */}
-      <ChapterNote note={hallPathway} />
+      <ChapterNote note={hallPathway} painted="cadets-pathway" />
       <DayClock />
       <CreedCard />
       <MilestoneReels />

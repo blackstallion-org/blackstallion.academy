@@ -108,7 +108,6 @@ export const editorialGalleries = {
       f("science-cadet-04", 1024, 1024, "Drive", "A cadet canters a black Marwari straight toward the camera through drifting arena dust, hands even on the reins."),
       f("science-cadet-05", 1024, 1024, "Turn", "A cadet on foot leads a black Marwari on a loose rein along a dusty track before green trees."),
     ],
-    credit: "AI-generated illustrations of the academy concept. The people and horses are fictional.",
   },
   /* /safety "Care before every ride": the five generated stable stills and their disclaimer were removed on 29 Nov 2026 (founder's
      Chapter 10 directive); the section is now components/sections/safety/StableCare.tsx (content: stableCare in academy.ts). */
@@ -121,14 +120,15 @@ export const editorialGalleries = {
     voice: "by lesson.",
     lede: "Ground work comes before the saddle: standing square, walking on the lead, waiting. Patience is the first rank.",
     photos: [
-      f("curriculum-01-original", 1290, 1290, "On the lead", "A black Marwari walks on a lead rope across sandy ground under a pale sky."),
-      f("curriculum-03", 1144, 1525, "Waiting", "A black Marwari with a blaze stands on a lead beside a river, ears pricked."),
-      f("curriculum-05", 1300, 1300, "Square", "A black Marwari stands square in dry scrub, head high."),
-      f("curriculum-02-original", 1285, 1285, "In the field", "A bay Marwari stands in an open field on a hazy morning."),
-      f("curriculum-04", 1353, 1800, "Presented", "A black Marwari with white socks stands on green grass."),
-      f("curriculum-06", 1066, 1421, "Attention", "A dark Marwari with a white blaze looks toward the camera, ears touching at the tips."),
+      // 1 Dec 2026 (owner: "these images are irrelevant… students"): cadets with their horses, generated from the 1 Dec Gemini pack
+      // (docs/reference/generation/GEMINI_PROMPTS_2026-12-01.md 02–07), so the third-party credit line no longer applies here.
+      f("curriculum-cadet-01", 1024, 1024, "On the lead", "A cadet in the navy jacket and black helmet leads a black Marwari across a sand arena in low morning sun."),
+      f("curriculum-cadet-02", 896, 1200, "Waiting", "A helmeted cadet stands quietly at a black Marwari's head in a dim stable yard, the lead rope slack."),
+      f("curriculum-cadet-03", 1024, 1024, "Square", "A cadet sits tall on a black Marwari halted square in an arena, an open-sided stable behind."),
+      f("curriculum-cadet-04", 1024, 1024, "In the field", "A helmeted cadet rides a bay Marwari at a walk across a wide dusty ground at dawn, trees in the haze behind."),
+      f("curriculum-cadet-05", 896, 1200, "Presented", "A cadet presents a black Marwari to an instructor in olive khaki at a stable door."),
+      f("curriculum-cadet-06", 896, 1200, "Attention", "A line of cadets stands at attention beside their horses in a sandstone stable yard."),
     ],
-    credit: PERMISSION,
   },
   /* /legend "Trust · Gentle by nature" (the quiet pairs: mare and foal, nose to nose, an old friend, stillness, evening) removed
      17 Nov 2026 (owner). Its five files, public/images/marwari-editorial/parents-01..05, stay on disk, unused. */

@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { asset } from "@/lib/content/asset";
 import { historyAsset } from "@/lib/content/history/assets";
@@ -82,7 +83,6 @@ export function SceneReading({ scene, heading: H, next }: ReadingProps) {
     <div className="hs-reading">
       <p className="hs-label">
         {scene.label}
-        {scene.interpretation && <span className="text-[var(--hs-malachite)]"> · Artistic interpretation</span>}
       </p>
       <H id={hid} className={`${H === "h2" ? "hs-h2" : "hs-h3"} mt-3`}>
         {scene.title}
@@ -95,6 +95,13 @@ export function SceneReading({ scene, heading: H, next }: ReadingProps) {
         ))}
       </div>
       {scene.qualification && <p className="hs-qual">{scene.qualification}</p>}
+      {scene.more && (
+        <p className="mt-5">
+          <Link className="hs-link font-[family-name:var(--font-sans)] text-[0.86rem]" href={scene.more.href}>
+            {scene.more.label}
+          </Link>
+        </p>
+      )}
       {/* Sources stay in the content files as the record; the page reads as an uninterrupted chronicle (owner, 29 Nov 2026). */}
       {next && (
         <p className="mt-5">

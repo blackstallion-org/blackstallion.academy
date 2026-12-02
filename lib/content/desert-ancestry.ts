@@ -55,15 +55,13 @@ export const desertAncestry = {
     },
   ],
   filmLabel: "The desert ancestry, in five scenes",
-  /** Interim art until the founder's keyframes are generated (docs/reference/generation/ANCESTRY.md): each frame says so. */
-  artNote: "Illustration",
   more: { label: "The full story on Chapter 01 · The Marwari", href: "/legend#desert-ancestry" },
 } as const;
 
 /**
  * The five-scene film (Part 03): captions verbatim; scene 02 is drawn in code so every label is spelled cleanly. 30 Nov 2026: scenes
  * 01, 03, 04 and 05 are the directive's keyframes, generated in Gemini from the founder's prompts (docs/reference/generation/
- * ANCESTRY.md); painted illustrations, so the credit stays "Illustration".
+ * ANCESTRY.md); painted illustrations; 1 Dec 2026 (owner) the "Illustration" credit is gone.
  */
 export const ancestryScenes: Chapter[] = [
   {
@@ -72,7 +70,6 @@ export const ancestryScenes: Chapter[] = [
     kicker: "The Arabian sands",
     title: "Forged in silence.",
     line: "“Forged in the silence of the Arabian sands—where horse and rider shared one breath.”",
-    credit: "Illustration",
   },
   {
     art: "ancestry-map",
@@ -88,7 +85,6 @@ export const ancestryScenes: Chapter[] = [
     kicker: "The union in Marwar",
     title: "Crowned in Marwar.",
     line: "“United with the hardy stock of Rajasthan, a new warhorse rose—crowned with the lyre ears of Marwar.”",
-    credit: "Illustration",
   },
   {
     photo: { src: asset("/images/desert-ancestry/04-brotherhood-v2.webp"), alt: "", position: "62% 55%" },
@@ -96,7 +92,6 @@ export const ancestryScenes: Chapter[] = [
     kicker: "Brotherhood in the saddle",
     title: "One lineage of courage.",
     line: "“One lineage of courage, balance, and quiet command across centuries of Indian horsemanship.”",
-    credit: "Illustration",
   },
   {
     photo: { src: asset("/images/desert-ancestry/05-cadet-dawn-v2.webp"), alt: "", position: "46% 50%" },
@@ -104,6 +99,5 @@ export const ancestryScenes: Chapter[] = [
     kicker: "The BSAH connection",
     title: "The living lineage.",
     line: "“Today, every BSAH cadet steps into that living lineage.”",
-    credit: "Illustration",
   },
 ];

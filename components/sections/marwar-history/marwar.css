@@ -31,7 +31,6 @@
 .mw-tag::before { content: ""; width: 0.55rem; height: 0.55rem; border: 1px solid currentColor; }
 .mw-tag[data-kind="photograph"]::before { background: currentColor; }
 .mw-tag[data-kind="painting"]::before { border-radius: 999px; }
-.mw-tag[data-kind="reconstruction"]::before { transform: rotate(45deg); }
 
 /* ---------------------------------------------------------------- chapters */
 .mw-ch { position: relative; padding-block: clamp(5rem, 13vh, 9rem); scroll-margin-top: 5rem; }
@@ -168,7 +167,7 @@
 .mw-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; font-size: 0.9rem; line-height: 1.55; }
 .mw-list a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 3px; }
 .mw-credits-grid { display: grid; gap: 2.5rem 4rem; margin-top: 3rem; }
-@media (min-width: 900px) { .mw-credits-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .mw-credits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mw-h3 { font-family: var(--font-sans); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-brass); margin: 0 0 1rem; }
 
 /* closing strip */

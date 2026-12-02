@@ -54,6 +54,7 @@ export const media = {
   legendChetak: m("legend-chetak.png", "hf_20261011_123831_2b8dbd56-ff58-4874-94f2-9f3582efc329.png", "Weathered leather tack and oxidized bronze stirrups on dark stone, wind-blown sand"),
   legendBahadur: m("legend-bahadur.png", "hf_20261011_125701_e77bf110-1d6e-4276-b777-a60ccce661b9.png", "A lone Marwari stallion silhouetted on a desert dune ridge at sunset"),
   /* Lore reel (11 Oct 2026): original studio portraits; replace with commissioned photography. */
+  journalKala: m("journal-kala.png", null, "A black Marwari stallion looks out over a weathered stable half-door, its ears curving inward", "50% 40%"),
   kalaPortrait: m("lore-kala.png", "hf_20261011_142335_cc424b5d-501a-4bc6-9af2-edce6dba169a.png", "Black-and-white portrait of a black Marwari stallion with lyre-shaped ears and a white blaze", "60% 35%"),
   nukraPortrait: m("lore-nukra.png", "hf_20261011_142423_18de8c55-e9b9-4415-970e-a1d04f0176ce.png", "A pure white Marwari horse in a dark stone courtyard at dusk", "40% 40%"),
   legendNachni: m("legend-nachni.png", "hf_20261009_133621_81837c50-d744-4170-a4c4-28e23c303420.png", "A Marwari dancing at a night wedding procession in Rajasthan"),

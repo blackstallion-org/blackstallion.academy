@@ -70,6 +70,24 @@ export const horsesOfIndiaAndTheWorld = {
       alt: "A painted frieze of horses from many civilisations.",
     },
   ] satisfies HubStory[],
+  /**
+   * The horse roads into India (owner, 1 Dec 2026: "historic old type of image… Arabian horses travelling to India"): an antique chart
+   * drawn in code (components/sections/chapters/TradeRouteMap.tsx) so every name is spelled right. Trade history only, in the words
+   * the site already uses: the Ain-i-Akbari's horses from Arabia (lib/content/desert-ancestry.ts) and the Mughal imports through
+   * Kabul and Qandahar (lib/content/history/india.ts). Routes are indicative; no borders are drawn.
+   */
+  roads: {
+    label: "The horse roads into India",
+    inscription: "Over the sea,",
+    voice: "over the passes.",
+    lede: "For centuries fine horses reached India two ways: by dhow across the Arabian Sea to the ports of Sindh and Gujarat, and by caravan over the passes through Kabul and Qandahar. In the Thar, Marwar bred its own.",
+    routes: [
+      { key: "sea", name: "The sea road", line: "Arab and Persian merchants shipped horses from the Arabian coast to India's western ports." },
+      { key: "land", name: "The mountain road", line: "Caravans brought horses from Persia and Central Asia over the passes into the plains." },
+      { key: "thar", name: "The desert stud", line: "In Marwar the Rathores bred the Marwari for the Thar." },
+    ],
+    note: "Chart drawn for this page · routes indicative, no borders",
+  },
 };
 
 /** A short scene added to a chapter by the 29 Nov 2026 directive: a label, a two-voice headline, a paragraph, items, a link. */

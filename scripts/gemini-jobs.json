@@ -280,6 +280,531 @@
    "aspect": "4:3",
    "prompt": "Editorial documentary photograph inside a sunlit, clean modern equestrian stable corridor in India. A uniformed BSAH senior riding instructor in neat khaki/olive equestrian attire checks the leather saddle fit behind the shoulder of a glossy dark bay Marwari horse, while a young Indian school cadet in a black riding helmet and navy blazer stands calmly at the horse's head holding the leather lead rein. Warm natural morning side-light, rich saddle leather and brass hardware detail, shallow depth of field, authentic 85mm lens photography, realistic skin and coat texture, no CGI, no artificial glow.",
    "out": "public/media/equipment-tack-fit.webp"
+  },
+  {
+   "id": "journal-kala",
+   "group": "repeats",
+   "suffix": "photo",
+   "aspect": "4:5",
+   "prompt": "A black Marwari stallion stands in the half-open doorway of a sandstone stable at first light, head and neck turned to look out, the light catching one eye and the edge of the mane. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. Calm, alert, a little wary. Real coat, fine hairs, documentary feel.",
+   "out": "public/media/journal-kala.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "curriculum-cadet-01",
+   "group": "curriculum",
+   "suffix": "photo",
+   "aspect": "1:1",
+   "prompt": "A young cadet (about 12) walks a black Marwari on a loose lead rope across a sand arena, looking ahead, the horse's head level beside the cadet's shoulder. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. Indian school arena setting. Real faces, natural posture, no posing for the camera.",
+   "out": "public/images/marwari-editorial/curriculum-cadet-01.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp",
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "curriculum-cadet-02",
+   "group": "curriculum",
+   "suffix": "photo",
+   "aspect": "3:4",
+   "prompt": "A young cadet (about 11) stands quietly at a black Marwari's shoulder at the mounting block, reins gathered in one gloved hand, waiting for the instructor's word. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. Indian school arena setting. Real faces, natural posture, no posing for the camera.",
+   "out": "public/images/marwari-editorial/curriculum-cadet-02.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp",
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "curriculum-cadet-03",
+   "group": "curriculum",
+   "suffix": "photo",
+   "aspect": "1:1",
+   "prompt": "A cadet (about 14) sits tall on a black Marwari halted square in the centre of a sand arena, hands still, the horse's four legs squarely under it. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. Indian school arena setting. Real faces, natural posture, no posing for the camera.",
+   "out": "public/images/marwari-editorial/curriculum-cadet-03.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp",
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "curriculum-cadet-04",
+   "group": "curriculum",
+   "suffix": "photo",
+   "aspect": "1:1",
+   "prompt": "A cadet (about 13) rides a bay Marwari at a walk across an open field on a hazy morning, a line of trees behind. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. Indian school arena setting. Real faces, natural posture, no posing for the camera.",
+   "out": "public/images/marwari-editorial/curriculum-cadet-04.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp",
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "curriculum-cadet-05",
+   "group": "curriculum",
+   "suffix": "photo",
+   "aspect": "3:4",
+   "prompt": "A cadet (about 15) stands at attention holding a black Marwari in hand for inspection while an older instructor in olive looks the horse over. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. Indian school arena setting. Real faces, natural posture, no posing for the camera.",
+   "out": "public/images/marwari-editorial/curriculum-cadet-05.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp",
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "curriculum-cadet-06",
+   "group": "curriculum",
+   "suffix": "photo",
+   "aspect": "3:4",
+   "prompt": "Three cadets (11 to 15) stand at attention in a row, each at the head of their horse, in a stable yard at dawn. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. Indian school arena setting. Real faces, natural posture, no posing for the camera.",
+   "out": "public/images/marwari-editorial/curriculum-cadet-06.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp",
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "dither-why-truth",
+   "group": "dither",
+   "suffix": "dither",
+   "aspect": "16:9",
+   "prompt": "A black Marwari's head in profile, one eye catching the light, the curve of the ear and the line of the jaw rim-lit gold. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/dither/why-truth.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ],
+   "size": "1K"
+  },
+  {
+   "id": "dither-why-anchor",
+   "group": "dither",
+   "suffix": "dither",
+   "aspect": "16:9",
+   "prompt": "A young cadet's gloved hands holding the reins lightly against a black horse's neck, the mane and the leather catching the light. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/dither/why-anchor.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ],
+   "size": "1K"
+  },
+  {
+   "id": "dither-curriculum-trait",
+   "group": "dither",
+   "suffix": "dither",
+   "aspect": "16:9",
+   "prompt": "A cadet in a navy jacket and black helmet on a dark bay Marwari at a collected trot, lance held level, seen side-on. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/dither/curriculum-trait.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ],
+   "size": "1K"
+  },
+  {
+   "id": "dither-tournaments-doctrine",
+   "group": "dither",
+   "suffix": "dither",
+   "aspect": "16:9",
+   "prompt": "The tip of a lance lifting a wooden tent peg out of the sand at the gallop, sand spraying, the rider's gloved hand on the reins at the edge of the light. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/dither/tournaments-doctrine.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ],
+   "size": "1K"
+  },
+  {
+   "id": "dither-fleet-registry",
+   "group": "dither",
+   "suffix": "dither",
+   "aspect": "16:9",
+   "prompt": "Three Marwari heads side by side over a stable door, a black, a bay and a grey, each lit from one side, ears curving inward. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/dither/fleet-registry.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ],
+   "size": "1K"
+  },
+  {
+   "id": "dither-cadets-hello",
+   "group": "dither",
+   "suffix": "dither",
+   "aspect": "16:9",
+   "prompt": "A child's open hand offered a short way from a black horse's muzzle, the horse leaning in to smell it. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/dither/cadets-hello.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ],
+   "size": "1K"
+  },
+  {
+   "id": "dither-parents-vow",
+   "group": "dither",
+   "suffix": "dither",
+   "aspect": "16:9",
+   "prompt": "A parent seen from behind at an arena rail, watching a young rider in a pool of light out in the arena. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/dither/parents-vow.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ],
+   "size": "1K"
+  },
+  {
+   "id": "dither-legend-arabian",
+   "group": "dither",
+   "suffix": "none",
+   "aspect": "4:5",
+   "prompt": "A grey Arabian stallion rearing high, forelegs striking, mane and tail thrown by a desert wind, nostrils flared, eye wild, sand lifting around its hind legs; backlit by a low sun through blowing dust, a cinematic, aggressive moment, against a dark storm sky. Real anatomy, the classic Arabian dished face and high tail. Photorealistic film still, 85mm, strong contrast, deep shadows.",
+   "out": "public/images/backdrops/dither/legend-arabian.webp",
+   "size": "1K"
+  },
+  {
+   "id": "backdrop-home-difference",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "A young cadet sits tall on a black Marwari at a halt in a sand arena at dusk, an older instructor standing at the horse's head, both quiet. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened.",
+   "out": "public/images/backdrops/home-difference.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp"
+   ]
+  },
+  {
+   "id": "backdrop-about-creed",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "A teenage girl cadet rides a bay horse at a collected walk, seen from the side, upright and calm, golden dust in the air. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened.",
+   "out": "public/images/backdrops/about-creed.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp"
+   ]
+  },
+  {
+   "id": "backdrop-safety-doctrine",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "An instructor checks a young cadet's helmet strap beside a calm saddled horse in a stable doorway, lantern light. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened.",
+   "out": "public/images/backdrops/safety-doctrine.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp"
+   ]
+  },
+  {
+   "id": "backdrop-legend-1193",
+   "group": "backdrops",
+   "suffix": "paintedLeft",
+   "aspect": "16:9",
+   "prompt": "A long column of twelfth-century Rajput horsemen and their families crossing the dunes of the Thar at dusk, horses with inward-curving ears, a dust cloud lit by the low sun. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/legend-1193.webp"
+  },
+  {
+   "id": "backdrop-legend-1576",
+   "group": "backdrops",
+   "suffix": "paintedLeft",
+   "aspect": "16:9",
+   "prompt": "A Rajput horseman on a grey stallion galloping clear of a hillside battle through smoke and dust in the Aravalli hills, the horse straining forward; no blood, no wounds shown, no weapons raised toward the viewer. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/legend-1576.webp"
+  },
+  {
+   "id": "backdrop-legend-eight-hundred",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "An elderly Marwar horseman in a white turban hands the reins of a black Marwari to a young cadet in a sandstone courtyard at golden hour. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened.",
+   "out": "public/images/backdrops/legend-eight-hundred.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp"
+   ]
+  },
+  {
+   "id": "backdrop-why-crucible",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "A cadet stands alone at a horse's head in a dim stable aisle at dawn, window light on both faces, utterly still. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened.",
+   "out": "public/images/backdrops/why-crucible.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp"
+   ]
+  },
+  {
+   "id": "backdrop-why-train",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "A cadet walks a horse past a row of tent pegs with a lance held upright while an instructor watches from the rail. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened.",
+   "out": "public/images/backdrops/why-train.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp"
+   ]
+  },
+  {
+   "id": "backdrop-tournaments-council",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "A line of mounted cadets in navy, lances upright, in front of a covered arena pavilion in the evening, plain pennons without any marks. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened.",
+   "out": "public/images/backdrops/tournaments-council.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp"
+   ]
+  },
+  {
+   "id": "backdrop-fleet-welfare",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "A veterinarian listening to a black horse's flank with a stethoscope while a groom holds the lead rope, in a whitewashed stable. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/fleet-welfare.webp"
+  },
+  {
+   "id": "backdrop-cadets-pathway",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "Cadets riding in formation across a sand arena at dawn, lances upright, the haze turning gold. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/cadets-pathway.webp"
+  },
+  {
+   "id": "backdrop-director-origin",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "A grey-moustached former cavalry instructor in olive, hands behind his back, watching an empty arena at first light. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/director-origin.webp"
+  },
+  {
+   "id": "backdrop-stpci-pathway",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "A mounted cadet at the head of a tent-pegging lane, lance lowered, the lane stretching away to a single distant peg at dawn. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. The cadet wears the academy's navy riding jacket with brass buttons, white breeches, tall black boots and a black riding helmet with its chin strap fastened.",
+   "out": "public/images/backdrops/stpci-pathway.webp",
+   "refs": [
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp"
+   ]
+  },
+  {
+   "id": "backdrop-app-pillars",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "A parent and child at a stable rail in the evening, the child pointing at a horse looking over its door, a lantern between them. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/app-pillars.webp"
+  },
+  {
+   "id": "backdrop-journal-vow",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "A black Marwari stallion stands alone in a moonlit sandstone courtyard, ears curving inward, solemn and still. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/journal-vow.webp"
+  },
+  {
+   "id": "backdrop-story-pratap-afterword",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "A Rajput warrior kneels beside a grey stallion drinking at a stream in the Aravalli hills at dusk, the horse tired but standing; no wounds shown. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/story-pratap-afterword.webp"
+  },
+  {
+   "id": "backdrop-story-lakshmibai-afterword",
+   "group": "backdrops",
+   "suffix": "painted",
+   "aspect": "16:9",
+   "prompt": "A woman rider in a nineteenth-century Maratha riding dress sits a horse at a fortress gate at dawn, dignified, the reins gathered, no weapon drawn. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/backdrops/story-lakshmibai-afterword.webp"
+  },
+  {
+   "id": "pushkar-01-fairground",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "16:9",
+   "prompt": "The fairground at Pushkar at dusk: tents, camels and horses on the sand beside a lake, a rider on a decorated white horse in the foreground. No temples, no religious figures. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-01-fairground.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-02-dunes",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "Tents and herds of camels across the dunes outside Pushkar at first light, herders in bright turbans walking the lines. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-02-dunes.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-03-horse-lines",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "A line of Marwari horses tethered at the fair; a breeder in a white turban lifts a black stallion's head to show its inward-curving ears to a buyer. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-03-horse-lines.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-04-evening-ride",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "Riders on decorated Marwari horses parade through the fairground at sunset, crowds and tents on either side. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-04-evening-ride.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-05-reading",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "An old breeder and a young rider in a navy jacket stand at a Marwari's head; the breeder points to the horse's ear. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-05-reading.webp",
+   "refs": [
+    "public/media/eye.webp",
+    "public/images/academy-uniforms/navy-mounted.webp",
+    "public/images/academy-uniforms/navy-detail.webp"
+   ]
+  },
+  {
+   "id": "pushkar-06-road-in",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "16:9",
+   "prompt": "The road in: a long caravan of camels and Marwari horses led by herders in bright turbans crosses open sand toward the town of Pushkar, the low Aravalli ridge behind, dust gold in the afternoon light. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-06-road-in.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-07-camp",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "Making camp at the fair: herders pitch a striped cloth tent on the sand, a boy tethers two Marwari horses to pegs, a woman tends a small cooking fire, camels resting behind, dusk. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-07-camp.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-08-grooming",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "Dawn grooming at the fair: a groom washes and brushes a grey Marwari stallion beside a stone water trough, water bright on its coat, other horses waiting at their pegs in the soft early light. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-08-grooming.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-09-dressing",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "Dressing the horse for the fair: two men fit an embroidered saddle cloth, silver ornaments and a tasselled red bridle on a bay Marwari, more trappings laid out on a carpet beside them. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-09-dressing.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-10-ears",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "1:1",
+   "prompt": "A close study of a black Marwari stallion's head in profile against a plain gold ground, the inward-curving ear tips almost touching, a decorated headstall, the eye calm and alert. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-10-ears.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-11-trial",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "The trial: a handler leads a chestnut Marwari out at a brisk trot along a sand lane between tents while a buyer in a white turban and his son watch closely from the side. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-11-trial.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-12-bargain",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "The bargain: a breeder and a buyer sit facing each other on a patterned carpet under a cloth awning, their hands clasped to seal the deal, the bay Marwari standing behind them; no money shown. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-12-bargain.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-13-farrier",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "The farrier at the fair: a farrier crouches to fit a shoe to a horse's hind hoof on a small anvil, a boy holds the halter of the patient Marwari, tools laid on a cloth beside him. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-13-farrier.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-14-judging",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "16:9",
+   "prompt": "The judging: decorated Marwari horses are presented one by one in an open sand ring before a row of seated judges under an awning, spectators standing along the rope around the ring. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-14-judging.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "pushkar-15-night",
+   "group": "pushkar",
+   "suffix": "plate",
+   "aspect": "4:3",
+   "prompt": "Night camp at the fair: lanterns glow among the tents, Marwari horses rest at their pegs, a herder sits by a small fire under a sky full of stars, a camel asleep nearby. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked.",
+   "out": "public/images/pushkar/pushkar-15-night.webp",
+   "refs": [
+    "public/media/eye.webp"
+   ]
+  },
+  {
+   "id": "map-paper",
+   "group": "map",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "Seamless texture of an old cartographer's paper sheet, warm ivory with soft foxing, faint tea stains, a few soft creases and worn edges; flat, evenly lit, nothing drawn on it: no lines, no coastlines, no compass, no shapes.",
+   "out": "public/images/backdrops/map-paper.webp"
   }
  ]
 }

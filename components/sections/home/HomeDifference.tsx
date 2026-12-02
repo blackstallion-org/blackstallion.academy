@@ -1,14 +1,16 @@
 import { Label } from "@/components/film/Marks";
+import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 import { difference } from "@/lib/content/home";
 import { HomeHeadline as Headline } from "./HomeTypography";
 
 /**
  * §2 The BSAH difference (owner's blueprint, 28 Nov 2026): directly under the hero, three columns that say why BSAH is a
- * syllabus-driven institution rather than a weekend riding club. Words only, on the parchment ground; one rule per column.
+ * syllabus-driven institution rather than a weekend riding club. One rule per column. 1 Dec 2026 (owner): a painted backdrop
+ * once its picture is delivered (lib/content/backdrops.ts `home-difference`).
  */
 export function HomeDifference() {
   return (
-    <section id="difference" tabIndex={-1} aria-labelledby="difference-h" className="gutter relative scroll-mt-24 outline-none py-[clamp(5rem,12vh,10rem)]">
+    <PaintedBackdrop slot="home-difference" id="difference" tabIndex={-1} aria-labelledby="difference-h" className="gutter relative scroll-mt-24 outline-none py-[clamp(5rem,12vh,10rem)]">
       <Label>{difference.label}</Label>
       <Headline id="difference-h" className="mt-4 max-w-5xl" inscription={difference.inscription} voice={difference.voice} />
       <ol className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
@@ -20,6 +22,6 @@ export function HomeDifference() {
           </li>
         ))}
       </ol>
-    </section>
+    </PaintedBackdrop>
   );
 }

@@ -13,6 +13,7 @@ export function MandateKineticStage() {
       caption={creed.caption}
       boxes={creed.boxes.map((b) => ({ ...b }))}
       tone="dark"
+      painted="about-creed"
     />
   );
 }

@@ -5,6 +5,8 @@ import { Fragment, useRef } from "react";
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
+import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
+import type { PaintedId } from "@/lib/content/backdrops";
 
 export interface KineticBoxConfig {
   id: string;
@@ -21,6 +23,8 @@ export interface MaskedLineKineticStageProps {
   /** The three principles under the headline. */
   boxes: KineticBoxConfig[];
   tone?: "dark" | "light";
+  /** A painted backdrop slot (lib/content/backdrops.ts); the section stays plain until its painting is delivered. */
+  painted?: PaintedId;
 }
 
 const rise: Variants = { out: { y: "112%" }, in: { y: "0%" } };
@@ -33,7 +37,7 @@ const draw: Variants = { out: { scaleX: 0 }, in: { scaleX: 1 } };
  * sentence of the headline is in ink and the last in gold, the same two-voice pattern as the site's headlines.
  * Reduced motion: everything is simply there.
  */
-export function MaskedLineKineticStage({ id, label, headline, caption, boxes, tone = "dark" }: MaskedLineKineticStageProps) {
+export function MaskedLineKineticStage({ id, label, headline, caption, boxes, tone = "dark", painted }: MaskedLineKineticStageProps) {
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
   const reduced = useReducedMotion();
@@ -65,10 +69,12 @@ export function MaskedLineKineticStage({ id, label, headline, caption, boxes, to
     ));
 
   return (
-    <section
+    <PaintedBackdrop
+      slot={painted}
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={cn("relative bg-night py-[clamp(5rem,12vh,10rem)] text-bone", tone === "dark" && "tone-dark")}
+      className="relative py-[clamp(5rem,12vh,10rem)] text-bone"
+      plainClassName={cn("bg-night", tone === "dark" && "tone-dark")}
     >
       <div ref={ref} className="gutter mx-auto w-full max-w-6xl">
         {label && (
@@ -126,6 +132,6 @@ export function MaskedLineKineticStage({ id, label, headline, caption, boxes, to
           ))}
         </ol>
       </div>
-    </section>
+    </PaintedBackdrop>
   );
 }

@@ -2332,3 +2332,66 @@ progress in another session. Not tested: Safari and a real phone.
   - Checked: typecheck, lint (0 errors), 474 unit tests (new: public labels, vote action), 235 database tests (16 new for the
     vote), build, e2e 28/28 (film check moved to /legend; new anonymous-vote delivery check), 0 page errors in the screenshot
     run. `scripts/test-engineering-browser.mjs` still references the old home films (stale before this session).
+
+- [x] **Session 1 Dec 2026 · Visual pass from the owner's phone-and-laptop review** (owner's decisions this session: the film takes
+  the opening film's music; image disclaimers go but real archive credits stay; the Arabian horse from a free-licence photo, else Gemini).
+  - **Marwar Journey film (/legend, /worlds):** v5 cuts at 21.8 s, just after the Black Stallion gate (the run into the palace grounds is
+    gone), 0.6 s fade to black; scored with "Desert Rajasthan Folk Music" (0:24–0:46) plus the gallop bed and a neigh at the gate, at the
+    opening film's −16 LUFS. Caption "The Marwar Journey · The Gate · Black Stallion." (no running time). v4 files removed; credits in
+    public/audio/LICENSES.md, the footer and /worlds.
+  - **Disclaimers removed:** "Artistic reconstruction", "An imagined …", "Artistic interpretation", "Illustration", "AI-generated",
+    "AI placeholder", "generated imagery", "Scientific motion study", "NOT A SCIENTIFIC CLAIM", "none of them is a historical record".
+    Kept: archive photographs' and period paintings' credits on /history/marwar, data/money/legal caveats, "Sample cadet". The painted
+    officer on /history/marwar is captioned "A Rajput officer of the period" (never named as Sir Pratap Singh).
+  - **Stamps & logo:** /curriculum "Graded three ways" uses the academy's crest stamp (AcademyStamp), pressed one after another; /about
+    shows the flat logo at full size and bsah-emblem.glb is deleted (−1.3 MB).
+  - **Dither ("Ink Garden" pulse / "Portrait art" shimmer):** lib/motion/dither.ts + components/motion/fx/DitherBackdrop.tsx (Canvas2D,
+    one pixel per 9 px cell scaled by CSS, 24 fps cap, paused offscreen and in hidden tabs, still under reduced motion, nothing fetched on
+    Data Saver). Behind all six ReplayHeadline quotes and the /why anchor line (interim stills that their own page does not show; /parents and
+    /tournaments were moved off their pages' hero and slideshow pictures after the runtime review;
+    measured contrast: headlines ≥ 10:1, labels ≥ 5.5:1), and a shimmering Arabian panel in the Desert Ancestry (interim `rearing`:
+    Wikimedia and Openverse refused downloads from this network, so the Arabian comes from the Gemini pack). Measured: ~20 fps on screen,
+    0 frames offscreen, 0 under reduced motion, no long tasks.
+  - **Painted backdrops:** components/film/PaintedBackdrop.tsx + lib/content/backdrops.ts, wired into 17 story sections (home "Why we
+    exist", /about creed, /safety doctrine, /legend 1193 and 1576 beats and "Eight hundred years", /why crucible and train list,
+    /tournaments council, /fleet welfare, /cadets pathway, /director origin, /stpci pathway, /app pillars, /journal vow, the Pratap and
+    Lakshmibai afterwords). Each stays exactly as it was until its painting is delivered (`ready`), then sits on the painting over a
+    token scrim (globals.css `.painted-scrim-*`).
+  - **Chapter 06 · the horse roads into India:** components/sections/chapters/TradeRouteMap.tsx, an antique chart drawn in code (same
+    projection as the Desert Ancestry chart), the sea road then the dotted mountain road drawing with scroll (r()), a dhow sailing the sea
+    road, names in the site's serif; an aged-paper texture from the pack lays over it once delivered (no geography in the texture).
+  - **The Pushkar Fair** (/history/pushkar, a Chapter 06 sub-page; Archive menu, sitemap, linked from the India scroll's tenth scene):
+    a Rajasthani miniature page, copy from the scroll's own sourced scene plus well-established facts, the scroll's Pushkar painting as
+    the interim title plate; four parts whose plates appear as delivered.
+  - **Gemini pack:** docs/reference/generation/GEMINI_PROMPTS_2026-12-01.md + 38 jobs in scripts/gemini-jobs.json (17 painted
+    backdrops, 8 dither subjects incl. the Arabian, 6 curriculum cadets with their horses, 5 Pushkar miniatures, the /journal plate I
+    that repeated /why's, the chart paper); new `painted` and `dither` house styles in scripts/gemini-image.mjs.
+  - Checked: typecheck, lint (0 errors), 488 unit tests (new dither, backdrops and visual-pass-1201 tests), build; screenshots at 1440
+    and 390 of every touched section; nav clearance on the new pages.
+
+- [x] **Session 1 Dec 2026 · Verify and review of the visual pass** (`/verify and review`; commits 1065ef1, a873187 and this one).
+  - **Painted backdrops, AA before any painting lands:** five slots were switched on with a stand-in painting and measured (text made
+    transparent, p95 background under each box, coloured child spans hidden too). Before: 1.5–3.9:1. After: stronger scrims, a new
+    `right` scrim for the right-set /legend beats, side scrims become a full 84 % wash under 768 px, and `.painted.tone-photo` lifts the
+    bronze labels and grey captions to the antique gold and warm grey (unlayered, so it beats `.tone-photo`). Every text ≥ 5.9:1, large
+    headlines ≥ 3.7:1, at 1440 and 390, light and dark theme. The /about creed and /safety doctrine take the full scrim (text runs across
+    three columns). The probe was reverted: every painted slot is still `ready: false`.
+  - **Review fixes:** the Arabian panel's hidden caption describes the picture actually shown (the interim is a Marwari); /history/marwar
+    plates no longer state as fact an event they only evoke (treaty plate "Marwar and the Company", Haifa plate keeps "the records name the
+    regiment, not the breed", the officer plate points to Sir Pratap Singh's own photographs) and the page note says the colour plates were
+    painted for the page; grade names on /curriculum are real (sr-only h3) before the stamps press; Pushkar copy trimmed to what is
+    established; chart labels re-placed (no overlap at 390); the dhow writes its transform directly and is placed on mount; the dither reads
+    the latest observer entry, holds 24.0 fps (was 20), handles a failed load and stops resizing after a CORS failure, and cancels its
+    download on unmount; `preload` for `priority`, no `sizes` without `srcSet`, `Link` for the India scroll's Pushkar link; leftovers
+    (reconstruction tag CSS, stale comments) cleared.
+
+- [x] **Session 1 Dec 2026 · The 38 delivered Gemini images installed** (owner's bsah-38-images.zip).
+  - Gemini's visible sparkle (48 px, 96 px in from the bottom-right corner, alpha-blended) is reversed exactly with
+    `scripts/gemini-unmark.py` and the measured alpha map `scripts/gemini-sparkle-alpha.png`; masters in output/gemini/, shipped WebP+AVIF.
+  - Switched on: all 17 painted backdrops, all 8 dither pictures (the Arabian panel now shows the generated Arabian), the chart paper,
+    the five Pushkar plates, /curriculum "Lesson by lesson" (cadets with their horses; the third-party credit line removed there) and
+    /journal plate I (`journalKala`; /why keeps `kalaPortrait`).
+  - Scrims re-chosen on the real paintings (dark, subject right): ten sections moved from the full wash to the left scrim so the
+    painting shows; /fleet welfare and /cadets pathway keep the full wash. Measured on all 24 sections at 1440/390, light/dark:
+    every body text ≥ 4.5:1, large ≥ 3:1; no 4xx under /images or /media.
+

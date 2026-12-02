@@ -32,7 +32,7 @@ export function CadetsTitle() {
         </div>
         <motion.div className="tone-photo relative h-[62svh] overflow-hidden lg:h-[min(76svh,52rem)]" initial={{ clipPath: "inset(100% 0 0 0)" }} animate={{ clipPath: "inset(0% 0 0 0)" }} transition={{ duration: 1.6, ease: ease.citadel, delay: 0.3 }}>
           <Image src={asset("/images/academy-uniforms/ceremonial-reference-lyre.webp")} alt="A cadet in navy and gold ceremonial dress standing beside a black Marwari with lyre-curved ears" fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_14%]" />
-          {/* 1 Dec 2026 (owner): no "sample / AI placeholder" caption on the photo. */}
+          {/* 1 Dec 2026 (owner): no caption on the photo. */}
         </motion.div>
       </div>
     </section>

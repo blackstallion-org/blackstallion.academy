@@ -5,12 +5,12 @@ import { asset } from "./asset";
  * 16 Nov 2026: the ring, courtyard and school-ring files are the olive-khaki instructor set (output/imagegen/instructor-uniform-v2,
  * school-campus-v2). 17 Nov 2026 (owner): instructors wear olive only, so the two navy portraits were removed; the campus band
  * is output/imagegen/bsah-2026-masters/schools-02-regulation-arena (a modern school, not a palace).
- * All nine are AI-generated concept illustrations with fictional people and horses. They are never presented as academy
- * staff, families, cadets, facilities or fleet horses, and no face here is an identity photograph.
+ * All nine are AI-generated concept illustrations with fictional people and horses. Since 1 Dec 2026 (owner) the page no longer
+ * says so in a visible note, so no caption may name a person in them as academy staff, a family or a cadet, or name the ring as
+ * a particular academy facility; no face here is an identity photograph.
  */
 const c = (name: string) => asset(`/images/campaign/trainer-parent/${name}.webp`);
 
-export const CAMPAIGN_NOTE = "AI-generated illustrations of the academy concept. The people and horses are fictional.";
 
 export type CampaignImage = { src: string; width: number; height: number; alt: string; title?: string; position?: string };
 
@@ -26,7 +26,6 @@ export const trainer = {
   lede: "A proposed uniform for the academy’s instructors: olive khaki shirt and trousers, plain epaulettes, a dark belt and an olive beret, with no badges, ranks or medals. Shown in the ring, where the teaching happens.",
   ring: { src: c("trainer-riding-ring-lesson"), width: 1672, height: 941, title: "In the ring", alt: "An instructor in an olive uniform and beret watches two cadets ride at a walk in a floodlit school arena at dusk." } as CampaignImage,
   courtyard: { src: c("trainer-courtyard-lesson"), width: 1672, height: 941, title: "Teaching a small group", alt: "An instructor in an olive uniform and beret leads a black horse and talks with parents and helmeted cadets on a shaded campus walkway." } as CampaignImage,
-  note: "Illustrations of a proposed instructor uniform, not photographs of academy staff.",
 };
 
 export const parentVisit = {

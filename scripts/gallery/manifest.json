@@ -1,0 +1,782 @@
+{
+  "project": "THE SOVEREIGN GALLERY \u2014 Black Stallion: The Academy of Horsemanship",
+  "total_assets": 51,
+  "palette": {
+    "deep_wine_red": "#5C1624",
+    "antique_gold": "#C89B4F",
+    "warm_sandstone": "#D8B98A",
+    "dark_ink": "#15110E"
+  },
+  "example_nested_zoom_chain": [
+    "00",
+    "A01",
+    "B01",
+    "C02",
+    "C04",
+    "D07",
+    "D01"
+  ],
+  "assets": [
+    {
+      "id": "00",
+      "collection": "00_master",
+      "title": "Master Composition \u2014 The Sovereign Gallery",
+      "filename": "00_master/00_master_sovereign_gallery.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "A01",
+        "A03",
+        "A06",
+        "B01",
+        "D08"
+      ]
+    },
+    {
+      "id": "A01",
+      "collection": "A_architecture",
+      "title": "Grand sovereign gallery interior",
+      "filename": "A_architecture/A01_grand_sovereign_gallery_interior.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "B01",
+        "B04",
+        "B08",
+        "A08"
+      ]
+    },
+    {
+      "id": "A02",
+      "collection": "A_architecture",
+      "title": "Royal palace entrance",
+      "filename": "A_architecture/A02_royal_palace_entrance.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "00",
+        "A01",
+        "F06"
+      ]
+    },
+    {
+      "id": "A03",
+      "collection": "A_architecture",
+      "title": "Monumental equestrian courtyard",
+      "filename": "A_architecture/A03_monumental_equestrian_courtyard.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C01",
+        "E02",
+        "E06"
+      ]
+    },
+    {
+      "id": "A04",
+      "collection": "A_architecture",
+      "title": "Historical library",
+      "filename": "A_architecture/A04_historical_library.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "D08",
+        "D01",
+        "F05"
+      ]
+    },
+    {
+      "id": "A05",
+      "collection": "A_architecture",
+      "title": "Royal stable",
+      "filename": "A_architecture/A05_royal_stable.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "E03",
+        "E04",
+        "C02"
+      ]
+    },
+    {
+      "id": "A06",
+      "collection": "A_architecture",
+      "title": "Hall of sculptures",
+      "filename": "A_architecture/A06_hall_of_sculptures.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "F02",
+        "C01",
+        "C06"
+      ]
+    },
+    {
+      "id": "A07",
+      "collection": "A_architecture",
+      "title": "Ornate ceiling fresco",
+      "filename": "A_architecture/A07_ornate_ceiling_fresco.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "B10",
+        "F07"
+      ]
+    },
+    {
+      "id": "A08",
+      "collection": "A_architecture",
+      "title": "Sandstone architectural corridor",
+      "filename": "A_architecture/A08_sandstone_architectural_corridor.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "A03",
+        "B06",
+        "B07"
+      ]
+    },
+    {
+      "id": "B01",
+      "collection": "B_legends",
+      "title": "Maharana Pratap and Chetak",
+      "filename": "B_legends/B01_maharana_pratap_and_chetak.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "B02",
+        "B03",
+        "C02",
+        "C04"
+      ]
+    },
+    {
+      "id": "B02",
+      "collection": "B_legends",
+      "title": "Battle of Haldighati",
+      "filename": "B_legends/B02_battle_of_haldighati.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "B01",
+        "B03"
+      ]
+    },
+    {
+      "id": "B03",
+      "collection": "B_legends",
+      "title": "Chetak's final leap",
+      "filename": "B_legends/B03_chetaks_final_leap.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C04",
+        "D05"
+      ]
+    },
+    {
+      "id": "B04",
+      "collection": "B_legends",
+      "title": "Rani Lakshmibai on horseback",
+      "filename": "B_legends/B04_rani_lakshmibai_on_horseback.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C01",
+        "C04"
+      ]
+    },
+    {
+      "id": "B05",
+      "collection": "B_legends",
+      "title": "Alexander and Bucephalus",
+      "filename": "B_legends/B05_alexander_and_bucephalus.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C02",
+        "E08"
+      ]
+    },
+    {
+      "id": "B06",
+      "collection": "B_legends",
+      "title": "Horsemen of Marwar",
+      "filename": "B_legends/B06_horsemen_of_marwar.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C07",
+        "C08"
+      ]
+    },
+    {
+      "id": "B07",
+      "collection": "B_legends",
+      "title": "Jodhpur Lancers",
+      "filename": "B_legends/B07_jodhpur_lancers.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "B08",
+        "E07"
+      ]
+    },
+    {
+      "id": "B08",
+      "collection": "B_legends",
+      "title": "Sir Pratap Singh",
+      "filename": "B_legends/B08_sir_pratap_singh.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C03",
+        "E01"
+      ]
+    },
+    {
+      "id": "B09",
+      "collection": "B_legends",
+      "title": "Indian cavalry formations",
+      "filename": "B_legends/B09_indian_cavalry_formations.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C08",
+        "E06"
+      ]
+    },
+    {
+      "id": "B10",
+      "collection": "B_legends",
+      "title": "Royal equestrian heritage",
+      "filename": "B_legends/B10_royal_equestrian_heritage.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C01",
+        "E05"
+      ]
+    },
+    {
+      "id": "C01",
+      "collection": "C_the_marwari",
+      "title": "Full-body black Marwari stallion",
+      "filename": "C_the_marwari/C01_full_body_black_marwari_stallion.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C02",
+        "C03",
+        "C06",
+        "D01",
+        "D02"
+      ]
+    },
+    {
+      "id": "C02",
+      "collection": "C_the_marwari",
+      "title": "Detailed Marwari horse portrait",
+      "filename": "C_the_marwari/C02_detailed_marwari_horse_portrait.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C03",
+        "C04",
+        "C05"
+      ]
+    },
+    {
+      "id": "C03",
+      "collection": "C_the_marwari",
+      "title": "Extreme close-up of inward-curving ears",
+      "filename": "C_the_marwari/C03_inward_curving_ears_closeup.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "D07"
+      ]
+    },
+    {
+      "id": "C04",
+      "collection": "C_the_marwari",
+      "title": "Anatomically accurate horse eye",
+      "filename": "C_the_marwari/C04_anatomically_accurate_horse_eye.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "D07",
+        "D01",
+        "D03",
+        "A03"
+      ]
+    },
+    {
+      "id": "C05",
+      "collection": "C_the_marwari",
+      "title": "Flowing mane",
+      "filename": "C_the_marwari/C05_flowing_mane.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "D02"
+      ]
+    },
+    {
+      "id": "C06",
+      "collection": "C_the_marwari",
+      "title": "Hoof and lower-leg anatomy",
+      "filename": "C_the_marwari/C06_hoof_and_lower_leg_anatomy.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "D01",
+        "D05"
+      ]
+    },
+    {
+      "id": "C07",
+      "collection": "C_the_marwari",
+      "title": "Marwari horse running through the desert",
+      "filename": "C_the_marwari/C07_marwari_running_through_desert.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "D05",
+        "C05"
+      ]
+    },
+    {
+      "id": "C08",
+      "collection": "C_the_marwari",
+      "title": "Marwari horses in formation",
+      "filename": "C_the_marwari/C08_marwari_horses_in_formation.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C07",
+        "B06"
+      ]
+    },
+    {
+      "id": "D01",
+      "collection": "D_the_instrument",
+      "title": "Equine skeletal anatomy",
+      "filename": "D_the_instrument/D01_equine_skeletal_anatomy.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "D02",
+        "D04"
+      ]
+    },
+    {
+      "id": "D02",
+      "collection": "D_the_instrument",
+      "title": "Equine muscular anatomy",
+      "filename": "D_the_instrument/D02_equine_muscular_anatomy.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "D03",
+        "D04"
+      ]
+    },
+    {
+      "id": "D03",
+      "collection": "D_the_instrument",
+      "title": "Equine cardiovascular anatomy",
+      "filename": "D_the_instrument/D03_equine_cardiovascular_anatomy.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "D07",
+        "C04"
+      ]
+    },
+    {
+      "id": "D04",
+      "collection": "D_the_instrument",
+      "title": "Horse and rider biomechanics",
+      "filename": "D_the_instrument/D04_horse_and_rider_biomechanics.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "D05",
+        "D06"
+      ]
+    },
+    {
+      "id": "D05",
+      "collection": "D_the_instrument",
+      "title": "Movement and stride analysis",
+      "filename": "D_the_instrument/D05_movement_and_stride_analysis.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C06",
+        "C07"
+      ]
+    },
+    {
+      "id": "D06",
+      "collection": "D_the_instrument",
+      "title": "Rider posture and balance",
+      "filename": "D_the_instrument/D06_rider_posture_and_balance.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "E01",
+        "E06"
+      ]
+    },
+    {
+      "id": "D07",
+      "collection": "D_the_instrument",
+      "title": "Horse sensory anatomy",
+      "filename": "D_the_instrument/D07_horse_sensory_anatomy.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C03",
+        "C04"
+      ]
+    },
+    {
+      "id": "D08",
+      "collection": "D_the_instrument",
+      "title": "Scientific equestrian manuscripts",
+      "filename": "D_the_instrument/D08_scientific_equestrian_manuscripts.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05"
+      ]
+    },
+    {
+      "id": "E01",
+      "collection": "E_the_academy",
+      "title": "Professional instructor in khaki uniform",
+      "filename": "E_the_academy/E01_professional_instructor_khaki.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "E02",
+        "E06"
+      ]
+    },
+    {
+      "id": "E02",
+      "collection": "E_the_academy",
+      "title": "Young cadets learning horsemanship",
+      "filename": "E_the_academy/E02_young_cadets_learning_horsemanship.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "E03",
+        "E08"
+      ]
+    },
+    {
+      "id": "E03",
+      "collection": "E_the_academy",
+      "title": "Horse grooming and care",
+      "filename": "E_the_academy/E03_horse_grooming_and_care.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "A05",
+        "E08"
+      ]
+    },
+    {
+      "id": "E04",
+      "collection": "E_the_academy",
+      "title": "Professional riding equipment",
+      "filename": "E_the_academy/E04_professional_riding_equipment.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "E05",
+        "F08"
+      ]
+    },
+    {
+      "id": "E05",
+      "collection": "E_the_academy",
+      "title": "Saddle and bridle details",
+      "filename": "E_the_academy/E05_saddle_and_bridle_details.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "F08"
+      ]
+    },
+    {
+      "id": "E06",
+      "collection": "E_the_academy",
+      "title": "Training arena",
+      "filename": "E_the_academy/E06_training_arena.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "E07",
+        "D04",
+        "D05"
+      ]
+    },
+    {
+      "id": "E07",
+      "collection": "E_the_academy",
+      "title": "Tent-pegging competition",
+      "filename": "E_the_academy/E07_tent_pegging_competition.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "B07",
+        "C07"
+      ]
+    },
+    {
+      "id": "E08",
+      "collection": "E_the_academy",
+      "title": "Horse and rider bonding",
+      "filename": "E_the_academy/E08_horse_and_rider_bonding.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": false,
+      "transparent_pixel_pct": 0.0,
+      "zoom_destinations": [
+        "C04",
+        "C02"
+      ]
+    },
+    {
+      "id": "F01",
+      "collection": "F_assembly_assets",
+      "title": "Empty antique gold picture frames",
+      "filename": "F_assembly_assets/F01_empty_antique_gold_picture_frames.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": true,
+      "transparent_pixel_pct": 52.3,
+      "zoom_destinations": []
+    },
+    {
+      "id": "F02",
+      "collection": "F_assembly_assets",
+      "title": "Black Marwari horse sculpture",
+      "filename": "F_assembly_assets/F02_black_marwari_horse_sculpture.png",
+      "aspect_ratio": "4:3",
+      "width_px": 1200,
+      "height_px": 896,
+      "transparent_background": true,
+      "transparent_pixel_pct": 70.9,
+      "zoom_destinations": []
+    },
+    {
+      "id": "F03",
+      "collection": "F_assembly_assets",
+      "title": "Flowing wine-red curtains",
+      "filename": "F_assembly_assets/F03_flowing_wine_red_curtains.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": true,
+      "transparent_pixel_pct": 58.7,
+      "zoom_destinations": []
+    },
+    {
+      "id": "F04",
+      "collection": "F_assembly_assets",
+      "title": "Carved sandstone pillars",
+      "filename": "F_assembly_assets/F04_carved_sandstone_pillars.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": true,
+      "transparent_pixel_pct": 79.1,
+      "zoom_destinations": []
+    },
+    {
+      "id": "F05",
+      "collection": "F_assembly_assets",
+      "title": "Antique equestrian books",
+      "filename": "F_assembly_assets/F05_antique_equestrian_books.png",
+      "aspect_ratio": "4:3",
+      "width_px": 1200,
+      "height_px": 896,
+      "transparent_background": true,
+      "transparent_pixel_pct": 52.8,
+      "zoom_destinations": []
+    },
+    {
+      "id": "F06",
+      "collection": "F_assembly_assets",
+      "title": "Royal wooden doors",
+      "filename": "F_assembly_assets/F06_royal_wooden_doors.png",
+      "aspect_ratio": "3:4",
+      "width_px": 896,
+      "height_px": 1200,
+      "transparent_background": true,
+      "transparent_pixel_pct": 34.1,
+      "zoom_destinations": []
+    },
+    {
+      "id": "F07",
+      "collection": "F_assembly_assets",
+      "title": "Decorative architectural ornaments",
+      "filename": "F_assembly_assets/F07_decorative_architectural_ornaments.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": true,
+      "transparent_pixel_pct": 67.7,
+      "zoom_destinations": []
+    },
+    {
+      "id": "F08",
+      "collection": "F_assembly_assets",
+      "title": "Antique equestrian objects and museum displays",
+      "filename": "F_assembly_assets/F08_antique_equestrian_objects_displays.png",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "transparent_background": true,
+      "transparent_pixel_pct": 65.5,
+      "zoom_destinations": []
+    }
+  ]
+}

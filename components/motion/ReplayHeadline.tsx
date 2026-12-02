@@ -5,6 +5,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import styles from "./ReplayHeadline.module.css";
+import { DitherBackdrop } from "./fx/DitherBackdrop";
+import { ditherFor } from "@/lib/content/backdrops";
 import { editorialFontVariables, type EditorialTypeface } from "@/lib/editorial-type";
 import typeStyles from "./EditorialType.module.css";
 
@@ -55,8 +57,17 @@ export function ReplayHeadline({ id, label, text, defaultMode = "lines", typefac
     });
     return () => { disposed = true; media.revert(); };
   }, [id, text, defaultMode, typeface]);
+  // 1 Dec 2026 (owner): every quotation sits on an ordered-dither picture that breathes ("Ink Garden"; lib/content/backdrops.ts).
+  // With a picture the section turns to the photo tokens over a scrim; without one it keeps the light ground (4 Nov 2026 rule).
+  const backdrop = ditherFor(id);
   return <section id={id} ref={sectionRef} data-parallax-skip
-    data-typeface={typeface} className={`${styles.section} ${styles.light /* 4 Nov 2026 (owner): no dark sections; `tone` is kept for the API but always renders light. */} ${editorialFontVariables} ${typeStyles[typeface]}`} aria-labelledby={`${id}-heading`}>
+    data-typeface={typeface} className={`${styles.section} ${backdrop ? `tone-photo ${styles.photo}` : styles.light} ${editorialFontVariables} ${typeStyles[typeface]}`} aria-labelledby={`${id}-heading`}>
+    {backdrop && (
+      <>
+        <DitherBackdrop src={backdrop.src} recipe={backdrop.recipe} maxLuma={backdrop.maxLuma} focus={backdrop.focus} className="z-0" />
+        <div aria-hidden className={styles.scrim} />
+      </>
+    )}
     <p className={styles.label}>{label}</p>
     <h2 id={`${id}-heading`} ref={headingRef} className={styles.headline}>{text}</h2>
   </section>;
