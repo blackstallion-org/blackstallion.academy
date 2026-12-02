@@ -2347,3 +2347,14 @@ progress in another session. Not tested: Safari and a real phone.
     painting shows; /fleet welfare and /cadets pathway keep the full wash. Measured on all 24 sections at 1440/390, light/dark:
     every body text ≥ 4.5:1, large ≥ 3:1; no 4xx under /images or /media.
 
+
+- [x] **Session 2 Dec 2026 · The Sovereign Gallery on the homepage** (owner: ninth section, overriding the eight-section rule).
+  - `components/sections/home/SovereignGallery.tsx`, between the three doors and the passport. The still shows first; OpenSeadragon is
+    imported only near the viewport, never under Data Saver. Wheel zoom only after a click (page scroll is never captured), pinch on phones.
+    "Take the tour" walks the manifest's chain (00 → A01 → B01 → C02 → C04 → D07 → D01); each work offers its zoom destinations as
+    links; a disclosure lists all 51 by collection; full screen. GSAP glides on the house curve (zoom in log scale); a frontal work's
+    native flat is laid over it on arrival. Reduced motion: instant jumps, nothing auto-plays.
+  - Canvas and tiles in `public/gallery/` (about 20 MB): built on the TEMPORARY stand-in hall (`scripts/gallery/standin-hall.py`). When the
+    AI-painted hall exists (needs OpenRouter credit), re-run compose.py and tiles.mjs; no code change.
+  - Verified on the production build at 1440 and 390 px: tour, zoom-destination links, keyboard (Enter on a work flies to it, focus ring),
+    wheel over the painting scrolls the page until clicked, reduced motion instant, Data Saver fetches no tiles, no horizontal scroll.
