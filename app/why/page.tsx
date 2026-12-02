@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { HorsePlate } from "@/components/sections/why/HorsePlate";
 import { BreathCue } from "@/components/film/BreathCue";
 import { AnchorLine, BigSlider, Glass, HealthBenefits, SovereignCrucible, TrainList, WhyTitle } from "@/components/sections/why/WhyScenes";
-import { QuoteDeck } from "@/components/motion/QuoteDeck";
+import { ReplayHeadline } from "@/components/motion/ReplayHeadline";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/why" },
@@ -22,7 +22,7 @@ export default function WhyPage() {
       <TrainList />
       <HealthBenefits />
       <AnchorLine />
-      <QuoteDeck id="why-doctrine" start="sovereign" />
+      <ReplayHeadline typeface="condensed" id="why-replay" label="The sovereign truth" text="A horse cannot be deceived by an algorithm." tone="dark" defaultMode="words" />
     </>
   );
 }

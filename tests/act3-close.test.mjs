@@ -95,9 +95,7 @@ test("Zone 01 hub cards and map cards: public wording, no internal sales notes",
 
 test("/tournaments keeps the peg run, the showcases and the doctrine; scrolls natively", async () => {
   const page = await read("app/tournaments/page.tsx");
-  for (const s of ["<PegRun />", "circuitEvents", "<TournamentActionGallery />", 'doctrineLine("circuit")']) assert.ok(page.includes(s), s);
-  // the line itself lives with the other five doctrine lines (2 Dec 2026)
-  assert.ok((await read("lib/content/doctrine.ts")).includes("Victory belongs to the disciplined rein."));
+  for (const s of ["<PegRun />", "circuitEvents", "<TournamentActionGallery />", "Victory belongs to the disciplined rein."]) assert.ok(page.includes(s), s);
   const native = await loadTs("lib/motion/native-scroll.ts");
   assert.ok(native.scrollsNatively("/tournaments") && native.scrollsNatively("/tournaments/governors-cup"));
   assert.ok(!native.scrollsNatively("/") && !native.scrollsNatively("/tournamentsx"));

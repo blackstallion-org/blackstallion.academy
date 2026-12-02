@@ -6,7 +6,7 @@ import { CodexVault } from "@/components/sections/curriculum/CodexVault";
 import { ClockRing, CurriculumTitle, DisciplineActionGallery, DisciplinePanels, Staircase, ThreeStamps } from "@/components/sections/curriculum/CurriculumScenes";
 import { PageCurtain } from "@/components/sections/shared/PageCurtain";
 import { batches } from "@/lib/content/curriculum";
-import { QuoteDeck } from "@/components/motion/QuoteDeck";
+import { ReplayHeadline } from "@/components/motion/ReplayHeadline";
 import { EditorialGallery } from "@/components/film/EditorialGallery";
 
 export const metadata: Metadata = {
@@ -66,7 +66,7 @@ export default function CurriculumPage() {
       <ThreeStamps />
       <DisciplineActionGallery />
       <DisciplinePanels />
-      <QuoteDeck id="curriculum-doctrine" start="warrior" />
+      <ReplayHeadline typeface="heritage" id="curriculum-replay" label="The warrior trait" text="Every drill maps to a character a leader needs." tone="dark" defaultMode="lines" />
     </>
   );
 }

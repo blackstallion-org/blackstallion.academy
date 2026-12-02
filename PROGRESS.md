@@ -2355,6 +2355,8 @@ progress in another session. Not tested: Safari and a real phone.
       `lore-hair-whorls` and `curriculum-formation` in `scripts/gemini-jobs.json`. **Waiting on the images**; swapped in when
       they land.
   18. Records: this entry, Blueprint Part 4 rows, screenshots.
+  - **15 and 16 withdrawn the same day (owner, 2 Dec 2026):** the horse tear reveal and the quote deck are removed; /why's
+    Plate I photograph and the "sovereign truth" / "warrior trait" quote sections are back exactly as on main.
   19. **Horse-roads chart (/horses-of-india-and-the-world) toward a painted relief map** (owner's reference: an Alexander-route
       map with teal sea and painted mountains). Two dhows now sail, one on each sea road (Aden → Gujarat, Muscat → Sindh),
       leaning with the road and bobbing gently; moored at port under reduced motion. The Aden sea road no longer cuts across

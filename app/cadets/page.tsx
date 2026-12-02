@@ -7,7 +7,6 @@ import { ChapterNote } from "@/components/sections/chapters/ChapterNote";
 import { hallPathway } from "@/lib/content/chapters";
 import { CadetsTitle, CadetDrillShowcase, CreedCard, DayClock, MilestoneReels, PassportObject, Spotlights, UniformSpec, ValourLine } from "@/components/sections/cadets/CadetScenes";
 import { ReplayHeadline } from "@/components/motion/ReplayHeadline";
-import { doctrineLine } from "@/lib/content/doctrine";
 import { PageCurtain } from "@/components/sections/shared/PageCurtain";
 
 export const metadata: Metadata = {
@@ -37,7 +36,7 @@ export default function CadetsPage() {
       <MilestoneReels />
       {/* Act II directive (29 Nov 2026): the signature closing line, above "Confidence begins with a quiet hello." */}
       <ValourLine />
-      <ReplayHeadline typeface="western" id="cadets-replay" label={doctrineLine("first-lesson").label} text={doctrineLine("first-lesson").line} tone="dark" defaultMode="lines" />
+      <ReplayHeadline typeface="western" id="cadets-replay" label="The first lesson, remembered" text="Confidence begins with a quiet hello." tone="dark" defaultMode="lines" />
     </>
   );
 }
