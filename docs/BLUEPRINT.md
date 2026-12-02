@@ -272,6 +272,8 @@ Each section is built from one archetype. **Rule:** an archetype may appear once
 | S70 | Museum corridor | A sticky 3D hall walked by scrolling: six plates on the walls, camera on waypoints, chapter nav and a label per plate | Legend "The museum" |
 | S71 | Cloaked stallion | The Marwari model whose coat dissolves to glass under the pointer (hover / press-hold / pin) | Legend "The last exhibit" |
 | S72 | Lantern relight | A photograph lit like a relief by the pointer: raking light, self-shadow (neural depth map) | Fleet "Light the stallion", Anatomy "Read it in stone" (mirrored) |
+| S73 | Torn poster | A sheet reading SCROLL tears in two on scroll; a black Marwari looks through the gap, eyes following the pointer (owner, 2 Dec 2026) | Why "Nothing to scroll" |
+| S74 | Quote deck | The six doctrine lines as parchment cards standing on edge; each tips forward and lands as the page scrolls (owner, 2 Dec 2026) | Why, Curriculum |
 
 Treatments (not archetypes; may repeat): **FilmNoise** (projected-film grain/dust/scratches: home act cards, Legend ch. VIII), **EmberTrail** (mouse-only ember trail: home act cards only), **BrassBorder** (travelling point of light on the one primary CTA: home finale), **SealRing** (turning seal legend around the crest: footer), **VelocityMarquee** (inside S63). All live in `components/motion/fx/` and honour reduced motion.
 

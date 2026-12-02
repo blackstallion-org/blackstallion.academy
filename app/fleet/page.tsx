@@ -3,6 +3,7 @@ import { CareLog, CctvGrid, CoatRegistry, FleetTitle, Registry, StallionGallery 
 import { BloodlineIndex } from "@/components/sections/fleet/BloodlineIndex";
 import { MarwariPortrait } from "@/components/sections/editorial/ReferencePanels";
 import { ReplayHeadline } from "@/components/motion/ReplayHeadline";
+import { doctrineLine } from "@/lib/content/doctrine";
 import { CovenantFrames } from "@/components/sections/fleet/CovenantFrames";
 import { LightTheStable } from "@/components/sections/fleet/LightTheStable";
 import { PageCurtain } from "@/components/sections/shared/PageCurtain";
@@ -34,7 +35,7 @@ export default function FleetPage() {
       <CctvGrid />
       <CareLog />
       <WelfareEthics />
-      <ReplayHeadline typeface="elegant" id="fleet-replay" label="Beyond the registry" text="No two horses tell the same story." tone="dark" defaultMode="lines" />
+      <ReplayHeadline typeface="elegant" id="fleet-replay" label={doctrineLine("registry").label} text={doctrineLine("registry").line} tone="dark" defaultMode="lines" />
     </>
   );
 }

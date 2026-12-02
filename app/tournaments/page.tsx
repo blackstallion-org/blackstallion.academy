@@ -6,6 +6,7 @@ import { asset } from "@/lib/content/asset";
 import { CircuitTitle, CouncilCharter, FixtureBoard, Laurels, QualifyingDisciplines, TournamentActionGallery } from "@/components/sections/tournaments/TournamentScenes";
 import { PegRun } from "@/components/sections/tournaments/PegRun";
 import { ReplayHeadline } from "@/components/motion/ReplayHeadline";
+import { doctrineLine } from "@/lib/content/doctrine";
 import { HubMap } from "@/components/sections/schools/SchoolScenes";
 
 export const metadata: Metadata = {
@@ -37,7 +38,7 @@ export default function TournamentsPage() {
       <PegRun />
       <TournamentActionGallery />
       <Laurels />
-      <ReplayHeadline typeface="condensed" id="tournaments-replay" label="The circuit doctrine" text="Victory belongs to the disciplined rein." tone="dark" defaultMode="words" />
+      <ReplayHeadline typeface="condensed" id="tournaments-replay" label={doctrineLine("circuit").label} text={doctrineLine("circuit").line} tone="dark" defaultMode="words" />
     </>
   );
 }

@@ -2333,6 +2333,31 @@ progress in another session. Not tested: Safari and a real phone.
     vote), build, e2e 28/28 (film check moved to /legend; new anonymous-vote delivery check), 0 page errors in the screenshot
     run. `scripts/test-engineering-browser.mjs` still references the old home films (stale before this session).
 
+- [x] **Session 2 Dec 2026 · Raj's five screenshots: changes 14–18** (numbering continues from 1 Dec). Screenshots, phone (390)
+  and desktop (1440), in `docs/screenshots/2026-12-02/NN-*.png`. Merged `origin/main` (PR #42) first.
+  14. **Storm film (/journal): clean edges and its own score.** The ivory fade at the bottom and the dark frame fill are gone; the
+      film has hard edges. New original 16.5 s cue (`scripts/build-storm-score.py`): tanpura-style drone, nagara-style drum
+      building to the big flash, thunder on each of the four lightning flashes (4.8, 7.4, 11.7, 14.9 s), the distant herd, one
+      neigh, one snort; folded so the loop has no seam; muxed into both cuts (picture copied). Sound follows the site's Sound
+      switch (music ducks under it) and a Sound on/off button below the picture. Reduced motion / Data Saver: poster only.
+      `StormFilmPlayer.tsx`, `StormFilm.tsx`, credits in `public/audio/LICENSES.md`.
+  15. **Horse tear reveal (/why "Nothing to scroll")** replaces the Plate I photo: a sheet reading THE FEED SAYS / SCROLL tears
+      in two as you scroll, and a black Marwari (lyre ears touching, forelock, white star) rises into the gap, opens its eyes,
+      follows the pointer, blinks, narrows its eyes on a click. Adapted from the owner's tiger component; all SVG.
+      `components/motion/HorseTearReveal.tsx`, `HorsePlate.tsx`. Reduced motion: torn and looking, not pinned.
+  16. **Tumbling quote deck** on /why (replaces "The sovereign truth") and /curriculum (replaces "The warrior trait" pixel band):
+      the six doctrine lines as parchment cards that tip forward and land as the page scrolls (finite, page-scroll driven, no
+      wheel capture); words fade as a card tips so nothing reads upside down; Prev/Next buttons and arrow keys; a live region
+      names the card. Adapted from the owner's tumble-deck component. `components/motion/QuoteDeck.tsx`; the six lines live in
+      `lib/content/doctrine.ts` (the four remaining single-line pages read theirs from there). Blueprint archetypes S73, S74.
+  17. **Gemini prompts** for the Hair Whorls lore plate (a new file, so the grey horse elsewhere is unchanged) and the
+      "04 Formation" picture (BSAH cadets instead of khaki police riders): `docs/IMAGE_PROMPTS_2026-12-02.md`, jobs
+      `lore-hair-whorls` and `curriculum-formation` in `scripts/gemini-jobs.json`. **Waiting on the images**; swapped in when
+      they land.
+  18. Records: this entry, Blueprint Part 4 rows, screenshots.
+  - Checked: typecheck, lint (0 errors), 498 unit tests, build, e2e 28/28, 0 page errors in the screenshot run; storm film
+    plays and the Sound button toggles it at both sizes; deck Previous moves 06 → 05; reduced motion shows no video or pinning.
+
 - [x] **Session 1 Dec 2026 · Visual pass from the owner's phone-and-laptop review** (owner's decisions this session: the film takes
   the opening film's music; image disclaimers go but real archive credits stay; the Arabian horse from a free-licence photo, else Gemini).
   - **Marwar Journey film (/legend, /worlds):** v5 cuts at 21.8 s, just after the Black Stallion gate (the run into the palace grounds is

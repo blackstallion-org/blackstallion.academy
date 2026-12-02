@@ -51,6 +51,18 @@ Both files now end on the last frame of the white-horse close-up (frame 1390, 57
 card and tail included) are `video/marwari-film-full.mp4` and `-mobile.mp4`; the trimmed files were removed. The licence above is
 still **not verified**.
 
+## Storm film score (`video/storm-herd*.mp4`, /journal), 2 Dec 2026
+
+An original 16.46 s cue built by `scripts/build-storm-score.py` (numpy + ffmpeg; the WAV is written to `output/`, outside the
+web build) and muxed into both cuts (picture stream-copied, AAC 128/96 kb/s, loudnorm about -18 LUFS). It is folded so the loop
+has no seam.
+
+| Part | Source | Licence |
+| --- | --- | --- |
+| Drone (tanpura-style, on D), nagara-style drum pulse, thunder on the four lightning flashes (4.8, 7.4, 11.7, 14.9 s) | Synthesised in the script | Original, owned by BSAH |
+| Distant herd | `ambience/cavalry-gallop.mp3` | CC0 1.0 (see below) |
+| One neigh (8.1 s), one snort (15.6 s) | `interactions/neigh.mp3`, `interactions/snort.mp3` | Mixkit free licence (as supplied; see below) |
+
 ## Marwar Journey film soundtrack (`video/marwar-journey*.mp4`, /legend and /worlds)
 
 | Part | Source | Licence |

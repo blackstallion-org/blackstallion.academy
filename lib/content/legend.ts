@@ -135,7 +135,7 @@ export const lore = {
     inscription: "Out of the storm,",
     voice: "the herd.",
     line: "What the ballads carried for centuries, seen the way the bards saw it: horses half weather, half legend, running ahead of the rain.",
-    caption: "A film study in storm cloud and horse · art, not footage of BSAH horses · about 16 seconds, silent.",
+    caption: "A film study in storm cloud and horse · art, not footage of BSAH horses · about 16 seconds, with its own score.",
     desktop: asset("/video/storm-herd.mp4"),
     mobile: asset("/video/storm-herd-mobile.mp4"),
     poster: asset("/video/storm-herd-poster.webp"),

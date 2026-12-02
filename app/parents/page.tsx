@@ -4,6 +4,7 @@ import { HoofPath, ParentsTitle, Receipt, StandingOrders } from "@/components/se
 import { GuardianWindows } from "@/components/sections/parents/GuardianWindows";
 import { CadetAdmissionPortal } from "@/components/sections/parents/CadetAdmissionPortal";
 import { ReplayHeadline } from "@/components/motion/ReplayHeadline";
+import { doctrineLine } from "@/lib/content/doctrine";
 import { ParentRingVisit } from "@/components/sections/campaign/CampaignSections";
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default function ParentsPage() {
       <CadetAdmissionPortal />
 
       {/* Act II directive (29 Nov 2026): the separate "Enrol a cadet." banner is gone; the application portal above is the one path. */}
-      <ReplayHeadline typeface="brush" id="parents-replay" label="The guardian vow" text="You watch them discover who they are." tone="dark" defaultMode="lines" />
+      <ReplayHeadline typeface="brush" id="parents-replay" label={doctrineLine("guardian").label} text={doctrineLine("guardian").line} tone="dark" defaultMode="lines" />
     </>
   );
 }
