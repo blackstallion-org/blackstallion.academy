@@ -88,8 +88,12 @@ test("every scrim exists, phones get a full scrim, and painted sections lift the
   assert.match(lift, /--color-brass: var\(--color-gold\);\s*--color-dust: var\(--color-sand\);/);
 });
 
-test("the Arabian panel's caption names the picture actually shown", () => {
-  assert.match(b.ditherFor("desert-ancestry").alt, b.dither["desert-ancestry"].ready ? /Arabian/ : /Marwari/);
+test("the Desert Ancestry panel is no longer a dither slot: it plays the owner's gallop film (2 Dec 2026)", async () => {
+  assert.equal(b.dither["desert-ancestry"], undefined);
+  assert.equal(b.ditherFor("desert-ancestry"), null);
+  const src = await read("components/sections/legend/DesertAncestry.tsx");
+  assert.match(src, /<GallopPanel film=\{gallopFilm\}/);
+  assert.doesNotMatch(src, /ditherFor|DitherBackdrop|ArabianPanel/);
 });
 
 test("each painting's prompt leaves the dark side where the section sets its text", () => {
@@ -114,11 +118,9 @@ test("every painted slot is wired to its section", async () => {
   for (const [id] of painted) assert.ok(sources.includes(`"${id}"`), `${id} is used by a section`);
 });
 
-test("the quotations and the Arabian panel read their dither from the slots", async () => {
+test("the quotations read their dither from the slots", async () => {
   const replay = await read("components/motion/ReplayHeadline.tsx");
   assert.match(replay, /ditherFor\(id\)/);
   assert.match(await read("components/sections/why/WhyScenes.tsx"), /ditherFor\("why-anchor"\)/);
-  assert.match(await read("components/sections/legend/DesertAncestry.tsx"), /ditherFor\("desert-ancestry"\)/);
-  assert.equal(b.dither["desert-ancestry"].recipe, "portraitArt");
-  for (const [id, s] of dither) if (id !== "desert-ancestry") assert.equal(s.recipe, "inkGarden", id);
+  for (const [id, s] of dither) assert.equal(s.recipe, "inkGarden", id);
 });

@@ -109,7 +109,7 @@ export function SchoolArenaShowcase() {
       href: "/tournaments",
     },
     {
-      image: "schoolStables",
+      image: "schoolStallsInterior",
       title: "Biometric Equine Stalls",
       copy: "Timber stabling, automated watering and round-the-clock care for the horses.",
       cta: "Studbook registry",

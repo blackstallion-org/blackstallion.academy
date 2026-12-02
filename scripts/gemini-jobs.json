@@ -805,6 +805,15 @@
    "aspect": "16:9",
    "prompt": "Seamless texture of an old cartographer's paper sheet, warm ivory with soft foxing, faint tea stains, a few soft creases and worn edges; flat, evenly lit, nothing drawn on it: no lines, no coastlines, no compass, no shapes.",
    "out": "public/images/backdrops/map-paper.webp"
+  },
+  {
+   "id": "map-antique-base",
+   "group": "gallery-map",
+   "suffix": "none",
+   "aspect": "16:9",
+   "prompt": "An antique engraved sea chart of the Arabian Sea region in the manner of an 18th-century French cartographer: the Arabian peninsula and the Red Sea mouth on the left, Persia and the Persian Gulf across the top, the west coast of India on the right with the Gulf of Cambay and the Thar desert inland. Fine copper-plate engraving in sepia and iron-gall ink on aged cream paper with foxing and soft creases; coastal water-lines following every coast, hachured mountains, tiny dotted deserts; in the open sea two great carved compass roses with rhumb lines, several Arab dhows with lateen sails and a few European carracks under sail, a sea serpent and a whale; a double-ruled border with degree ticks. Leave the cartouche panels and every label empty. Geography must read clearly: Arabia on the left, India on the right, the sea between. No text, no lettering, no numbers, no place names, no logos, no watermark.",
+   "out": "public/images/backdrops/map-antique-base.webp",
+   "size": "2K"
   }
  ]
 }

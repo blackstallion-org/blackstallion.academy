@@ -12,6 +12,8 @@ export type AssetSpec = {
   id: string;
   role: LayerRole | "opening" | "shared" | "poster";
   path: string;
+  /** Posters only: a 48 px blurred copy for the wide-screen backdrop of a portrait painting (components/film/StoryPoster). */
+  backdrop?: string;
   width: number;
   height: number;
   alpha: boolean;

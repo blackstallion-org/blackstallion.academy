@@ -8,6 +8,8 @@ export interface CrispSlide {
   title: string;
   category: string;
   image: string;
+  /** CSS object-position of the full-screen slide (the default is the centre); keeps the subject clear of the crop on a wide screen. */
+  position?: string;
   badge?: string;
   spec?: string;
   detail?: string;
@@ -217,6 +219,7 @@ export function CrispHeaderSlideshow({
                 alt={slide.title}
                 data-slideshow="parallax"
                 draggable={false}
+                style={slide.position ? { objectPosition: slide.position } : undefined}
               />
             </div>
           ))}

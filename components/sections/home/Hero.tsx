@@ -2,25 +2,18 @@
 
 
 import { Fragment } from "react";
-import { HeroFilm } from "./HeroFilm";
 import { Cta } from "@/components/film/Marks";
 import { hero } from "@/lib/content/home";
 import { LOGO } from "@/lib/content/site";
 import styles from "./Hero.module.css";
 
 /**
- * §1 Hero: who we are and what we do first, then the Marwar opening film, then the Marwar Journey film (15 Nov 2026: the owner's film
- * replaces the real-time 3D desert, village and campus stallion film). The older original
- * film (white horse at the stable fence) that used to sit lower on the page was removed at the owner's request (11 Nov 2026).
- * The doctrine is the first screen after the opening zoom, so it clears the fixed nav itself.
+ * §1 Hero: who we are and what we do. 2 Dec 2026 (owner): the opening film under the doctrine screen moved to /legend, the Marwari
+ * page (components/sections/legend/MarwariOrigins.tsx), where it belongs; the home page has no video. The doctrine is the first
+ * screen after the opening zoom, so it clears the fixed nav itself.
  */
 export function Hero() {
-  return (
-    <>
-      <HeroContentSection />
-      <HeroFilm />
-    </>
-  );
+  return <HeroContentSection />;
 }
 
 function HeroContentSection() {

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import { BrassBorder } from "@/components/motion/fx/BrassBorder";
 
 /**
  * Route-level error boundary. Keeps the site chrome (nav, footer) and offers a retry; never shows error details,
@@ -25,12 +26,12 @@ export default function RouteError({ error, retry }: { error: unknown; retry: ()
         first chapter.
       </p>
       <div className="mt-10 flex flex-wrap gap-4">
-        <button type="button" onClick={() => retry()} className="label bg-gold px-6 py-4 text-night hover:bg-bone">
+        <BrassBorder type="button" onClick={() => retry()} light="--color-night" className="border-transparent bg-gold px-6 py-4 text-night hover:bg-bone hover:text-night">
           Try again
-        </button>
-        <Link href="/" className="label border border-line px-6 py-4 text-bone hover:border-gold hover:text-gold">
+        </BrassBorder>
+        <BrassBorder as={Link} href="/" className="border-line/45 px-6 py-4">
           Back to the home page
-        </Link>
+        </BrassBorder>
       </div>
       {digest && <p className="font-mono mt-8 text-xs text-dust">Reference {digest}</p>}
     </section>

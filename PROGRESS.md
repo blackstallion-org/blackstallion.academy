@@ -2347,3 +2347,70 @@ progress in another session. Not tested: Safari and a real phone.
     painting shows; /fleet welfare and /cadets pathway keep the full wash. Measured on all 24 sections at 1440/390, light/dark:
     every body text ≥ 4.5:1, large ≥ 3:1; no 4xx under /images or /media.
 
+
+- [x] **Session 2 Dec 2026 · The Sovereign Gallery on the homepage** (owner: ninth section, overriding the eight-section rule).
+  - `components/sections/home/SovereignGallery.tsx`, between the three doors and the passport. The still shows first; OpenSeadragon is
+    imported only near the viewport, never under Data Saver. Wheel zoom only after a click (page scroll is never captured), pinch on phones.
+    "Take the tour" walks the manifest's chain (00 → A01 → B01 → C02 → C04 → D07 → D01); each work offers its zoom destinations as
+    links; a disclosure lists all 51 by collection; full screen. GSAP glides on the house curve (zoom in log scale); a frontal work's
+    native flat is laid over it on arrival. Reduced motion: instant jumps, nothing auto-plays.
+  - Canvas and tiles in `public/gallery/` (about 20 MB): built on the TEMPORARY stand-in hall (`scripts/gallery/standin-hall.py`). When the
+    AI-painted hall exists (needs OpenRouter credit), re-run compose.py and tiles.mjs; no code change.
+  - Verified on the production build at 1440 and 390 px: tour, zoom-destination links, keyboard (Enter on a work flies to it, focus ring),
+    wheel over the painting scrolls the page until clicked, reduced motion instant, Data Saver fetches no tiles, no horizontal scroll.
+
+- [x] **Session 2 Dec 2026 · Home film to /legend, gold light on every button, /about photo out, animated "Across the sea lanes"** (owner's five screenshots).
+  - **Film move:** the opening film (the "Skip intro" one) left the home page (`Hero.tsx`) and plays on /legend, above the Marwar Journey
+    film (`HeroFilm` takes an `anchor`, so it keeps its Skip button; "top" was the home anchor). The home page has no hero video; the
+    first-visit intro overlay and the Command Terminal's background video are unchanged.
+  - **Buttons:** every call to action carries BrassBorder's slow gold travelling light: `Cta` solid and ghost (via the `BrassLink` client
+    wrapper, since a server module cannot pass `next/link` down), the three home closing buttons, the header Enrol pill, the /legend and
+    journey pills, the door chips, the forms' submit buttons, the gallery controls. Filled gold buttons take the `night` token for the light
+    (gold on gold would vanish). Text links, icon controls, tabs and staff tools (admin, instructor, account) are unchanged.
+  - **/about:** the six truths run without the photograph.
+  - **Across the sea lanes (Desert Ancestry scene 02):** a 24 s antique chart film (engraved water-lines, hachured hills, dhows and carracks,
+    a sea serpent, a compass rose; dhows sail Aden and Muscat to Gujarat and Sindh, a caravan of horses crosses the passes to Marwar) with
+    its own song. `scripts/sea-lanes/chart.html` is a pure function of time; `render.mjs` steps it at 30 fps in headless Chromium and
+    muxes the score (wide 1600x900, 4.6 MB; tall 720x900 for phones, 2.3 MB). `SeaLanesFilm` plays it in the frame: still first, nothing
+    downloads until Play, plays once to the end, and `CurtainChapters` holds the curtain on the frame while it plays (Skip lets go; it
+    pauses if scrolled out of view). Verified at 1440 and 390 px: scrolled 2,853 px mid-play and the scene held; ended at 24 s; the curtain then
+    followed the scroll; Skip released it; reduced motion shows the stacked frame with Play and requests no video.
+    Found and fixed while driving it: the frame's dark gradient sat on top of the film and swallowed clicks.
+  - **Song:** "Sovereign of the Marwar" (the owner-supplied score), 10 to 34 s, a later passage than the Illustrated film's. The Pixabay track
+    planned for it ("India Epic Cinematic Music") cannot be downloaded from the build environment, so it is not a new song: re-run
+    `render.mjs --score <file> --start <s>` with another track. Credits: `public/audio/LICENSES.md`, the footer.
+  - **Painted version:** Gemini prompt 49 `map-antique-base` is in the pack and jobs. Image generation needs OpenRouter credit (still $0) or
+    the Gemini app; the code-drawn chart is the working version until then.
+- [x] **Session 2 Dec 2026 · The owner's 17 replacement images, two pasted pictures and the gallop film** (owner: "replace those images as
+  well … and the last video, add this and replace the Arabian image with this Arabian video horse one").
+  - **Images** (`bsah-replacement-images-17.zip` + two pictures pasted into the chat; `scripts/install-replacements.mjs` ships them as WebP q82 +
+    AVIF q55 under new file names, long edge at most 2048 px): the four tent-pegging steps (`pegApproach/Align/Lift/Carry`, one scene so the
+    morph reads as one ride); four stall-camera pictures, one per /fleet feed (`cctvShoorveer/Ranbanka/Zilzal/Gajraj`, replacing one still cropped
+    four ways) and the curtain's "Watched at night" frame; the six-stall exterior and the stall interior on /schools (`schoolStallsExterior/Interior`,
+    replacing `schoolStables`); the cavalry saddle and the stainless stirrup irons on /equipment (4:3, replacing 2:3 stills; slides take an optional
+    `position`); Shoorveer's studio portrait (registry, spotlight, curtain); the two history posters. Of the ZIP's 17, `curriculum-formation` and
+    `lore-hair-whorls` are not used: the owner chose the two pasted pictures instead (`currFormation` four cadets abreast at sunset, `journalWhorl`
+    the grey Marwari under the lantern arch). The curriculum caption's alt text is rewritten to match.
+  - **Gemini's sparkle:** the fixed 48 px mark 96 px in from the bottom-right is reversed exactly. Its opacity is not the same in every image:
+    `peg-3-lift` and `peg-4-carry` carry it about 1.6x as strong, which left a visible ghost at gain 1 (found by looking, not by the script).
+    `scripts/gemini-unmark.py --fit` now fits the gain per image (0.86 to 1.64 here) and all 17 corners are clean at 4x contrast stretch.
+  - **History posters are portrait (3:4); the openings are landscape.** `StoryPoster` has a portrait mode: from `lg` the whole painting stands in a
+    frame, full height and 120 px clear of the nav, on a dimmed, blurred 48 px copy of itself (`backdrop`, a new optional ledger field); below `lg` it
+    is shown whole at the top under the nav with the title on plain canvas below it. A first version filled the phone screen and measured 3.9:1 on the
+    small label (under AA 4.5): fixed by putting the text on the canvas, not on the art. Measured now: wide 6.7 to 7.0:1, phone 8.3:1. The
+    ledger entries (IN-POSTER, WO-POSTER, version 3) carry the new files, sizes, focal points, alt texts and a review that notes the India plate is
+    an illustrated poster, not the miniature manner of the scrolls under it.
+  - **/fleet camera labels:** the new frames have bright whitewashed walls at their edges; a dark wash top and foot holds the monitor's labels (5.3 to 6.6:1).
+  - **Not done:** Shoorveer's *relit* plate (`lib/content/relight.ts`) still uses the old picture, because its depth map comes from the picture and
+    `scripts/make-depth.py` needs a model file (huggingface.co is blocked here, and scipy and onnxruntime are missing). Until it is rebuilt the site shows two
+    different Shoorveers. Copy notes for the owner: the "Biometric Equine Stalls" card says "timber stabling" over a picture of whitewashed brick
+    under a metal roof; in the camera set Zilzal (jet black in the registry) shows pale and Gajraj (dapple grey) dark, which night vision allows.
+  - **Gallop film on /legend** (replaces the Arabian dither panel; `GallopPanel`, `gallopFilm` in `lib/content/desert-ancestry.ts`). The owner's clip
+    (15 s, 1280x720) is a black horse in harness galloping through a ruined, smoking WWI-style battlefield, ending on a close view of its eye: **not an
+    Arabian horse and not the desert**, so its caption, title and alt say what it shows (a test forbids "Arabian", "desert", "Marwari" in them) and the
+    owner is told. Encoded 1280x720 (4.2 MB) and 854x480 for phones (2.0 MB), loudness brought from -14 to -18.1 LUFS, poster 23 KB. Behaviour (driven
+    in Chromium at 1440 and 390): no request at the top of the page; loads when within half a screen; muted, looping, plays only while at least a third
+    is on screen and the tab is visible; sound button; pause button (a user pause survives scrolling away and back); reduced motion and Data Saver
+    show the poster with a Play button and download nothing until it is pressed. Source and licence of the clip are unknown: `public/audio/LICENSES.md`.
+    The `desert-ancestry` dither slot is retired (the recipe stays; `legend-arabian.webp` is kept, unused); Gemini prompt 15 is marked superseded.
+  - Tests: `tests/replacement-images-1202.test.mjs`, `tests/gallop-film.test.mjs`; `tests/backdrops.test.mjs` updated.
