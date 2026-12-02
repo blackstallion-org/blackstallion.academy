@@ -49,6 +49,14 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - [ ] **Payments** (`/pay`, Razorpay) and the parent app.
 - [ ] **Commissioned photography** replaces every placeholder one-for-one.
 
+## Session 2 Dec 2026 · Specimen plate: the second point had no card; one numbering source
+
+- **Owner's screenshot (phone, /anatomy and the home plate):** the pill read 3/7 over a card numbered 4/7. Reproduced on a production build: stepping through the seven points, the second one ("neck") showed a pin and a pill but **no card**, because its card was keyed `poll` while its hotspot is `neck`.
+- **Fix:** the card is keyed `neck` (text unchanged, still "The Poll & Crest"); `platePoints()` in `lib/content/anatomy.ts` is now the one list the pill bar, the pins on the film and the card header read their number and total from (`SpecimenPlate.tsx`), so they cannot disagree; a hotspot with no card is left out rather than shown empty. The gold-outline pill look is unchanged.
+- **Test:** `tests/anatomy-plate.test.mjs` (every hotspot has a card; the seven are in head-to-tail order; pill, card and total agree; a subset keeps consecutive numbers; the home plate's points all exist).
+- **Checked:** production build, Next stepped through all seven points on /anatomy at 390 and 1440 px and on the home plate at 390 px: pill and card numbers match for all seven and every point opens a card.
+- **Other sessions:** the owner asked to remove the torn-paper horse reveal and the card-deck animation and keep the old versions. Neither exists on main; both are unpushed work of the session "Map and plan tasks", so it was told (message) rather than edited from here.
+
 ## Session 30 Nov 2026 (later) · The owner's 31 Gemini images: 29 installed, 2 held
 
 - **Reviewed** every image against its prompt's reject list (contact sheets, then zoomed on ears, hands, coats and lettering).
