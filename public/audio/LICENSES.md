@@ -120,3 +120,15 @@ Retired on 2 Nov 2026 and no longer requested by the site: `chariot.mp3`, `herd.
 The 10 s clip of a black Marwari stallion in a dark studio, silent: the film that was chapter 07 of /history/marwar until 17 Nov 2026
 (AI-generated, supplied by the owner; labelled "AI-generated film"). Cropped to 1120 x 720 to remove the generator's corner mark
 (`ffmpeg -vf crop=1120:720:0:0`), re-encoded H.264 without audio; the phone cut is 840 x 540. It has no soundtrack to credit.
+
+## "Across the sea lanes" film (`video/sea-lanes*.mp4`, /legend, Desert Ancestry scene 02), 2 Dec 2026
+
+An animated antique chart (scripts/sea-lanes/chart.html, rendered to video by scripts/sea-lanes/render.mjs), 24 s, 1600x900 and a 720x900
+cut for phones. Its song is "Sovereign of the Marwar", the owner-supplied original score that is also the Illustrated film's (see above),
+here 10.0 to 34.0 s of the 37.5 s that survive in `video/intro-film-v2.mp4` (the 88.8 s master is kept outside the repo): a later passage
+than the one that film opens on, which ends where the score's own fade begins; 2 s fade in, 3 s fade out, loudness normalised to about
+-16 LUFS (measured -15.4 LUFS, peak -2.3 dBFS). The owner asked for a different song in the same family; the track first planned for it,
+"India Epic Cinematic Music" (Pixabay 414595, already licensed for the earlier Journey cut), could not be downloaded from the build
+environment (pixabay.com is not reachable there). To use another track, re-run render.mjs with `--score <file> --start <seconds>`.
+Paper: `public/images/backdrops/map-paper.webp` (generated for the site). Credited in the footer.
+

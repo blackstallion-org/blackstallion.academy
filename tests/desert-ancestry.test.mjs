@@ -35,12 +35,12 @@ test("four pillars with the Arabian foundation and the Marwari expression, verba
   assert.equal(d.pillars[2].marwari, "Noble head profile and proud crest crowned with Marwar’s signature inward-curving lyre ears.");
 });
 
-test("five scenes, captions verbatim, scene 02 drawn in code, no \"Illustration\" credit (owner, 1 Dec 2026)", async () => {
+test("five scenes, captions verbatim, scene 02 the sea-lanes film (2 Dec 2026; the code-drawn chart stays as its fallback), no \"Illustration\" credit (owner, 1 Dec 2026)", async () => {
   assert.equal(ancestryScenes.length, 5);
   assert.deepEqual(ancestryScenes.map((s) => s.kicker), ["The Arabian sands", "The sea & Silk Road crossing", "The union in Marwar", "Brotherhood in the saddle", "The BSAH connection"]);
   assert.equal(ancestryScenes[0].line, "“Forged in the silence of the Arabian sands—where horse and rider shared one breath.”");
   assert.equal(ancestryScenes[4].line, "“Today, every BSAH cadet steps into that living lineage.”");
-  assert.equal(ancestryScenes[1].art, "ancestry-map");
+  assert.equal(ancestryScenes[1].art, "sea-lanes-film"); // was "ancestry-map" (drawn in code) until 2 Dec 2026
   for (const s of [0, 2, 3, 4]) assert.equal(ancestryScenes[s].credit, undefined);
   const map = await read("components/sections/legend/AncestryMap.tsx");
   for (const label of ["Arabian Sea", "Sindh", "Gujarat", "Thar", "Marwar"]) assert.match(map, new RegExp(`text: "${label}"`));

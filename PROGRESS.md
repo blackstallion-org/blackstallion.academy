@@ -2358,3 +2358,26 @@ progress in another session. Not tested: Safari and a real phone.
     AI-painted hall exists (needs OpenRouter credit), re-run compose.py and tiles.mjs; no code change.
   - Verified on the production build at 1440 and 390 px: tour, zoom-destination links, keyboard (Enter on a work flies to it, focus ring),
     wheel over the painting scrolls the page until clicked, reduced motion instant, Data Saver fetches no tiles, no horizontal scroll.
+
+- [x] **Session 2 Dec 2026 · Home film to /legend, gold light on every button, /about photo out, animated "Across the sea lanes"** (owner's five screenshots).
+  - **Film move:** the opening film (the "Skip intro" one) left the home page (`Hero.tsx`) and plays on /legend, above the Marwar Journey
+    film (`HeroFilm` takes an `anchor`, so it keeps its Skip button; "top" was the home anchor). The home page has no hero video; the
+    first-visit intro overlay and the Command Terminal's background video are unchanged.
+  - **Buttons:** every call to action carries BrassBorder's slow gold travelling light: `Cta` solid and ghost (via the `BrassLink` client
+    wrapper, since a server module cannot pass `next/link` down), the three home closing buttons, the header Enrol pill, the /legend and
+    journey pills, the door chips, the forms' submit buttons, the gallery controls. Filled gold buttons take the `night` token for the light
+    (gold on gold would vanish). Text links, icon controls, tabs and staff tools (admin, instructor, account) are unchanged.
+  - **/about:** the six truths run without the photograph.
+  - **Across the sea lanes (Desert Ancestry scene 02):** a 24 s antique chart film (engraved water-lines, hachured hills, dhows and carracks,
+    a sea serpent, a compass rose; dhows sail Aden and Muscat to Gujarat and Sindh, a caravan of horses crosses the passes to Marwar) with
+    its own song. `scripts/sea-lanes/chart.html` is a pure function of time; `render.mjs` steps it at 30 fps in headless Chromium and
+    muxes the score (wide 1600x900, 4.6 MB; tall 720x900 for phones, 2.3 MB). `SeaLanesFilm` plays it in the frame: still first, nothing
+    downloads until Play, plays once to the end, and `CurtainChapters` holds the curtain on the frame while it plays (Skip lets go; it
+    pauses if scrolled out of view). Verified at 1440 and 390 px: scrolled 2,853 px mid-play and the scene held; ended at 24 s; the curtain then
+    followed the scroll; Skip released it; reduced motion shows the stacked frame with Play and requests no video.
+    Found and fixed while driving it: the frame's dark gradient sat on top of the film and swallowed clicks.
+  - **Song:** "Sovereign of the Marwar" (the owner-supplied score), 10 to 34 s, a later passage than the Illustrated film's. The Pixabay track
+    planned for it ("India Epic Cinematic Music") cannot be downloaded from the build environment, so it is not a new song: re-run
+    `render.mjs --score <file> --start <s>` with another track. Credits: `public/audio/LICENSES.md`, the footer.
+  - **Painted version:** Gemini prompt 49 `map-antique-base` is in the pack and jobs. Image generation needs OpenRouter credit (still $0) or
+    the Gemini app; the code-drawn chart is the working version until then.
