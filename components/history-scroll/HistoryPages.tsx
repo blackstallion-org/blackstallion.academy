@@ -77,6 +77,7 @@ function Poster({ page }: { page: HistoryPage }) {
       width={a.width}
       height={a.height}
       focal={a.focal}
+      backdrop={a.backdrop ? asset(a.backdrop) : undefined}
       label={page.opening.label}
       inscription={page.opening.inscription}
       voice={page.opening.voice}

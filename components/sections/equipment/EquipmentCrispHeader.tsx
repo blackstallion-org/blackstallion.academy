@@ -8,7 +8,9 @@ const EQUIPMENT_SLIDES: CrispSlide[] = [
     id: "traditional-saddle",
     title: "Cavalry Saddle",
     category: "Saddlery & Tack",
-    image: asset("/images/equipment/traditional-saddle.webp"),
+    // 2 Dec 2026 (owner's studio shots, 4:3, replacing the 2:3 stills): new file names so no cached copy can show.
+    image: asset("/images/equipment/cavalry-saddle-v2.webp"),
+    position: "50% 60%",
     badge: "CANVAS & HIDE",
     spec: "Studded cantle · fur-lined seat · brass hardware",
     detail: "Cavalry-style saddle with a raised cantle for rider support on long patrols and mounted drills.",
@@ -17,7 +19,8 @@ const EQUIPMENT_SLIDES: CrispSlide[] = [
     id: "english-stirrup",
     title: "Stirrup Iron & Pad",
     category: "Equitation Hardware",
-    image: asset("/images/equipment/english-stirrup.webp"),
+    image: asset("/images/equipment/stirrups-stainless.webp"),
+    position: "50% 60%",
     badge: "STAINLESS STEEL",
     spec: "Forged stainless iron · 12 cm tread · shock absorption pad",
     detail: "Precision-weighted irons with textured rubber tread for immediate release and ankle posture absorption at full gallop.",
@@ -36,7 +39,7 @@ const EQUIPMENT_SLIDES: CrispSlide[] = [
     title: "Forged Horseshoe",
     category: "Farrier & Ironwork",
     // 30 Nov 2026 (Navigation & Cross-Chapter Audit directive, Part 04 §5.1): the studio set replaces the mismatched stills where
-    // the picture matches the slide; slides 1 and 2 wait for the owner (their copy describes a cavalry saddle and stainless irons).
+    // the picture matches the slide; slides 1 and 2 were replaced by the owner's own studio shots on 2 Dec 2026 (a cavalry saddle and a pair of stainless irons).
     image: asset("/images/equipment/studio-horseshoes.webp"),
     badge: "HOT-FITTED",
     spec: "Forged steel · hot-fitted · balanced to the hoof",

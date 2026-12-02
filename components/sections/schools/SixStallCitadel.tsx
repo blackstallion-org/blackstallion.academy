@@ -53,7 +53,7 @@ export function SixStallCitadel() {
           </div>
         </Reveal>
         <Reveal delay={0.1} as="div" className="relative min-h-[22rem] overflow-hidden border border-line">
-          <FilmImage name="schoolStables" grade="film" sizes="(min-width: 1024px) 40vw, 100vw" />
+          <FilmImage name="schoolStallsExterior" grade="film" sizes="(min-width: 1024px) 40vw, 100vw" />
         </Reveal>
       </div>
     </section>

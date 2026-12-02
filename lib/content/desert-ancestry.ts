@@ -73,6 +73,23 @@ export const seaLanesFilm: ChapterFilm = {
   seconds: 24,
 };
 
+/**
+ * The film beside the narrative on /legend (owner, 2 Dec 2026: "replace the Arabian image with this video"). It is the owner's clip,
+ * 15 s, and it shows a black horse in harness galloping hard along a cobbled road through a ruined, smoking battlefield, filmed low
+ * and close from beside its hooves, ending on a close view of its eye. It is NOT an Arabian horse and not the desert: the words
+ * below say what it shows, so a screen reader and the caption never name the wrong breed or place. Source and licence of the clip
+ * are unknown (public/audio/LICENSES.md). Sound is brought to about -18 LUFS (the file was -14).
+ */
+export const gallopFilm = {
+  wide: asset("/video/gallop.mp4"),
+  phone: asset("/video/gallop-mobile.mp4"),
+  poster: asset("/video/gallop-poster.webp"),
+  title: "A horse in harness at the gallop through a ruined battlefield",
+  alt: "A black horse in harness gallops hard along a cobbled road through a ruined, smoking battlefield, filmed low and close from beside its hooves; the film ends on a close view of its eye.",
+  caption: "A horse at the gallop. A 15-second film that plays without sound while you read.",
+  seconds: 15,
+};
+
 export const ancestryScenes: Chapter[] = [
   {
     photo: { src: asset("/images/desert-ancestry/01-arabian-sands-v2.webp"), alt: "", position: "43% 45%" },

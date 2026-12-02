@@ -2381,3 +2381,36 @@ progress in another session. Not tested: Safari and a real phone.
     `render.mjs --score <file> --start <s>` with another track. Credits: `public/audio/LICENSES.md`, the footer.
   - **Painted version:** Gemini prompt 49 `map-antique-base` is in the pack and jobs. Image generation needs OpenRouter credit (still $0) or
     the Gemini app; the code-drawn chart is the working version until then.
+- [x] **Session 2 Dec 2026 · The owner's 17 replacement images, two pasted pictures and the gallop film** (owner: "replace those images as
+  well … and the last video, add this and replace the Arabian image with this Arabian video horse one").
+  - **Images** (`bsah-replacement-images-17.zip` + two pictures pasted into the chat; `scripts/install-replacements.mjs` ships them as WebP q82 +
+    AVIF q55 under new file names, long edge at most 2048 px): the four tent-pegging steps (`pegApproach/Align/Lift/Carry`, one scene so the
+    morph reads as one ride); four stall-camera pictures, one per /fleet feed (`cctvShoorveer/Ranbanka/Zilzal/Gajraj`, replacing one still cropped
+    four ways) and the curtain's "Watched at night" frame; the six-stall exterior and the stall interior on /schools (`schoolStallsExterior/Interior`,
+    replacing `schoolStables`); the cavalry saddle and the stainless stirrup irons on /equipment (4:3, replacing 2:3 stills; slides take an optional
+    `position`); Shoorveer's studio portrait (registry, spotlight, curtain); the two history posters. Of the ZIP's 17, `curriculum-formation` and
+    `lore-hair-whorls` are not used: the owner chose the two pasted pictures instead (`currFormation` four cadets abreast at sunset, `journalWhorl`
+    the grey Marwari under the lantern arch). The curriculum caption's alt text is rewritten to match.
+  - **Gemini's sparkle:** the fixed 48 px mark 96 px in from the bottom-right is reversed exactly. Its opacity is not the same in every image:
+    `peg-3-lift` and `peg-4-carry` carry it about 1.6x as strong, which left a visible ghost at gain 1 (found by looking, not by the script).
+    `scripts/gemini-unmark.py --fit` now fits the gain per image (0.86 to 1.64 here) and all 17 corners are clean at 4x contrast stretch.
+  - **History posters are portrait (3:4); the openings are landscape.** `StoryPoster` has a portrait mode: from `lg` the whole painting stands in a
+    frame, full height and 120 px clear of the nav, on a dimmed, blurred 48 px copy of itself (`backdrop`, a new optional ledger field); below `lg` it
+    is shown whole at the top under the nav with the title on plain canvas below it. A first version filled the phone screen and measured 3.9:1 on the
+    small label (under AA 4.5): fixed by putting the text on the canvas, not on the art. Measured now: wide 6.7 to 7.0:1, phone 8.3:1. The
+    ledger entries (IN-POSTER, WO-POSTER, version 3) carry the new files, sizes, focal points, alt texts and a review that notes the India plate is
+    an illustrated poster, not the miniature manner of the scrolls under it.
+  - **/fleet camera labels:** the new frames have bright whitewashed walls at their edges; a dark wash top and foot holds the monitor's labels (5.3 to 6.6:1).
+  - **Not done:** Shoorveer's *relit* plate (`lib/content/relight.ts`) still uses the old picture, because its depth map comes from the picture and
+    `scripts/make-depth.py` needs a model file (huggingface.co is blocked here, and scipy and onnxruntime are missing). Until it is rebuilt the site shows two
+    different Shoorveers. Copy notes for the owner: the "Biometric Equine Stalls" card says "timber stabling" over a picture of whitewashed brick
+    under a metal roof; in the camera set Zilzal (jet black in the registry) shows pale and Gajraj (dapple grey) dark, which night vision allows.
+  - **Gallop film on /legend** (replaces the Arabian dither panel; `GallopPanel`, `gallopFilm` in `lib/content/desert-ancestry.ts`). The owner's clip
+    (15 s, 1280x720) is a black horse in harness galloping through a ruined, smoking WWI-style battlefield, ending on a close view of its eye: **not an
+    Arabian horse and not the desert**, so its caption, title and alt say what it shows (a test forbids "Arabian", "desert", "Marwari" in them) and the
+    owner is told. Encoded 1280x720 (4.2 MB) and 854x480 for phones (2.0 MB), loudness brought from -14 to -18.1 LUFS, poster 23 KB. Behaviour (driven
+    in Chromium at 1440 and 390): no request at the top of the page; loads when within half a screen; muted, looping, plays only while at least a third
+    is on screen and the tab is visible; sound button; pause button (a user pause survives scrolling away and back); reduced motion and Data Saver
+    show the poster with a Play button and download nothing until it is pressed. Source and licence of the clip are unknown: `public/audio/LICENSES.md`.
+    The `desert-ancestry` dither slot is retired (the recipe stays; `legend-arabian.webp` is kept, unused); Gemini prompt 15 is marked superseded.
+  - Tests: `tests/replacement-images-1202.test.mjs`, `tests/gallop-film.test.mjs`; `tests/backdrops.test.mjs` updated.

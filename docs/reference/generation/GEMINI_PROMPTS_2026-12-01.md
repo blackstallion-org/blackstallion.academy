@@ -29,7 +29,7 @@ Prepared 1 Dec 2026 from the owner's phone-and-laptop review. One prompt per ima
 | 12 | `dither-fleet-registry` | 16:9 | `fleet-registry.png` | /fleet · 'Beyond the registry: No two horses tell the same story.' Ordered-dither picture behind the quotation. |
 | 13 | `dither-cadets-hello` | 16:9 | `cadets-hello.png` | /cadets · 'The first lesson, remembered: Confidence begins with a quiet hello.' Ordered-dither picture behind the quotation. |
 | 14 | `dither-parents-vow` | 16:9 | `parents-vow.png` | /parents · 'The guardian vow: You watch them discover who they are.' Ordered-dither picture behind the quotation. |
-| 15 | `dither-legend-arabian` | 4:5 | `legend-arabian.png` | /legend#desert-ancestry · the Arabian horse beside the narrative, in the shimmering 'Portrait art' dither (fallback if no free-licence photo is used). |
+| 15 | `dither-legend-arabian` | 4:5 | `legend-arabian.png` | **Superseded 2 Dec 2026** · was: /legend#desert-ancestry · the Arabian horse beside the narrative, in the shimmering 'Portrait art' dither. The panel now plays the owner's gallop film; the delivered picture is kept, unused. |
 | 16 | `backdrop-home-difference` | 16:9 | `home-difference.png` | / · 'Why we exist: Not a recreational riding club. A character crucible.' Painted backdrop behind the text. |
 | 17 | `backdrop-about-creed` | 16:9 | `about-creed.png` | /about · 'The Sovereign Creed: Master yourself first. Then the horse.' Painted backdrop behind the text. |
 | 18 | `backdrop-safety-doctrine` | 16:9 | `safety-doctrine.png` | /safety · 'Cavalry shield doctrine: Safety is never the absence of challenge.' Painted backdrop behind the text. |
@@ -233,7 +233,7 @@ A child's open hand offered a short way from a black horse's muzzle, the horse l
 A parent seen from behind at an arena rail, watching a young rider in a pool of light out in the arena. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. A photograph made for an ordered-dither effect: the subject isolated by one hard warm light against a near-black background, strong contrast and clean edges, large areas of pure black, no haze. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 16:9, high resolution.
 ```
 
-### 15 · `dither-legend-arabian`
+### 15 · `dither-legend-arabian` (superseded 2 Dec 2026: the panel now plays the owner's gallop film, `components/sections/legend/GallopPanel.tsx`; the delivered picture stays in the repo, unused)
 
 - **Website section:** /legend#desert-ancestry · the Arabian horse beside the narrative, in the shimmering 'Portrait art' dither (fallback if no free-licence photo is used).
 - **Aspect ratio:** 4:5 · **Return as:** `legend-arabian.png` · **Ships as:** `public/images/backdrops/dither/legend-arabian.webp` (+ `.avif`)

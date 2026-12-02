@@ -132,3 +132,14 @@ than the one that film opens on, which ends where the score's own fade begins; 2
 environment (pixabay.com is not reachable there). To use another track, re-run render.mjs with `--score <file> --start <seconds>`.
 Paper: `public/images/backdrops/map-paper.webp` (generated for the site). Credited in the footer.
 
+
+## Gallop film (`video/gallop*.mp4`, /legend, Desert Ancestry panel), 2 Dec 2026
+
+The owner's clip, supplied on 2 Dec 2026 (15 s, 1280x720, H.264 with AAC sound): a black horse in harness galloping through a ruined, smoking
+battlefield, filmed low and close, ending on a close view of its eye. **Source and licence unknown.** The file name looks like a text-to-video
+prompt ("It's Monday. No time to trot. We're starting the week at full gallop, FPV-style, straight through ..."), so it is most likely AI-generated, but
+which service made it, under what terms, and whether its sound is original or a licensed track are not recorded anywhere we can see. Before a public
+launch the owner should confirm where it came from and that it may be published on a commercial site; until then it is a placeholder in the same
+sense as the Higgsfield imagery. Re-encoded for the web (1280x720 at 4.2 MB; 854x480 for phones at 2.0 MB), sound normalised from -14.1 to about
+-18.1 LUFS (peak -5.2 dBFS), nothing else altered. It is not an Arabian horse and is not in a desert; the page says what it shows. Not credited in the footer
+(no author or licence to credit).

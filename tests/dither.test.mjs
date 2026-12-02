@@ -1,4 +1,4 @@
-// The ordered-dither field behind the quotations and the Arabian horse (owner, 1 Dec 2026): lib/motion/dither.ts maths and the
+// The ordered-dither field behind the quotations (owner, 1 Dec 2026; the shimmering "Portrait art" recipe was the Arabian panel's until the gallop film replaced it on 2 Dec 2026, the recipe stays): lib/motion/dither.ts maths and the
 // gating rules of components/motion/fx/DitherBackdrop.tsx.
 import { test } from "node:test";
 import assert from "node:assert/strict";
