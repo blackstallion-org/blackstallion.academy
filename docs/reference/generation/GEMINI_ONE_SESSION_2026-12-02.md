@@ -2,6 +2,16 @@
 
 Prepared 2 Dec 2026 from the owner's three laptop photos (/tournaments peg run, /fleet night cameras, /schools stalls) and the open image work of the other sessions. **One prompt to paste, one chat.** No paid API is called: you generate the pictures in the Gemini app.
 
+## Status (2 Dec 2026, after the pictures were delivered)
+
+The owner generated and sent pictures from this guide, and **another session wired them into the site under its own file names**. So:
+
+- **Do not run these jobs, and do not `--install` a master with one of these names.** Each job in `scripts/gemini-jobs.json` now carries a `delivered` note. Three of them used to write to the files the site ships (`poster-india-v3`, `poster-world-v3`, `curr-formation-v2`); their output paths now point to `output/gemini/guide-only/`, which nothing reads.
+- **Differences from the shots below:** the owner delivered the two posters (shots 11 and 12) as **3:4 portraits**, not the 16:9 asked for here; for Formation and Hair Whorls (shots 16 and 17) the owner chose pictures they pasted themselves over the ones this guide describes. Shots 18 to 27 (the Pushkar miniatures) are not part of that delivery.
+- **Shipped names**, as reported by the wiring session (check them on main once it lands): `peg-*-v2`, `cctv-shoorveer/ranbanka/zilzal/gajraj`, `stalls-exterior/interior`, `cavalry-saddle-v2`, `stirrups-stainless`, `shoorveer-v2`, `journal-whorl-v2`, `curr-formation-v2`.
+
+The prompts and cards below stay as the record of what was asked.
+
 ## How to use
 
 1. Open the Gemini app, choose **Create image** (the higher-quality image model if offered), and start **one new chat** for this guide.
@@ -350,7 +360,7 @@ An ordinary, affordable horse stable block on an Indian school campus, the kind 
 
 - **Client requirement:** No client PDF. Held: the 1 Dec Gemini poster was 1376 px wide and almost identical to the current one. This one must be larger (ask for the highest resolution) and clearly different in composition.
 - **Website section:** /history/india opening poster and its card on the Chapters hub (`lib/content/chapters.ts`)
-- **Aspect ratio:** 16:9 · **File name:** `poster-india-v3.png` · **Ships as:** `public/images/history/india/poster-v3.webp` (+ `.avif`)
+- **Aspect ratio:** 16:9 · **File name:** `poster-india-v3.png` · **Ships as:** `output/gemini/guide-only/poster-india-v3.webp` (a guide-only path: the delivered picture is already live under its own name) (+ `.avif`)
 - **Attach:** `REF-E-india-poster-current.jpg`
 - **Reject if not:** clearly different composition from the attached poster; lower-left quarter calm and dark for a title; no banners, war elephants, battle, text or border; every horse complete.
 
@@ -362,7 +372,7 @@ Indian miniature painting in the Rajput and Mughal manner: fine ink contours, op
 
 - **Client requirement:** No client PDF. Held: the 1 Dec version put an Indian fort where a palace under snow mountains was asked, and was 1376 px wide.
 - **Website section:** /history/world opening poster and its card on the Chapters hub
-- **Aspect ratio:** 16:9 · **File name:** `poster-world-v3.png` · **Ships as:** `public/images/history/world/poster-v3.webp` (+ `.avif`)
+- **Aspect ratio:** 16:9 · **File name:** `poster-world-v3.png` · **Ships as:** `output/gemini/guide-only/poster-world-v3.webp` (a guide-only path: the delivered picture is already live under its own name) (+ `.avif`)
 - **Attach:** `REF-F-world-poster-current.jpg`
 - **Reject if not:** a Persian-style palace with domes and minarets below snow mountains, NOT an Indian fort; lower-left quarter calm for a title; no banners, battle, text or border.
 
@@ -427,7 +437,7 @@ A dapple-grey Marwari stallion standing in a lantern-lit sandstone stable, three
 
 - **Client requirement:** Owner's request to the session "Map and plan tasks" (2 Dec 2026): the "04 Formation" photo shows riders in khaki police-style uniforms and must be replaced; plan item 17. **Reconstructed from that plan**; the uniform is the BSAH navy uniform the 30 Nov pack and the live site use.
 - **Website section:** /curriculum (Formation card and scene), /tent-pegging ("Riding a straight line together") and /safety (`currFormation`)
-- **Aspect ratio:** 4:5 · **File name:** `curr-formation-v2.png` · **Ships as:** `public/media/curr-formation-v2.webp` (+ `.avif`)
+- **Aspect ratio:** 4:5 · **File name:** `curr-formation-v2.png` · **Ships as:** `output/gemini/guide-only/curr-formation-v2.webp` (a guide-only path: the delivered picture is already live under its own name) (+ `.avif`)
 - **Attach:** `REF-A-uniform-standing.jpg`, `REF-B-uniform-mounted.jpg`, `REF-D-marwari-ears.jpg`, `REF-O-formation-current.jpg`
 - **Reject if not:** exactly four riders, all fully in frame, in a straight knee-to-knee line; navy jackets with brass buttons, cream breeches, black helmets with straps fastened: no khaki, olive or police look; all four cadets look 11 to 15 years old; bay and black Marwaris with lyre-shaped ears.
 

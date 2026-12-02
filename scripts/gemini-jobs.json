@@ -817,7 +817,8 @@
     "public/images/academy-uniforms/navy-standing.webp",
     "public/images/academy-uniforms/navy-mounted.webp",
     "public/media/eye.webp"
-   ]
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "peg-2-align",
@@ -830,7 +831,8 @@
     "public/images/academy-uniforms/navy-standing.webp",
     "public/images/academy-uniforms/navy-mounted.webp",
     "public/media/eye.webp"
-   ]
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "peg-3-lift",
@@ -843,7 +845,8 @@
     "public/images/academy-uniforms/navy-standing.webp",
     "public/images/academy-uniforms/navy-mounted.webp",
     "public/media/eye.webp"
-   ]
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "peg-4-carry",
@@ -856,7 +859,8 @@
     "public/images/academy-uniforms/navy-standing.webp",
     "public/images/academy-uniforms/navy-mounted.webp",
     "public/media/eye.webp"
-   ]
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "cctv-1-shoorveer",
@@ -867,7 +871,8 @@
    "out": "public/media/cctv-1-shoorveer.webp",
    "refs": [
     "public/media/eye.webp"
-   ]
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "cctv-2-ranbanka",
@@ -878,7 +883,8 @@
    "out": "public/media/cctv-2-ranbanka.webp",
    "refs": [
     "public/media/eye.webp"
-   ]
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "cctv-3-zilzal",
@@ -889,7 +895,8 @@
    "out": "public/media/cctv-3-zilzal.webp",
    "refs": [
     "public/media/eye.webp"
-   ]
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "cctv-4-gajraj",
@@ -900,7 +907,8 @@
    "out": "public/media/cctv-4-gajraj.webp",
    "refs": [
     "public/media/eye.webp"
-   ]
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "stalls-1-row",
@@ -911,7 +919,8 @@
    "out": "public/media/school-stable-row.webp",
    "refs": [
     "public/media/eye.webp"
-   ]
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "stalls-2-box",
@@ -922,7 +931,8 @@
    "out": "public/media/school-stable-box.webp",
    "refs": [
     "public/media/eye.webp"
-   ]
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "poster-india-v3",
@@ -930,11 +940,12 @@
    "suffix": "none",
    "aspect": "16:9",
    "prompt": "Indian miniature painting in the Rajput and Mughal manner: fine ink contours, opaque watercolour gouache, layered elevated perspective, painted textile patterns, restrained gold highlights, a palette of indigo, malachite green, vermilion, gold and ivory on aged paper. Key-art poster for 'Horses of India', one panorama that tells eight centuries: at the far left edge a sandstone hill fort with riders in Rajput dress on a desert road below it; in the middle a horse doctor of the Shalihotra tradition and his apprentice examining a chestnut horse on a green hill; Marwari horses with inward-curving ears grazing by a wide river; and large in the right-centre foreground a Jodhpur Lancer of 1918 in turban and lance, on a bay horse, leaping the river at full gallop. A night sky of deep indigo with a gold moon. Use the attached poster for painting style and palette only; do not copy its composition. Every horse anatomically complete (four legs, one head, two ears, a tail). The lower-left quarter stays calm and dark enough for a title. No banners, flags, war elephants, battle, text, lettering or border. Highest resolution available.",
-   "out": "public/images/history/india/poster-v3.webp",
+   "out": "output/gemini/guide-only/poster-india-v3.webp",
    "refs": [
     "public/images/history/india/poster.webp"
    ],
-   "size": "4K"
+   "size": "4K",
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "poster-world-v3",
@@ -942,11 +953,12 @@
    "suffix": "none",
    "aspect": "16:9",
    "prompt": "Persian and Mughal manuscript painting manner: fine ink contours, opaque gouache, a lapis sky with a gold sun, layered elevated perspective. Key-art poster for 'Horses of the World', the horse beside every civilisation in one panorama: at the left a Greek headland with a small marble temple and a horseman on the shore; across the middle a camel-and-horse caravan on a silk road through desert dunes; at the upper right a palace with domes and minarets standing below snow mountains (a Persian palace, not an Indian fort); steppe riders beside felt yurts at the far right; and large in the right-centre foreground a running herd of horses of many coats led by a grey stallion at full stretch. Use the attached poster for style and palette only; do not copy its composition. Every horse anatomically complete. The lower-left quarter stays calm and dark enough for a title. No banners, flags, battle, text, lettering or border. Highest resolution available.",
-   "out": "public/images/history/world/poster-v3.webp",
+   "out": "output/gemini/guide-only/poster-world-v3.webp",
    "refs": [
     "public/images/history/world/poster.webp"
    ],
-   "size": "4K"
+   "size": "4K",
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "equipment-cavalry-saddle",
@@ -959,7 +971,8 @@
     "public/images/equipment/studio-horseshoes.webp",
     "public/images/equipment/studio-saddle.webp"
    ],
-   "size": "2K"
+   "size": "2K",
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "equipment-stirrups-stainless",
@@ -972,7 +985,8 @@
     "public/images/equipment/studio-horseshoes.webp",
     "public/images/equipment/studio-stirrups.webp"
    ],
-   "size": "2K"
+   "size": "2K",
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "fleet-shoorveer-blaze",
@@ -985,7 +999,8 @@
     "public/images/fleet/portraits/arbudh.webp",
     "public/images/fleet/portraits/shoorveer.webp",
     "public/media/eye.webp"
-   ]
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "lore-whorls",
@@ -997,7 +1012,8 @@
    "refs": [
     "public/media/legend-grey.webp",
     "public/media/eye.webp"
-   ]
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   },
   {
    "id": "curr-formation-v2",
@@ -1005,13 +1021,14 @@
    "suffix": "none",
    "aspect": "4:5",
    "prompt": "Four young BSAH cadets riding bay and black Marwari horses knee to knee in a perfectly straight line across a sand arena at golden hour, seen from a low front three-quarter angle, one clear rider-length between each pair of horses' heads, all four looking straight ahead with quiet hands and upright backs, matching rhythm, hooves lifting together, low dust drifting at ground level, the horses' lyre-shaped ears turned forward, a pink sandstone arena wall and a warm sky behind. Each cadet is an Indian boy or girl aged 11 to 15 in the navy BSAH riding uniform with a black helmet and the strap fastened. Vertical 4:5 composition, all four riders fully in frame. Realistic documentary photograph with natural Indian light; ordinary, lived-in and affordable, never luxury, glossy or CGI; true colours and fine film grain. No text, lettering, numbers, logos, signage or watermark anywhere, including on walls, screens and tack. People are Indian cadets aged 11 to 15 in the BSAH riding uniform: a fitted navy riding jacket with gold braid and brass buttons, cream breeches, tall black boots, and a black riding helmet with the chin strap fastened whenever mounted. Marwari horses have ears that curve inward at the tips until they nearly touch, like a lyre; never straight, never hooked. Every horse has four legs with proper hooves, one head and two ears; every person has five fingers on each hand and natural proportions. No flags, banners, temples, idols, war elephants or mythology.",
-   "out": "public/media/curr-formation-v2.webp",
+   "out": "output/gemini/guide-only/curr-formation-v2.webp",
    "refs": [
     "public/images/academy-uniforms/navy-standing.webp",
     "public/images/academy-uniforms/navy-mounted.webp",
     "public/media/eye.webp",
     "public/media/curr-formation.webp"
-   ]
+   ],
+   "delivered": "2 Dec 2026: delivered by the owner and installed by the site-wiring session under its own file names; do not run or --install (see docs/reference/generation/GEMINI_ONE_SESSION_2026-12-02.md, Status)"
   }
  ]
 }
