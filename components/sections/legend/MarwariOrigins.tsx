@@ -4,19 +4,23 @@ import { Headline } from "@/components/film/Headline";
 import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 import { Reveal } from "@/components/film/Reveal";
 import type { PaintedId } from "@/lib/content/backdrops";
+import { HeroFilm } from "@/components/sections/home/HeroFilm";
 import { MarwariFilm } from "@/components/sections/legend/MarwariFilm";
 import { asset } from "@/lib/content/asset";
 import { film, origins } from "@/lib/content/marwari-origins";
 import { reelNo } from "@/lib/content/site";
+import { BrassBorder } from "@/components/motion/fx/BrassBorder";
 
 const POSTER = asset("/images/story/marwari/poster.webp");
+/** The opening film, moved here from the home page (owner, 2 Dec 2026); "top" was the home page's anchor, so it gets its own. */
 const POSTER_ALT =
   "A Rajasthani-style painting: a black Marwari stallion in an embroidered saddle cloth gallops through deep desert sand under a red sky, a fort on the ridge behind.";
 
 /**
  * /legend · the opening (16 Nov 2026, owner's brief). Three movements, all above the painted journey:
  *  1. the title on the journey's key painting (dark, held by a gradient, the top 120 px clear of the nav);
- *  2. the film, behind a privacy-friendly poster, beside a short note on how the page uses it;
+ *  2. the films: the opening film (moved from the home page, 2 Dec 2026), then the Marwar Journey, behind a privacy-friendly poster,
+ *     beside a short note on how the page uses it;
  *  3. five moments in the breed's making, each dated, folklore flagged as folklore, then the academy's closing commitment.
  * Facts and sources: lib/content/marwari-origins.ts.
  */
@@ -37,18 +41,22 @@ export function MarwariOrigins() {
           <p className="t-story mt-6 max-w-xl text-lg leading-relaxed text-sand md:text-xl">{origins.lede}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             {/* Two clear modes (owner's directive, 29 Nov 2026, Fix 4): the dated timeline, and the four-act painted chronicle. */}
-            <a href="#origins" className="label inline-flex min-h-11 items-center rounded-full bg-gold px-5 text-night hover:bg-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+            {/* 2 Dec 2026 (owner): every button carries the travelling gold light, so these are the site's square buttons now. */}
+            <BrassBorder as="a" href="#origins" light="--color-night" className="min-h-11 border-transparent bg-gold px-5 py-3 text-night hover:bg-bone hover:text-night">
               Historical Timeline
-            </a>
-            <a href="#journey-start" className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+            </BrassBorder>
+            <BrassBorder as="a" href="#journey-start" className="min-h-11 border-line/45 px-5 py-3">
               Illustrated Chronicle
-            </a>
-            <a href="#origins-film" className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+            </BrassBorder>
+            <BrassBorder as="a" href="#origins-film" className="min-h-11 border-line/45 px-5 py-3">
               Watch the film
-            </a>
+            </BrassBorder>
           </div>
         </div>
       </section>
+
+      {/* 2a · The opening film (the home page's film until 2 Dec 2026, owner) */}
+      <HeroFilm anchor="opening-film" />
 
       {/* 2 · The film */}
       <section id="origins-film" aria-labelledby="film-h" className="gutter relative scroll-mt-24 py-[clamp(5rem,12vh,9rem)]">

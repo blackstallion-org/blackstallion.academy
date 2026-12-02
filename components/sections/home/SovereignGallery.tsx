@@ -13,6 +13,7 @@ import { whenNearViewport } from "@/lib/motion/near-viewport";
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { saveDataMode } from "@/lib/motion/save-data";
 import { cn } from "@/lib/utils";
+import { BrassBorder } from "@/components/motion/fx/BrassBorder";
 
 gsap.registerPlugin(CustomEase);
 const CITADEL = CustomEase.create("citadel", `M0,0 C${ease.citadel[0]},${ease.citadel[1]} ${ease.citadel[2]},${ease.citadel[3]} 1,1`);
@@ -20,7 +21,7 @@ const CITADEL = CustomEase.create("citadel", `M0,0 C${ease.citadel[0]},${ease.ci
 const RATIO = galleryCanvas.height / galleryCanvas.width;
 const byId = new Map(galleryWorks.map((w) => [w.id, w]));
 const RING = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
-const BUTTON = `label border border-line px-4 py-2 text-brass transition-colors hover:border-gold hover:text-gold ${RING}`;
+const BUTTON = "border-line px-4 py-2 text-brass";
 
 /** A work's frame in OpenSeadragon viewport units (the image is 1 wide), with a little wall around it. */
 function boundsOf(w: GalleryWork) {
@@ -197,9 +198,9 @@ export function SovereignGallery() {
           />
         </div>
         {full && (
-          <button type="button" onClick={toggleFull} className={cn(BUTTON, "absolute right-4 top-4 bg-night")}>
+          <BrassBorder type="button" onClick={toggleFull} className={cn(BUTTON, "absolute right-4 top-4 bg-night")}>
             Close full screen
-          </button>
+          </BrassBorder>
         )}
       </div>
 
@@ -228,15 +229,15 @@ export function SovereignGallery() {
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <button type="button" className={BUTTON} onClick={whole} disabled={!ready}>
+        <BrassBorder type="button" className={BUTTON} onClick={whole} disabled={!ready}>
           Whole painting
-        </button>
-        <button type="button" className={BUTTON} onClick={() => show(galleryTour[nextStop ?? 0], nextStop ?? 0)} disabled={!ready}>
+        </BrassBorder>
+        <BrassBorder type="button" className={BUTTON} onClick={() => show(galleryTour[nextStop ?? 0], nextStop ?? 0)} disabled={!ready}>
           {tour === null ? "Take the tour" : nextStop === null ? "Tour again" : `Tour: next (${nextStop + 1}/${galleryTour.length})`}
-        </button>
-        <button type="button" className={BUTTON} onClick={toggleFull} disabled={!ready}>
+        </BrassBorder>
+        <BrassBorder type="button" className={BUTTON} onClick={toggleFull} disabled={!ready}>
           Full screen
-        </button>
+        </BrassBorder>
       </div>
 
       <details className="mt-10 border-t border-line pt-6">

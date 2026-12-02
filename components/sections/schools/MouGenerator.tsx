@@ -9,6 +9,7 @@ import { mouDraft } from "@/lib/content/mou";
 import type { MouTerms } from "@/lib/content/board-terms";
 import { downloadMouPdf } from "@/app/schools/mou/actions";
 import { cn } from "@/lib/utils";
+import { BrassBorder } from "@/components/motion/fx/BrassBorder";
 
 type Draft = {
   school: string;
@@ -106,12 +107,12 @@ export function MouGenerator({ terms }: { terms: MouTerms }) {
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-3">
-            <button type="submit" disabled={pending} className="label bg-gold px-6 py-4 text-night hover:bg-bone disabled:opacity-60">
+            <BrassBorder type="submit" disabled={pending} light="--color-night" className="group border-transparent bg-gold px-6 py-4 text-night transition-colors hover:bg-bone hover:text-night disabled:opacity-60">
               {pending ? "Sealing…" : "Send to the BSAH board office"}
-            </button>
-            <button type="button" onClick={downloadPdf} disabled={pdfPending} className="label border border-line/45 px-6 py-4 text-bone hover:border-gold hover:text-gold disabled:opacity-60">
+            </BrassBorder>
+            <BrassBorder type="button" onClick={downloadPdf} disabled={pdfPending} className="group border-line/45 px-6 py-4 text-bone hover:border-gold hover:text-gold disabled:opacity-60">
               {pdfPending ? "Preparing PDF…" : "Download PDF"}
-            </button>
+            </BrassBorder>
             <button type="button" onClick={() => window.print()} className="label px-2 py-4 text-sand underline decoration-line underline-offset-4 hover:text-gold">
               Print
             </button>

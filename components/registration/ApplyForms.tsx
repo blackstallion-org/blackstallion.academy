@@ -5,9 +5,10 @@ import { addChild, saveApplication, startPayment, submitApplication, uploadDocum
 import { FIELDS, type FieldSpec } from "@/lib/registration/fields";
 import { DOC_LABEL, rupees, type ApplicationKind, type DocType } from "@/lib/registration/model";
 import { cn } from "@/lib/utils";
+import { BrassBorder } from "@/components/motion/fx/BrassBorder";
 
 const field = "field w-full";
-const button = "label inline-flex min-h-12 items-center justify-center bg-gold px-8 py-3 text-night hover:bg-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:opacity-60";
+const button = "min-h-12 border-transparent bg-gold px-8 py-3 text-night hover:bg-bone hover:text-night focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:opacity-60";
 
 export function Message({ state }: { state: ApplyState | CheckoutState }) {
   if (!state) return null;
@@ -84,7 +85,7 @@ export function AddChildForm() {
         <span id="medical-hint" className="t-ui text-xs text-dust">Seen only by you and the admissions team. Never sent by e-mail.</span>
       </label>
       <div className="flex flex-wrap items-center gap-4 md:col-span-2">
-        <button disabled={pending} className={button}>{pending ? "Saving…" : "Add child"}</button>
+        <BrassBorder disabled={pending} light="--color-night" className={button}>{pending ? "Saving…" : "Add child"}</BrassBorder>
         <Message state={state} />
       </div>
     </form>
@@ -126,7 +127,7 @@ export function ApplicationForm({ kind, childOptions, programs, hubs, initial, a
       )}
       {FIELDS[kind].map((spec) => <Input key={spec.name} spec={spec} defaultValue={initial?.[spec.name]} invalid={state?.field === spec.name} />)}
       <div className="flex flex-wrap items-center gap-4 md:col-span-2">
-        <button disabled={pending} className={button}>{pending ? "Saving…" : applicationId ? "Save changes" : "Save and continue"}</button>
+        <BrassBorder disabled={pending} light="--color-night" className={button}>{pending ? "Saving…" : applicationId ? "Save changes" : "Save and continue"}</BrassBorder>
         <Message state={state} />
       </div>
     </form>
@@ -149,7 +150,7 @@ export function DocumentUpload({ applicationId, types }: { applicationId: string
         <input name="file" type="file" required accept="application/pdf,image/jpeg,image/png,image/webp" className="t-ui text-sm text-sand file:label file:mr-4 file:border file:border-line file:bg-transparent file:px-4 file:py-2 file:text-bone" />
       </label>
       <div className="flex flex-wrap items-center gap-4">
-        <button disabled={pending} className={button}>{pending ? "Uploading…" : "Upload"}</button>
+        <BrassBorder disabled={pending} light="--color-night" className={button}>{pending ? "Uploading…" : "Upload"}</BrassBorder>
         <Message state={state} />
       </div>
     </form>
@@ -169,7 +170,7 @@ export function SubmitForm({ applicationId, kind }: { applicationId: string; kin
         <span className="t-ui text-sm leading-relaxed text-sand">{consent} <a href="/privacy" className="text-gold underline underline-offset-4">Privacy notice</a>.</span>
       </label>
       <div className="flex flex-wrap items-center gap-4">
-        <button disabled={pending} className={button}>{pending ? "Submitting…" : "Submit application"}</button>
+        <BrassBorder disabled={pending} light="--color-night" className={button}>{pending ? "Submitting…" : "Submit application"}</BrassBorder>
         <Message state={state} />
       </div>
     </form>
@@ -207,7 +208,7 @@ export function PayButton({ applicationId, amountPaise }: { applicationId: strin
     <form action={action} className="flex flex-col gap-3" aria-busy={pending}>
       <input type="hidden" name="application_id" value={applicationId} />
       <div className="flex flex-wrap items-center gap-4">
-        <button disabled={pending} className={button}>{pending ? "Preparing…" : `Pay ${rupees(amountPaise)}`}</button>
+        <BrassBorder disabled={pending} light="--color-night" className={button}>{pending ? "Preparing…" : `Pay ${rupees(amountPaise)}`}</BrassBorder>
         <Message state={state} />
       </div>
       {note && <p role="status" className="t-ui text-sm text-gold">{note}</p>}

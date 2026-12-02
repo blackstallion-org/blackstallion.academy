@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { ACTS, INTRO, LAYERS, SCENES, SOURCES, STATUS_LABEL, type JourneyScene } from "@/lib/content/marwari-journey";
 import s from "./journey.module.css";
 import { AmbientLayer, build, Subject } from "./layers";
+import { BrassBorder } from "@/components/motion/fx/BrassBorder";
 
 /**
  * Reel 01 · The Marwari: one continuous painted journey in four acts (lib/content/marwari-journey.ts).
@@ -119,9 +120,9 @@ export function MarwariJourney({ afterPoster = false }: { afterPoster?: boolean 
         <p className={cn("t-story max-w-2xl text-lg text-sand", !afterPoster && "mt-6")}>{INTRO.sub}</p>
         <p className="t-ui mt-3 max-w-2xl text-sm text-dust">{INTRO.note}</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href="#act-land" className="label inline-flex min-h-11 items-center rounded-full bg-gold px-5 text-ivory hover:bg-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+          <BrassBorder as="a" href="#act-land" light="--color-night" className="min-h-11 border-transparent bg-gold px-5 py-3 text-night hover:bg-bone hover:text-night">
             Begin the journey
-          </a>
+          </BrassBorder>
           <ReadingToggle reading={reading} setReading={setReading} disabled={reduced} />
         </div>
       </header>
@@ -184,12 +185,12 @@ export function MarwariJourney({ afterPoster = false }: { afterPoster?: boolean 
         <p className="label text-brass">The story continues</p>
         <p className="t-voice mt-3 max-w-2xl text-display-3 text-bone">The story stays with the horse.</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/history/marwar" className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+          <BrassBorder as={Link} href="/history/marwar" className="min-h-11 border-line/45 px-5 py-3">
             Marwar heritage →
-          </Link>
-          <Link href="/journal" className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+          </BrassBorder>
+          <BrassBorder as={Link} href="/journal" className="min-h-11 border-line/45 px-5 py-3">
             The traditional lore →
-          </Link>
+          </BrassBorder>
         </div>
         <p className="t-ui mt-10 max-w-3xl text-xs text-dust">{SOURCES}</p>
       </footer>
@@ -199,15 +200,15 @@ export function MarwariJourney({ afterPoster = false }: { afterPoster?: boolean 
 
 function ReadingToggle({ reading, setReading, disabled }: { reading: boolean; setReading: (v: boolean) => void; disabled?: boolean }) {
   return (
-    <button
+    <BrassBorder
       type="button"
       onClick={() => setReading(!reading)}
       aria-pressed={reading || disabled}
       disabled={disabled}
-      className="label inline-flex min-h-11 items-center rounded-full border border-brass/60 px-5 text-bone hover:border-gold hover:text-gold disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+      className="min-h-11 border-line/45 px-5 py-3 disabled:opacity-60"
     >
       {disabled ? "Reading mode (motion is off)" : reading ? "Back to the moving story" : "Read the story"}
-    </button>
+    </BrassBorder>
   );
 }
 
