@@ -2355,6 +2355,15 @@ progress in another session. Not tested: Safari and a real phone.
       `lore-hair-whorls` and `curriculum-formation` in `scripts/gemini-jobs.json`. **Waiting on the images**; swapped in when
       they land.
   18. Records: this entry, Blueprint Part 4 rows, screenshots.
+  19. **Horse-roads chart (/horses-of-india-and-the-world) toward a painted relief map** (owner's reference: an Alexander-route
+      map with teal sea and painted mountains). Two dhows now sail, one on each sea road (Aden → Gujarat, Muscat → Sindh),
+      leaning with the road and bobbing gently; moored at port under reduced motion. The Aden sea road no longer cuts across
+      Arabia's coast. Fixed: under reduced motion the two sea roads were invisible (server-drawn at length 0, never reset).
+      The relief base is a Gemini job, `chapters-horse-roads-relief`, painted over `docs/reference/maps/horse-roads-guide.png`
+      (the chart's exact coastline, `scripts/render-map-guide.mjs`); prompt in `docs/IMAGE_PROMPTS_2026-12-02.md` §3. The
+      chart switches to it with `mapRelief.ready` in `lib/content/backdrops.ts` (tested with a stand-in: painted base, no paper
+      or rhumb lines, names with an ivory halo, port dots ringed). **Waiting on the painting**, then an alignment pass.
+      Screenshots `19-horse-roads-*.png`.
   - Checked: typecheck, lint (0 errors), 498 unit tests, build, e2e 28/28, 0 page errors in the screenshot run; storm film
     plays and the Sound button toggles it at both sizes; deck Previous moves 06 → 05; reduced motion shows no video or pinning.
 

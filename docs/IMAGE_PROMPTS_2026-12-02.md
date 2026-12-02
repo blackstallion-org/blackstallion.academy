@@ -47,3 +47,20 @@ The current picture shows riders in khaki police uniforms and caps. The replacem
 
 **Check before sending:** helmets on every mounted cadet, chin straps fastened, ears curving inward (not hooked), no text or
 logos, no extra limbs or merged horses in the line.
+
+## 3 · Horse-roads relief map (/horses-of-india-and-the-world, change 19)
+
+The base painting for the horse-roads chart, in the look of a painted relief map (blue sea, mountains, desert). The routes,
+ships, port dots and every name stay drawn by the site on top, so the painting must carry **no text at all**.
+
+- **Attach this guide image** in Gemini: `docs/reference/maps/horse-roads-guide.png` (light = land, dark = sea). It is the exact
+  coastline the routes are drawn on; the closer the painting follows it, the better the routes sit.
+- **Target file:** `public/images/backdrops/horse-roads-relief.webp`
+- **Aspect:** 16:9 (2048 × 1152 or larger)
+- **Job id:** `chapters-horse-roads-relief` (the script sends the guide automatically)
+- Do **not** add the house-style line to this one.
+
+> An antique hand-painted relief map of the lands around the Arabian Sea, drawn to follow the attached reference image exactly: the light shapes in the reference are land and the dark shapes are sea, and every coastline must stay in the same place and the same shape (Arabia on the left, the Gulf of Aden at bottom left, the Persian Gulf across the top left narrowing to the Strait of Hormuz at top middle, the Gulf of Oman, the coast of Sindh, the Gulf of Khambhat and the west coast of India on the right). Teal-blue sea, deeper towards the open ocean, with soft pale depth bands along every coast. Land in warm sand and ochre. Painted shaded mountains: the Zagros ranges across Persia at the top, the Hindu Kush and Sulaiman ranges at top right, the low Aravalli hills in the middle right; the Arabian interior as pale desert with soft dunes; the Thar desert as pale dunes between Sindh and the Aravalli; the Indus as one thin blue river reaching the sea at Sindh. Aged-paper grain, soft vignette, muted warm antique-gold grade, gentle light from the upper left. Purely the land and sea: no text, no labels, no names, no borders, no frame, no compass, no routes or lines, no ships, no cities, no legend.
+
+**Check before sending:** no lettering anywhere (AI maps love to add fake names), the Gulf and the Hormuz strait in the top
+middle, the Indian coast running down the right third, no ships or lines.
