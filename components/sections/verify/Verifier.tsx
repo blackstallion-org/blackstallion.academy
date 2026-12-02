@@ -10,6 +10,7 @@ import { credentials } from "@/lib/content/records";
 import type { LookupResult } from "@/lib/verify/lookup";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
+import { BrassBorder } from "@/components/motion/fx/BrassBorder";
 
 type Props = { showSamples?: boolean; className?: string };
 
@@ -66,9 +67,9 @@ export function Verifier({ showSamples = false, className }: Props) {
             className="font-mono w-full bg-transparent py-3 text-[clamp(1.1rem,2.4vw,1.8rem)] tracking-[0.06em] text-bone focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold focus-visible:outline-offset-8 placeholder:text-dust"
             placeholder="BSAH-2026-HYD-042"
           />
-          <button type="submit" disabled={pending} aria-disabled={pending} className="label mb-2 shrink-0 bg-gold px-5 py-3 text-night hover:bg-bone disabled:opacity-60">
+          <BrassBorder type="submit" disabled={pending} aria-disabled={pending} light="--color-night" className="mb-2 shrink-0 border-transparent bg-gold px-5 py-3 text-night hover:bg-bone hover:text-night disabled:opacity-60">
             {pending ? "Checking…" : "Verify"}
-          </button>
+          </BrassBorder>
         </div>
         <p id={`${id}-hint`} className="t-ui text-sm text-dust">
           The code is printed inside the cadet&rsquo;s Sovereign Passport.

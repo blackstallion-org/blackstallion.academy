@@ -45,23 +45,13 @@ function FinaleFrame({ inline = false }: { inline?: boolean }) {
 
         {/* Action Buttons - Sleek, Compact Luxury Pills */}
         <div data-home-detail className="mt-8 flex flex-wrap justify-center gap-3">
-          {finale.ctas.map((c, i) =>
-            i === 0 ? (
-              <BrassBorder key={c.href} as={Link} href={c.href} className="tone-dark group bg-night px-5 py-3 text-bone sm:px-7 sm:py-4">
-                <span>{c.label}</span>
-                <Arrow className="transition-transform group-hover:translate-x-1" />
-              </BrassBorder>
-            ) : (
-              <Link
-                key={c.href}
-                href={c.href}
-                className="tone-dark label group inline-flex items-center gap-3 border border-line bg-night/85 px-5 py-3 text-sand transition-colors hover:border-gold hover:text-bone sm:px-7 sm:py-4"
-              >
-                <span>{c.label}</span>
-                <Arrow className="transition-transform group-hover:translate-x-1" />
-              </Link>
-            ),
-          )}
+          {finale.ctas.map((c) => (
+            // 2 Dec 2026 (owner): all three carry the travelling gold light, not only the first.
+            <BrassBorder key={c.href} as={Link} href={c.href} className="tone-dark group bg-night px-5 py-3 text-bone sm:px-7 sm:py-4">
+              <span>{c.label}</span>
+              <Arrow className="transition-transform group-hover:translate-x-1" />
+            </BrassBorder>
+          ))}
         </div>
 
         {/* Motto & chapter one link */}

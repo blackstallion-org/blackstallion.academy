@@ -6,10 +6,11 @@ import { Doors } from "@/components/sections/home/Doors";
 import { HomePassport } from "@/components/sections/home/HomePassport";
 import { HomeCircuit } from "@/components/sections/home/HomeCircuit";
 import { HomeCommand, Finale } from "@/components/sections/home/HomeClose";
+import { SovereignGallery } from "@/components/sections/home/SovereignGallery";
 
 /**
- * The home page: a composed executive lobby in exactly eight sections (owner's Site Architectural Cleanup blueprint,
- * 28 Nov 2026). Everything else lives on its own chapter: the desert film on /history/marwar, the crisis slider on /why,
+ * The home page: a composed executive lobby in nine sections (owner's Site Architectural Cleanup blueprint, 28 Nov 2026, eight
+ * sections; the owner added the Sovereign Gallery as the ninth on 1 Dec 2026). Everything else lives on its own chapter: the desert film on /history/marwar, the crisis slider on /why,
  * the studbook and the five doors on /fleet, the circuit standings and hub map on /tournaments, the yield calculator on
  * /schools.
  */
@@ -36,13 +37,15 @@ export default function Home() {
       <Instrument />
       {/* 4 · Through the Gate: three dedicated doors */}
       <Doors />
-      {/* 5 · The Sovereign Cadet Passport and the four ranks */}
+      {/* 5 · The Sovereign Gallery: 51 works in one painting, explored by deep zoom (owner, 1 Dec 2026) */}
+      <SovereignGallery />
+      {/* 6 · The Sovereign Cadet Passport and the four ranks */}
       <HomePassport />
-      {/* 6 · Interschool competitions and the STPCI / EFI pathway */}
+      {/* 7 · Interschool competitions and the STPCI / EFI pathway */}
       <HomeCircuit />
-      {/* 7 · The Command Terminal */}
+      {/* 8 · The Command Terminal */}
       <HomeCommand />
-      {/* 8 · The closing call to action (the footer follows from the layout) */}
+      {/* 9 · The closing call to action (the footer follows from the layout) */}
       <Finale />
     </HomeTypography>
   );

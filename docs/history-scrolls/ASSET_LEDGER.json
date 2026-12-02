@@ -2764,30 +2764,32 @@
     {
       "id": "IN-POSTER",
       "role": "poster",
-      "path": "/images/history/india/poster.webp",
-      "width": 2400,
-      "height": 1357,
+      "path": "/images/history/india/poster-v3.webp",
+      "backdrop": "/images/history/india/poster-v3-blur.webp",
+      "width": 1536,
+      "height": 2048,
       "alpha": false,
-      "alt": "A painted panorama of India's horses: Rajput riders on the desert road below a fort, a horse doctor and his apprentice examining a chestnut horse on a green hill, horses grazing by a river, and a Jodhpur Lancer leaping the river at the gallop",
-      "focal": "70% 58%",
-      "version": 1,
+      "alt": "A painted poster: an Indian cavalryman in a navy uniform with gold braid and a blue-and-gold turban rides a black horse at a canter over golden desert dunes, a sandstone fort on a ridge behind him and two riders far off",
+      "focal": "32% 40%",
+      "version": 3,
       "status": "accepted",
-      "prompt": "Composited on 2026-11-14 from accepted India art, no new generation: the opening plate IN00 with the subject cutouts IN02-S (the horse doctor, Shalihotra tradition) at 330 px wide on the hill by the chhatri and IN07-S (Jodhpur Lancer, Haifa 1918) at 560 px wide leaping the river, each with a soft contact shadow. Interim until a dedicated Higgsfield montage can be generated (credits ran out on 2026-11-14).",
-      "review": "Reviewed 2026-11-14 by Claude: both cutouts sit in the landscape at its own scale and light, no halos at the edges, anatomy as in their accepted masters; lower-left is the existing desert riders, held by the poster gradients; no text."
+      "prompt": "Owner-supplied key art (Gemini), delivered 2 Dec 2026 as poster-india-v3, 3:4 portrait with a cream paper margin. Replaces the composited panorama (v1, 14 Nov 2026). The Gemini sparkle was reversed (scripts/gemini-unmark.py --fit) and the file cut to 1536 x 2048 (scripts/install-replacements.mjs). No text in the picture. StoryPoster shows it whole in a frame on wide screens and filling the screen on phones.",
+      "review": "Reviewed 2026-12-02 by Claude: one rider and one horse, anatomy complete (four legs and hooves, full tail, both ears); navy uniform with gold braid and sabre; fort and two small riders on the ridge; no text; the corner mark is gone at 4x contrast. Style is an illustrated poster, not the miniature manner of the scrolls beneath it."
     },
     {
       "id": "WO-POSTER",
       "role": "poster",
-      "path": "/images/history/world/poster.webp",
-      "width": 2400,
-      "height": 1357,
+      "path": "/images/history/world/poster-v3.webp",
+      "backdrop": "/images/history/world/poster-v3-blur.webp",
+      "width": 1536,
+      "height": 2048,
       "alpha": false,
-      "alt": "A painted panorama of the world's horses: Greek islands and temples, a camel and horse caravan across the desert, a palace below snow mountains, steppe riders and a running herd",
-      "focal": "80% 60%",
-      "version": 1,
+      "alt": "A painted poster: a rider with a lance gallops a bay horse down a mountain track, a domed hill fort and snow peaks above him",
+      "focal": "72% 75%",
+      "version": 3,
       "status": "accepted",
-      "prompt": "Interim: the accepted opening plate WO00, re-encoded at 2400 px as the poster. Compositing a foreground rider (WO05-S) was tried and rejected because it hid the herd. Replace with a dedicated Higgsfield montage when credits allow (credits ran out on 2026-11-14).",
-      "review": "Reviewed 2026-11-14 by Claude: same image as the accepted WO00 (Persian and Mughal manuscript manner, horses anatomically complete, no text); used as the poster until a dedicated montage is generated."
+      "prompt": "Owner-supplied key art (Gemini), delivered 2 Dec 2026 as poster-world-v3, 3:4 portrait. Replaces the panorama plate WO00 used as the poster (v1, 14 Nov 2026). The Gemini sparkle was reversed (scripts/gemini-unmark.py --fit) and the file cut to 1536 x 2048 (scripts/install-replacements.mjs). No text in the picture. StoryPoster shows it whole in a frame on wide screens and filling the screen on phones.",
+      "review": "Reviewed 2026-12-02 by Claude: one rider, one horse with four legs and a full tail, the lance and the turban clear; a domed fort on a spur below snow peaks; no text; the corner mark is gone at 4x contrast. A mood plate for the world page, not a depiction of one place named in its text."
     }
   ]
 }

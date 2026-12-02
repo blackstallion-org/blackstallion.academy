@@ -1,4 +1,4 @@
-# Gemini prompts, 1 Dec 2026 (48 images)
+# Gemini prompts, 1 Dec 2026 (49 images)
 
 Prepared 1 Dec 2026 from the owner's phone-and-laptop review. One prompt per image, ready to paste into the Gemini app; the same jobs are in `scripts/gemini-jobs.json` (ids below) for `node scripts/gemini-image.mjs --only <id>`. Each prompt below already includes its house style and the no-text line, so paste it as it is.
 
@@ -29,7 +29,7 @@ Prepared 1 Dec 2026 from the owner's phone-and-laptop review. One prompt per ima
 | 12 | `dither-fleet-registry` | 16:9 | `fleet-registry.png` | /fleet · 'Beyond the registry: No two horses tell the same story.' Ordered-dither picture behind the quotation. |
 | 13 | `dither-cadets-hello` | 16:9 | `cadets-hello.png` | /cadets · 'The first lesson, remembered: Confidence begins with a quiet hello.' Ordered-dither picture behind the quotation. |
 | 14 | `dither-parents-vow` | 16:9 | `parents-vow.png` | /parents · 'The guardian vow: You watch them discover who they are.' Ordered-dither picture behind the quotation. |
-| 15 | `dither-legend-arabian` | 4:5 | `legend-arabian.png` | /legend#desert-ancestry · the Arabian horse beside the narrative, in the shimmering 'Portrait art' dither (fallback if no free-licence photo is used). |
+| 15 | `dither-legend-arabian` | 4:5 | `legend-arabian.png` | **Superseded 2 Dec 2026** · was: /legend#desert-ancestry · the Arabian horse beside the narrative, in the shimmering 'Portrait art' dither. The panel now plays the owner's gallop film; the delivered picture is kept, unused. |
 | 16 | `backdrop-home-difference` | 16:9 | `home-difference.png` | / · 'Why we exist: Not a recreational riding club. A character crucible.' Painted backdrop behind the text. |
 | 17 | `backdrop-about-creed` | 16:9 | `about-creed.png` | /about · 'The Sovereign Creed: Master yourself first. Then the horse.' Painted backdrop behind the text. |
 | 18 | `backdrop-safety-doctrine` | 16:9 | `safety-doctrine.png` | /safety · 'Cavalry shield doctrine: Safety is never the absence of challenge.' Painted backdrop behind the text. |
@@ -63,6 +63,7 @@ Prepared 1 Dec 2026 from the owner's phone-and-laptop review. One prompt per ima
 | 46 | `pushkar-13-farrier` | 4:3 | `pushkar-13-farrier.png` | /history/pushkar · storyline 11 of 15, the farrier (not on the page yet) |
 | 47 | `pushkar-14-judging` | 16:9 | `pushkar-14-judging.png` | /history/pushkar · storyline 12 of 15, the judging (not on the page yet) |
 | 48 | `pushkar-15-night` | 4:3 | `pushkar-15-night.png` | /history/pushkar · storyline 14 of 15, night camp (not on the page yet) |
+| 49 | `map-antique-base` | 16:9 | `map-antique-base.png` | /legend · Desert Ancestry scene 02 "Across the sea lanes": the painted antique chart the animated film is laid over (no text in the picture). |
 
 ---
 
@@ -232,7 +233,7 @@ A child's open hand offered a short way from a black horse's muzzle, the horse l
 A parent seen from behind at an arena rail, watching a young rider in a pool of light out in the arena. Marwari ears curve inward at the tips until they nearly touch, like a lyre; never straight or hooked. A photograph made for an ordered-dither effect: the subject isolated by one hard warm light against a near-black background, strong contrast and clean edges, large areas of pure black, no haze. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 16:9, high resolution.
 ```
 
-### 15 · `dither-legend-arabian`
+### 15 · `dither-legend-arabian` (superseded 2 Dec 2026: the panel now plays the owner's gallop film, `components/sections/legend/GallopPanel.tsx`; the delivered picture stays in the repo, unused)
 
 - **Website section:** /legend#desert-ancestry · the Arabian horse beside the narrative, in the shimmering 'Portrait art' dither (fallback if no free-licence photo is used).
 - **Aspect ratio:** 4:5 · **Return as:** `legend-arabian.png` · **Ships as:** `public/images/backdrops/dither/legend-arabian.webp` (+ `.avif`)
@@ -611,3 +612,16 @@ An old breeder and a young rider in a navy jacket stand at a Marwari's head; the
 Seamless texture of an old cartographer's paper sheet, warm ivory with soft foxing, faint tea stains, a few soft creases and worn edges; flat, evenly lit, nothing drawn on it: no lines, no coastlines, no compass, no shapes. No text, no lettering, no numbers, no logos, no signage, no watermark. Aspect ratio 16:9, high resolution.
 ```
 
+---
+
+## The antique chart (Desert Ancestry scene 02)
+
+### 49 · `map-antique-base`
+
+- **Website section:** /legend#desert-ancestry · "Across the sea lanes". The film (scripts/sea-lanes/) is drawn in code on aged paper today; this painting becomes its base layer, and the ports are re-pinned to it (`scripts/sea-lanes/`).
+- **Aspect ratio:** 16:9 · **Return as:** `map-antique-base.png` · **Ships as:** `public/images/backdrops/map-antique-base.webp` (+ `.avif`)
+- **Reject if not:** Arabia clearly on the left and India on the right with the sea between; engraved, not cartoon; ships, sea creatures and two compass roses in the sea; **no text of any kind** (cartouches empty); no modern borders.
+
+```text
+An antique engraved sea chart of the Arabian Sea region in the manner of an 18th-century French cartographer: the Arabian peninsula and the Red Sea mouth on the left, Persia and the Persian Gulf across the top, the west coast of India on the right with the Gulf of Cambay and the Thar desert inland. Fine copper-plate engraving in sepia and iron-gall ink on aged cream paper with foxing and soft creases; coastal water-lines following every coast, hachured mountains, tiny dotted deserts; in the open sea two great carved compass roses with rhumb lines, several Arab dhows with lateen sails and a few European carracks under sail, a sea serpent and a whale; a double-ruled border with degree ticks. Leave the cartouche panels and every label empty. Geography must read clearly: Arabia on the left, India on the right, the sea between. No text, no lettering, no numbers, no place names, no logos, no watermark. Aspect ratio 16:9, high resolution.
+```

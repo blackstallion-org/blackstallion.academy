@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { acts, reels, tools, TOTAL_REELS, type Act } from "@/lib/content/site";
+import { BrassLink } from "@/components/motion/fx/BrassLink";
 import { cn } from "@/lib/utils";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -54,19 +55,36 @@ type CtaProps = {
   className?: string;
 };
 
-/** Calls to action. Solid for the one action that matters, ghost for the second, link inside copy. */
+/**
+ * Calls to action. Solid for the one action that matters, ghost for the second, link inside copy.
+ * 2 Dec 2026 (owner): every button (solid and ghost) carries the slow gold light that travels round its border (BrassBorder); a
+ * `link` is a text link in a sentence and stays one. On the solid (gold-filled) button the light is the `night` token.
+ */
 export function Cta({ href, children, variant = "ghost", className }: CtaProps) {
-  const base = "label group inline-flex items-center gap-3 transition-colors duration-300";
-  const styles = {
-    solid: "bg-gold px-6 py-4 text-night shadow-[inset_0_0_0_1px_rgb(201_166_107/0.35)] hover:bg-bone",
-    ghost: "border border-line/45 px-6 py-4 text-bone hover:border-gold hover:text-gold",
-    link: "text-gold hover:text-bone",
-  }[variant];
-  return (
-    <Link href={href} className={cn(base, styles, className)}>
+  const label = (
+    <>
       <span>{children}</span>
       <Arrow className="transition-transform duration-500 ease-[var(--ease-citadel)] group-hover:translate-x-1" />
-    </Link>
+    </>
+  );
+  if (variant === "link") {
+    return (
+      <Link href={href} className={cn("label group inline-flex items-center gap-3 transition-colors duration-300", "text-gold hover:text-bone", className)}>
+        {label}
+      </Link>
+    );
+  }
+  if (variant === "solid") {
+    return (
+      <BrassLink href={href} light="--color-night" className={cn("group border-transparent bg-gold px-6 py-4 text-night shadow-[inset_0_0_0_1px_rgb(201_166_107/0.35)] transition-colors duration-300 hover:bg-bone hover:text-night", className)}>
+        {label}
+      </BrassLink>
+    );
+  }
+  return (
+    <BrassLink href={href} className={cn("group border-line/45 px-6 py-4 text-bone transition-colors duration-300 hover:border-gold hover:text-gold", className)}>
+      {label}
+    </BrassLink>
   );
 }
 

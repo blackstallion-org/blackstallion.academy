@@ -38,16 +38,16 @@ Fetch them with `sh scripts/fetch-media.sh` on the Mac, then set `NEXT_PUBLIC_LO
 | whyCure | why-cure.png | A boy in cadet uniform sitting tall on a Marwari at golden hour |
 | currLedger | curr-ledger.png | An open leather ledger with brass seals and a dip pen |
 | currGroundcare | curr-groundcare.png | A cadet picking a horse's hoof in a sunlit stable |
-| currFormation | curr-formation.png | Cadets riding in line formation across an arena at dusk |
+| currFormation | curr-formation-v2.webp | Four cadets riding abreast across an arena at sunset (the owner's picture, 2 Dec 2026) |
 | currArchery | curr-archery.png | A girl cadet drawing a bow at the canter |
 | currBarrel | curr-barrel.png | A rider turning tightly around a barrel in spraying sand |
 | currTentpeg | curr-tentpeg.png | A lance tip piercing a wooden peg at full gallop |
 | currBatch | curr-batch.png | A batch of cadets standing with their horses at dusk |
-| fleetChetak | fleet-chetak.png | Chetak IX, a dark bay Marwari with a white blaze |
+| fleetChetak | /images/fleet/portraits/shoorveer-v2.webp | Shoorveer, a bay Marwari with a wide white blaze (the owner's studio portrait, 2 Dec 2026) |
 | fleetVeer | fleet-veer.png | Veer, a chestnut-gold Kathiawari stallion |
 | fleetKesar | fleet-kesar.png | Kesar, a skewbald Marwari stallion |
 | fleetArbudh | fleet-arbudh.png | Arbudh, a light bay Marwari with four white socks |
-| fleetStallcam | fleet-stallcam.png | Night-vision view of a horse resting in its stall |
+| cctvShoorveer, cctvRanbanka, cctvZilzal, cctvGajraj | cctv-*.webp | Four night-vision camera views, one per /fleet feed (the owner's pictures, 2 Dec 2026; replace `fleetStallcam`) |
 | cadetZayd | cadet-zayd.png | A teenage cadet holding a tent-pegging lance at dusk |
 | cadetAnanya | cadet-ananya.png | A teenage girl cadet holding a recurve bow |
 | cadetRohan | cadet-rohan.png | A young cadet cantering a bay Marwari |

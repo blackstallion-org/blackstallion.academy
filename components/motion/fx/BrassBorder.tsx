@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils";
  * once around the border; a press sends light both ways from the press point.
  * Reduced motion: the light rests at the top-left corner and never travels.
  * Square corners, no fill glow: this is a brass inlay, not a neon button.
+ * 2 Dec 2026 (owner): every call-to-action button carries it (components/film/Marks.tsx `Cta`). On a filled gold button the gold
+ * light would vanish, so `light` names another role token for it (the `night` token: ivory on ivory pages, charcoal in `.tone-dark`).
  * Cost control: nothing is measured or drawn until the button is within a screen of the viewport (no forced layout
  * during hydration); the frame loop runs only while it is on screen.
  */
@@ -22,6 +24,8 @@ type BrassBorderProps<T extends ElementType> = {
   duration?: number;
   /** Share of the border covered by the trail. */
   trailLength?: number;
+  /** The role token the light takes (default the gold). */
+  light?: "--color-gold" | "--color-night";
 } & Omit<ComponentPropsWithoutRef<T>, "as" | "children" | "className">;
 
 const BLEED = 24;
@@ -67,7 +71,7 @@ function toRgb(color: string): [number, number, number] {
   return [p[0], p[1], p[2]];
 }
 
-export function BrassBorder<T extends ElementType = "button">({ as, children, className, duration = 5, trailLength = 0.22, ...rest }: BrassBorderProps<T>) {
+export function BrassBorder<T extends ElementType = "button">({ as, children, className, duration = 5, trailLength = 0.22, light = "--color-gold", ...rest }: BrassBorderProps<T>) {
   const Component = (as ?? "button") as unknown as FC<Record<string, unknown> & { ref?: Ref<HTMLElement> }>;
   const rootRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -78,7 +82,7 @@ export function BrassBorder<T extends ElementType = "button">({ as, children, cl
     const ctx = canvas?.getContext("2d");
     if (!root || !canvas || !ctx) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const gold = () => { const cs = getComputedStyle(root); return cs.getPropertyValue("--color-gold").trim() || cs.color; };
+    const gold = () => { const cs = getComputedStyle(root); return cs.getPropertyValue(light).trim() || cs.color; };
     let rgb: [number, number, number] = [0, 0, 0];
     const st = { w: 0, h: 0, dpr: 1, phase: 0, lap: -1, flash: 0, visible: false, hover: false };
     const pulses: { origin: number; age: number }[] = [];
@@ -222,7 +226,7 @@ export function BrassBorder<T extends ElementType = "button">({ as, children, cl
       root.removeEventListener("focus", onFocus);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [duration, trailLength]);
+  }, [duration, trailLength, light]);
 
   return (
     <Component

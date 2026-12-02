@@ -68,16 +68,23 @@ export const media = {
   whyCure: m("why-cure.png", "hf_20261009_134844_7b2cb2d5-6500-480c-adde-9f8228400906.png", "A boy in cadet uniform sitting tall on a Marwari at golden hour", "32% 50%"),
   currLedger: m("curr-ledger.png", "hf_20261009_134844_7b97867f-70f4-4951-ab67-431ea34426e0.png", "An open leather ledger with brass seals and a dip pen"),
   currGroundcare: m("curr-groundcare.png", "hf_20261009_135529_e66154c5-95fe-4ef1-a9a1-3151e8922bfb.png", "A cadet picking a horse's hoof in a sunlit stable"),
-  currFormation: m("curr-formation.png", "hf_20261009_135529_792c3856-967f-476f-9088-628cdedcb613.png", "Cadets riding in line formation across an arena at dusk"),
+  // 2 Dec 2026 (owner's picture, pasted into the chat): four cadets in navy jackets and helmets ride abreast across sand at sunset.
+  currFormation: m("curr-formation-v2.webp", null, "Four cadets in navy jackets and riding helmets ride bay and black horses abreast across an arena at sunset, dust rising behind them", "50% 50%"),
   currArchery: m("curr-archery.png", "hf_20261009_135529_82e3b89c-dc84-460f-8a19-492bdde28650.png", "A girl cadet drawing a bow at the canter"),
   currBarrel: m("curr-barrel.png", "hf_20261009_135529_999194db-d45f-44f3-92b9-14705f8a541b.png", "A rider turning tightly around a barrel in spraying sand"),
   currTentpeg: m("curr-tentpeg.png", "hf_20261009_135919_5cdba949-174d-44b4-a0e3-8711c8804e35.png", "A lance tip piercing a wooden peg at full gallop"),
   currBatch: m("curr-batch.png", "hf_20261009_135918_ea6a7908-2bc9-4820-b462-887cf11ddfc2.png", "A batch of cadets standing with their horses at dusk"),
-  fleetChetak: m("fleet-chetak.png", "hf_20261009_135918_8c0e7aab-156d-44e1-a197-f7562ec9938a.png", "Shoorveer, a dark bay Marwari with a white blaze"),
+  // 2 Dec 2026 (owner's studio portrait, 1536 x 2048): Shoorveer, a bay with a wide white blaze, against a grey studio wall.
+  fleetChetak: { file: "/images/fleet/portraits/shoorveer-v2.webp", remote: null, alt: "Shoorveer, a bay Marwari stallion with a wide white blaze and inward-curving ears, in a leather halter against a grey studio wall", focus: "50% 10%" },
   fleetVeer: m("fleet-veer.png", "hf_20261009_135918_2230edd8-75d6-4133-9449-ca7c6e1b1fee.png", "Ranbanka, a chestnut-gold Kathiawari stallion"),
   fleetKesar: m("fleet-kesar.png", "hf_20261009_140621_aeee0f2d-2fd4-4714-867f-a68aaf3e58c1.png", "Kesar, a skewbald Marwari stallion"),
   fleetArbudh: m("fleet-arbudh.png", "hf_20261009_140620_a883058c-4b10-47ea-a035-0d79c6a905fc.png", "Arbudh, a light bay Marwari with four white socks"),
-  fleetStallcam: m("fleet-stallcam.png", "hf_20261009_140621_67cfc158-a653-43d8-9256-4947c0d8f059.png", "Night-vision view of a horse resting in its stall"),
+  /* 2 Dec 2026 (owner's four stall-camera pictures): one per feed on /fleet, in the order of `feeds` (lib/content/fleet.ts). They replace
+     the single `fleetStallcam` still that was cropped four ways. */
+  cctvShoorveer: m("cctv-shoorveer.webp", null, "A night-vision camera view from above of a horse lying down to rest on straw in a whitewashed stall"),
+  cctvRanbanka: m("cctv-ranbanka.webp", null, "A night-vision camera view of a rider schooling a horse at a trot in a floodlit sand arena at night"),
+  cctvZilzal: m("cctv-zilzal.webp", null, "A night-vision camera view of a pale horse standing on straw in a brick-walled stall beside a feed manger"),
+  cctvGajraj: m("cctv-gajraj.webp", null, "A night-vision camera view of a dark horse eating from a rack on the wall of a brick stall"),
   cadetZayd: m("cadet-zayd.png", "hf_20261009_140621_9304b554-87e1-40ee-ba27-2a2c0b351aac.png", "A teenage cadet holding a tent-pegging lance at dusk", "50% 30%"),
   cadetAnanya: m("cadet-ananya.png", "hf_20261009_141028_766382f0-05ba-42d5-957b-b8622aa7aae8.png", "A teenage girl cadet holding a recurve bow", "50% 30%"),
   cadetRohan: m("cadet-rohan.png", "hf_20261009_141028_3f4df039-307f-4ce9-a666-0190a88bd61d.png", "A young cadet cantering a bay Marwari"),
@@ -100,7 +107,9 @@ export const media = {
   schoolPartnership: m("school-partnership.png", null, "A cadet in a helmet and white shirt gallops a bay Marwari across a school arena, the school buildings and a stand of students behind", "22% 55%"),
   schoolArenaNight: m("school-arena-night.png", null, "Three cadets ride at a walk in a floodlit school arena at dusk while an instructor watches from the centre"),
   schoolCircuitHub: m("school-circuit-hub.webp", null, "Aerial view of a school riding arena with a covered spectator stand, a warm-up track and horse trailers"),
-  schoolStables: m("school-stables.webp", null, "Horses look out over the half-doors of a stone and timber stable block on a school campus", "35% 50%"),
+  // 2 Dec 2026 (owner's two stall pictures): the six-stall block seen from outside, and one stall inside. They replace `schoolStables`.
+  schoolStallsExterior: m("stalls-exterior.webp", null, "Two horses look out of a whitewashed stable block with a corrugated roof and barred stall windows on a school campus, trees behind", "35% 50%"),
+  schoolStallsInterior: m("stalls-interior.webp", null, "Inside a whitewashed brick stall a chestnut horse stands on deep straw beside a wall hay rack and a water bucket, under a corrugated roof", "45% 55%"),
   schoolTrainingGround: m("school-training-ground.webp", null, "A cadet rides a bay horse at a walk in a fenced sand arena beside a covered stand", "50% 55%"),
   tournCup: m("tourn-cup.png", "hf_20261009_141653_3ffd5740-6fa9-4d99-890c-edc64312a25c.png", "A silver and brass trophy with crossed lances beside gold medals"),
   /* 2 Nov 2026 (R17, R27): the Western crowd was replaced by Indian parents and schoolchildren at a school tent-pegging fixture. */
@@ -114,12 +123,12 @@ export const media = {
      Session 24 Oct 2026: peg-run stages and the academy day. 30 Nov 2026: the four academy-day masters were downloaded from
      the CDN and shipped as WebP + AVIF (public/media/day-*.webp, 2048 px), so no still depends on the provider's CDN any more
      (launch gate G13); the CDN id stays so scripts/fetch-media.sh can re-fetch the master. */
-  pegApproach: m("peg-approach.webp", null, "A cadet gallops a black Marwari down the tent-pegging lane, lance upright, the peg ahead"),
-  pegAlign: m("peg-align.webp", null, "At the gallop, a cadet lowers the lance point to the peg", "55% 50%"),
-  // 17 Nov 2026 (owner: the sepia close-up did not match the other three stages): bsah-2026-masters/tournament-03-carry.png, the
-  // same school arena and light as Approach, Align and Carry; the peg rides the lance tip as sand falls from it.
-  pegLift: m("peg-lift-arena.png", null, "A cadet in a helmet and white shirt gallops a bay Marwari past a school stand, the lifted peg on the tip of his lance and sand falling from it", "40% 40%"),
-  pegCarry: m("peg-carry.webp", null, "A cadet rides past the line with the peg carried high on the lance", "60% 50%"),
+  // 2 Dec 2026 (owner's four pictures, one scene so the WebGL morph between the stages reads as one ride): a cadet in a navy jacket,
+  // helmet and white breeches on a black horse, a sand lane at a school under flowering trees. Rider and horse sit near the middle.
+  pegApproach: m("peg-approach-v2.webp", null, "A cadet in a navy jacket, helmet and white breeches gallops a black horse down a school's sand lane, the lance held upright and a peg standing in the sand ahead", "47% 55%"),
+  pegAlign: m("peg-align-v2.webp", null, "At the gallop the cadet lowers the lance point toward the peg standing in the sand", "47% 55%"),
+  pegLift: m("peg-lift-v2.webp", null, "The lance tip lifts the peg at the gallop, sand kicked up behind the black horse's hooves", "47% 55%"),
+  pegCarry: m("peg-carry-v2.webp", null, "The cadet carries the lance high at the gallop past a line chalked across the sand", "47% 55%"),
   dayTack: m("day-tack.png", "hf_20261023_203352_a7760386-3847-4ed6-bc9f-3d7efe70d9da.png", "A girl cadet tightens the girth on a bay Marwari at dawn", "55% 40%"),
   dayWalk: m("day-walk.png", "hf_20261023_203351_4fc9f9c0-0a42-440b-aa8b-4af5cc6777cc.png", "Cadets lead their horses along a sandy path to the arena in the early morning"),
   dayBrief: m("day-brief.png", "hf_20261023_203029_e66b7be6-0324-4bc9-b409-5bc170280fea.png", "A former cavalry instructor points down the lane while cadets stand by their horses", "45% 40%"),
@@ -152,7 +161,8 @@ export const media = {
   whyThreshold: m("why-threshold.png", "hf_20261101_232049_b25bff3d-f66a-46a0-919b-97a345239952.png", "A boy walks out of a dark corridor toward an open stable door full of morning light, where a black Marwari waits", "50% 50%"),
   journalStream: m("journal-stream.png", "hf_20261101_232050_73ebc351-9f4c-4e32-83b8-f242b60ad938.png", "A saddled, riderless black Marwari stands calmly at the edge of a desert stream at dawn", "45% 50%"),
   journalEarTouch: m("journal-ear-touch.png", "hf_20261101_232018_354145c8-8afd-4091-acd8-45e6193d6bf5.png", "An elderly breeder's fingers touch the curved tip of a bay Marwari's ear, the two tips almost meeting", "40% 40%"),
-  journalWhorl: m("journal-whorl.png", "hf_20261101_232050_1dc3e792-5102-44e4-a309-c1f3618e6b9c.png", "A hair whorl on the forehead of a white-grey Marwari, lantern light and a brass bell on the halter", "55% 45%"),
+  // 2 Dec 2026 (owner's picture, pasted into the chat): the grey Marwari under a carved arch and a lantern; the swirls of hair on its neck.
+  journalWhorl: m("journal-whorl-v2.webp", null, "A grey Marwari looks out from under a carved sandstone arch lit by a hanging lantern, the swirls of hair on its neck catching the light", "62% 45%"),
   journalRein: m("journal-rein.png", "hf_20261101_232018_0a8199f8-cc6c-4341-b5c1-e8549b93cba6.png", "A young cadet's hands hold a leather rein lightly beside the black mane of a Marwari", "40% 50%"),
   journalLane: m("journal-jodhpur-lane.png", "hf_20261101_232216_b78890b3-8d46-4228-a23d-3e042bcd331d.png", "A young woman breeder leads a bay Marwari colt down a blue lane in Jodhpur, an old tonga cart against the wall", "30% 50%"),
   journalDance: m("journal-wedding-dance.png", "hf_20261101_232214_6e22c914-48e7-4a8c-b0c2-8e46afc6696f.png", "The raised, belled foreleg of a decorated black Marwari dancing in a night wedding procession", "35% 50%"),

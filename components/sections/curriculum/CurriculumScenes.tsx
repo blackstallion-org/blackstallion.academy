@@ -251,7 +251,7 @@ export function DisciplineActionGallery() {
       subtitle: "SCENE 04 · SQUADRON COHESION",
       titleLine1: "SOVEREIGN",
       titleLine2: "FORMATION",
-      alt: "Cadets riding in line formation across an arena at dusk",
+      alt: "Four cadets in navy jackets and riding helmets ride bay and black horses abreast across an arena at sunset, dust rising behind them",
       caption: "Synchronized cavalry maneuvers where six to twelve cadets move as a single organism across the arena plane.",
       align: "right",
     },

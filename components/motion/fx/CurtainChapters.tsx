@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { motion, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import { r } from "@/components/film/range";
@@ -9,6 +9,7 @@ import { FilmImage } from "@/components/film/FilmImage";
 import { PinnedScene } from "@/components/film/PinnedScene";
 import type { MediaKey } from "@/lib/content/media";
 import { AncestryMap } from "@/components/sections/legend/AncestryMap";
+import { SeaLanesFilm } from "@/components/sections/legend/SeaLanesFilm";
 
 /**
  * Full-screen chapters that slide over one another like curtains as the reader scrolls
@@ -32,7 +33,21 @@ export type Chapter = {
   /** A small drawn mark matching what the rider is doing. */
   cue?: "bow";
   /** A frame drawn in code instead of a photograph (Desert Ancestry scene 02, 30 Nov 2026). */
-  art?: "ancestry-map";
+  art?: "ancestry-map" | "sea-lanes-film";
+  /** The film behind `art: "sea-lanes-film"` (2 Dec 2026): it plays once, to the end, and holds the curtain on its frame while it does. */
+  film?: ChapterFilm;
+};
+
+/** A timed film that fills a curtain frame (scripts/sea-lanes/ makes the one in Desert Ancestry scene 02). */
+export type ChapterFilm = {
+  /** 16:9 and 4:5 cuts of the same film, and a still of each. */
+  wide: string;
+  tall: string;
+  posterWide: string;
+  posterTall: string;
+  title: string;
+  alt: string;
+  seconds: number;
 };
 
 /** Recurve bow at full draw, arrow on the string: the cue for mounted archery frames. */
@@ -76,18 +91,22 @@ function Drift({ progress, i, total, on, children }: { progress: MotionValue<num
   );
 }
 
-function Frame({ c, i, total, timeNote, progress }: { c: Chapter; i: number; total: number; timeNote?: string; progress?: MotionValue<number> }) {
+function Frame({ c, i, total, timeNote, progress, onFilmPlaying }: { c: Chapter; i: number; total: number; timeNote?: string; progress?: MotionValue<number>; onFilmPlaying?: (i: number, playing: boolean) => void }) {
+  // One stable callback per frame, so the film's effect does not re-run on every render.
+  const filmPlaying = useCallback((playing: boolean) => onFilmPlaying?.(i, playing), [onFilmPlaying, i]);
   return (
     <>
-      {c.art === "ancestry-map" ? (
+      {c.art === "sea-lanes-film" && c.film ? (
+        <SeaLanesFilm film={c.film} onPlayingChange={filmPlaying} />
+      ) : c.art === "ancestry-map" ? (
         <AncestryMap progress={progress} start={i / total} end={(i + 1) / total} />
       ) : c.photo ? (
         <Image src={c.photo.src} alt="" fill sizes="100vw" className="object-cover [filter:var(--grade-deep)]" style={{ objectPosition: c.photo.position }} />
       ) : c.image ? (
         <FilmImage name={c.image} grade="deep" sizes="100vw" />
       ) : null}
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(0deg,rgb(var(--shade-rgb)/0.74)_0%,rgb(var(--shade-rgb)/0.5)_36%,rgb(var(--shade-rgb)/0)_72%)]" />
-      <div className="gutter absolute inset-x-0 bottom-0 pb-[12vh]">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgb(var(--shade-rgb)/0.74)_0%,rgb(var(--shade-rgb)/0.5)_36%,rgb(var(--shade-rgb)/0)_72%)]" />
+      <div aria-hidden className="gutter pointer-events-none absolute inset-x-0 bottom-0 pb-[12vh]">
         <p className="label text-sand">
           <span className="font-mono text-gold">{c.time}</span>
           {timeNote ? ` · ${timeNote}` : null} · {String(i + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
@@ -107,7 +126,7 @@ function Frame({ c, i, total, timeNote, progress }: { c: Chapter; i: number; tot
         <p className="t-story mt-4 max-w-xl text-lede text-sand">{c.line}</p>
       </div>
       {c.credit ? (
-        <p className="absolute bottom-3 right-[max(16px,4vw)] max-w-[min(28rem,62vw)] text-right text-[0.62rem] leading-snug text-sand/80">{c.credit}</p>
+        <p aria-hidden className="pointer-events-none absolute bottom-3 right-[max(16px,4vw)] max-w-[min(28rem,62vw)] text-right text-[0.62rem] leading-snug text-sand/80">{c.credit}</p>
       ) : null}
     </>
   );
@@ -149,9 +168,13 @@ function Stage({ chapters, progress, timeNote, transition = "curtain", drift = f
   const last = useRef<{ from: number; to: number } | null>(null);
   const target = useRef(0);
 
+  /** The frame a playing film holds the curtain on (2 Dec 2026): scrolling cannot move on until it ends, is paused or is skipped. */
+  const hold = useRef<number | null>(null);
+
   // Act II directive (29 Nov 2026): a frame changes only once the scroll is clearly past a boundary (HYSTERESIS of a frame's
   // share), so a reader resting on a boundary or nudging back and forth does not flip the frames to and fro.
-  useMotionValueEvent(progress, "change", (p) => {
+  const follow = (p: number) => {
+    if (hold.current !== null) return;
     const raw = p * chapters.length;
     const cur = target.current;
     let next = cur;
@@ -161,7 +184,15 @@ function Stage({ chapters, progress, timeNote, transition = "curtain", drift = f
       target.current = next;
       setIndex(next);
     }
-  });
+  };
+  useMotionValueEvent(progress, "change", follow);
+  const onFilmPlaying = useCallback((i: number, playing: boolean) => {
+    if (playing) { hold.current = i; return; }
+    if (hold.current !== i) return;
+    hold.current = null;
+    follow(progress.get());
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- follow reads only refs and the chapter count
+  }, [progress, chapters.length]);
 
   useEffect(() => {
     const prev = current.current;
@@ -222,8 +253,10 @@ function Stage({ chapters, progress, timeNote, transition = "curtain", drift = f
 
   useEffect(() => () => void tl.current?.kill(), []);
 
+  // A stage with a film in it has controls, so it cannot be hidden from assistive tech; its captions are (Frame) and the list above them is the text.
+  const hasFilm = chapters.some((c) => c.film);
   return (
-    <div aria-hidden className="relative h-full overflow-hidden">
+    <div aria-hidden={hasFilm ? undefined : true} className="relative h-full overflow-hidden">
       {chapters.map((c, i) => (
         <div
           key={c.title}
@@ -237,7 +270,7 @@ function Stage({ chapters, progress, timeNote, transition = "curtain", drift = f
             <div ref={(el) => { inners.current[i] = el; }} className="h-full w-full overflow-hidden">
               <div ref={(el) => { images.current[i] = el; }} className="absolute inset-0">
                 <Drift progress={progress} i={i} total={chapters.length} on={drift}>
-                  <Frame c={c} i={i} total={chapters.length} timeNote={timeNote} progress={progress} />
+                  <Frame c={c} i={i} total={chapters.length} timeNote={timeNote} progress={progress} onFilmPlaying={onFilmPlaying} />
                 </Drift>
               </div>
             </div>

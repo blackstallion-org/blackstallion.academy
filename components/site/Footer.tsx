@@ -93,7 +93,7 @@ function PublicFooter() {
           </p>
           {/* Music credit (public/audio/LICENSES.md). */}
           <p className="mt-2 opacity-80">
-            Music: “{MUSIC.title}” by {MUSIC.author}. Opening film: “{introFilm.music.title}”, {introFilm.music.credit}. Illustrated film: “{illustratedFilm.music.title}”, {illustratedFilm.music.credit}. {journeyFilm.label}: “{journeyFilm.music.title}” by {journeyFilm.music.author} ({journeyFilm.music.licence}). Field recordings: Freesound contributors (CC0).
+            Music: “{MUSIC.title}” by {MUSIC.author}. Opening film: “{introFilm.music.title}”, {introFilm.music.credit}. Illustrated film: “{illustratedFilm.music.title}”, {illustratedFilm.music.credit}. Sea lanes film (/legend): the same score, a later passage. {journeyFilm.label}: “{journeyFilm.music.title}” by {journeyFilm.music.author} ({journeyFilm.music.licence}). Field recordings: Freesound contributors (CC0).
           </p>
           <div className="footer-meridian__legal">
             {legalNav.map((l) => (

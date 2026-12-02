@@ -137,7 +137,7 @@ export function StallionGallery() {
       subtitle: "SCENE 01 · MARWARI · DARK BAY, BLAZE",
       titleLine1: "SHOORVEER",
       titleLine2: "THE FEARLESS",
-      alt: "Shoorveer, a dark bay Marwari stallion with a white blaze",
+      alt: "Shoorveer, a bay Marwari stallion with a wide white blaze and inward-curving ears, in a leather halter against a grey studio wall",
       caption: "Broad-chested desert lineage known for bold heart, clean transitions, and steady nerve under the lance.",
       align: "right",
     },
@@ -260,7 +260,6 @@ function Clock() {
 
 /** §2 · S41 CCTV grid. Signature: four live-looking feeds tick in IST with a pulsing REC dot. */
 export function CctvGrid() {
-  const positions = ["30% 40%", "70% 60%", "50% 30%", "45% 70%"];
   return (
     <section aria-labelledby="cctv-h" className="tone-dark relative bg-night py-[clamp(6rem,14vh,12rem)]">
       {/* Owner, 29 Nov 2026: a short bridge into the night-vision feed, introducing the parent and cadet app. */}
@@ -279,11 +278,14 @@ export function CctvGrid() {
         <p className="text-sand">Planned: a camera in every stall, so parents can watch their child&rsquo;s assigned stallion rest, eat and sleep from the parent app (in development).</p>
       </div>
       <div className="gutter mt-12 grid gap-2 sm:grid-cols-2">
-        {feeds.map((f, i) => (
+        {feeds.map((f) => (
           <figure key={f.cam} className="relative aspect-video overflow-hidden bg-black">
-            <FilmImage name="fleetStallcam" grade="none" position={positions[i]} scale={1.2 + i * 0.08} />
+            {/* Owner's four pictures (2 Dec 2026), one per camera, shown whole: the feed is the frame. */}
+            <FilmImage name={f.image} grade="none" sizes="(min-width: 640px) 50vw, 100vw" />
             <div aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgb(0_0_0/0.25)_0_1px,transparent_1px_3px)]" />
-            <figcaption className="font-mono absolute inset-0 flex flex-col justify-between p-3 text-[0.68rem] uppercase tracking-[0.1em] text-[#D9D5CD]">
+            {/* The new frames carry bright whitewashed walls at their edges: a dark wash at the top and foot holds the monitor's labels. */}
+            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.82)_0%,rgb(0_0_0/0.55)_14%,transparent_34%,transparent_66%,rgb(0_0_0/0.55)_86%,rgb(0_0_0/0.82)_100%)]" />
+            <figcaption className="font-mono absolute inset-0 flex flex-col justify-between p-3 text-[0.68rem] uppercase tracking-[0.1em] text-[#D9D5CD] [text-shadow:0_1px_3px_rgb(0_0_0/0.9)]">
               <span className="flex justify-between">
                 <span>
                   {f.cam} · {f.horse}
