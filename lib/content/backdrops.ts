@@ -1,30 +1,28 @@
 import { asset } from "./asset";
 import { media, mediaSrc, type MediaKey } from "./media";
-import type { RecipeName } from "@/lib/motion/dither";
 
 /**
  * Pictures behind text (owner, 1 Dec 2026). Two kinds:
- *  - `dither`: the large quotation sections (ReplayHeadline, the /why anchor line) carry an ordered-dither picture that breathes
- *    ("Ink Garden"). components/motion/fx/DitherBackdrop.tsx draws them. (The Desert Ancestry panel on /legend held an Arabian horse in
- *    the shimmering "Portrait art" recipe until 2 Dec 2026, when the owner's gallop film replaced it: components/sections/legend/GallopPanel.tsx.
- *    The recipe stays in lib/motion/dither.ts; the picture public/images/backdrops/dither/legend-arabian.webp is kept, unused.)
+ *  - `quotePictures`: the large quotation sections (ReplayHeadline, the /why anchor line) sit on a still picture under a scrim, the
+ *    words in front. Until 3 Dec 2026 the picture was drawn as a breathing ordered-dither (components/motion/fx/DitherBackdrop.tsx);
+ *    the owner asked for "just the quote and the image", so the effect, its recipes and its test are deleted and the same files
+ *    (public/images/backdrops/dither/<slug>.webp, kept under that name) show as plain photographs. (The Desert Ancestry panel on
+ *    /legend plays the owner's gallop film since 2 Dec 2026: components/sections/legend/GallopPanel.tsx; its old picture
+ *    legend-arabian.webp is kept, unused.)
  *  - `painted`: a chosen set of text-only story sections sit on a dark oil painting, text in light ink
  *    (components/film/PaintedBackdrop.tsx).
  *
  * Every slot's own picture comes from the 1 Dec Gemini pack (docs/reference/generation/GEMINI_PROMPTS_2026-12-01.md, jobs in
  * scripts/gemini-jobs.json) and ships as public/images/backdrops/[dither/]<slug>.webp + .avif. Until a slot's `ready` is true its
- * section renders exactly as before (painted) or on an interim picture the site already has (dither, `interim`): never one that the
+ * section renders exactly as before (painted) or on an interim picture the site already has (quotation pictures, `interim`): never one that the
  * same page already shows, so no page repeats a picture (tests/backdrops.test.mjs). tests/backdrops.test.mjs keeps files, flags, jobs and slugs in step.
  */
 
-export type DitherSlot = {
+export type QuotePictureSlot = {
   slug: string;
   route: string;
   /** What the section says, for the prompt pack and the tests. */
   section: string;
-  recipe: RecipeName;
-  /** Luminance cap: 0.5 behind text (measured: the label and headline keep AA), 1 where no text sits on the picture. */
-  maxLuma: number;
   focus: string;
   /** The pack's own picture has been delivered (public/images/backdrops/dither/<slug>.webp). */
   ready: boolean;
@@ -36,28 +34,28 @@ export type DitherSlot = {
   alt?: string;
 };
 
-export const dither = {
-  "why-replay": { slug: "why-truth", route: "/why", section: "The sovereign truth · A horse cannot be deceived by an algorithm.", recipe: "inkGarden", maxLuma: 0.5, focus: "70% 45%", ready: true, interim: "nightField" },
-  "why-anchor": { slug: "why-anchor", route: "/why", section: "A screen rewards speed and distraction; a horse demands presence, patience, and self-command.", recipe: "inkGarden", maxLuma: 0.5, focus: "40% 50%", ready: true, interim: "journalRein" },
-  "curriculum-replay": { slug: "curriculum-trait", route: "/curriculum", section: "The warrior trait · Every drill maps to a character a leader needs.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 55%", ready: true, interim: "bgArena" },
-  "tournaments-replay": { slug: "tournaments-doctrine", route: "/tournaments", section: "The circuit doctrine · Victory belongs to the disciplined rein.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 50%", ready: true, interim: "currTentpeg" },
-  "fleet-replay": { slug: "fleet-registry", route: "/fleet", section: "Beyond the registry · No two horses tell the same story.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 38%", ready: true, interim: "ledgerBond" },
-  "cadets-replay": { slug: "cadets-hello", route: "/cadets", section: "The first lesson, remembered · Confidence begins with a quiet hello.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 50%", ready: true, interim: "bondField" },
-  "parents-replay": { slug: "parents-vow", route: "/parents", section: "The guardian vow · You watch them discover who they are.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 30%", ready: true, interim: "cadetZayd" },
-} satisfies Record<string, DitherSlot>;
+export const quotePictures = {
+  "why-replay": { slug: "why-truth", route: "/why", section: "The sovereign truth · A horse cannot be deceived by an algorithm.", focus: "70% 45%", ready: true, interim: "nightField" },
+  "why-anchor": { slug: "why-anchor", route: "/why", section: "A screen rewards speed and distraction; a horse demands presence, patience, and self-command.", focus: "40% 50%", ready: true, interim: "journalRein" },
+  "curriculum-replay": { slug: "curriculum-trait", route: "/curriculum", section: "The warrior trait · Every drill maps to a character a leader needs.", focus: "50% 55%", ready: true, interim: "bgArena" },
+  "tournaments-replay": { slug: "tournaments-doctrine", route: "/tournaments", section: "The circuit doctrine · Victory belongs to the disciplined rein.", focus: "50% 50%", ready: true, interim: "currTentpeg" },
+  "fleet-replay": { slug: "fleet-registry", route: "/fleet", section: "Beyond the registry · No two horses tell the same story.", focus: "50% 38%", ready: true, interim: "ledgerBond" },
+  "cadets-replay": { slug: "cadets-hello", route: "/cadets", section: "The first lesson, remembered · Confidence begins with a quiet hello.", focus: "50% 50%", ready: true, interim: "bondField" },
+  "parents-replay": { slug: "parents-vow", route: "/parents", section: "The guardian vow · You watch them discover who they are.", focus: "50% 30%", ready: true, interim: "cadetZayd" },
+} satisfies Record<string, QuotePictureSlot>;
 
-export type DitherId = keyof typeof dither;
+export type QuotePictureId = keyof typeof quotePictures;
 
 /**
- * The picture a quotation dithers, or null while it has none. `alt` describes the picture actually shown:
+ * The still picture behind a quotation, or null while it has none. `alt` describes the picture actually shown:
  * the delivered one's own description, or the interim's (so a caption never announces a subject it is not showing).
  */
-export function ditherFor(id: string): { src: string; recipe: RecipeName; maxLuma: number; focus: string; alt: string } | null {
-  const slot = (dither as Record<string, DitherSlot>)[id];
+export function quotePictureFor(id: string): { src: string; focus: string; alt: string } | null {
+  const slot = (quotePictures as Record<string, QuotePictureSlot>)[id];
   if (!slot) return null;
   const src = slot.ready ? asset(`/images/backdrops/dither/${slot.slug}.webp`) : slot.interim ? mediaSrc(slot.interim) : null;
   const alt = (slot.ready ? slot.alt : slot.interim ? media[slot.interim].alt : undefined) ?? slot.section;
-  return src ? { src, recipe: slot.recipe, maxLuma: slot.maxLuma, focus: slot.focus, alt } : null;
+  return src ? { src, focus: slot.focus, alt } : null;
 }
 
 export type Scrim = "left" | "right" | "center" | "full";

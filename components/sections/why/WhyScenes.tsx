@@ -1,8 +1,8 @@
 "use client";
 
 import { ScrollRevealText } from "@/components/motion/ScrollRevealText";
-import { DitherBackdrop } from "@/components/motion/fx/DitherBackdrop";
-import { ditherFor } from "@/lib/content/backdrops";
+import Image from "next/image";
+import { quotePictureFor } from "@/lib/content/backdrops";
 
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/lib/motion/reduced";
@@ -198,11 +198,11 @@ export function BigSlider() {
 }
 
 /**
- * The grounding line between the checklist and the Sovereign Truth (owner, 29 Nov 2026). 1 Dec 2026 (owner): set over an
- * ordered-dither picture that breathes ("Ink Garden", lib/content/backdrops.ts `why-anchor`), the words on a scrim.
+ * The grounding line between the checklist and the Sovereign Truth (owner, 29 Nov 2026). 1 Dec 2026 (owner): set over a picture
+ * (lib/content/backdrops.ts `why-anchor`), the words on a scrim; since 3 Dec 2026 a still photograph, no dither effect.
  */
 export function AnchorLine() {
-  const backdrop = ditherFor("why-anchor");
+  const backdrop = quotePictureFor("why-anchor");
   return (
     <section
       aria-label="The difference"
@@ -214,7 +214,7 @@ export function AnchorLine() {
     >
       {backdrop && (
         <>
-          <DitherBackdrop src={backdrop.src} recipe={backdrop.recipe} maxLuma={backdrop.maxLuma} focus={backdrop.focus} className="-z-10" />
+          <Image src={backdrop.src} alt="" aria-hidden fill sizes="100vw" className="-z-10 object-cover" style={{ objectPosition: backdrop.focus }} />
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,color-mix(in_srgb,var(--color-night)_78%,transparent),color-mix(in_srgb,var(--color-night)_40%,transparent))]"

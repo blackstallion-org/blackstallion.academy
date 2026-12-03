@@ -11,7 +11,7 @@ const b = await loadTs("lib/content/backdrops.ts");
 const jobs = JSON.parse(await read("scripts/gemini-jobs.json")).jobs;
 const jobByOut = new Map(jobs.map((j) => [j.out, j]));
 const painted = Object.entries(b.painted);
-const dither = Object.entries(b.dither);
+const dither = Object.entries(b.quotePictures);
 
 test("every slot has a Gemini job that ships to its file", () => {
   for (const [, s] of painted) assert.ok(jobByOut.has(`public/images/backdrops/${s.slug}.webp`), `job for painted ${s.slug}`);
@@ -55,7 +55,7 @@ test("every slot is delivered (owner, 1 Dec 2026) and renders its own picture; i
   }
   for (const [id, s] of dither) {
     assert.equal(s.ready, true, `${id} delivered`);
-    assert.ok(b.ditherFor(id)?.src.endsWith(`/images/backdrops/dither/${s.slug}.webp`), id);
+    assert.ok(b.quotePictureFor(id)?.src.endsWith(`/images/backdrops/dither/${s.slug}.webp`), id);
   }
   assert.equal(b.mapTexture.ready, true);
   const interims = dither.map(([, s]) => s.interim).filter(Boolean);
@@ -89,11 +89,11 @@ test("every scrim exists, phones get a full scrim, and painted sections lift the
 });
 
 test("the Desert Ancestry panel is no longer a dither slot: it plays the owner's gallop film (2 Dec 2026)", async () => {
-  assert.equal(b.dither["desert-ancestry"], undefined);
-  assert.equal(b.ditherFor("desert-ancestry"), null);
+  assert.equal(b.quotePictures["desert-ancestry"], undefined);
+  assert.equal(b.quotePictureFor("desert-ancestry"), null);
   const src = await read("components/sections/legend/DesertAncestry.tsx");
   assert.match(src, /<GallopPanel film=\{gallopFilm\}/);
-  assert.doesNotMatch(src, /ditherFor|DitherBackdrop|ArabianPanel/);
+  assert.doesNotMatch(src, /quotePictureFor|DitherBackdrop|ArabianPanel/);
 });
 
 test("each painting's prompt leaves the dark side where the section sets its text", () => {
@@ -118,9 +118,11 @@ test("every painted slot is wired to its section", async () => {
   for (const [id] of painted) assert.ok(sources.includes(`"${id}"`), `${id} is used by a section`);
 });
 
-test("the quotations read their dither from the slots", async () => {
+test("the quotations show their still picture from the slots, with no pixel effect (owner, 3 Dec 2026)", async () => {
   const replay = await read("components/motion/ReplayHeadline.tsx");
-  assert.match(replay, /ditherFor\(id\)/);
-  assert.match(await read("components/sections/why/WhyScenes.tsx"), /ditherFor\("why-anchor"\)/);
-  for (const [id, s] of dither) assert.equal(s.recipe, "inkGarden", id);
+  assert.match(replay, /quotePictureFor\(id\)/);
+  const why = await read("components/sections/why/WhyScenes.tsx");
+  assert.match(why, /quotePictureFor\("why-anchor"\)/);
+  for (const src of [replay, why]) assert.doesNotMatch(src, /DitherBackdrop|<canvas/);
+  for (const f of ["components/motion/fx/DitherBackdrop.tsx", "lib/motion/dither.ts"]) assert.equal(existsSync(path.join(root, f)), false, `${f} is deleted`);
 });

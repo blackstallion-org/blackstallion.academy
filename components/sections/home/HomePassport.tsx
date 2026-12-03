@@ -1,5 +1,5 @@
 import { FilmImage } from "@/components/film/FilmImage";
-import { RankPin } from "@/components/motion/RankPin";
+import { RankMedal } from "@/components/sections/shared/RankMedal";
 import { Cta, Label } from "@/components/film/Marks";
 import { ranks } from "@/lib/content/curriculum";
 import { passport } from "@/lib/content/home";
@@ -25,10 +25,10 @@ export function HomePassport() {
       {/* The four ranks, left to right */}
       <div className="gutter mt-14">
       <ol className="grid gap-px border border-line/60 bg-line/60 sm:grid-cols-2 lg:grid-cols-4" aria-label="The four cadet ranks">
-        {ranks.map((r, i) => (
+        {ranks.map((r) => (
           <li key={r.id} data-home-detail className="flex flex-col bg-night p-6 md:p-7">
-            {/* each rank's pin: bronze, silver, gold, brass (owner, 1 Dec 2026) */}
-            <RankPin rank={r.id} name={r.name} numeral={r.numeral} delay={i * 0.15} className="mb-5" />
+            {/* each rank's medal photograph once delivered (owner, 3 Dec 2026; the drawn pins of 1 Dec are withdrawn) */}
+            <RankMedal rank={r.id} name={r.name} className="mb-5" />
             <p className="font-mono text-xs tracking-[0.14em] text-gold">LEVEL {r.numeral}</p>
             <h3 className="t-inscribe mt-3 text-[clamp(1.35rem,1.9vw,1.75rem)] tracking-[0.08em] text-bone">{r.name.toUpperCase()}</h3>
             <p className="label mt-2 text-brass">{r.short}</p>
@@ -41,8 +41,10 @@ export function HomePassport() {
       {/* The passport and the Welcome Kit */}
       <div className="gutter mt-10">
         <div className="tone-dark surface-leather grid overflow-hidden md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[26rem]">
-            <FilmImage name="bgPassport" sizes="(min-width: 768px) 45vw, 92vw" />
+          {/* 3 Dec 2026 (owner): the navy passport itself. The file is square with a flat ivory edge, so it is contained, never cropped,
+              on a cell of that same ivory (rgb 232 223 205), which makes the picture's edge invisible. */}
+          <div className="relative aspect-square md:aspect-auto md:min-h-[26rem]" style={{ backgroundColor: "rgb(232 223 205)" }}>
+            <FilmImage name="passportBlue" sizes="(min-width: 768px) 45vw, 92vw" imgClassName="object-contain" />
           </div>
           <div className="p-7 md:p-10">
             <p className="label text-brass">Issued once · {inr(price.kit)} · mandatory</p>

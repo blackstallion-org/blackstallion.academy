@@ -99,6 +99,8 @@ export const media = {
   safetySaddleRoom: m("safety-saddle-room.webp", null, "A tidy saddle room at first light: leather saddles on wall racks, bridles on hooks, folded saddle pads and a wooden tack trunk on a swept stone floor", "45% 55%"),
   /* 29 Nov 2026 (Act II directive): the render of the 32-page Sovereign Cadet Passport, navy leatherette with gold foil
      (public/images/sovereign-passport-book.webp, cropped clear of the generator's corner mark). */
+  /* 3 Dec 2026 (owner): the navy Sovereign Cadet Passport that fronts the Welcome Kit on the home page. Flat ivory edge (232 223 205). */
+  passportBlue: m("passport-blue.webp", null, "The navy Sovereign Cadet Passport with the gold academy crest and the words Dominus sui, dominus equi", "50% 50%"),
   passportCover: m("passport-cover.webp", null, "The Sovereign Cadet Passport: a navy leather cover stamped in gold foil with the academy crest", "52% 50%"),
   safetyInstructor: m("safety-instructor.png", "hf_20261009_141351_e69b0e16-1d9e-4dd5-85b0-15829cb72991.png", "A former cavalry instructor fastening a cadet's helmet"),
   safetyVet: m("safety-vet.png", "hf_20261009_141351_8460100f-8409-461f-83f6-b3cd555c58f1.png", "A veterinarian examining a Marwari's hoof"),

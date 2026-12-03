@@ -17,6 +17,13 @@ export const manifestPath = path.join(here, "media-manifest.json");
 /** Names the code uses on purpose although no file exists in git. Anything else that is named but missing is an error. */
 export const KNOWN_ABSENT = {
   "/media/hero-loop.mp4": "heroVideo.file in lib/content/media.ts; no component uses it and .vercelignore keeps public/media/*.mp4 out of deployments",
+  // 3 Dec 2026: the rank medals and the /why horse are Gemini pictures not delivered yet; their slots render nothing / the current photo until
+  // `ready` is flipped in the commit that adds the file (lib/content/rank-medals.ts, lib/content/media.ts whyHorse).
+  "/images/ranks/medal-squire.webp": "rank medal, Gemini job rank-medal-squire (lib/content/rank-medals.ts, ready: false)",
+  "/images/ranks/medal-outrider.webp": "rank medal, Gemini job rank-medal-outrider (lib/content/rank-medals.ts, ready: false)",
+  "/images/ranks/medal-cavalier.webp": "rank medal, Gemini job rank-medal-cavalier (lib/content/rank-medals.ts, ready: false)",
+  "/images/ranks/medal-sovereign.webp": "rank medal, Gemini job rank-medal-sovereign (lib/content/rank-medals.ts, ready: false)",
+  "/images/why/horse-plate.webp": "the /why Plate I horse, Gemini job why-horse-plate (lib/content/fx-scenes.ts whyPlate.horse, ready: false)",
 };
 
 const sha256 = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");

@@ -2352,6 +2352,21 @@ progress in another session. Not tested: Safari and a real phone.
     vote), build, e2e 28/28 (film check moved to /legend; new anonymous-vote delivery check), 0 page errors in the screenshot
     run. `scripts/test-engineering-browser.mjs` still references the old home films (stale before this session).
 
+- [x] **Session 3 Dec 2026 · Raj's review of the passport, quotes and horse (6 screenshots): changes 20–23.** Screenshots in
+  `docs/screenshots/2026-12-03/`; Gemini prompts in `docs/IMAGE_PROMPTS_2026-12-03.md`.
+  20. **Rank pins removed ("they look like toys").** `RankPin.tsx` and its CSS are deleted (this withdraws change 10); the rank
+      cards on the home page and /curriculum show level, name and text only. Four professional rank medals are made in Gemini from
+      the owner's real pin photo (jobs `rank-medal-*`, targets `public/images/ranks/medal-*.webp`); the slots are wired
+      (`lib/content/rank-medals.ts`, `RankMedal.tsx`) and switch on with `ready: true` when the files land. **Waiting on the images.**
+  21. **Welcome Kit shows the owner's blue passport** (`public/media/passport-blue.webp` + AVIF, key `passportBlue`), contained,
+      never cropped, on a cell of the picture's own ivory.
+  22. **Quotations: still photo + quote, no pixel effect.** `DitherBackdrop.tsx`, `lib/motion/dither.ts` and `tests/dither.test.mjs`
+      are deleted; the seven quotation sections (/why twice, /curriculum, /tournaments, /fleet, /cadets, /parents) show the same
+      pictures as plain photographs under their scrim. Slot table `dither` is now `quotePictures` (`quotePictureFor`).
+  23. **/why "Nothing to scroll" horse:** it comes from `HorsePlate.tsx` (media key `kalaPortrait`, shared with /journal's lore plate
+      for Kaal). /why now has its own slot, `whyPlate.horse` (job `why-horse-plate`, `public/images/why/horse-plate.webp`),
+      `ready: false` until the Gemini picture is delivered; /journal is untouched. **Waiting on the image.**
+
 - [x] **Session 2 Dec 2026 · Raj's five screenshots: changes 14–18** (numbering continues from 1 Dec). Screenshots, phone (390)
   and desktop (1440), in `docs/screenshots/2026-12-02/NN-*.png`. Merged `origin/main` (PR #42) first.
   14. **Storm film (/journal): clean edges and its own score.** The ivory fade at the bottom and the dark frame fill are gone; the
