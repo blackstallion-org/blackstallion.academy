@@ -28,8 +28,8 @@ export function HomeCircuit() {
         </div>
         <div data-home-detail>
           {/* The photograph stands alone; the words sit beside and under it (no text on photographs). */}
-          <div className="relative aspect-[4/3] overflow-hidden bg-night">
-            <FilmImage name="bgCharge" sizes="(min-width: 1024px) 42vw, 92vw" />
+          <div className="relative aspect-square overflow-hidden bg-night">
+            <FilmImage name="homeCircuitCadet" sizes="(min-width: 1024px) 42vw, 92vw" />
           </div>
           <ol className="mt-8 border-t border-line" aria-label="The competitive pathway">
             {circuitBand.stages.map((stage, i) => (

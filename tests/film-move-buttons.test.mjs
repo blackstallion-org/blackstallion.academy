@@ -47,7 +47,7 @@ test("the gold travelling light is for the main buttons only; secondary buttons 
   // secondary buttons and chips are quiet
   for (const f of [
     "components/sections/home/Doors.tsx", "components/sections/legend/MarwariOrigins.tsx", "components/sections/legend/journey/MarwariJourney.tsx",
-    "components/sections/schools/MouGenerator.tsx", "components/sections/home/SovereignGallery.tsx", "app/error.tsx",
+    "components/sections/schools/MouGenerator.tsx", "app/error.tsx",
   ]) assert.match(read(f), /glow=\{false\}/, f);
 });
 

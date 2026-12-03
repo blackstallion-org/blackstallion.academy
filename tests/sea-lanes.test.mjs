@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import path from "node:path";
 import { loadTs, root } from "./helpers/load-ts.mjs";
 
@@ -22,10 +22,18 @@ test("scene 02 plays the sea-lanes film; the four photographs stay; every file s
   }
 });
 
-test("the films are 24 s with sound, within their weight budgets", () => {
+// ffprobe reads the films' streams; CI installs ffmpeg (.github/workflows/ci.yml). Without it that check skips, saying so.
+const hasFfprobe = spawnSync("ffprobe", ["-version"]).status === 0;
+
+test("the films are within their weight budgets", () => {
   for (const [f, mb] of [["sea-lanes.mp4", 6], ["sea-lanes-tall.mp4", 3.5]]) {
+    assert.ok(statSync(path.join(root, "public/video", f)).size < mb * 1024 * 1024, `${f} under ${mb} MB`);
+  }
+});
+
+test("the films are 24 s with sound", { skip: !hasFfprobe && "ffprobe not installed" }, () => {
+  for (const f of ["sea-lanes.mp4", "sea-lanes-tall.mp4"]) {
     const file = path.join(root, "public/video", f);
-    assert.ok(statSync(file).size < mb * 1024 * 1024, `${f} under ${mb} MB`);
     const out = execFileSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type,duration", "-of", "csv=p=0", file], { encoding: "utf8" });
     assert.match(out, /audio,2[34]\./, `${f} carries its song`);
     assert.match(out, /video,2[34]\./);
