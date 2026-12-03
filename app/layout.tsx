@@ -65,7 +65,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <SiteNav />
             <Soundscape />
             <Atmosphere />
-            <main id="main">{children}</main>
+            {/* overflow-x: clip, not hidden: no scroll container, so sticky and pinned scenes keep working. It stops the gold light's
+                canvas (BrassBorder draws 24 px outside each button) from widening the page when a button sits near the screen edge
+                (e2e: /schools/mou and /verify overflowed by 7 px at 390 px, 2 Dec 2026). */}
+            <main id="main" className="overflow-x-clip">{children}</main>
             <Suspense fallback={null}><SiteParallax /></Suspense>
             <Footer />
           </SmoothScroll>

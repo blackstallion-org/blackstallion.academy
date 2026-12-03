@@ -2422,3 +2422,14 @@ progress in another session. Not tested: Safari and a real phone.
     show the poster with a Play button and download nothing until it is pressed. Source and licence of the clip are unknown: `public/audio/LICENSES.md`.
     The `desert-ancestry` dither slot is retired (the recipe stays; `legend-arabian.webp` is kept, unused); Gemini prompt 15 is marked superseded.
   - Tests: `tests/replacement-images-1202.test.mjs`, `tests/gallop-film.test.mjs`; `tests/backdrops.test.mjs` updated.
+- [x] **Session 3 Dec 2026 · Main green again after PR #43** (CI went red when #43 merged on 2 Dec).
+  - **Real layout bug:** the gold travelling light (`BrassBorder`) draws its canvas 24 px outside each button, so a button near the right
+    edge widened the page: `/schools/mou` and `/verify` scrolled sideways by 7 px at 390 px. `<main>` now has `overflow-x: clip`
+    (no scroll container, so sticky and pinned scenes are untouched). Probed at 390 px: 0 px on `/`, `/schools/mou`, `/verify`, `/parents`,
+    `/legend`, `/fleet`, `/equipment`, `/schools`, `/about`, `/tournaments`; the light still shows round the buttons.
+  - **e2e checks follow the owner's 2 Dec changes:** the /legend check looks for the sea-lanes film and the gallop film instead of the
+    drawn map's "Arabian Sea" label; the opening-film checks look on /legend (`section#opening-film`, 2:1, never reported failed after 13 s)
+    and confirm the home page no longer carries it. `npm run test:e2e`: 28 passed, 0 failed.
+  - **CI had no ffmpeg:** the gallop and sea-lanes tests measure the films with `ffprobe`/`ffmpeg`, which the GitHub runner lacks. The
+    `verify` job now installs ffmpeg; without it those two checks skip and say why (the sea-lanes weight budget runs either way).
+  - The invalid `scripts/gemini-jobs.json` left by a web-editor merge was repaired by the other session (PR #46).
