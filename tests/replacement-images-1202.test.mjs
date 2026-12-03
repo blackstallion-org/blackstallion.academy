@@ -25,6 +25,9 @@ const KEYS = {
   schoolStallsExterior: "/media/stalls-exterior.webp",
   schoolStallsInterior: "/media/stalls-interior.webp",
   fleetChetak: "/images/fleet/portraits/shoorveer-v2.webp",
+  // 3 Dec 2026: the owner's two pictures that replace the white-shirt cadet on the home page
+  schoolPartnership: "/media/school-partnership-v2.webp",
+  homeCircuitCadet: "/media/bg-charge-v2.webp",
 };
 
 test("every replaced slot points at its new file, which ships (with an AVIF twin under /media), with a real alt text", () => {
@@ -88,4 +91,12 @@ test("/equipment: slides 1 and 2 show the owner's saddle and stirrups, 4:3 studi
   assert.match(src, /stirrups-stainless\.webp/);
   assert.doesNotMatch(src, /traditional-saddle\.webp|english-stirrup\.webp/);
   for (const f of ["images/equipment/cavalry-saddle-v2.webp", "images/equipment/stirrups-stainless.webp"]) assert.ok(onDisk(f), f);
+});
+
+test("home page: the Campus Partnership door and the circuit band show the owner's two new cadets; /tournaments keeps its own picture (3 Dec 2026)", () => {
+  assert.match(read("components/sections/home/Doors.tsx"), /image: "schoolPartnership"/);
+  assert.match(read("components/sections/home/HomeCircuit.tsx"), /<FilmImage name="homeCircuitCadet"/);
+  assert.doesNotMatch(read("components/sections/home/HomeCircuit.tsx"), /bgCharge/);
+  assert.equal(media.bgCharge.file, "/media/bg-charge.png", "the tournaments scene keeps its lance-at-the-peg picture");
+  assert.doesNotMatch(media.schoolPartnership.alt + media.homeCircuitCadet.alt, /white shirt/i, "the new pictures show navy jackets");
 });

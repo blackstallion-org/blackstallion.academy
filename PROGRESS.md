@@ -2441,3 +2441,10 @@ progress in another session. Not tested: Safari and a real phone.
     (now marked removed). Everything is also in git history, so the section can be restored from the commit before this one.
   - Checked on the production build: no gallery section, no OpenSeadragon, no gallery text on `/` at 1440 and 390 px, no errors, no sideways
     overflow; the other home sections are unchanged and in order. Lint 0 errors, types, 515 tests, e2e 28/28.
+- [x] **Session 3 Dec 2026 · Two new cadet pictures on the home page** (owner: "replace them where on the home page with the white shirt guy").
+  - The two home-page pictures showing the white-shirt cadet were the Campus Partnership door (`schoolPartnership`) and the interschool circuit band
+    (`bgCharge`). The owner's first picture (navy jacket, students at the rail) is now the door; the second (navy blazer and tie) is the circuit band.
+    Prepared as before (`scripts/install-replacements.mjs <dir> pasted-home-door pasted-home-circuit`; the second one carried the sparkle at 1.76x,
+    fitted and checked clean): `media/school-partnership-v2` and `media/bg-charge-v2`, WebP + AVIF, 928x1152.
+  - The circuit band has its own new key `homeCircuitCadet` (frame now square, so the whole rider shows); `bgCharge` stays on /tournaments, whose caption
+    describes a lance at the peg. Checked at 1440 and 390 px. Lint 0 errors, types, 516 tests, e2e 28/28.
