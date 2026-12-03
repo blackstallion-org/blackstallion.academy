@@ -85,7 +85,7 @@ export function Doors() {
           </div>
           <nav aria-label="Choose your door" className="flex flex-wrap gap-3">
             {DOORS.map((d) => (
-              <BrassBorder key={d.id} as="a" href={`#${d.id}`} className="min-h-11 border-line/50 px-4 py-2 text-sand">
+              <BrassBorder key={d.id} as="a" href={`#${d.id}`} glow={false} className="min-h-11 border-line/50 px-4 py-2 text-sand">
                 {d.chip}
               </BrassBorder>
             ))}

@@ -110,7 +110,7 @@ export function MouGenerator({ terms }: { terms: MouTerms }) {
             <BrassBorder type="submit" disabled={pending} light="--color-night" className="group border-transparent bg-gold px-6 py-4 text-night transition-colors hover:bg-bone hover:text-night disabled:opacity-60">
               {pending ? "Sealing…" : "Send to the BSAH board office"}
             </BrassBorder>
-            <BrassBorder type="button" onClick={downloadPdf} disabled={pdfPending} className="group border-line/45 px-6 py-4 text-bone hover:border-gold hover:text-gold disabled:opacity-60">
+            <BrassBorder type="button" onClick={downloadPdf} disabled={pdfPending} glow={false} className="group border-line/45 px-6 py-4 text-bone hover:border-gold hover:text-gold disabled:opacity-60">
               {pdfPending ? "Preparing PDF…" : "Download PDF"}
             </BrassBorder>
             <button type="button" onClick={() => window.print()} className="label px-2 py-4 text-sand underline decoration-line underline-offset-4 hover:text-gold">
