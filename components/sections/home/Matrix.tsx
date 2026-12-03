@@ -50,7 +50,7 @@ const DATA: Record<AnatomicalPart, SystemData> = {
     studyBody:
       "In a randomized controlled trial of youth (grades 5–8), participation in a 12-week equine-facilitated learning programme resulted in significantly lower afternoon and total basal salivary cortisol levels compared with wait-list controls.",
     reviewNote:
-      "Verified Citation: Supports HPA-axis stress-hormone regulation and emotional composure in youth equine programmes.",
+      "Supports HPA-axis stress-hormone regulation and emotional composure in youth equine programmes.",
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6339889/",
   },
   spine: {
@@ -72,7 +72,7 @@ const DATA: Record<AnatomicalPart, SystemData> = {
     studyBody:
       "Synchronized accelerometer and kinematic analyses demonstrate that the regular three-dimensional acceleration of a walking horse stimulates continuous pelvic and vertebral postural adjustments, promoting dynamic spinal alignment.",
     reviewNote:
-      "Verified Citation: Demonstrates biomechanical trunk and spinal alignment responses during horseback riding without implying a rigid or artificially straight spine.",
+      "Demonstrates biomechanical trunk and spinal alignment responses during horseback riding without implying a rigid or artificially straight spine.",
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6138947/",
   },
   muscle: {
@@ -94,7 +94,7 @@ const DATA: Record<AnatomicalPart, SystemData> = {
     studyBody:
       "Surface electromyography recordings of riders demonstrate active recruitment of rectus abdominis, erector spinae, gluteal pelvic stabilizers, and thigh adductors to maintain dynamic equilibrium in the saddle.",
     reviewNote:
-      "Verified Citation: Directly measures trunk, pelvic, and lower-limb muscular activation during riding.",
+      "Directly measures trunk, pelvic, and lower-limb muscular activation during riding.",
     url: "https://pubmed.ncbi.nlm.nih.gov/40550154/",
   },
   heart: {
@@ -104,12 +104,11 @@ const DATA: Record<AnatomicalPart, SystemData> = {
     upperLabel: "HEART",
     headline: "Steady rhythm.<br/>Co-regulated calm.",
     description:
-      "Attentive breathing and quiet physical partnership with a responsive horse engage autonomic regulation, supporting composure under focus without exaggerated cardiovascular strain.",
+      "Attentive breathing and quiet partnership with a responsive horse ask the rider for slow, steady breath and calm focus.",
     evidenceSummary:
       "Controlled studies of equine-assisted sessions examine autonomic nervous system balance via heart rate variability (HRV) and parasympathetic recovery in youth (García-Gómez et al., 2020).",
-    statusBadge: "Flagged for Clinical Review",
-    cautionNote:
-      "Scientific Review Note: Published HRV studies focus primarily on therapeutic youth cohorts. Broad cardiovascular claims for recreational riders should be reviewed before clinical assertion.",
+    statusBadge: "Systematic Review",
+    cautionNote: "",
     studyTitle:
       "Equine-assisted therapeutic activities and their influence on the autonomic nervous system: A systematic review",
     authors:
@@ -117,7 +116,7 @@ const DATA: Record<AnatomicalPart, SystemData> = {
     studyBody:
       "Systematic review evaluating heart rate variability (HRV), vagal tone, and sympathetic-parasympathetic balance during human-horse interaction and therapeutic riding sessions.",
     reviewNote:
-      "Flagged for Review (Compliance): Avoids inventing BPM readings or claiming stress-hormone trials prove structural cardiac changes.",
+      "Reviews heart-rate variability and calm during human–horse interaction and therapeutic riding sessions.",
     url: "https://pubmed.ncbi.nlm.nih.gov/32379693/",
   },
 };
@@ -1048,13 +1047,13 @@ export function Matrix({ initialPart }: { initialPart?: AnatomicalPart } = {}) {
                 {currentData.description}
               </p>
 
-              {/* Supported Evidence Block */}
+              {/* research block */}
               <div className="border-t border-[#D5CBB8] pt-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#A56938]" />
                     <span className="text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#4A3525]">
-                      SUPPORTED EVIDENCE
+                      THE RESEARCH
                     </span>
                   </div>
                   <span className="text-[10px] bsah-font-mono uppercase tracking-wider px-2 py-0.5 bg-[#E0D7C6] text-[#4A3525]">
@@ -1066,7 +1065,7 @@ export function Matrix({ initialPart }: { initialPart?: AnatomicalPart } = {}) {
                   {currentData.evidenceSummary}
                 </p>
 
-                {/* Scientific Caution Note (if any) */}
+                {/* caution note (none in use) */}
                 {currentData.cautionNote && (
                   <div className="text-[14px] leading-[1.65] text-[#6E4E2E] bg-[#E3DAC8] px-3 py-2 border-l-2 border-[#A56938]">
                     {currentData.cautionNote}
@@ -1169,7 +1168,7 @@ export function Matrix({ initialPart }: { initialPart?: AnatomicalPart } = {}) {
           <div className="bg-[#F3EFE6] border border-[#C5B9A5] max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4 text-[#2F2016]">
             <div className="flex items-center justify-between border-b border-[#D5CBB8] pb-3">
               <span className="text-[11px] bsah-font-mono uppercase tracking-[0.18em] text-[#6E5D4E]">
-                {currentData.number} — {currentData.upperLabel} • CLINICAL & BIOMECHANICAL EVIDENCE
+                {currentData.number} — {currentData.upperLabel} • THE RESEARCH
               </span>
               <button
                 type="button"
@@ -1194,7 +1193,7 @@ export function Matrix({ initialPart }: { initialPart?: AnatomicalPart } = {}) {
             </p>
 
             <div className="text-xs leading-relaxed text-[#5C4938] bg-[#E6DFD0] p-3.5 border-l-2 border-[#A56938]">
-              <strong>Scientific Scope Note:</strong> {currentData.reviewNote}
+              {currentData.reviewNote}
             </div>
 
             <div className="pt-3 border-t border-[#D5CBB8] flex flex-wrap items-center justify-between gap-3">

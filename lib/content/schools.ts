@@ -260,7 +260,7 @@ export const hubs: Hub[] = [
     batches: [
       { name: "Dawn Patrol", time: "06:15 AM–07:00 AM", days: "Mon · Wed · Fri" },
       { name: "Twilight Batch", time: "03:45 PM–04:30 PM", days: "Tue · Thu · Fri" },
-      { name: "Weekend Circuit", time: "07:00 AM–07:45 AM", days: "Sat & Sun" },
+      { name: "Weekend Circuit", time: "06:30 AM–09:30 AM · 04:00 PM–06:30 PM", days: "Sat & Sun" },
     ],
   },
   {

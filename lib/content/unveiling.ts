@@ -34,7 +34,7 @@ export const unveilingChrome = {
   hintTouch: "Scroll to carry the lantern; drag a finger over the horse to steer it.",
   hintKeys: "Or focus the picture and use the arrow keys.",
   stageLabel: "A lantern you carry over a marble stallion until it becomes a living one. Use the arrow keys to move it.",
-  note: "Illustration (placeholder art): a rendered marble statue and its living twin, not photographs of a real sculpture or horse. The lantern is a shader working from a depth map made from each picture.",
+  note: "A rendered marble statue and its living twin, not photographs of a real sculpture or horse. The lantern is a shader working from a depth map made from each picture.",
   read: "Read on",
 };
 

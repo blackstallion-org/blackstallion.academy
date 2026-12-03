@@ -2302,6 +2302,92 @@ progress in another session. Not tested: Safari and a real phone.
     e2e 25/25 (51 routes, no page errors or CSP violations), all five mega-menus open and close with CLOSE ×, all 42 menu links
     answer 200, no "Mokila".
 
+- [x] **Session 1 Dec 2026 · Raj's phone review (16 photos): 13 numbered changes.** Screenshots for every number, phone (390) and
+  desktop (1440), are in `docs/screenshots/2026-12-01/NN-*.png`.
+  1. **Specimen plate buttons** (home §3 and /anatomy): Play/Pause and Full screen moved out of the photo onto the caption row,
+     small (36 px); only "Whole horse" stays on the film; in full screen all controls come back inside. `StudioFilm.tsx`,
+     `SpecimenPlate.tsx`.
+  2. **/anatomy stride readout no longer shakes the page**: the hooves are four fixed slots (LH LF RH RF) that light up instead
+     of a sentence that changed length 6× a second and re-wrapped. Measured on a phone over 5 s of playback: readout height
+     constant (46.2 px), scroll position constant. `MovementLab.tsx`.
+  3. **Mobile top-bar glitch**: root cause was #2 (each re-wrap nudged the scroll, which flipped the header). The header now
+     also needs a run of scrolling (24 px down to hide, 12 px up to show). Measured: header stayed put during playback.
+     `SiteNav.tsx`.
+  4. **Clinical/review labels removed** from the /anatomy body-systems panel: no "Supported evidence", "Flagged for clinical
+     review", "Scientific review note", "Scientific accuracy audit" or "Verified citation"; Heart badge reads "Systematic
+     review"; the Heart line no longer claims "without exaggerated cardiovascular strain". `public/anatomy/matrix.html` (and the
+     unused `Matrix.tsx`).
+  5. **"AI placeholder" and sample labels removed sitewide**: /cadets photo caption gone, spotlights note reworded; /curriculum
+     footnote now "Each campus confirms its own timetable before launch. Batches of 4 to 6 cadets per arena session." (fixes the
+     old "eight cadets" contradiction); "(sample)" gone from hub pages; "Illustrative" gone from /curriculum and /schools; the
+     /command fleet answer no longer says "sample figures". Kept (by decision): the /verify demo record and /app demo screens.
+     **Standing rule** added to `CLAUDE.md` and the film-direction skill; `tests/public-labels.test.mjs` fails if such labels
+     come back.
+  6. **Weekend Circuit** (Sat & Sun) is now 06:30–09:30 AM · 04:00–06:30 PM on /curriculum, the hub 01A page and the /command
+     timings answer.
+  7. **/safety "The numbers we publish"**: "6 · cadets at most per arena batch" → "100% · safety & tack check before every
+     mount"; the other three tiles unchanged.
+  8. **The broken "f" in "Master yourself first."** (/about): each word's reveal mask clipped the italic f's overhang; the mask
+     now has side room (padding cancelled by negative margin). Fixes every use of `MaskedLineKineticStage`.
+  9. **The Marwari film moved off the home page to /legend, untrimmed**: the 63.3 s originals from 15 Nov (commit 0678965) with
+     the "BLACK STALLION" end card restored are `public/video/marwari-film-full*.mp4` (the trimmed files are removed); the film
+     loops on /legend under the title section. The home page now has no film. Footage/music licence is still unverified
+     (`public/audio/LICENSES.md`).
+  10. **Animated rank pins**: `components/motion/RankPin.tsx`, a round "SOVEREIGN CADET · BSAH" pin with a rearing horse and a
+      ribbon naming the rank, in bronze (Squire), silver (Outrider), gold (Cavalier) and brass (Sovereign Cadet). Stamps in on
+      scroll, then a slow band of light; static under reduced motion. On the home rank cards and the /curriculum rank panel.
+  11. **Gold travelling light on all main buttons**: CSS-only `.brass-trace` (app/globals.css) on every `Cta` (solid and
+      ghost), form submit buttons, the nav "Enrol a cadet", the /legend pills and the finale buttons; faster on hover/focus.
+      The finale's first button keeps its canvas `BrassBorder`.
+      **3 Dec 2026 (owner): superseded.** main's canvas `BrassBorder` (2 Dec) now carries the gold light; the CSS `.brass-trace`
+      is removed, and the "main buttons only" narrowing comes with PR #48 (`glow` prop). The /vote submit uses `BrassBorder`.
+  12. **Closing section on phones**: the motto and "Begin at chapter one" sit on the ground below the horse instead of behind
+      it; the three buttons are a little tighter. Desktop unchanged.
+  13. **Student vote page `/vote`** (Meta campaign): anonymous (vote, school, city, optional class; no name, e-mail or phone),
+      UTM tags kept, honeypot + rate limit (3 per 10 min) + Turnstile when configured. Stored by `submit_school_vote`
+      (`supabase/migrations/20261201002100_school_votes.sql`, live copy uses `is_website_staff()`), falling back to the lead
+      webhook/Formspree. Staff tally by school and city on /admin/schools; never shown publicly. Privacy notice gains a
+      "School votes" section (version 2026-12). **The migration still has to be applied in Supabase.**
+  - Checked: typecheck, lint (0 errors), 474 unit tests (new: public labels, vote action), 235 database tests (16 new for the
+    vote), build, e2e 28/28 (film check moved to /legend; new anonymous-vote delivery check), 0 page errors in the screenshot
+    run. `scripts/test-engineering-browser.mjs` still references the old home films (stale before this session).
+
+- [x] **Session 2 Dec 2026 · Raj's five screenshots: changes 14–18** (numbering continues from 1 Dec). Screenshots, phone (390)
+  and desktop (1440), in `docs/screenshots/2026-12-02/NN-*.png`. Merged `origin/main` (PR #42) first.
+  14. **Storm film (/journal): clean edges and its own score.** The ivory fade at the bottom and the dark frame fill are gone; the
+      film has hard edges. New original 16.5 s cue (`scripts/build-storm-score.py`): tanpura-style drone, nagara-style drum
+      building to the big flash, thunder on each of the four lightning flashes (4.8, 7.4, 11.7, 14.9 s), the distant herd, one
+      neigh, one snort; folded so the loop has no seam; muxed into both cuts (picture copied). Sound follows the site's Sound
+      switch (music ducks under it) and a Sound on/off button below the picture. Reduced motion / Data Saver: poster only.
+      `StormFilmPlayer.tsx`, `StormFilm.tsx`, credits in `public/audio/LICENSES.md`.
+  15. **Horse tear reveal (/why "Nothing to scroll")** replaces the Plate I photo: a sheet reading THE FEED SAYS / SCROLL tears
+      in two as you scroll, and a black Marwari (lyre ears touching, forelock, white star) rises into the gap, opens its eyes,
+      follows the pointer, blinks, narrows its eyes on a click. Adapted from the owner's tiger component; all SVG.
+      `components/motion/HorseTearReveal.tsx`, `HorsePlate.tsx`. Reduced motion: torn and looking, not pinned.
+  16. **Tumbling quote deck** on /why (replaces "The sovereign truth") and /curriculum (replaces "The warrior trait" pixel band):
+      the six doctrine lines as parchment cards that tip forward and land as the page scrolls (finite, page-scroll driven, no
+      wheel capture); words fade as a card tips so nothing reads upside down; Prev/Next buttons and arrow keys; a live region
+      names the card. Adapted from the owner's tumble-deck component. `components/motion/QuoteDeck.tsx`; the six lines live in
+      `lib/content/doctrine.ts` (the four remaining single-line pages read theirs from there). Blueprint archetypes S73, S74.
+  17. **Gemini prompts** for the Hair Whorls lore plate (a new file, so the grey horse elsewhere is unchanged) and the
+      "04 Formation" picture (BSAH cadets instead of khaki police riders): `docs/IMAGE_PROMPTS_2026-12-02.md`, jobs
+      `lore-hair-whorls` and `curriculum-formation` in `scripts/gemini-jobs.json`. **Waiting on the images**; swapped in when
+      they land.
+  18. Records: this entry, Blueprint Part 4 rows, screenshots.
+  - **15 and 16 withdrawn the same day (owner, 2 Dec 2026):** the horse tear reveal and the quote deck are removed; /why's
+    Plate I photograph and the "sovereign truth" / "warrior trait" quote sections are back exactly as on main.
+  19. **Horse-roads chart (/horses-of-india-and-the-world) toward a painted relief map** (owner's reference: an Alexander-route
+      map with teal sea and painted mountains). Two dhows now sail, one on each sea road (Aden → Gujarat, Muscat → Sindh),
+      leaning with the road and bobbing gently; moored at port under reduced motion. The Aden sea road no longer cuts across
+      Arabia's coast. Fixed: under reduced motion the two sea roads were invisible (server-drawn at length 0, never reset).
+      The relief base is a Gemini job, `chapters-horse-roads-relief`, painted over `docs/reference/maps/horse-roads-guide.png`
+      (the chart's exact coastline, `scripts/render-map-guide.mjs`); prompt in `docs/IMAGE_PROMPTS_2026-12-02.md` §3. The
+      chart switches to it with `mapRelief.ready` in `lib/content/backdrops.ts` (tested with a stand-in: painted base, no paper
+      or rhumb lines, names with an ivory halo, port dots ringed). **Waiting on the painting**, then an alignment pass.
+      Screenshots `19-horse-roads-*.png`.
+  - Checked: typecheck, lint (0 errors), 498 unit tests, build, e2e 28/28, 0 page errors in the screenshot run; storm film
+    plays and the Sound button toggles it at both sizes; deck Previous moves 06 → 05; reduced motion shows no video or pinning.
+
 - [x] **Session 1 Dec 2026 · Visual pass from the owner's phone-and-laptop review** (owner's decisions this session: the film takes
   the opening film's music; image disclaimers go but real archive credits stay; the Arabian horse from a free-licence photo, else Gemini).
   - **Marwar Journey film (/legend, /worlds):** v5 cuts at 21.8 s, just after the Black Stallion gate (the run into the palace grounds is

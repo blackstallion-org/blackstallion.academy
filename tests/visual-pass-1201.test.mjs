@@ -78,7 +78,9 @@ test("Chapter 06 carries the horse-roads chart, drawn in code with clean names",
   assert.match(page, /<TradeRouteMap \/>/);
   const map = await read("components/sections/chapters/TradeRouteMap.tsx");
   for (const name of ["Arabia", "Arabian Sea", "Sindh", "Gujarat", "Marwar", "Kabul", "Qandahar"]) assert.match(map, new RegExp(`text: "${name}"`));
-  assert.match(map, /r\(0\.12, 0\.5\)/, "scroll ranges go through r()");
+  assert.match(map, /useTransform\(progress, r\(from, to\)/, "scroll ranges go through r()");
+  // 2 Dec 2026 (owner): a dhow on each sea road
+  assert.equal((map.match(/<Ship d=\{SEA\[\d\]\}/g) ?? []).length, 2);
   const chapters = await loadTs("lib/content/chapters.ts");
   assert.equal(chapters.horsesOfIndiaAndTheWorld.roads.routes.length, 3);
 });

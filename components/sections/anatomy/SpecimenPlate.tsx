@@ -39,6 +39,7 @@ export function SpecimenPlate({ only, className }: Props) {
   /** A point has been chosen: the film is in close and the card is open (otherwise the whole horse shows). */
   const [armed, setArmed] = useState(false);
   const pills = useRef<HTMLDivElement>(null);
+  const [controlsSlot, setControlsSlot] = useState<HTMLDivElement | null>(null);
   const choose = (id: string) => { setActiveId(id); setArmed(true); };
   const close = () => setArmed(false);
   const index = Math.max(0, points.findIndex((h) => h.id === activeId));
@@ -70,9 +71,13 @@ export function SpecimenPlate({ only, className }: Props) {
 
   return (
     <div ref={viewportRef} className={className} onKeyDown={onKey}>
-      <div className="mb-4 flex items-center gap-2">
-        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-gold" />
-        <span className="label text-[0.68rem] text-gold">Specimen plate 02 · Conformation study</span>
+      {/* the caption row; Play/Pause and Full screen sit at its right, outside the photo (owner, 1 Dec 2026) */}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="flex min-h-9 items-center gap-2">
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-gold" />
+          <span className="label text-[0.68rem] text-gold">Specimen plate 02 · Conformation study</span>
+        </div>
+        <div ref={setControlsSlot} className="flex flex-wrap items-center gap-2" />
       </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
@@ -90,6 +95,7 @@ export function SpecimenPlate({ only, className }: Props) {
                 <NodePanel node={armed ? activeNode : null} position={points[index].n} total={total} surface="overlay" onClose={close} />
               }
               className="absolute inset-0 h-full w-full"
+              controlsSlot={controlsSlot}
             />
           ) : null}
         </div>

@@ -32,7 +32,7 @@ export default function CurriculumPage() {
           <Headline id="batches-h" className="mt-4" inscription="Before school." voice="After school. Weekends." />
           <div tabIndex={0} role="region" aria-label="Curriculum progression table" className="relative mt-10 overflow-x-auto">
             <table className="w-full min-w-[760px] border-collapse text-left">
-              <caption className="sr-only">Batch timetable (sample, confirm per hub)</caption>
+              <caption className="sr-only">Batch timetable; each campus confirms its own before launch</caption>
               <thead>
                 <tr className="border-b border-line">
                   {["Batch", "Time", "Days", "Cadets", "Focus"].map((h) => (
@@ -58,7 +58,7 @@ export default function CurriculumPage() {
             </table>
           </div>
           <Reveal>
-            <p className="t-ui mt-4 text-sm text-dust">Sample timings; each hub publishes its own. Small batches of eight cadets per instructor (sample).</p>
+            <p className="t-ui mt-4 text-sm text-dust">Each campus confirms its own timetable before launch. Batches of 4 to 6 cadets per arena session.</p>
           </Reveal>
         </div>
       </section>

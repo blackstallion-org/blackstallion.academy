@@ -142,7 +142,7 @@ export const knowledge: Entry[] = [
     query: "How do riding sessions fit into academic schedules?",
     keywords: ["timing", "timings", "schedule", "academic", "class", "clash", "school hours", "batches", "when"],
     answer:
-      "Sessions are planned for non-academic buffer windows using the 45-minute military session protocol (10 minutes ground protocol and tack inspection, 15 minutes core riding and biomechanical alignment, 10 minutes skill-at-arms, 10 minutes dismount, care and digital logging): Dawn Patrol at 06:15 AM, Twilight Batch at 03:45 PM and Sunset Command at 04:45 PM, with the Weekend Circuit on Saturday and Sunday mornings. Final batch times are set against each campus's own timetable before launch.",
+      "Sessions are planned for non-academic buffer windows using the 45-minute military session protocol (10 minutes ground protocol and tack inspection, 15 minutes core riding and biomechanical alignment, 10 minutes skill-at-arms, 10 minutes dismount, care and digital logging): Dawn Patrol at 06:15 AM, Twilight Batch at 03:45 PM and Sunset Command at 04:45 PM, with the Weekend Circuit on Saturday and Sunday from 06:30 to 09:30 AM and 04:00 to 06:30 PM. Final batch times are set against each campus's own timetable before launch.",
   },
   {
     id: "faculty",
@@ -163,7 +163,7 @@ export const knowledge: Entry[] = [
     ask: "Which horses do cadets ride?",
     keywords: ["horse", "horses", "marwari", "kathiawari", "stallion", "fleet", "breed"],
     answer:
-      "The planned fleet: indigenous Marwari and Kathiawari stallions, each microchipped (ISO 11784), vet-checked daily, with each cadet assigned a stallion for the long term. Fleet numbers on the site are sample figures.",
+      "The planned fleet: indigenous Marwari and Kathiawari stallions, each microchipped (ISO 11784), vet-checked daily, with each cadet assigned a stallion for the long term.",
   },
   {
     id: "tournaments",

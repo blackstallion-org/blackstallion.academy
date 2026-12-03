@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 
 type Show = "both" | "horse" | "rider" | "skeleton";
 type Hoof = keyof typeof LAB_STANCE;
+const HOOVES = Object.keys(LAB_STANCE) as Hoof[];
 type Option<T extends string> = { id: T; label: string };
 
 const SHOWS: Option<Show>[] = [
@@ -151,6 +152,10 @@ export function MovementLab({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
     const out: Record<string, Element | undefined> = {};
     section.querySelectorAll("[data-lab]").forEach((el) => { out[el.getAttribute("data-lab") ?? ""] = el; });
     const text = (key: string, value: string) => { const el = out[key]; if (el && el.textContent !== value) el.textContent = value; };
+    const showSupport = (side: boolean) => {
+      (out.support as HTMLElement | undefined)?.toggleAttribute("data-off", !side);
+      (out.supportOther as HTMLElement | undefined)?.toggleAttribute("data-off", side);
+    };
 
     const frame = () => {
       raf = visible ? requestAnimationFrame(frame) : 0;
@@ -159,7 +164,7 @@ export function MovementLab({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
       // the stride clock and footfall timeline belong to the side film; the other views are separate footage
       if (cam !== "side") {
         text("pct", "Looping footage");
-        text("support", "The stride timeline follows the side film.");
+        showSupport(false);
         return;
       }
       const phase = lock ? REF_PHASE : phaseOf(videos.current.side);
@@ -168,7 +173,11 @@ export function MovementLab({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
       // live readouts (the DOM, not React state: no re-render each frame)
       const pct = Math.round(phase * 100);
       text("pct", `${pct}% of the stride`);
-      text("support", `Typical walk: ${b.hooves.length} hooves down · ${b.hooves.join(" ")}`);
+      // 1 Dec 2026 (owner, phone review): the hooves are four fixed slots that light up, not a sentence that changes length, so the
+      // readout never re-wraps (a re-wrap every 0.16 s made the page and the fixed header jump on phones).
+      showSupport(true);
+      text("count", String(b.hooves.length));
+      for (const h of HOOVES) out[`hoof${h}`]?.toggleAttribute("data-on", (b.hooves as readonly string[]).includes(h));
       const slider = out.slider as HTMLInputElement | null;
       if (slider && document.activeElement !== slider) { slider.value = String(phase * 100); slider.setAttribute("aria-valuetext", `${pct}% of the stride`); }
       const playhead = out.playhead as HTMLElement | null;
@@ -419,9 +428,21 @@ export function MovementLab({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
                 >
                   {playing ? <Pause size={17} strokeWidth={1.5} aria-hidden /> : <Play size={17} strokeWidth={1.5} aria-hidden className="translate-x-[1px]" />}
                 </button>
-                <div className="min-w-0 flex-1 font-mono text-[0.7rem] leading-snug">
+                {/* Fixed shape: the words never change length while the film plays (only the count digit and which slots are lit),
+                    and both lines of the support text share one grid cell, so the block's height is constant. */}
+                <div className="min-w-0 flex-1 font-mono text-[0.7rem] leading-snug tabular-nums [overflow-anchor:none]">
                   <p data-lab="pct" className="font-semibold text-gold">50% of the stride</p>
-                  <p data-lab="support" className="text-sand">Typical walk: 3 hooves down · LH LF RH</p>
+                  <div className="grid">
+                    <p data-lab="support" className="text-sand [grid-area:1/1] data-[off]:invisible">
+                      Typical walk · hooves down: <span data-lab="count">3</span>{" "}
+                      <span className="whitespace-nowrap">
+                        {HOOVES.map((h) => (
+                          <span key={h} data-lab={`hoof${h}`} data-on={["LH", "LF", "RH"].includes(h) ? "" : undefined} className="mr-1 inline-block w-[2.2ch] text-dust/50 transition-colors duration-100 data-[on]:text-gold">{h}</span>
+                        ))}
+                      </span>
+                    </p>
+                    <p data-lab="supportOther" data-off="" className="text-sand [grid-area:1/1] data-[off]:invisible">The stride timeline follows the side film.</p>
+                  </div>
                 </div>
                 <div ref={menuRef} className="relative">
                   <button

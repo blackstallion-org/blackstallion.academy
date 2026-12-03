@@ -10,10 +10,13 @@ import { EmptyState, LoadError, PageHeading, TableRegion, td, th } from "../ui";
 export default async function SchoolsAdminPage() {
   await connection();
   const { supabase, profile } = await requireAdmissions();
-  const [appsRes, hubsRes] = await Promise.all([
+  const [appsRes, hubsRes, votesRes] = await Promise.all([
     supabase.from("applications").select("id, reference, status, payload, applicant_name, submitted_at").eq("kind", "school").neq("status", "draft").order("submitted_at", { ascending: false }).limit(300),
     supabase.from("school_hubs").select("id, school_name, slug, is_active").order("school_name").limit(300),
+    // The anonymous student vote (/vote, 1 Dec 2026): staff-only tally by school and city (view public.school_vote_tally).
+    supabase.from("school_vote_tally").select("school, city, yes, no, total, last_vote").order("yes", { ascending: false }).limit(300),
   ]);
+  const votes = (votesRes.data ?? []) as { school: string; city: string; yes: number; no: number; total: number; last_vote: string }[];
   const apps = (appsRes.data ?? []) as { id: string; reference: string; status: ApplicationStatus; payload: Record<string, string>; applicant_name: string | null; submitted_at: string | null }[];
   return (
     <AdminShell name={profile.display_name} current="schools">
@@ -31,6 +34,26 @@ export default async function SchoolsAdminPage() {
                   <td className={td}>{a.applicant_name}<span className="block text-xs text-dust">{a.payload.representative_designation}</span></td>
                   <td className={td}>{STATUS_INFO[a.status].label}</td>
                   <td className={td}>{formatDateTimeIST(a.submitted_at)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </TableRegion>
+      )}
+      <h2 className="label mt-14 text-bone">Student votes</h2>
+      <p className="t-ui mt-2 max-w-2xl text-sm text-dust">From the campaign page /vote: anonymous answers to “Should BSAH come to your school?”, grouped by school and city. Never shown on the public site.</p>
+      {votesRes.error ? <LoadError>Votes could not be loaded (apply supabase/migrations/20261201002100_school_votes.sql first).</LoadError> : !votes.length ? <EmptyState>No votes yet.</EmptyState> : (
+        <TableRegion label="Student votes by school (scrolls sideways on small screens)" minWidth="min-w-[40rem]">
+          <table className="w-full border-collapse">
+            <thead><tr className="border-b border-line"><th scope="col" className={th}>School</th><th scope="col" className={th}>City</th><th scope="col" className={th}>Yes</th><th scope="col" className={th}>No</th><th scope="col" className={th}>Last vote</th></tr></thead>
+            <tbody>
+              {votes.map((v) => (
+                <tr key={`${v.school}|${v.city}`} className="border-b border-line/60">
+                  <td className={td}>{v.school}</td>
+                  <td className={td}>{v.city}</td>
+                  <td className={td}><span className="font-mono text-gold">{v.yes}</span></td>
+                  <td className={td}><span className="font-mono">{v.no}</span></td>
+                  <td className={td}>{formatDateTimeIST(v.last_vote)}</td>
                 </tr>
               ))}
             </tbody>

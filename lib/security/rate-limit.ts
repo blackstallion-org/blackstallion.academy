@@ -16,7 +16,7 @@ import { restHeaders, supabaseConfig } from "@/lib/supabase/rest";
  */
 
 // Kinds are letters only (the database limiter accepts `^[a-z]{2,16}:` buckets).
-export type RateKind = "lead" | "trustee" | "verify" | "login" | "document" | "signup" | "application" | "smssend" | "smsphone" | "smscheck";
+export type RateKind = "lead" | "vote" | "trustee" | "verify" | "login" | "document" | "signup" | "application" | "smssend" | "smsphone" | "smscheck";
 export type RateRule = { limit: number; windowSeconds: number };
 
 export const RATE_RULES: Record<RateKind, RateRule> = {
@@ -25,6 +25,8 @@ export const RATE_RULES: Record<RateKind, RateRule> = {
   smsphone: { limit: 3, windowSeconds: 900 },
   smscheck: { limit: 10, windowSeconds: 900 },
   lead: { limit: 5, windowSeconds: 600 },
+  /** The anonymous student vote (/vote, 1 Dec 2026): a few votes per connection, so a class sharing one network can still vote. */
+  vote: { limit: 3, windowSeconds: 600 },
   trustee: { limit: 8, windowSeconds: 900 },
   verify: { limit: 30, windowSeconds: 600 },
   login: { limit: 8, windowSeconds: 900 },

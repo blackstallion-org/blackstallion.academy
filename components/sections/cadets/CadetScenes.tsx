@@ -32,9 +32,7 @@ export function CadetsTitle() {
         </div>
         <motion.div className="tone-photo relative h-[62svh] overflow-hidden lg:h-[min(76svh,52rem)]" initial={{ clipPath: "inset(100% 0 0 0)" }} animate={{ clipPath: "inset(0% 0 0 0)" }} transition={{ duration: 1.6, ease: ease.citadel, delay: 0.3 }}>
           <Image src={asset("/images/academy-uniforms/ceremonial-reference-lyre.webp")} alt="A cadet in navy and gold ceremonial dress standing beside a black Marwari with lyre-curved ears" fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_14%]" />
-          {/* Act II directive (29 Nov 2026): the label sits on a dark gradient in the photo scope, legible in both themes. */}
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/75 to-transparent" />
-          <p className="label absolute inset-x-4 bottom-4 text-bone">Sample cadet</p>
+          {/* 1 Dec 2026 (owner): no caption on the photo. */}
         </motion.div>
       </div>
     </section>
@@ -74,7 +72,7 @@ export function Spotlights() {
           </Reveal>
         ))}
       </ol>
-      <p className="t-ui mt-12 text-xs text-dust">Spotlights are sample records with invented callsigns, not real cadets; authentic training and equestrian discipline photography.</p>
+      <p className="t-ui mt-12 text-xs text-dust">Each spotlight opens its passport record on the verifier, where it is shown as a demonstration record.</p>
     </section>
   );
 }

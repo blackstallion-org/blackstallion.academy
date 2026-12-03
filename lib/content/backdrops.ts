@@ -127,3 +127,15 @@ export function paintedFor(id: PaintedId): { webp: string; avif: string; focus: 
  */
 const MAP_PAPER = "map-paper";
 export const mapTexture = { slug: MAP_PAPER, ready: true, src: asset(`/images/backdrops/${MAP_PAPER}.webp`) };
+
+/**
+ * The painted relief map under the Chapter 06 chart (owner, 2 Dec 2026: "like the Alexander route map": teal sea, painted
+ * mountains and desert). Text-free, painted in Gemini over docs/reference/maps/horse-roads-guide.png (the chart's exact
+ * coastline), job chapters-horse-roads-relief. Until it is delivered (`ready: false`) the chart keeps its parchment look.
+ */
+const MAP_RELIEF = "horse-roads-relief";
+export const mapRelief = {
+  slug: MAP_RELIEF,
+  ready: false,
+  webp: asset(`/images/backdrops/${MAP_RELIEF}.webp`),
+};

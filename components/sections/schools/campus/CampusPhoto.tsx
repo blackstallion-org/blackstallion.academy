@@ -29,7 +29,6 @@ export function CampusPhoto({ tierId, className }: { tierId: TierId; className?:
       />
       <figcaption className="tone-photo absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-6 gap-y-1 px-4 pb-4 sm:px-6 sm:pb-5">
         <span className="t-voice text-xl leading-tight text-bone sm:text-2xl">{PHOTO[tierId].line}</span>
-        <span className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-sand">Illustration, placeholder art</span>
       </figcaption>
     </figure>
   );

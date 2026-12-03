@@ -88,7 +88,7 @@ export const marbleScene: RelightCopy = {
   hintKeys: "Or focus the picture and use the arrow keys.",
   stageLabel: "A light you move over a marble study of a Marwari head. Use the arrow keys to move it.",
   unsupported: "This device cannot draw the relit marble, so the light is a simple glow over the picture.",
-  note: "Illustration (placeholder art): a rendered marble study, not a photograph of a real sculpture. The relighting is a shader working from a depth map made from the picture.",
+  note: "A rendered marble study, not a photograph of a real sculpture. The relighting is a shader working from a depth map made from the picture.",
 };
 
 export const marbleStallion: RelightItem[] = [

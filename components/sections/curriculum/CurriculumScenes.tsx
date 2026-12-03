@@ -1,5 +1,6 @@
 "use client";
 
+import { RankPin } from "@/components/motion/RankPin";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useScroll, useTransform } from "motion/react";
 import { AcademyStamp } from "@/components/brand/AcademyStamp";
@@ -67,6 +68,8 @@ export function Staircase() {
       </div>
       <div id="rank-panel" role="tabpanel" aria-labelledby={`rank-tab-${rk.id}`} className="mt-8 grid gap-8 border border-line p-6 md:grid-cols-[auto_1fr_1fr] md:p-8">
         <div>
+          {/* the rank's pin stamps in again whenever another rank is chosen (owner, 1 Dec 2026) */}
+          <RankPin key={rk.id} rank={rk.id} name={rk.name} numeral={rk.numeral} className="mb-4" />
           <p className="font-mono text-xs text-dust">RANK {rk.numeral} OF IV</p>
           <p className="t-voice mt-1 text-3xl text-gold">{rk.name}</p>
           <div role="img" className="mt-4 flex gap-1.5" aria-label={`Progress: rank ${sel + 1} of 4`}>
@@ -92,7 +95,7 @@ export function Staircase() {
           </ul>
         </div>
         <p className="t-ui text-xs text-dust md:col-span-3">
-          Illustrative progression. Ranks are awarded only on verified assessment records; nothing chosen here is saved.
+          Ranks are awarded only on verified assessment records; nothing chosen here is saved.
         </p>
       </div>
     </section>

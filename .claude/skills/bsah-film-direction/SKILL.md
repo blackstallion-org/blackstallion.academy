@@ -11,7 +11,7 @@ The site is one film in fifteen reels. The home page is the trailer. Every decis
 
 1. Find the route in `docs/BLUEPRINT.md` Part 6. Build exactly its sections, in order, with the listed archetype, signature moment, copy and image keys.
 2. Check Part 4 (layout vocabulary): an archetype may appear once per page and at most twice across the site. Title cards (family T) are unique per page.
-3. Check Part 9 (claims ledger). Never publish a "No" claim. Mark sample data SAMPLE.
+3. Check Part 9 (claims ledger). Never publish a "No" claim. Mark sample data SAMPLE in code only: no editorial, review, AI or sample labels on public pages (only the /verify demo record and /app demo screens keep a SAMPLE stamp; see CLAUDE.md).
 
 ## The reel grammar (every page)
 

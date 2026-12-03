@@ -2362,3 +2362,11 @@ html.theme-switching, html.theme-switching * {
 }
 html[data-theme="dark"] :is(.bg-\[\#f3ede2\], .bg-\[\#f4eee3\]) { background-color: var(--color-night); }
 html[data-theme="dark"] .footer-meridian { border-top-color: var(--color-line); }
+
+/* The rank pins' band of light (components/motion/RankPin.tsx, 1 Dec 2026): it crosses the metal, then rests for a few seconds. */
+.rank-pin-sheen { transform-box: view-box; transform: translateX(0) skewX(-18deg); animation: rank-pin-sheen 6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+@keyframes rank-pin-sheen {
+  0% { transform: translateX(0) skewX(-18deg); }
+  28%, 100% { transform: translateX(240px) skewX(-18deg); }
+}
+@media (prefers-reduced-motion: reduce) { .rank-pin-sheen { animation: none; display: none; } }

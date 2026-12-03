@@ -54,8 +54,8 @@ export default async function HubPage({ params }: PageProps<"/schools/[slug]">) 
           {[
             ["Status", hubStatusLabel[hub.status]],
             ["Base", "6-stall Citadel"],
-            ["Stallions", `${hub.stallions} (6-stall base · sample)`],
-            ["Cadets", `${hub.cadets} (sample)`],
+            ["Stallions", `${hub.stallions} (6-stall base)`],
+            ["Cadets", `${hub.cadets}`],
             ["Faculty", "Ex-cavalry instructor + vet"],
           ].map(([k, v]) => (
             <div key={k} className="bg-night p-6">
@@ -84,7 +84,7 @@ export default async function HubPage({ params }: PageProps<"/schools/[slug]">) 
                 </li>
               ))}
             </ul>
-            <p className="t-ui mt-3 text-xs text-dust">Proposed timings (sample); they may differ from the standard academy schedule and are confirmed when a campus in this corridor opens.</p>
+            <p className="t-ui mt-3 text-xs text-dust">Proposed timings; they may differ from the standard academy schedule and are confirmed when a campus in this corridor opens.</p>
           </div>
           <div>
             <Label>Planned string</Label>

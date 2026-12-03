@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 /** Version stored with every lead (see PRIVACY_NOTICE_VERSION in app/actions.ts). */
-const VERSION = "2026-11";
+const VERSION = "2026-12";
 
 const sections: { h: string; p: string[] }[] = [
   {
@@ -30,6 +30,12 @@ const sections: { h: string; p: string[] }[] = [
     h: "Children's details",
     p: [
       "Enquiries about a child must be made by a parent or legal guardian. By submitting the cadet enrolment form you confirm you are the child's parent or guardian and consent to us using the child's name and age to respond to your enquiry. We ask for no other information about a child on this website.",
+    ],
+  },
+  {
+    h: "School votes",
+    p: [
+      "The vote page (/vote) asks only whether BSAH should come to your school, the school's name, your city and, if you choose, your class. It never asks for a name, e-mail address or phone number, so a vote cannot be traced to a person. We also keep the campaign that brought you to the page (for example an advertisement's tags), but not your IP address or device. Votes are counted per school and seen only by BSAH staff, never published, and are kept for up to 12 months.",
     ],
   },
   {

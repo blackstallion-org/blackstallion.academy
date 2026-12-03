@@ -35,8 +35,6 @@ export const hero = {
     { who: "For parents", text: "Certified safety gear, trained school mounts, ex-cavalry supervision, and clear progress tracking." },
     { who: "For schools", text: "A prestigious on-campus leadership program with zero operational headache and competitive STPCI/EFI pathways." },
   ],
-  /** SAMPLE live figures. */
-  ticker: ["BSAH National Command (demo data)", "Hours logged 14,800 (sample)", "Canter transitions passed 342 (sample)", "Active stallions 21 (sample)", "Hubs live 3 (sample)", "Next: Governor's Cup · inaugural season"],
 };
 
 export const instrument = {

@@ -710,12 +710,12 @@
             Steering a living animal means reading, deciding and correcting every second, with calm hands and clear intent. This builds focus, emotional control and confidence that carries beyond the arena.
           </p>
 
-          <!-- Supported Evidence Block -->
+          <!-- Research block (labels removed 1 Dec 2026, owner: no review flags on the public site) -->
           <div class="border-t border-[#D5CBB8] pt-4 space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#A56938]"></span>
-                <span class="text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#4A3525]">SUPPORTED EVIDENCE</span>
+                <span class="text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#4A3525]">THE RESEARCH</span>
               </div>
               <span id="evidence-status-badge" class="text-[10px] font-mono-code uppercase tracking-wider px-2 py-0.5 bg-[#E0D7C6] text-[#4A3525]">
                 Peer-Reviewed RCT
@@ -726,7 +726,7 @@
               In a randomised trial, children in a 12-week horse programme had lower stress-hormone levels than a wait-list group.
             </p>
 
-            <!-- Scientific Caution Note (Shown when flagged for review) -->
+            <!-- Caution note slot (no system uses it since 1 Dec 2026) -->
             <div id="right-part-caution" class="hidden text-[11.5px] leading-[1.5] text-[#6E4E2E] bg-[#E3DAC8] px-3 py-2 border-l-2 border-[#A56938]"></div>
 
             <div class="pt-1.5">
@@ -825,7 +825,7 @@
     <div class="bg-[#F3EFE6] border border-[#C5B9A5] max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4 text-[#2F2016]">
       <div class="flex items-center justify-between border-b border-[#D5CBB8] pb-3">
         <span id="modal-evidence-tag" class="text-[11px] font-mono-code uppercase tracking-[0.18em] text-[#6E5D4E]">
-          01 — BRAIN • CLINICAL & BIOMECHANICAL EVIDENCE
+          01 — BRAIN • THE RESEARCH
         </span>
         <button
           id="btn-close-evidence"
@@ -850,7 +850,7 @@
       </p>
 
       <div id="modal-evidence-review-box" class="text-xs leading-relaxed text-[#5C4938] bg-[#E6DFD0] p-3.5 border-l-2 border-[#A56938]">
-        <strong>Scientific Scope Note:</strong> This visualization is an educational representation. Each anatomical system is grounded in system-specific biomechanics or physiology literature rather than extrapolating cortisol findings across unrelated organs.
+        Supports HPA-axis stress-hormone regulation and emotional composure in youth equine programmes.
       </div>
 
       <div class="pt-3 border-t border-[#D5CBB8] flex flex-wrap items-center justify-between gap-3">
@@ -926,7 +926,7 @@
           studyBody:
             'In a randomized controlled trial of youth (grades 5–8), participation in a 12-week equine-facilitated learning programme resulted in significantly lower afternoon and total basal salivary cortisol levels compared with wait-list controls.',
           reviewNote:
-            'Verified Citation: Supports HPA-axis stress-hormone regulation and emotional composure in youth equine programmes.',
+            'Supports HPA-axis stress-hormone regulation and emotional composure in youth equine programmes.',
           url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6339889/'
         },
         spine: {
@@ -948,7 +948,7 @@
           studyBody:
             'Synchronized accelerometer and kinematic analyses demonstrate that the regular three-dimensional acceleration of a walking horse stimulates continuous pelvic and vertebral postural adjustments, promoting dynamic spinal alignment.',
           reviewNote:
-            'Verified Citation: Demonstrates biomechanical trunk and spinal alignment responses during horseback riding without implying a rigid or artificially straight spine.',
+            'Demonstrates biomechanical trunk and spinal alignment responses during horseback riding without implying a rigid or artificially straight spine.',
           url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6138947/'
         },
         muscle: {
@@ -970,7 +970,7 @@
           studyBody:
             'Surface electromyography recordings of riders demonstrate active recruitment of rectus abdominis, erector spinae, gluteal pelvic stabilizers, and thigh adductors to maintain dynamic equilibrium in the saddle.',
           reviewNote:
-            'Verified Citation: Directly measures trunk, pelvic, and lower-limb muscular activation during riding.',
+            'Directly measures trunk, pelvic, and lower-limb muscular activation during riding.',
           url: 'https://pubmed.ncbi.nlm.nih.gov/40550154/'
         },
         heart: {
@@ -980,12 +980,11 @@
           upperLabel: 'HEART',
           headline: 'Steady rhythm.<br/>Co-regulated calm.',
           description:
-            'Attentive breathing and quiet physical partnership with a responsive horse engage autonomic regulation, supporting composure under focus without exaggerated cardiovascular strain.',
+            'Attentive breathing and quiet partnership with a responsive horse ask the rider for slow, steady breath and calm focus.',
           evidenceSummary:
             'Controlled studies of equine-assisted sessions examine autonomic nervous system balance via heart rate variability (HRV) and parasympathetic recovery in youth.',
-          statusBadge: 'Flagged for Clinical Review',
-          cautionNote:
-            'Scientific Review Note: Published HRV studies focus primarily on therapeutic youth cohorts. Broad cardiovascular claims for recreational riders should be reviewed before clinical assertion.',
+          statusBadge: 'Systematic Review',
+          cautionNote: '',
           studyTitle:
             'Equine-assisted therapeutic activities and their influence on the autonomic nervous system: A systematic review',
           authors:
@@ -993,7 +992,7 @@
           studyBody:
             'Systematic review evaluating heart rate variability (HRV), vagal tone, and sympathetic-parasympathetic balance during human-horse interaction and therapeutic riding sessions.',
           reviewNote:
-            'Flagged for review: avoids inventing heart-rate readings or claiming stress-hormone trials prove structural cardiac changes.',
+            'Reviews heart-rate variability and calm during human–horse interaction and therapeutic riding sessions.',
           url: 'https://pubmed.ncbi.nlm.nih.gov/32379693/'
         }
       };
@@ -1282,12 +1281,11 @@
 
           // Update modal content simultaneously
           document.getElementById('modal-evidence-tag').textContent =
-            item.number + ' — ' + item.upperLabel + ' • CLINICAL & BIOMECHANICAL EVIDENCE';
+            item.number + ' — ' + item.upperLabel + ' • THE RESEARCH';
           document.getElementById('modal-evidence-title').textContent = item.studyTitle;
           document.getElementById('modal-evidence-authors').textContent = item.authors;
           document.getElementById('modal-evidence-body').textContent = item.studyBody;
-          document.getElementById('modal-evidence-review-box').innerHTML =
-            '<strong>Scientific Accuracy Audit:</strong> ' + item.reviewNote;
+          document.getElementById('modal-evidence-review-box').textContent = item.reviewNote;
           document.getElementById('modal-evidence-link').setAttribute('href', item.url);
         };
 

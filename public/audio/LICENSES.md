@@ -34,7 +34,7 @@ trailer the same day.
 A third Pixabay-licensed candidate was downloaded and not used: "Indian - Epic Indian" (HitsLab, 540948). "India Epic Cinematic
 Music" (414595) became the Marwar Journey film's soundtrack (below).
 
-## Home hero film (`video/hero-rider-lesson*.mp4`, the film under the doctrine screen)
+## The Marwari film (`video/marwari-film-full*.mp4`, on /legend; until 1 Dec 2026 the home hero film `video/hero-rider-lesson*.mp4`)
 
 The owner's edit ("From the beginning of 12 century… the Marwars… known for their… courage and bravery"), committed on 15 Nov 2026 with no
 source page, licence file or credit for its picture or its soundtrack. **Not verified**: the owner should confirm the right to
@@ -46,6 +46,22 @@ Both files now end on the last frame of the white-horse close-up (frame 1390, 57
 (no re-encode), the phone cut is re-encoded with x264 from the desktop file (960×480, CRF 23); the sound is faded out over the last
 1.4 s (AAC 128/96 kb/s). The removed card carried only the academy's name, which the site now sets as a title over the held frame
 (`components/sections/home/HeroFilm.tsx`). Originals are in git history.
+
+1 Dec 2026 (owner): the film moved to /legend and plays whole again: the untrimmed 15 Nov originals (commit 0678965, 63.3 s, end
+card and tail included) are `video/marwari-film-full.mp4` and `-mobile.mp4`; the trimmed files were removed. The licence above is
+still **not verified**.
+
+## Storm film score (`video/storm-herd*.mp4`, /journal), 2 Dec 2026
+
+An original 16.46 s cue built by `scripts/build-storm-score.py` (numpy + ffmpeg; the WAV is written to `output/`, outside the
+web build) and muxed into both cuts (picture stream-copied, AAC 128/96 kb/s, loudnorm about -18 LUFS). It is folded so the loop
+has no seam.
+
+| Part | Source | Licence |
+| --- | --- | --- |
+| Drone (tanpura-style, on D), nagara-style drum pulse, thunder on the four lightning flashes (4.8, 7.4, 11.7, 14.9 s) | Synthesised in the script | Original, owned by BSAH |
+| Distant herd | `ambience/cavalry-gallop.mp3` | CC0 1.0 (see below) |
+| One neigh (8.1 s), one snort (15.6 s) | `interactions/neigh.mp3`, `interactions/snort.mp3` | Mixkit free licence (as supplied; see below) |
 
 ## Marwar Journey film soundtrack (`video/marwar-journey*.mp4`, /legend and /worlds)
 

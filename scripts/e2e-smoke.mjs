@@ -251,6 +251,31 @@ try {
     return `1 delivery, idem ${delivered[0].idempotencyKey.slice(0, 8)}…`;
   });
 
+  // ---- student vote (/vote, owner, 1 Dec 2026): anonymous, so the delivered vote carries no name, e-mail or phone
+  await check("vote: an anonymous vote is delivered once with its campaign tags", async () => {
+    const { page, context } = await newPage({ width: 390, height: 844 });
+    await page.goto(`${BASE}/vote?utm_source=meta&utm_campaign=school-vote`, { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(1500);
+    await page.locator('label:has(input[name="vote"][value="yes"])').click();
+    await page.fill('input[name="school"]', "Synthetic QA School");
+    await page.fill('input[name="city"]', "Hyderabad");
+    await page.selectOption('select[name="classLevel"]', "9");
+    await page.check('input[name="consent"]');
+    const before = leads.length;
+    await page.getByRole("button", { name: /Cast my vote/i }).dblclick();
+    await page.getByText(/Vote counted|Already counted/).first().waitFor({ timeout: 15000 });
+    await page.waitForTimeout(1000);
+    const delivered = leads.slice(before);
+    assert.equal(delivered.length, 1, `delivered ${delivered.length}`);
+    assert.equal(delivered[0].gate, "vote");
+    assert.deepEqual(delivered[0].fields, { vote: "yes", school: "Synthetic QA School", city: "Hyderabad", class: "9" });
+    assert.equal(delivered[0].attribution.utm_source, "meta");
+    assert.doesNotMatch(JSON.stringify(delivered[0]), /"(name|email|phone)"/);
+    await page.screenshot({ path: `${OUT}/vote-sent-390.png` });
+    await context.close();
+    return "1 anonymous delivery";
+  });
+
   // ---- verify
   await check("verify: sample code shows the labelled sample record", async () => {
     const { page, context } = await newPage();
@@ -297,11 +322,21 @@ try {
     await context.close();
   });
 
+claude/brave-mccarthy-ftd7mc
+  // ---- homepage film (HeroFilm.tsx). The opening film is the owner's current hero film, a true 2:1 picture, so its band has that
+  // shape and the picture fills it edge to edge (no mask, no crop); the controls sit on the foot of the band, nothing in the top 80 px.
+  // 17 Nov 2026: the file is `OPENING_FILM` in lib/content/hero-films.ts (since 16 Nov the rider-lesson film, formerly the Marwar film
+  // `hero-marwar-*`); the check names that file, so change both together. (The first-visit intro that plays over the page is a different
+  // film, lib/content/intro-film.ts: "The Lineage" since 17 Nov.) The older original film (white horse) is gone (owner, 11 Nov 2026).
+  // 1 Dec 2026 (owner): the Marwari film left the home page for /legend (chapter 01), played whole again (63.3 s, its own end card
+  // restored: lib/content/hero-films.ts MARWARI_FILM). The home page keeps no film; the older films stay gone.
+  await check("film: the Marwari film plays on /legend, untrimmed; the home page has no hero film (owner, 1 Dec 2026)", async () => {
+
   // ---- the opening film (HeroFilm.tsx). 2 Dec 2026 (owner): it moved from the home page to /legend (Chapter 01, after the origins), where
   // it renders as section#opening-film. It is still the owner's hero film (`OPENING_FILM` in lib/content/hero-films.ts, the rider-lesson
   // film), a true 2:1 band filled edge to edge, controls on the foot of the band. The home page carries no film any more, and the older
   // original film (white horse, `hero-main-*`) stays gone (owner, 11 Nov 2026). Change the file name here and there together.
-  await check("film: the opening film is on /legend as a 2:1 band; the home page carries no hero film (owner, 2 Dec 2026)", async () => {
+  await check("film: the opening film is on /legend as a 2:1 band; the home page carries no hero film (owner, 2 Dec 2026)", async () => { main
     const { page, context } = await newPage({ width: 1440, height: 900 });
     await page.goto(`${BASE}/legend`, { waitUntil: "domcontentloaded" });
     const film = page.locator("section#opening-film");
@@ -317,6 +352,28 @@ try {
     assert.ok(Math.abs(m.ratio - 2) < 0.1, `its band is 2:1 (got ${m.ratio.toFixed(2)})`);
     await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(800);
+<<<<< claude/brave-mccarthy-ftd7mc
+    const home = await page.evaluate(() => ({
+      film: Boolean(document.querySelector("section#top video, section#marwari-film")),
+      old: [...document.querySelectorAll("source")].some((x) => /hero-(main|rider-lesson|marwar)-?/.test(x.getAttribute("src") || "")),
+    }));
+    assert.ok(!home.film && !home.old, "the home page plays no hero film");
+    await page.goto(`${BASE}/legend`, { waitUntil: "domcontentloaded" });
+    await page.locator("section#marwari-film").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(2500);
+    const legend = await page.evaluate(() => {
+      const film = document.querySelector("section#marwari-film");
+      const srcs = [...(film?.querySelectorAll("source") ?? [])].map((x) => x.getAttribute("src") || "");
+      return {
+        film: Boolean(film?.querySelector("video")),
+        full: srcs.some((x) => /marwari-film-full(-mobile)?\.mp4/.test(x)),
+        state: film?.getAttribute("data-playback"),
+        h264: document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"') !== "",
+      };
+    });
+    assert.ok(legend.film && legend.full, "the untrimmed Marwari film is on /legend");
+    if (legend.h264) assert.notEqual(legend.state, "failed", `film state ${legend.state}`);
+=======
     const home = await page.evaluate(() => {
       const srcs = [...document.querySelectorAll("source, video")].map((x) => x.getAttribute("src") || "");
       return { opening: srcs.some((x) => /hero-rider-lesson(-mobile)?\.mp4/.test(x)), old: Boolean(document.querySelector("section#first-film")) || srcs.some((x) => /hero-main-/.test(x)) };
@@ -338,6 +395,7 @@ try {
     const { state, h264 } = await page.evaluate(() => ({ state: document.querySelector("section#opening-film")?.dataset.playback, h264: document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"') !== "" }));
     // A browser build without H.264 cannot play the film at all; only a browser that can play it must not report it unavailable.
     if (h264) assert.notEqual(state, "failed", `film state ${state}`);
+ main
     await context.close();
   });
 
