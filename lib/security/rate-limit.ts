@@ -25,8 +25,9 @@ export const RATE_RULES: Record<RateKind, RateRule> = {
   smsphone: { limit: 3, windowSeconds: 900 },
   smscheck: { limit: 10, windowSeconds: 900 },
   lead: { limit: 5, windowSeconds: 600 },
-  /** The anonymous student vote (/vote, 1 Dec 2026): a few votes per connection, so a class sharing one network can still vote. */
-  vote: { limit: 3, windowSeconds: 600 },
+  /** The anonymous student vote (/vote, 1 Dec 2026): generous per connection, because a whole class shares one school network
+   *  (review, 3 Dec 2026: 3 per 10 minutes locked out the fourth student); repeat votes are caught by the idempotency key. */
+  vote: { limit: 40, windowSeconds: 600 },
   trustee: { limit: 8, windowSeconds: 900 },
   verify: { limit: 30, windowSeconds: 600 },
   login: { limit: 8, windowSeconds: 900 },

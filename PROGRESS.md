@@ -2344,7 +2344,7 @@ progress in another session. Not tested: Safari and a real phone.
   12. **Closing section on phones**: the motto and "Begin at chapter one" sit on the ground below the horse instead of behind
       it; the three buttons are a little tighter. Desktop unchanged.
   13. **Student vote page `/vote`** (Meta campaign): anonymous (vote, school, city, optional class; no name, e-mail or phone),
-      UTM tags kept, honeypot + rate limit (3 per 10 min) + Turnstile when configured. Stored by `submit_school_vote`
+      UTM tags kept, honeypot + rate limit (40 per 10 min per connection since 3 Dec: a class shares one network) + Turnstile when configured. Stored by `submit_school_vote`
       (`supabase/migrations/20261201002100_school_votes.sql`, live copy uses `is_website_staff()`), falling back to the lead
       webhook/Formspree. Staff tally by school and city on /admin/schools; never shown publicly. Privacy notice gains a
       "School votes" section (version 2026-12). **The migration still has to be applied in Supabase.**
