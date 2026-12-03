@@ -57,8 +57,9 @@ type CtaProps = {
 
 /**
  * Calls to action. Solid for the one action that matters, ghost for the second, link inside copy.
- * 2 Dec 2026 (owner): every button (solid and ghost) carries the slow gold light that travels round its border (BrassBorder); a
- * `link` is a text link in a sentence and stays one. On the solid (gold-filled) button the light is the `night` token.
+ * 2 Dec 2026 (owner): buttons carried the slow gold light that travels round the border (BrassBorder). 3 Dec 2026 (owner): only the
+ * main buttons keep it, so the solid (gold-filled) button does (its light is the `night` token) and the ghost button does not; a
+ * `link` is a text link in a sentence and stays one.
  */
 export function Cta({ href, children, variant = "ghost", className }: CtaProps) {
   const label = (
@@ -82,7 +83,7 @@ export function Cta({ href, children, variant = "ghost", className }: CtaProps) 
     );
   }
   return (
-    <BrassLink href={href} className={cn("group border-line/45 px-6 py-4 text-bone transition-colors duration-300 hover:border-gold hover:text-gold", className)}>
+    <BrassLink href={href} glow={false} className={cn("group border-line/45 px-6 py-4 text-bone transition-colors duration-300 hover:border-gold hover:text-gold", className)}>
       {label}
     </BrassLink>
   );
