@@ -15,6 +15,9 @@ import { cn } from "@/lib/utils";
  * light would vanish, so `light` names another role token for it (the `night` token: ivory on ivory pages, charcoal in `.tone-dark`).
  * Cost control: nothing is measured or drawn until the button is within a screen of the viewport (no forced layout
  * during hydration); the frame loop runs only while it is on screen.
+ * 3 Dec 2026 (owner, revising the 2 Dec rule): the light is for the few main buttons only (the filled gold primary actions and the
+ * header's "Enrol a cadet"). Every secondary button, in-page chip and viewer control passes `glow={false}`: it keeps the same square
+ * brass-bordered look and hover, with no canvas and no animation.
  */
 type BrassBorderProps<T extends ElementType> = {
   as?: T;
@@ -26,6 +29,8 @@ type BrassBorderProps<T extends ElementType> = {
   trailLength?: number;
   /** The role token the light takes (default the gold). */
   light?: "--color-gold" | "--color-night";
+  /** `false` draws the same button without the travelling light (no canvas, no observers). Default true. */
+  glow?: boolean;
 } & Omit<ComponentPropsWithoutRef<T>, "as" | "children" | "className">;
 
 const BLEED = 24;
@@ -71,12 +76,13 @@ function toRgb(color: string): [number, number, number] {
   return [p[0], p[1], p[2]];
 }
 
-export function BrassBorder<T extends ElementType = "button">({ as, children, className, duration = 5, trailLength = 0.22, light = "--color-gold", ...rest }: BrassBorderProps<T>) {
+export function BrassBorder<T extends ElementType = "button">({ as, children, className, duration = 5, trailLength = 0.22, light = "--color-gold", glow = true, ...rest }: BrassBorderProps<T>) {
   const Component = (as ?? "button") as unknown as FC<Record<string, unknown> & { ref?: Ref<HTMLElement> }>;
   const rootRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (!glow) return;
     const root = rootRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
@@ -226,7 +232,7 @@ export function BrassBorder<T extends ElementType = "button">({ as, children, cl
       root.removeEventListener("focus", onFocus);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [duration, trailLength, light]);
+  }, [duration, trailLength, light, glow]);
 
   return (
     <Component
@@ -238,12 +244,14 @@ export function BrassBorder<T extends ElementType = "button">({ as, children, cl
       {...((as ?? "button") === "button" && !("type" in rest) ? { type: "button" } : null)}
       {...rest}
     >
-      <canvas
-        ref={canvasRef}
-        aria-hidden
-        className="pointer-events-none absolute -z-10"
-        style={{ top: -BLEED, left: -BLEED, width: `calc(100% + ${BLEED * 2}px)`, height: `calc(100% + ${BLEED * 2}px)` }}
-      />
+      {glow && (
+        <canvas
+          ref={canvasRef}
+          aria-hidden
+          className="pointer-events-none absolute -z-10"
+          style={{ top: -BLEED, left: -BLEED, width: `calc(100% + ${BLEED * 2}px)`, height: `calc(100% + ${BLEED * 2}px)` }}
+        />
+      )}
       {children}
     </Component>
   );

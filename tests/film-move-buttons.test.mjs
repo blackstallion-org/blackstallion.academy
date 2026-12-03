@@ -1,5 +1,5 @@
-// 2 Dec 2026 (owner): the opening film left the home page for /legend, the gold travelling light is on every button, and /about's
-// "Six truths" photograph is gone.
+// 2 Dec 2026 (owner): the opening film left the home page for /legend, and /about's "Six truths" photograph is gone.
+// 3 Dec 2026 (owner): the gold travelling light stays on the main buttons only; every secondary button is quiet (`glow={false}`).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -18,21 +18,44 @@ test("the home page has no video: the opening film plays on /legend, above the M
   assert.match(read("components/sections/home/HeroFilm.tsx"), /id=\{anchor \?\? film\.id\}/);
 });
 
-test("every call to action carries the gold travelling light (BrassBorder); text links stay text", () => {
+test("the gold travelling light is for the main buttons only; secondary buttons and text links are quiet", () => {
+  const border = read("components/motion/fx/BrassBorder.tsx");
+  // BrassBorder takes its light from a role token, never a hex, and `glow={false}` draws the same button without the canvas
+  assert.match(border, /light = "--color-gold"/);
+  assert.match(border, /glow = true/, "the light is on by default");
+  assert.match(border, /\{glow && \(\s*<canvas/, "no canvas without the light");
+  assert.match(border, /if \(!glow\) return;/, "no observers or animation loop without the light");
+
   const marks = read("components/film/Marks.tsx");
   const cta = marks.slice(marks.indexOf("export function Cta"), marks.indexOf("export function Arrow"));
   assert.equal((cta.match(/<BrassLink/g) ?? []).length, 2, "solid and ghost");
   assert.match(cta, /light="--color-night"/, "the filled button's light is the night token (gold on gold would vanish)");
+  const ghost = cta.slice(cta.lastIndexOf("<BrassLink"));
+  assert.match(ghost, /glow=\{false\}/, "the outlined (ghost) button has no light");
+  const solid = cta.slice(cta.indexOf("<BrassLink"), cta.lastIndexOf("<BrassLink"));
+  assert.doesNotMatch(solid, /glow=\{false\}/, "the filled (solid) button keeps the light");
   assert.match(cta, /variant === "link"[\s\S]*<Link /, "the link variant is still a plain text link");
-  const close = read("components/sections/home/HomeClose.tsx");
-  assert.doesNotMatch(close, /\) : \(\s*<Link/, "the closing buttons are all BrassBorder, not only the first");
+
+  // the header's "Enrol a cadet" and the form submits keep the light
+  for (const f of ["components/site/SiteNav.tsx", "components/sections/shared/LeadForm.tsx", "components/sections/verify/Verifier.tsx", "components/registration/ApplyForms.tsx"]) {
+    const src = read(f);
+    assert.ok(src.includes("BrassBorder"), f);
+    assert.doesNotMatch(src, /glow=\{false\}/, `${f}: a main button lost its light`);
+  }
+  // the closing section lights only its first (main) button
+  assert.match(read("components/sections/home/HomeClose.tsx"), /glow=\{i === 0\}/);
+  // secondary buttons and chips are quiet
   for (const f of [
-    "components/site/SiteNav.tsx", "components/sections/home/Doors.tsx", "components/sections/legend/MarwariOrigins.tsx",
-    "components/sections/legend/journey/MarwariJourney.tsx", "components/sections/schools/MouGenerator.tsx", "components/sections/shared/LeadForm.tsx",
-    "components/sections/verify/Verifier.tsx", "components/registration/ApplyForms.tsx", "components/sections/home/SovereignGallery.tsx",
-  ]) assert.ok(read(f).includes("BrassBorder"), f);
-  // BrassBorder takes its light from a role token, never a hex
-  assert.match(read("components/motion/fx/BrassBorder.tsx"), /light = "--color-gold"/);
+    "components/sections/home/Doors.tsx", "components/sections/legend/MarwariOrigins.tsx", "components/sections/legend/journey/MarwariJourney.tsx",
+    "components/sections/schools/MouGenerator.tsx", "components/sections/home/SovereignGallery.tsx", "app/error.tsx",
+  ]) assert.match(read(f), /glow=\{false\}/, f);
+});
+
+test("the Marwar Journey has no bottom act bar; its act links live in the side rail on wide screens", () => {
+  const journey = read("components/sections/legend/journey/MarwariJourney.tsx");
+  assert.doesNotMatch(journey, /phoneBar|phoneTrack|phoneFill/);
+  assert.match(journey, /aria-label="Acts of the Marwari story"/, "the side rail stays");
+  assert.doesNotMatch(read("components/sections/legend/journey/journey.module.css"), /\.phoneBar|\.phoneTrack|\.phoneFill/);
 });
 
 test("/about's six truths run without the photograph", () => {

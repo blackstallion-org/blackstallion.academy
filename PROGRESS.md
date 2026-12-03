@@ -49,6 +49,15 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - [ ] **Payments** (`/pay`, Razorpay) and the parent app.
 - [ ] **Commissioned photography** replaces every placeholder one-for-one.
 
+## Session 3 Dec 2026 · Gold light on main buttons only; /legend bottom bar removed
+
+- **Owner's screenshots (phone):** the Marwar Journey act bar at the foot of /legend ("I · THE LAND … I II III IV"), the three "Choose your door" chips with the travelling gold light, and the Door 03 picture (a rider in a white shirt). Asked: remove the bottom navigation, keep the gold effect only on the main buttons, and a Gemini prompt for Door 03.
+- **Gold light:** `BrassBorder` has a `glow` prop (default true). `glow={false}` draws the same square brass-bordered button with no canvas, no observers and no animation. Kept on the filled gold primary buttons (`Cta` solid, "Historical Timeline", "Begin the journey", the first closing button), the header "Enrol a cadet" and the form submits. Quiet now: `Cta` ghost, the three door chips, the other two closing buttons, "Illustrated Chronicle", "Watch the film", the journey footer links and reading toggle, MoU "Download PDF", the Sovereign Gallery toolbar and "Close full screen", "Back to the home page" on the error page.
+- **Bottom bar:** the `phoneBar` in `MarwariJourney.tsx` and its CSS are gone. The side rail of act links (1600 px and wider) stays.
+- **Test:** `tests/film-move-buttons.test.mjs` now asserts the new rule (which buttons keep the light, which are quiet, no bottom bar).
+- **Checked:** production build; `/` at 390 and 1440 px (no canvas in the door chips), `/legend` at 390, 1024 and 1440 px (no fixed bottom element; only "Enrol a cadet", "Historical Timeline" and "Begin the journey" are lit), reduced motion, keyboard focus ring on the quiet buttons. Not caused by this change: `/schools` scrolls 6 px sideways at 390 px (canvases of the two filled "School Board & Partnership Brief" buttons and a photo reach past the edge); the other session's `overflow-x: clip` on `<main>` fixes it once pushed.
+- **Door 03 image:** prompt given in chat (REF-A, REF-B, REF-D attached, 4:5, navy uniform, fastened black helmet, lyre ears, modern campus). Not installed yet: waiting for the owner's picture.
+
 ## Session 2 Dec 2026 · Specimen plate: the second point had no card; one numbering source
 
 - **Owner's screenshot (phone, /anatomy and the home plate):** the pill read 3/7 over a card numbered 4/7. Reproduced on a production build: stepping through the seven points, the second one ("neck") showed a pin and a pill but **no card**, because its card was keyed `poll` while its hotspot is `neck`.

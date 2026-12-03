@@ -198,7 +198,7 @@ export function SovereignGallery() {
           />
         </div>
         {full && (
-          <BrassBorder type="button" onClick={toggleFull} className={cn(BUTTON, "absolute right-4 top-4 bg-night")}>
+          <BrassBorder type="button" onClick={toggleFull} glow={false} className={cn(BUTTON, "absolute right-4 top-4 bg-night")}>
             Close full screen
           </BrassBorder>
         )}
@@ -229,13 +229,13 @@ export function SovereignGallery() {
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <BrassBorder type="button" className={BUTTON} onClick={whole} disabled={!ready}>
+        <BrassBorder type="button" glow={false} className={BUTTON} onClick={whole} disabled={!ready}>
           Whole painting
         </BrassBorder>
-        <BrassBorder type="button" className={BUTTON} onClick={() => show(galleryTour[nextStop ?? 0], nextStop ?? 0)} disabled={!ready}>
+        <BrassBorder type="button" glow={false} className={BUTTON} onClick={() => show(galleryTour[nextStop ?? 0], nextStop ?? 0)} disabled={!ready}>
           {tour === null ? "Take the tour" : nextStop === null ? "Tour again" : `Tour: next (${nextStop + 1}/${galleryTour.length})`}
         </BrassBorder>
-        <BrassBorder type="button" className={BUTTON} onClick={toggleFull} disabled={!ready}>
+        <BrassBorder type="button" glow={false} className={BUTTON} onClick={toggleFull} disabled={!ready}>
           Full screen
         </BrassBorder>
       </div>
