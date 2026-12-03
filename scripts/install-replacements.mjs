@@ -35,10 +35,18 @@ export const REPLACEMENTS = [
   // the two pictures pasted into the chat (owner's choice over the ZIP's curriculum-formation and lore-hair-whorls)
   { from: "pasted-curriculum-formation", out: "media/curr-formation-v2" },
   { from: "pasted-lore-hair-whorls", out: "media/journal-whorl-v2" },
+  // 3 Dec 2026 (owner, two more pictures pasted into the chat): the white-shirt cadet on the home page is replaced. Install with
+  //   node scripts/install-replacements.mjs <dir> pasted-home-door pasted-home-circuit
+  { from: "pasted-home-door", out: "media/school-partnership-v2" },
+  { from: "pasted-home-circuit", out: "media/bg-charge-v2" },
 ];
 
 const dir = process.argv[2];
-if (!dir) throw new Error("usage: node scripts/install-replacements.mjs <dir-of-originals>");
+if (!dir) throw new Error("usage: node scripts/install-replacements.mjs <dir-of-originals> [name ...]");
+// Names after the directory install only those entries (a later batch); none installs the whole table.
+const only = process.argv.slice(3);
+const todo = only.length ? REPLACEMENTS.filter((r) => only.includes(r.from)) : REPLACEMENTS;
+if (only.length && todo.length !== only.length) throw new Error(`unknown name in: ${only.join(", ")}`);
 const files = readdirSync(dir);
 const work = mkdtempSync(path.join(tmpdir(), "replacements-"));
 try {
@@ -46,14 +54,14 @@ try {
   const raw = path.join(work, "raw");
   const clean = path.join(work, "clean");
   execFileSync("mkdir", ["-p", raw, clean]);
-  for (const r of REPLACEMENTS) {
+  for (const r of todo) {
     const file = files.find((f) => f.replace(/\.[a-z]+$/i, "") === r.from);
     if (!file) throw new Error(`missing original: ${r.from}`);
     await sharp(path.join(dir, file)).png().toFile(path.join(raw, `${r.from}.png`));
   }
   execFileSync("python3", [path.join(root, "scripts/gemini-unmark.py"), "--fit", raw, clean], { stdio: "inherit" });
   // 2 · ship
-  for (const r of REPLACEMENTS) {
+  for (const r of todo) {
     const src = path.join(clean, `${r.from}.png`);
     const target = path.join(root, "public", r.out);
     const img = sharp(src).resize({ width: 2048, height: 2048, fit: "inside", withoutEnlargement: true });

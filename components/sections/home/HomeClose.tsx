@@ -45,9 +45,9 @@ function FinaleFrame({ inline = false }: { inline?: boolean }) {
 
         {/* Action Buttons - Sleek, Compact Luxury Pills */}
         <div data-home-detail className="mt-8 flex flex-wrap justify-center gap-3">
-          {finale.ctas.map((c) => (
-            // 2 Dec 2026 (owner): all three carry the travelling gold light, not only the first.
-            <BrassBorder key={c.href} as={Link} href={c.href} className="tone-dark group bg-night px-5 py-3 text-bone sm:px-7 sm:py-4">
+          {finale.ctas.map((c, i) => (
+            // 3 Dec 2026 (owner): only the main button, the first, carries the travelling gold light.
+            <BrassBorder key={c.href} as={Link} href={c.href} glow={i === 0} className="tone-dark group bg-night px-5 py-3 text-bone sm:px-7 sm:py-4">
               <span>{c.label}</span>
               <Arrow className="transition-transform group-hover:translate-x-1" />
             </BrassBorder>

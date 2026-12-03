@@ -49,6 +49,15 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - [ ] **Payments** (`/pay`, Razorpay) and the parent app.
 - [ ] **Commissioned photography** replaces every placeholder one-for-one.
 
+## Session 3 Dec 2026 · Gold light on main buttons only; /legend bottom bar removed
+
+- **Owner's screenshots (phone):** the Marwar Journey act bar at the foot of /legend ("I · THE LAND … I II III IV"), the three "Choose your door" chips with the travelling gold light, and the Door 03 picture (a rider in a white shirt). Asked: remove the bottom navigation, keep the gold effect only on the main buttons, and a Gemini prompt for Door 03.
+- **Gold light:** `BrassBorder` has a `glow` prop (default true). `glow={false}` draws the same square brass-bordered button with no canvas, no observers and no animation. Kept on the filled gold primary buttons (`Cta` solid, "Historical Timeline", "Begin the journey", the first closing button), the header "Enrol a cadet" and the form submits. Quiet now: `Cta` ghost, the three door chips, the other two closing buttons, "Illustrated Chronicle", "Watch the film", the journey footer links and reading toggle, MoU "Download PDF", the Sovereign Gallery toolbar and "Close full screen", "Back to the home page" on the error page.
+- **Bottom bar:** the `phoneBar` in `MarwariJourney.tsx` and its CSS are gone. The side rail of act links (1600 px and wider) stays.
+- **Test:** `tests/film-move-buttons.test.mjs` now asserts the new rule (which buttons keep the light, which are quiet, no bottom bar).
+- **Checked:** production build; `/` at 390 and 1440 px (no canvas in the door chips), `/legend` at 390, 1024 and 1440 px (no fixed bottom element; only "Enrol a cadet", "Historical Timeline" and "Begin the journey" are lit), reduced motion, keyboard focus ring on the quiet buttons. Not caused by this change: `/schools` scrolls 6 px sideways at 390 px (canvases of the two filled "School Board & Partnership Brief" buttons and a photo reach past the edge); the other session's `overflow-x: clip` on `<main>` fixes it once pushed.
+- **Door 03 image:** prompt given in chat (REF-A, REF-B, REF-D attached, 4:5, navy uniform, fastened black helmet, lyre ears, modern campus). Not installed yet: waiting for the owner's picture.
+
 ## Session 2 Dec 2026 · Specimen plate: the second point had no card; one numbering source
 
 - **Owner's screenshot (phone, /anatomy and the home plate):** the pill read 3/7 over a card numbered 4/7. Reproduced on a production build: stepping through the seven points, the second one ("neck") showed a pin and a pill but **no card**, because its card was keyed `poll` while its hotspot is `neck`.
@@ -2508,3 +2517,29 @@ progress in another session. Not tested: Safari and a real phone.
     show the poster with a Play button and download nothing until it is pressed. Source and licence of the clip are unknown: `public/audio/LICENSES.md`.
     The `desert-ancestry` dither slot is retired (the recipe stays; `legend-arabian.webp` is kept, unused); Gemini prompt 15 is marked superseded.
   - Tests: `tests/replacement-images-1202.test.mjs`, `tests/gallop-film.test.mjs`; `tests/backdrops.test.mjs` updated.
+- [x] **Session 3 Dec 2026 · Main green again after PR #43** (CI went red when #43 merged on 2 Dec).
+  - **Real layout bug:** the gold travelling light (`BrassBorder`) draws its canvas 24 px outside each button, so a button near the right
+    edge widened the page: `/schools/mou` and `/verify` scrolled sideways by 7 px at 390 px. `<main>` now has `overflow-x: clip`
+    (no scroll container, so sticky and pinned scenes are untouched). Probed at 390 px: 0 px on `/`, `/schools/mou`, `/verify`, `/parents`,
+    `/legend`, `/fleet`, `/equipment`, `/schools`, `/about`, `/tournaments`; the light still shows round the buttons.
+  - **e2e checks follow the owner's 2 Dec changes:** the /legend check looks for the sea-lanes film and the gallop film instead of the
+    drawn map's "Arabian Sea" label; the opening-film checks look on /legend (`section#opening-film`, 2:1, never reported failed after 13 s)
+    and confirm the home page no longer carries it. `npm run test:e2e`: 28 passed, 0 failed.
+  - **CI had no ffmpeg:** the gallop and sea-lanes tests measure the films with `ffprobe`/`ffmpeg`, which the GitHub runner lacks. The
+    `verify` job now installs ffmpeg; without it those two checks skip and say why (the sea-lanes weight budget runs either way).
+  - The invalid `scripts/gemini-jobs.json` left by a web-editor merge was repaired by the other session (PR #46).
+- [x] **Session 3 Dec 2026 · Sovereign Gallery removed from the website** (owner: "remove this section and painting from the website").
+  - Gone: the homepage section (`app/page.tsx` is back to eight sections), `components/sections/home/SovereignGallery.tsx`,
+    `lib/content/sovereign-gallery.ts`, `types/openseadragon.d.ts`, `tests/sovereign-gallery.test.mjs`, the 537 shipped deep-zoom files in
+    `public/gallery/` (20 MB), and the `openseadragon` package. `CLAUDE.md` says eight sections again.
+  - Kept, not on the site: the owner's 51 source artworks and the build scripts in `scripts/gallery/`, and `docs/reference/sovereign-gallery.md`
+    (now marked removed). Everything is also in git history, so the section can be restored from the commit before this one.
+  - Checked on the production build: no gallery section, no OpenSeadragon, no gallery text on `/` at 1440 and 390 px, no errors, no sideways
+    overflow; the other home sections are unchanged and in order. Lint 0 errors, types, 515 tests, e2e 28/28.
+- [x] **Session 3 Dec 2026 · Two new cadet pictures on the home page** (owner: "replace them where on the home page with the white shirt guy").
+  - The two home-page pictures showing the white-shirt cadet were the Campus Partnership door (`schoolPartnership`) and the interschool circuit band
+    (`bgCharge`). The owner's first picture (navy jacket, students at the rail) is now the door; the second (navy blazer and tie) is the circuit band.
+    Prepared as before (`scripts/install-replacements.mjs <dir> pasted-home-door pasted-home-circuit`; the second one carried the sparkle at 1.76x,
+    fitted and checked clean): `media/school-partnership-v2` and `media/bg-charge-v2`, WebP + AVIF, 928x1152.
+  - The circuit band has its own new key `homeCircuitCadet` (frame now square, so the whole rider shows); `bgCharge` stays on /tournaments, whose caption
+    describes a lance at the peg. Checked at 1440 and 390 px. Lint 0 errors, types, 516 tests, e2e 28/28.

@@ -6,7 +6,6 @@ import { Doors } from "@/components/sections/home/Doors";
 import { HomePassport } from "@/components/sections/home/HomePassport";
 import { HomeCircuit } from "@/components/sections/home/HomeCircuit";
 import { HomeCommand, Finale } from "@/components/sections/home/HomeClose";
-import { SovereignGallery } from "@/components/sections/home/SovereignGallery";
 
 /**
  * The home page: a composed executive lobby in nine sections (owner's Site Architectural Cleanup blueprint, 28 Nov 2026, eight
@@ -37,11 +36,9 @@ export default function Home() {
       <Instrument />
       {/* 4 · Through the Gate: three dedicated doors */}
       <Doors />
-      {/* 5 · The Sovereign Gallery: 51 works in one painting, explored by deep zoom (owner, 1 Dec 2026) */}
-      <SovereignGallery />
-      {/* 6 · The Sovereign Cadet Passport and the four ranks */}
+      {/* 5 · The Sovereign Cadet Passport and the four ranks */}
       <HomePassport />
-      {/* 7 · Interschool competitions and the STPCI / EFI pathway */}
+      {/* 6 · Interschool competitions and the STPCI / EFI pathway */}
       <HomeCircuit />
       {/* 8 · The Command Terminal */}
       <HomeCommand />

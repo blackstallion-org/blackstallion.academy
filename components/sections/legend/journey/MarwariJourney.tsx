@@ -104,8 +104,6 @@ export function MarwariJourney({ afterPoster = false }: { afterPoster?: boolean 
     return () => cancelAnimationFrame(raf);
   }, [reading]);
 
-  const actName = ACTS.find((a) => a.id === act)?.name ?? "";
-
   return (
     <div ref={root} className={s.journey} data-mode={still ? "static" : "story"} data-parallax-skip>
       {/* Opening: the title on paper, safely below the fixed nav; the first painting follows it. */}
@@ -143,29 +141,6 @@ export function MarwariJourney({ afterPoster = false }: { afterPoster?: boolean 
           <span className={s.railFill} style={{ transform: `scaleY(${progress / 100})` }} />
         </div>
       </nav>
-      {/* Below 1600 px the act links live in this bar at the foot (29 Nov 2026: the side rail moved to wide screens only), so
-          keyboard and screen-reader users keep them at every width. */}
-      <nav aria-label="Acts of the Marwari story" className={cn(s.phoneBar, inStory && s.railShown)}>
-        <div className="flex items-center justify-between gap-3">
-          <span className="label text-brass">{ACTS.find((a) => a.id === act)?.numeral} · {actName}</span>
-          <ol className="flex items-center gap-1">
-            {ACTS.map((a) => (
-              <li key={a.id}>
-                <a
-                  href={`#act-${a.id}`}
-                  aria-label={`Act ${a.numeral}: ${a.name}`}
-                  aria-current={act === a.id ? "true" : undefined}
-                  className={cn("font-mono inline-grid min-h-11 min-w-11 place-items-center rounded-full text-[0.7rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-gold", act === a.id ? "text-gold" : "text-dust hover:text-bone")}
-                >
-                  {a.numeral}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <span aria-hidden className={s.phoneTrack}><span className={s.phoneFill} style={{ transform: `scaleX(${progress / 100})` }} /></span>
-      </nav>
-
       <div data-mj-story>
         {ACTS.map((a) => (
           <div key={a.id} data-mj-act={a.id}>
@@ -185,10 +160,10 @@ export function MarwariJourney({ afterPoster = false }: { afterPoster?: boolean 
         <p className="label text-brass">The story continues</p>
         <p className="t-voice mt-3 max-w-2xl text-display-3 text-bone">The story stays with the horse.</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <BrassBorder as={Link} href="/history/marwar" className="min-h-11 border-line/45 px-5 py-3">
+          <BrassBorder as={Link} href="/history/marwar" glow={false} className="min-h-11 border-line/45 px-5 py-3">
             Marwar heritage →
           </BrassBorder>
-          <BrassBorder as={Link} href="/journal" className="min-h-11 border-line/45 px-5 py-3">
+          <BrassBorder as={Link} href="/journal" glow={false} className="min-h-11 border-line/45 px-5 py-3">
             The traditional lore →
           </BrassBorder>
         </div>
@@ -205,6 +180,7 @@ function ReadingToggle({ reading, setReading, disabled }: { reading: boolean; se
       onClick={() => setReading(!reading)}
       aria-pressed={reading || disabled}
       disabled={disabled}
+      glow={false}
       className="min-h-11 border-line/45 px-5 py-3 disabled:opacity-60"
     >
       {disabled ? "Reading mode (motion is off)" : reading ? "Back to the moving story" : "Read the story"}

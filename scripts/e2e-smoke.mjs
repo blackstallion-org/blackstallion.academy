@@ -308,17 +308,21 @@ try {
     await page.waitForURL(/\/p\/BSAH-HYD-26-8K4M9P$/, { timeout: 15000 });
     await context.close();
   });
-  await check("legend: the Desert Ancestry section and its drawn map scene are on /legend; the tribute is on /about", async () => {
+  // 2 Dec 2026 (owner): scene 02's drawn map became the "Across the sea lanes" film (its labels are inside the video), and the Arabian
+  // panel beside the narrative became the owner's gallop film. The check follows those two changes.
+  await check("legend: the Desert Ancestry section, its sea-lanes film and the gallop film are on /legend; the tribute is on /about", async () => {
     const { page, context } = await newPage();
     await page.goto(`${BASE}/legend`, { waitUntil: "domcontentloaded" });
     await page.locator("#desert-ancestry-h").waitFor({ timeout: 15000 });
     if ((await page.getByText("Breed historians still debate").count()) < 1) throw new Error("the debate line is missing");
-    if ((await page.getByText("Arabian Sea", { exact: true }).count()) < 1) throw new Error("the drawn map is missing");
+    if ((await page.locator('button[aria-label^="Play the film: Across the sea lanes"]').count()) < 1) throw new Error("scene 02's sea-lanes film is missing");
+    if ((await page.locator('video[aria-label^="A black horse in harness"]').count()) < 1) throw new Error("the gallop film is missing");
     await page.goto(`${BASE}/about`, { waitUntil: "domcontentloaded" });
     await page.locator("#desert-ancestry-tribute-h").waitFor({ timeout: 15000 });
     await context.close();
   });
 
+claude/brave-mccarthy-ftd7mc
   // ---- homepage film (HeroFilm.tsx). The opening film is the owner's current hero film, a true 2:1 picture, so its band has that
   // shape and the picture fills it edge to edge (no mask, no crop); the controls sit on the foot of the band, nothing in the top 80 px.
   // 17 Nov 2026: the file is `OPENING_FILM` in lib/content/hero-films.ts (since 16 Nov the rider-lesson film, formerly the Marwar film
@@ -327,9 +331,28 @@ try {
   // 1 Dec 2026 (owner): the Marwari film left the home page for /legend (chapter 01), played whole again (63.3 s, its own end card
   // restored: lib/content/hero-films.ts MARWARI_FILM). The home page keeps no film; the older films stay gone.
   await check("film: the Marwari film plays on /legend, untrimmed; the home page has no hero film (owner, 1 Dec 2026)", async () => {
+
+  // ---- the opening film (HeroFilm.tsx). 2 Dec 2026 (owner): it moved from the home page to /legend (Chapter 01, after the origins), where
+  // it renders as section#opening-film. It is still the owner's hero film (`OPENING_FILM` in lib/content/hero-films.ts, the rider-lesson
+  // film), a true 2:1 band filled edge to edge, controls on the foot of the band. The home page carries no film any more, and the older
+  // original film (white horse, `hero-main-*`) stays gone (owner, 11 Nov 2026). Change the file name here and there together.
+  await check("film: the opening film is on /legend as a 2:1 band; the home page carries no hero film (owner, 2 Dec 2026)", async () => { main
     const { page, context } = await newPage({ width: 1440, height: 900 });
+    await page.goto(`${BASE}/legend`, { waitUntil: "domcontentloaded" });
+    const film = page.locator("section#opening-film");
+    await film.waitFor({ timeout: 15000 });
+    await film.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1200);
+    const m = await film.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const srcs = [...el.querySelectorAll("source, video")].map((x) => x.getAttribute("src") || "");
+      return { video: Boolean(el.querySelector("video")), ratio: r.width / r.height, opening: srcs.some((x) => /hero-rider-lesson(-mobile)?\.mp4/.test(x)) };
+    });
+    assert.ok(m.video && m.opening, "the opening film is on /legend");
+    assert.ok(Math.abs(m.ratio - 2) < 0.1, `its band is 2:1 (got ${m.ratio.toFixed(2)})`);
     await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(800);
+<<<<< claude/brave-mccarthy-ftd7mc
     const home = await page.evaluate(() => ({
       film: Boolean(document.querySelector("section#top video, section#marwari-film")),
       old: [...document.querySelectorAll("source")].some((x) => /hero-(main|rider-lesson|marwar)-?/.test(x.getAttribute("src") || "")),
@@ -350,6 +373,29 @@ try {
     });
     assert.ok(legend.film && legend.full, "the untrimmed Marwari film is on /legend");
     if (legend.h264) assert.notEqual(legend.state, "failed", `film state ${legend.state}`);
+=======
+    const home = await page.evaluate(() => {
+      const srcs = [...document.querySelectorAll("source, video")].map((x) => x.getAttribute("src") || "");
+      return { opening: srcs.some((x) => /hero-rider-lesson(-mobile)?\.mp4/.test(x)), old: Boolean(document.querySelector("section#first-film")) || srcs.some((x) => /hero-main-/.test(x)) };
+    });
+    assert.ok(!home.opening, "the home page no longer carries the opening film");
+    assert.ok(!home.old, "the older original film is no longer on the page");
+    await context.close();
+  });
+
+  // 17 Nov 2026: a 12 s load watchdog once showed "The film is unavailable" on a healthy film that had simply not started yet. The
+  // first-visit intro that used to hold it lives on the home page only, so since the film moved to /legend (2 Dec 2026) the guard is
+  // that, after more than 12 s on screen, a browser that can play H.264 never reports the film as failed.
+  await check("film: the opening film on /legend is never reported unavailable after 12 s on screen", async () => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(`${BASE}/legend`, { waitUntil: "domcontentloaded" });
+    await page.locator("section#opening-film").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(13500);
+    const { state, h264 } = await page.evaluate(() => ({ state: document.querySelector("section#opening-film")?.dataset.playback, h264: document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"') !== "" }));
+    // A browser build without H.264 cannot play the film at all; only a browser that can play it must not report it unavailable.
+    if (h264) assert.notEqual(state, "failed", `film state ${state}`);
+ main
     await context.close();
   });
 

@@ -10,6 +10,8 @@ import { loadTs, root } from "./helpers/load-ts.mjs";
 const read = (p) => readFileSync(path.join(root, p), "utf8");
 const local = (u) => path.join(root, "public", u.replace(/^.*?\/(video\/)/, "$1"));
 const { gallopFilm: g } = await loadTs("lib/content/desert-ancestry.ts");
+// ffprobe and ffmpeg measure the encoded files; CI installs ffmpeg (.github/workflows/ci.yml). Without them the media checks skip, saying so.
+const hasFfmpeg = spawnSync("ffprobe", ["-version"]).status === 0 && spawnSync("ffmpeg", ["-version"]).status === 0;
 
 test("the film's files ship, within their weight budgets", () => {
   for (const [u, kb] of [[g.wide, 5000], [g.phone, 3000], [g.poster, 60]]) {
@@ -18,7 +20,7 @@ test("the film's files ship, within their weight budgets", () => {
   }
 });
 
-test("the film carries its sound at about -18 LUFS (the clip arrived at -14), 15 s", () => {
+test("the film carries its sound at about -18 LUFS (the clip arrived at -14), 15 s", { skip: !hasFfmpeg && "ffprobe/ffmpeg not installed" }, () => {
   for (const f of [g.wide, g.phone]) {
     const probe = execFileSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type,duration", "-of", "csv=p=0", local(f)], { encoding: "utf8" });
     assert.match(probe, /audio,15\./, `${f} has sound`);

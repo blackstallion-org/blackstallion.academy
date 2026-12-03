@@ -41,14 +41,14 @@ export function MarwariOrigins() {
           <p className="t-story mt-6 max-w-xl text-lg leading-relaxed text-sand md:text-xl">{origins.lede}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             {/* Two clear modes (owner's directive, 29 Nov 2026, Fix 4): the dated timeline, and the four-act painted chronicle. */}
-            {/* 2 Dec 2026 (owner): every button carries the travelling gold light, so these are the site's square buttons now. */}
+            {/* 3 Dec 2026 (owner): only the filled main button carries the travelling gold light; the outlined ones are quiet. */}
             <BrassBorder as="a" href="#origins" light="--color-night" className="min-h-11 border-transparent bg-gold px-5 py-3 text-night hover:bg-bone hover:text-night">
               Historical Timeline
             </BrassBorder>
-            <BrassBorder as="a" href="#journey-start" className="min-h-11 border-line/45 px-5 py-3">
+            <BrassBorder as="a" href="#journey-start" glow={false} className="min-h-11 border-line/45 px-5 py-3">
               Illustrated Chronicle
             </BrassBorder>
-            <BrassBorder as="a" href="#origins-film" className="min-h-11 border-line/45 px-5 py-3">
+            <BrassBorder as="a" href="#origins-film" glow={false} className="min-h-11 border-line/45 px-5 py-3">
               Watch the film
             </BrassBorder>
           </div>

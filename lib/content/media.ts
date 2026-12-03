@@ -104,7 +104,10 @@ export const media = {
   safetyVet: m("safety-vet.png", "hf_20261009_141351_8460100f-8409-461f-83f6-b3cd555c58f1.png", "A veterinarian examining a Marwari's hoof"),
   schoolAerial: m("school-aerial.png", null, "Aerial view of a school campus with a new riding arena at dusk"),
   /* 17 Nov 2026 (owner): an Indian cadet on a school campus for the home "Campus Partnership" door (output/imagegen/bsah-2026-masters/tournament-04-gallop). */
-  schoolPartnership: m("school-partnership.png", null, "A cadet in a helmet and white shirt gallops a bay Marwari across a school arena, the school buildings and a stand of students behind", "22% 55%"),
+  // 3 Dec 2026 (owner's picture, pasted into the chat): replaces the white-shirt cadet on the home page's Campus Partnership door.
+  schoolPartnership: m("school-partnership-v2.webp", null, "A cadet in a navy jacket, helmet and cream breeches rides a bay horse at a canter across a school arena, a row of uniformed students watching from the rail behind and an official in khaki standing at the edge of the sand", "50% 50%"),
+  // 3 Dec 2026 (owner's second picture): replaces `bgCharge` on the home page's circuit band only; /tournaments keeps `bgCharge`.
+  homeCircuitCadet: m("bg-charge-v2.webp", null, "A cadet in a navy blazer, tie and helmet rides a bay horse at a canter across a school arena, students and teachers watching from behind the rail and an official in khaki standing beside the track", "50% 80%"),
   schoolArenaNight: m("school-arena-night.png", null, "Three cadets ride at a walk in a floodlit school arena at dusk while an instructor watches from the centre"),
   schoolCircuitHub: m("school-circuit-hub.webp", null, "Aerial view of a school riding arena with a covered spectator stand, a warm-up track and horse trailers"),
   // 2 Dec 2026 (owner's two stall pictures): the six-stall block seen from outside, and one stall inside. They replace `schoolStables`.

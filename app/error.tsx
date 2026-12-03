@@ -29,7 +29,7 @@ export default function RouteError({ error, retry }: { error: unknown; retry: ()
         <BrassBorder type="button" onClick={() => retry()} light="--color-night" className="border-transparent bg-gold px-6 py-4 text-night hover:bg-bone hover:text-night">
           Try again
         </BrassBorder>
-        <BrassBorder as={Link} href="/" className="border-line/45 px-6 py-4">
+        <BrassBorder as={Link} href="/" glow={false} className="border-line/45 px-6 py-4">
           Back to the home page
         </BrassBorder>
       </div>
