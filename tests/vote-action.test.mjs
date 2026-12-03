@@ -64,11 +64,11 @@ test("database: anonymous RPC payload, stored then duplicate", async () => {
   }
 });
 
-test("rate limit: the fourth vote from one connection in ten minutes is refused", async () => {
+test("rate limit: the forty-first vote from one connection in ten minutes is refused", async () => {
   const hook = await loopback(() => ({ reply: true }));
   try {
     env({ LEAD_WEBHOOK_URL: hook.url });
-    for (let i = 0; i < 3; i++) assert.equal((await submitVote(null, form())).status, "sent");
+    for (let i = 0; i < 40; i++) assert.equal((await submitVote(null, form())).status, "sent");
     assert.equal((await submitVote(null, form())).status, "rate_limited");
   } finally {
     await hook.close();
