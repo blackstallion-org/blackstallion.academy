@@ -2433,3 +2433,11 @@ progress in another session. Not tested: Safari and a real phone.
   - **CI had no ffmpeg:** the gallop and sea-lanes tests measure the films with `ffprobe`/`ffmpeg`, which the GitHub runner lacks. The
     `verify` job now installs ffmpeg; without it those two checks skip and say why (the sea-lanes weight budget runs either way).
   - The invalid `scripts/gemini-jobs.json` left by a web-editor merge was repaired by the other session (PR #46).
+- [x] **Session 3 Dec 2026 · Sovereign Gallery removed from the website** (owner: "remove this section and painting from the website").
+  - Gone: the homepage section (`app/page.tsx` is back to eight sections), `components/sections/home/SovereignGallery.tsx`,
+    `lib/content/sovereign-gallery.ts`, `types/openseadragon.d.ts`, `tests/sovereign-gallery.test.mjs`, the 537 shipped deep-zoom files in
+    `public/gallery/` (20 MB), and the `openseadragon` package. `CLAUDE.md` says eight sections again.
+  - Kept, not on the site: the owner's 51 source artworks and the build scripts in `scripts/gallery/`, and `docs/reference/sovereign-gallery.md`
+    (now marked removed). Everything is also in git history, so the section can be restored from the commit before this one.
+  - Checked on the production build: no gallery section, no OpenSeadragon, no gallery text on `/` at 1440 and 390 px, no errors, no sideways
+    overflow; the other home sections are unchanged and in order. Lint 0 errors, types, 515 tests, e2e 28/28.

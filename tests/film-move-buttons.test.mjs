@@ -29,7 +29,7 @@ test("every call to action carries the gold travelling light (BrassBorder); text
   for (const f of [
     "components/site/SiteNav.tsx", "components/sections/home/Doors.tsx", "components/sections/legend/MarwariOrigins.tsx",
     "components/sections/legend/journey/MarwariJourney.tsx", "components/sections/schools/MouGenerator.tsx", "components/sections/shared/LeadForm.tsx",
-    "components/sections/verify/Verifier.tsx", "components/registration/ApplyForms.tsx", "components/sections/home/SovereignGallery.tsx",
+    "components/sections/verify/Verifier.tsx", "components/registration/ApplyForms.tsx"
   ]) assert.ok(read(f).includes("BrassBorder"), f);
   // BrassBorder takes its light from a role token, never a hex
   assert.match(read("components/motion/fx/BrassBorder.tsx"), /light = "--color-gold"/);

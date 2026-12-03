@@ -1,5 +1,7 @@
 # The Sovereign Gallery
 
+> **Removed from the website on 3 Dec 2026 (owner's request).** The homepage section, its component (`components/sections/home/SovereignGallery.tsx`), content (`lib/content/sovereign-gallery.ts`), the deep-zoom files (`public/gallery/`) and the `openseadragon` package are gone; they are in git history (commit before this one). What remains is the archive below: the 51 source artworks and the build scripts in `scripts/gallery/`.
+
 One monumental painting that contains every one of the owner's 51 Sovereign Gallery artworks. It is a royal equestrian picture
 gallery in the manner of Giovanni Paolo Panini's "paintings within paintings", explored by deep zoom. (Owner's brief, 1 Dec 2026.)
 
