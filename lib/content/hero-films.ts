@@ -29,13 +29,14 @@ export type HeroFilmSpec = {
 };
 
 /**
- * The Marwari film (1 Dec 2026, owner): moved off the home page to /legend (chapter 01 · The Marwari), and played whole again:
+ * The opening film (1 Dec 2026, owner): moved off the home page to /legend (chapter 01 · The Marwari; placed there with
+ * `anchor="opening-film"` since 2 Dec), and played whole again:
  * the original 63.3 s files from 15 Nov 2026 (commit 0678965, before the 16 Nov trim), with the film's own end card ("BLACK
  * STALLION" on smoke and its black tail) restored. The film carries its own title, so the player draws none and loops.
  */
-export const MARWARI_FILM: HeroFilmSpec = {
-  id: "marwari-film",
-  label: "The Marwari film",
+export const OPENING_FILM: HeroFilmSpec = {
+  id: "top",
+  label: "Opening Film",
   poster: asset("/video/hero-rider-lesson-poster.webp"),
   posterMobile: asset("/video/hero-rider-lesson-poster-mobile.webp"),
   desktop: asset("/video/marwari-film-full.mp4"),

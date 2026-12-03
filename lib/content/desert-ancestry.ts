@@ -1,5 +1,5 @@
 import { asset } from "./asset";
-import type { Chapter } from "@/components/motion/fx/CurtainChapters";
+import type { Chapter, ChapterFilm } from "@/components/motion/fx/CurtainChapters";
 
 /**
  * The Desert Ancestry (founder's Lineage & Heritage directive, 30 Nov 2026): the Arabian horse and its place in the Marwari story,
@@ -63,6 +63,33 @@ export const desertAncestry = {
  * 01, 03, 04 and 05 are the directive's keyframes, generated in Gemini from the founder's prompts (docs/reference/generation/
  * ANCESTRY.md); painted illustrations; 1 Dec 2026 (owner) the "Illustration" credit is gone.
  */
+export const seaLanesFilm: ChapterFilm = {
+  wide: asset("/video/sea-lanes.mp4"),
+  tall: asset("/video/sea-lanes-tall.mp4"),
+  posterWide: asset("/video/sea-lanes-poster.webp"),
+  posterTall: asset("/video/sea-lanes-tall-poster.webp"),
+  title: "Across the sea lanes: an antique chart of the crossing",
+  alt: "An antique engraved chart of Arabia, the Arabian Sea and the Thar: dhows sail from Aden and Muscat to Sindh and Gujarat, and a caravan of horses crosses the mountain passes to Marwar.",
+  seconds: 24,
+};
+
+/**
+ * The film beside the narrative on /legend (owner, 2 Dec 2026: "replace the Arabian image with this video"). It is the owner's clip,
+ * 15 s, and it shows a black horse in harness galloping hard along a cobbled road through a ruined, smoking battlefield, filmed low
+ * and close from beside its hooves, ending on a close view of its eye. It is NOT an Arabian horse and not the desert: the words
+ * below say what it shows, so a screen reader and the caption never name the wrong breed or place. Source and licence of the clip
+ * are unknown (public/audio/LICENSES.md). Sound is brought to about -18 LUFS (the file was -14).
+ */
+export const gallopFilm = {
+  wide: asset("/video/gallop.mp4"),
+  phone: asset("/video/gallop-mobile.mp4"),
+  poster: asset("/video/gallop-poster.webp"),
+  title: "A horse in harness at the gallop through a ruined battlefield",
+  alt: "A black horse in harness gallops hard along a cobbled road through a ruined, smoking battlefield, filmed low and close from beside its hooves; the film ends on a close view of its eye.",
+  caption: "A horse at the gallop. A 15-second film that plays without sound while you read.",
+  seconds: 15,
+};
+
 export const ancestryScenes: Chapter[] = [
   {
     photo: { src: asset("/images/desert-ancestry/01-arabian-sands-v2.webp"), alt: "", position: "43% 45%" },
@@ -72,12 +99,14 @@ export const ancestryScenes: Chapter[] = [
     line: "“Forged in the silence of the Arabian sands—where horse and rider shared one breath.”",
   },
   {
-    art: "ancestry-map",
+    // 2 Dec 2026 (owner): the flat chart became a 24 s film of an antique chart, with a song of its own, played once to the end.
+    art: "sea-lanes-film",
+    film: seaLanesFilm,
     time: "Scene 02",
     kicker: "The sea & Silk Road crossing",
     title: "Across the sea lanes.",
     line: "“Across ancient sea lanes and Silk Road trails, the desert bloodline reached Indian shores.”",
-    credit: "Map drawn for this page · routes indicative, no borders",
+    credit: "Chart drawn for this page · routes indicative, no borders",
   },
   {
     photo: { src: asset("/images/desert-ancestry/03-marwar-union-v2.webp"), alt: "", position: "59% 45%" },

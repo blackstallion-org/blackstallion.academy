@@ -2370,21 +2370,3 @@ html[data-theme="dark"] .footer-meridian { border-top-color: var(--color-line); 
   28%, 100% { transform: translateX(240px) skewX(-18deg); }
 }
 @media (prefers-reduced-motion: reduce) { .rank-pin-sheen { animation: none; display: none; } }
-
-/* The brass trace (owner, 1 Dec 2026): the travelling point of light from the closing "Enrol a cadet" button, on every main call to
-   action. CSS only (a conic-gradient border segment turned by a registered angle), so dozens of buttons cost no JavaScript; it
-   laps faster on hover and keyboard focus. Reduced motion: the border holds still. The finale's first button keeps its canvas
-   BrassBorder (components/motion/fx/BrassBorder.tsx). */
-@property --brass-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.brass-trace { position: relative; isolation: isolate; }
-.brass-trace::after {
-  content: ""; position: absolute; inset: -1px; z-index: 1; padding: 1.5px; border-radius: inherit; pointer-events: none;
-  background: conic-gradient(from var(--brass-a), transparent 0 72%, color-mix(in srgb, var(--color-gold) 25%, transparent) 84%, var(--color-gold) 95%, #fff3d2 97.5%, transparent 98.5%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: brass-trace 5s linear infinite;
-}
-.brass-trace:hover::after, .brass-trace:focus-visible::after { animation-duration: 1.4s; }
-@keyframes brass-trace { to { --brass-a: 360deg; } }
-@media (prefers-reduced-motion: reduce) { .brass-trace::after { animation: none; } }

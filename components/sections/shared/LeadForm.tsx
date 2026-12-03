@@ -8,6 +8,7 @@ import { SealStamp } from "@/components/motion/SealStamp";
 import { clearLeadKey, LeadFormExtras } from "@/components/sections/shared/LeadFormExtras";
 import { cn } from "@/lib/utils";
 import wizardStyles from "./LeadFormWizard.module.css";
+import { BrassBorder } from "@/components/motion/fx/BrassBorder";
 
 export type Field = {
   name: string;
@@ -261,10 +262,10 @@ export function LeadForm({ gate, fields, submitLabel = "Send", hidden, fallbackE
           </p>
         </div>
         {steps && step > 0 && <button type="button" onClick={() => setStep((value) => value - 1)} disabled={pending} className={wizardStyles.back}>Back</button>}
-        {!lastStep ? <button key="advance" type="button" onClick={(event) => { event.preventDefault(); advance(); }} className={wizardStyles.continue}>Continue <span aria-hidden>→</span></button> : <button key="submit" type="submit" disabled={pending} aria-disabled={pending} className="brass-trace label shrink-0 bg-gold px-6 py-4 uppercase text-night transition-colors hover:bg-bone disabled:opacity-60">
+        {!lastStep ? <button key="advance" type="button" onClick={(event) => { event.preventDefault(); advance(); }} className={wizardStyles.continue}>Continue <span aria-hidden>→</span></button> : <BrassBorder key="submit" type="submit" disabled={pending} aria-disabled={pending} light="--color-night" className="shrink-0 border-transparent bg-gold px-6 py-4 uppercase text-night hover:bg-bone hover:text-night disabled:opacity-60">
           {pending && <span aria-hidden className="mr-2 inline-block h-3 w-3 animate-spin rounded-full border border-current border-t-transparent" />}
           {pending ? "Sending…" : submitLabel}
-        </button>}
+        </BrassBorder>}
       </div>
     </form>
   );

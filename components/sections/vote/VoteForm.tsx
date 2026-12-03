@@ -4,6 +4,7 @@ import { useActionState, useEffect, useId } from "react";
 import { submitVote, type VoteState } from "@/app/vote/actions";
 import { LeadFormExtras, clearLeadKey } from "@/components/sections/shared/LeadFormExtras";
 import { SealStamp } from "@/components/motion/SealStamp";
+import { BrassBorder } from "@/components/motion/fx/BrassBorder";
 import { vote } from "@/lib/content/vote";
 import { cn } from "@/lib/utils";
 
@@ -87,9 +88,9 @@ export function VoteForm() {
         <p className="t-ui text-xs text-dust" aria-live="polite">
           {state?.status === "invalid" ? <span className="text-blood">{state.message}</span> : vote.privacy}
         </p>
-        <button type="submit" disabled={pending} aria-disabled={pending} className="brass-trace label shrink-0 bg-gold px-6 py-4 uppercase text-night transition-colors hover:bg-bone disabled:opacity-60">
+        <BrassBorder type="submit" disabled={pending} aria-disabled={pending} light="--color-night" className="shrink-0 border-transparent bg-gold px-6 py-4 uppercase text-night hover:bg-bone hover:text-night disabled:opacity-60">
           {pending ? "Counting…" : "Cast my vote"}
-        </button>
+        </BrassBorder>
       </div>
     </form>
   );

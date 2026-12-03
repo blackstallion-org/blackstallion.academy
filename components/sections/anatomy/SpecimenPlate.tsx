@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { hotspots, instrumentNodes } from "@/lib/content/anatomy";
+import { platePoints } from "@/lib/content/anatomy";
 import { NodePanel } from "./NodePanel";
 import { cn } from "@/lib/utils";
 import { StudioFilm } from "./StudioFilm";
@@ -11,8 +11,6 @@ type Props = {
   only?: string[];
   className?: string;
 };
-
-const nodeOf = (id: string) => instrumentNodes.find((n) => n.id === id);
 
 /**
  * Specimen Plate 02 · Conformation study, on the studio film of a living black Marwari (StudioFilm): choosing a point moves the
@@ -34,7 +32,8 @@ export function SpecimenPlate({ only, className }: Props) {
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  const points = useMemo(() => (only ? hotspots.filter((h) => only.includes(h.id)) : hotspots), [only]);
+  // one list for the pills, the pins and the card header, so their numbers always agree (lib/content/anatomy.ts)
+  const points = useMemo(() => platePoints(only), [only]);
   const total = points.length;
   const [activeId, setActiveId] = useState(points[0].id);
   /** A point has been chosen: the film is in close and the card is open (otherwise the whole horse shows). */
@@ -44,7 +43,7 @@ export function SpecimenPlate({ only, className }: Props) {
   const choose = (id: string) => { setActiveId(id); setArmed(true); };
   const close = () => setArmed(false);
   const index = Math.max(0, points.findIndex((h) => h.id === activeId));
-  const activeNode = nodeOf(points[index].id) ?? null;
+  const activeNode = points[index].node;
   const step = (by: number) => choose(points[armed ? (index + by + total) % total : by > 0 ? 0 : total - 1].id);
 
   // keep the chosen pill in view inside the bar (it scrolls sideways on a phone), without moving the page
@@ -65,7 +64,7 @@ export function SpecimenPlate({ only, className }: Props) {
   };
 
   const filmPoints = useMemo(
-    () => points.map((h) => ({ id: h.id, name: nodeOf(h.id)?.name ?? h.id, title: nodeOf(h.id)?.title ?? "", x: h.film.x, y: h.film.y })),
+    () => points.map((h) => ({ id: h.id, name: h.node.name, title: h.node.title, x: h.film.x, y: h.film.y })),
     [points],
   );
   const stepButton = "label min-h-11 shrink-0 border border-line px-3 text-sand transition-colors hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
@@ -93,7 +92,7 @@ export function SpecimenPlate({ only, className }: Props) {
                 else choose(id);
               }}
               detail={
-                <NodePanel node={armed ? activeNode : null} position={index + 1} total={total} surface="overlay" onClose={close} />
+                <NodePanel node={armed ? activeNode : null} position={points[index].n} total={total} surface="overlay" onClose={close} />
               }
               className="absolute inset-0 h-full w-full"
               controlsSlot={controlsSlot}
@@ -107,7 +106,7 @@ export function SpecimenPlate({ only, className }: Props) {
             <span aria-hidden>‹</span><span className="ml-1.5 hidden sm:inline">Prev</span>
           </button>
           <div ref={pills} className="flex min-w-0 flex-1 gap-2 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {points.map((h, i) => {
+            {points.map((h) => {
               const on = h.id === activeId && armed;
               return (
                 <button
@@ -121,8 +120,8 @@ export function SpecimenPlate({ only, className }: Props) {
                     on ? "border-gold text-gold" : "border-line text-sand hover:text-bone",
                   )}
                 >
-                  <span className="font-mono text-[0.62rem] tracking-[0.1em] text-dust">{i + 1}/{total}</span>
-                  <span className="ml-2">{nodeOf(h.id)?.name ?? h.id}</span>
+                  <span className="font-mono text-[0.62rem] tracking-[0.1em] text-dust">{h.n}/{h.total}</span>
+                  <span className="ml-2">{h.node.name}</span>
                 </button>
               );
             })}
@@ -137,7 +136,7 @@ export function SpecimenPlate({ only, className }: Props) {
           {!armed ? (
             <p className="max-w-md text-sand">Choose a point on the horse, or step through them above, to look closer and see what it teaches the rider.</p>
           ) : (
-            <NodePanel node={activeNode} position={index + 1} total={total} surface="inline" />
+            <NodePanel node={activeNode} position={points[index].n} total={total} surface="inline" />
           )}
         </div>
       </div>

@@ -45,7 +45,9 @@ export const fleet: Stallion[] = [
  * docs/reference/generation/GEMINI_MANUAL_PROMPTS.md (30 Nov 2026) and reviewed for coat, breed ears and backdrop. AI-generated
  * studio portraits, not photographs of the academy's own horses; the registry uses them in place of `photo` or the named plate.
  */
-const portrait = (id: string) => asset(`/images/fleet/portraits/${id}.webp`);
+// A replaced portrait gets a new file name so a cached old one can never show: Shoorveer's (owner's picture, 2 Dec 2026) is shoorveer-v2.
+const PORTRAIT_FILE: Record<string, string> = { shoorveer: "shoorveer-v2" };
+const portrait = (id: string) => asset(`/images/fleet/portraits/${PORTRAIT_FILE[id] ?? id}.webp`);
 export const fleetPortraits: Partial<Record<string, string>> = Object.fromEntries(
   ["kesar", "arbudh", "zilzal", "dhananjay", "shoorveer", "gajraj", "pratap", "ranbanka", "suryavanshi", "vajra", "abhimanyu", "yuvraj"].map((id) => [id, portrait(id)]),
 );
@@ -72,11 +74,11 @@ export const coatRegistry = [
 ];
 
 /** The planned stall-cam (the page says the cameras are planned); the names are the roster's. */
-export const feeds = [
-  { cam: "CAM 01", horse: "Shoorveer", place: "Stall 3", status: "REST" },
-  { cam: "CAM 02", horse: "Ranbanka", place: "Arena", status: "SESSION" },
-  { cam: "CAM 03", horse: "Zilzal", place: "Stall 7", status: "REST" },
-  { cam: "CAM 04", horse: "Gajraj", place: "Stall 1", status: "NIGHT FEED" },
+export const feeds: { cam: string; horse: string; place: string; status: string; image: MediaKey }[] = [
+  { cam: "CAM 01", horse: "Shoorveer", place: "Stall 3", status: "REST", image: "cctvShoorveer" },
+  { cam: "CAM 02", horse: "Ranbanka", place: "Arena", status: "SESSION", image: "cctvRanbanka" },
+  { cam: "CAM 03", horse: "Zilzal", place: "Stall 7", status: "REST", image: "cctvZilzal" },
+  { cam: "CAM 04", horse: "Gajraj", place: "Stall 1", status: "NIGHT FEED", image: "cctvGajraj" },
 ];
 
 /**

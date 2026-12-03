@@ -15,6 +15,7 @@ import { acts, corridors, introFilm, isConsolePath, menuHolds, navCta, navMenus,
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
+import { BrassBorder } from "@/components/motion/fx/BrassBorder";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -156,12 +157,9 @@ function PublicNav() {
             </Link>
             <ThemeToggle />
             <SoundToggle />
-            <Link
-              href={navCta.href}
-              className="brass-trace label hidden whitespace-nowrap border border-line/45 px-4 py-2.5 text-bone transition-colors hover:border-gold hover:text-gold min-[1440px]:inline-block"
-            >
+            <BrassBorder as={Link} href={navCta.href} className="hidden whitespace-nowrap border-line/45 px-4 py-2.5 min-[1440px]:inline-flex">
               {navCta.label}
-            </Link>
+            </BrassBorder>
             <button
               type="button"
               onClick={() => {

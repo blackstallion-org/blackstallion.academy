@@ -9,6 +9,7 @@ import { inr, priceLabel, total } from "@/lib/content/pricing";
 import { network } from "@/lib/content/schools";
 import { ease } from "@/lib/motion/tokens";
 import { Label } from "@/components/film/Marks";
+import { BrassBorder } from "@/components/motion/fx/BrassBorder";
 
 const zoneGroups = network.map((z) => ({
   label: `Zone ${z.code} · ${z.name}`,
@@ -86,12 +87,13 @@ export function CadetAdmissionPortal() {
           </div>
 
           {!isOpen && (
-            <button
+            <BrassBorder
               type="button"
               aria-expanded={isOpen}
               aria-controls={portalId}
               onClick={() => setIsOpen(true)}
-              className="group inline-flex items-center gap-3 shrink-0 rounded-sm bg-gold px-6 py-3.5 text-xs font-mono font-medium tracking-wider uppercase text-night transition-all hover:bg-bone hover:shadow-[0_0_24px_rgba(201,166,107,0.3)]"
+              light="--color-night"
+              className="group shrink-0 border-transparent bg-gold px-6 py-3.5 text-xs font-mono font-medium tracking-wider uppercase text-night hover:bg-bone hover:text-night"
             >
               <span>Begin Application</span>
               <ArrowRight
@@ -99,7 +101,7 @@ export function CadetAdmissionPortal() {
                 className="transition-transform group-hover:translate-x-1"
                 aria-hidden
               />
-            </button>
+            </BrassBorder>
           )}
         </div>
 

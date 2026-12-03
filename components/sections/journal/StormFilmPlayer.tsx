@@ -76,7 +76,7 @@ export function StormFilmPlayer({ src, phoneSrc, poster, label }: { src: string;
             onClick={toggleSound}
             aria-pressed={!muted}
             aria-label={muted ? `Sound off. Unmute ${label}` : `Sound on. Mute ${label}`}
-            className="brass-trace label inline-flex min-h-11 items-center gap-2 rounded-full border border-brass/50 px-4 text-[0.66rem] text-sand transition-colors hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="label inline-flex min-h-11 items-center gap-2 rounded-full border border-brass/50 px-4 text-[0.66rem] text-sand transition-colors hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             {muted ? <VolumeX size={16} strokeWidth={1.5} aria-hidden /> : <Volume2 size={16} strokeWidth={1.5} aria-hidden />}
             Sound {muted ? "off" : "on"}

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useLenis } from "lenis/react";
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { saveDataMode } from "@/lib/motion/save-data";
-import { MARWARI_FILM, type HeroFilmSpec } from "@/lib/content/hero-films";
+import { OPENING_FILM, type HeroFilmSpec } from "@/lib/content/hero-films";
 import { useFilmSound } from "@/lib/audio/film-sound";
 import styles from "./HeroFilm.module.css";
 
@@ -21,9 +21,10 @@ const CLOSE_LEAD = 1.2;
  * slowly, its last frame is held (never a cut to black) and the academy's title resolves over it in smoke and warm light; the
  * controls give way to a quiet "Replay film". "Skip intro" goes straight to that closing state, then on to the story below.
  */
-export function HeroFilm({ film = MARWARI_FILM }: { film?: HeroFilmSpec } = {}) {
-  // Only a film at the very top of a page (id "top") is the first-screen film with "Skip intro" and a high-priority poster.
-  const archive = film.id !== "top";
+export function HeroFilm({ film = OPENING_FILM, anchor }: { film?: HeroFilmSpec; /** The section's DOM id when the film sits somewhere that is not the home page (/legend, 2 Dec 2026). */ anchor?: string } = {}) {
+  const archive = film.id !== OPENING_FILM.id;
+  // Below the fold (an archive film, or the opening film placed down the /legend page): its still loads lazily.
+  const below = archive || anchor !== undefined;
   const endTitle = film.endTitle;
   const videoRef = useRef<HTMLVideoElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
@@ -222,7 +223,7 @@ export function HeroFilm({ film = MARWARI_FILM }: { film?: HeroFilmSpec } = {}) 
     <picture className="absolute inset-0">
       <source media="(max-width: 767px)" srcSet={film.posterMobile} />
       {/* Native picture is deliberately available before JS and video decoding. */}
-      <img data-hero-poster src={film.poster} alt={film.posterAlt} fetchPriority={archive ? "low" : "high"} loading={archive ? "lazy" : undefined} className="h-full w-full object-cover" />
+      <img data-hero-poster src={film.poster} alt={film.posterAlt} fetchPriority={below ? "low" : "high"} loading={below ? "lazy" : undefined} className="h-full w-full object-cover" />
     </picture>
     <video ref={videoRef} className={`absolute inset-0 h-full w-full object-cover ${state !== "failed" && (hasFrame || !seeked) ? "opacity-100" : "opacity-0"}`} muted loop={!endTitle} playsInline preload="metadata" poster={film.poster} aria-label={`${film.label}`}
       onLoadedMetadata={() => { const video = videoRef.current; if (video && finished.current) holdLastFrame(video); else if (video && !video.paused) prime(); updateProgress(); }}
@@ -241,7 +242,7 @@ export function HeroFilm({ film = MARWARI_FILM }: { film?: HeroFilmSpec } = {}) 
       <source src={film.desktop} type="video/mp4" />
     </video>
   </>;
-  return <section id={film.id} aria-label={film.label} data-playback={state} data-settle={settle ? "" : undefined} data-titled={titled ? "" : undefined} className={`tone-photo relative w-full overflow-hidden bg-night ${styles.film} ${scope ? "aspect-[1.95/1]" : "aspect-[2/1]"}`}>
+  return <section id={anchor ?? film.id} aria-label={film.label} data-playback={state} data-settle={settle ? "" : undefined} data-titled={titled ? "" : undefined} className={`tone-photo relative w-full overflow-hidden bg-night ${styles.film} ${scope ? "aspect-[1.95/1]" : "aspect-[2/1]"}`}>
     {/* 31 Oct 2026 (owner's request): no picture behind the film. Around a scope frame the screen is plain black on phone and desktop. */}
     {scope
       ? <div className="absolute left-1/2 top-1/2 w-[130vw] -translate-x-1/2 -translate-y-1/2 md:w-[128%]" style={{ aspectRatio: FRAME_ASPECT, maskImage: "linear-gradient(to bottom, transparent 14.6%, black 14.6%, black 85.4%, transparent 85.4%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 14.6%, black 14.6%, black 85.4%, transparent 85.4%)" }}>{picture}</div>

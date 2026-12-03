@@ -1,0 +1,331 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Across the sea lanes: the antique chart (rendered to video by render.mjs)</title>
+<!--
+  2 Dec 2026 (owner): Desert Ancestry scene 02, "Across the sea lanes", as an animated antique chart. Everything on this page is a pure
+  function of time: window.seek(t) puts every route, ship and label exactly where it is at t seconds, so scripts/sea-lanes/render.mjs can
+  step through the film frame by frame. No text is painted into an image; every name is set in the site's serifs, so it is always spelled right.
+  ?view=wide (16:9, 1600x900) or ?view=tall (4:5, for phones): the same chart, the camera follows the crossing.
+  Geography: the traced coasts shared with the Desert Ancestry chart (components/sections/legend/AncestryMap.tsx), equirectangular
+  40-80 E, 10-35 N (x = (lon-40)*40, y = (35-lat)*36); routes are indicative, no borders.
+-->
+<style>
+  @font-face { font-family: "NSD"; src: url("/fonts/noto-serif-display-latin-wght-normal.woff2"); font-weight: 100 900; font-style: normal; }
+  @font-face { font-family: "NSD"; src: url("/fonts/noto-serif-display-latin-wght-italic.woff2"); font-weight: 100 900; font-style: italic; }
+  @font-face { font-family: "NR"; src: url("/fonts/newsreader-latin-wght-italic.woff2"); font-weight: 200 800; font-style: italic; }
+  @font-face { font-family: "NR"; src: url("/fonts/newsreader-latin-wght-normal.woff2"); font-weight: 200 800; font-style: normal; }
+  html, body { margin: 0; background: #15110e; overflow: hidden; }
+  svg { display: block; }
+  .reg { font-family: "NSD", serif; font-weight: 400; letter-spacing: 0.32em; fill: #2b1d14; }
+  .sea { font-family: "NSD", serif; font-style: italic; font-weight: 420; fill: #3a2a1d; }
+  .place { font-family: "NR", serif; font-style: italic; font-weight: 500; fill: #2b1d14; }
+</style>
+<svg id="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#6b4a2e" stroke-opacity="0.2" stroke-width="1.1" />
+    </pattern>
+    <filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="11" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+      <stop offset="55%" stop-color="#3a2210" stop-opacity="0" />
+      <stop offset="100%" stop-color="#2a1708" stop-opacity="0.55" />
+    </radialGradient>
+    <path id="arabia" d="M0,0 L280,0 L320,198 L400,250 L460,342 L560,330 L652,306 L700,360 L740,410 L792,450 L700,560 L560,648 L360,738 L200,799 L60,780 L0,700 Z" />
+    <path id="north" d="M380,0 L400,180 L460,259 L560,268 L652,281 L760,320 L892,356 L1000,362 L1080,365 L1100,396 L1140,432 L1180,470 L1220,511 L1270,500 L1304,486 L1312,497 L1312,576 L1352,702 L1392,796 L1448,900 L1600,900 L1600,0 Z" />
+    <!-- coastal water-lines: rings that follow the coast outward, drawn as stroked bands minus a narrower band, on the sea only -->
+    <mask id="seaOnly" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1700" height="1000">
+      <rect x="-50" y="-50" width="1700" height="1000" fill="#fff" />
+      <use href="#arabia" fill="#000" />
+      <use href="#north" fill="#000" />
+    </mask>
+  </defs>
+
+  <!-- paper -->
+  <image id="paper" href="/paper.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice" />
+
+  <g id="ink" filter="url(#rough)">
+    <!-- the sea: a faint wash and the coastal rings -->
+    <rect x="-50" y="-50" width="1700" height="1000" fill="#7d5a36" fill-opacity="0.07" mask="url(#seaOnly)" />
+    <g id="rings" mask="url(#seaOnly)"></g>
+    <!-- the land -->
+    <g id="land">
+      <use href="#arabia" fill="#efe0bd" fill-opacity="0.5" />
+      <use href="#north" fill="#efe0bd" fill-opacity="0.5" />
+      <use href="#arabia" fill="url(#hatch)" />
+      <use href="#north" fill="url(#hatch)" />
+      <use href="#arabia" fill="none" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" />
+      <use href="#north" fill="none" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" />
+    </g>
+    <g id="hills" stroke="#3a2a1d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+    <g id="wave" stroke="#3a2a1d" stroke-opacity="0.5" stroke-width="1.5" fill="none" stroke-linecap="round"></g>
+    <g id="decor"></g>
+    <g id="routes"></g>
+    <g id="ships"></g>
+    <g id="caravan"></g>
+    <g id="marks"></g>
+  </g>
+  <g id="labels"></g>
+  <g id="rose" transform="translate(1440 770)"></g>
+  <!-- the frame and the grading over everything -->
+  <g id="frame" fill="none" stroke="#2b1d14">
+    <rect id="f1" x="16" y="16" width="1568" height="868" stroke-width="3" />
+    <rect id="f2" x="28" y="28" width="1544" height="844" stroke-width="1" />
+  </g>
+  <rect width="1600" height="900" fill="url(#vig)" />
+  <rect id="fade" width="1600" height="900" fill="#15110e" opacity="1" />
+</svg>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const q = new URLSearchParams(location.search);
+  const VIEW = q.get("view") === "tall" ? "tall" : "wide";
+  const svg = document.getElementById("svg");
+  const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const prog = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const lerp = (a, b, x) => a + (b - a) * x;
+  // a small deterministic random, so every render is identical
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+  /* ----- sizes: the same 1600x900 map, seen through a wide or a tall window ----- */
+  const OUT = VIEW === "tall" ? { w: 864, h: 1080 } : { w: 1600, h: 900 };
+  svg.setAttribute("width", OUT.w); svg.setAttribute("height", OUT.h);
+  const ASPECT = OUT.w / OUT.h;
+  // the camera: [t, centre x, centre y, window height in map units] keyframes
+  const CAM = VIEW === "tall"
+    ? [[0, 420, 480, 900], [3, 360, 690, 760], [9.5, 900, 520, 760], [11.5, 900, 330, 780], [15, 1040, 230, 780], [18.5, 1230, 300, 700], [24, 1230, 310, 680]]
+    : [[0, 800, 450, 900], [3, 760, 560, 820], [9.5, 1100, 480, 800], [14, 1150, 300, 790], [18.5, 1250, 300, 720], [24, 1250, 310, 700]];
+  function camera(t) {
+    let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++;
+    const a = CAM[i], b = CAM[i + 1], x = ease(prog(t, a[0], b[0]));
+    let h = lerp(a[3], b[3], x), w = h * ASPECT;
+    let cx = lerp(a[1], b[1], x), cy = lerp(a[2], b[2], x);
+    const W = 1600, H = 900;
+    if (w > W) { w = W; h = w / ASPECT; }
+    cx = clamp(cx, w / 2, W - w / 2); cy = clamp(cy, h / 2, H - h / 2);
+    return [cx - w / 2, cy - h / 2, w, h];
+  }
+
+  /* ----- coastal water-lines ----- */
+  const rings = document.getElementById("rings");
+  const ringEls = [];
+  for (let k = 1; k <= 7; k++) {
+    const w = k * 22;
+    const m = el("mask", { id: "ring" + k, maskUnits: "userSpaceOnUse", x: -80, y: -80, width: 1760, height: 1060 }, document.querySelector("defs"));
+    el("rect", { x: -80, y: -80, width: 1760, height: 1060, fill: "#000" }, m);
+    for (const id of ["arabia", "north"]) el("use", { href: "#" + id, fill: "none", stroke: "#fff", "stroke-width": w * 2, "stroke-linejoin": "round" }, m);
+    for (const id of ["arabia", "north"]) el("use", { href: "#" + id, fill: "none", stroke: "#000", "stroke-width": w * 2 - 3.4, "stroke-linejoin": "round" }, m);
+    for (const id of ["arabia", "north"]) el("use", { href: "#" + id, fill: "#000", stroke: "none" }, m);
+    const r = el("rect", { x: -80, y: -80, width: 1760, height: 1060, fill: "#3a2a1d", "fill-opacity": 0.55 - k * 0.05, mask: `url(#ring${k})` }, rings);
+    ringEls.push(r);
+  }
+
+  /* ----- hills, drawn as small chevron clusters ----- */
+  const hills = document.getElementById("hills");
+  function range(pts, n, spread, size) {
+    for (let i = 0; i < n; i++) {
+      const p = pts[Math.floor(rnd() * pts.length)];
+      const x = p[0] + (rnd() - 0.5) * spread, y = p[1] + (rnd() - 0.5) * spread * 0.5, s = size * (0.7 + rnd() * 0.6);
+      el("path", { d: `M${x - s},${y + s * 0.6} L${x},${y - s * 0.7} L${x + s},${y + s * 0.6} M${x},${y - s * 0.7} L${x + s * 0.25},${y + s * 0.6}` }, hills);
+    }
+  }
+  range([[1040, 70], [1090, 110], [1140, 70], [1180, 40], [1210, 90]], 26, 150, 9);            // the Hindu Kush
+  range([[560, 190], [640, 160], [720, 200], [800, 230], [880, 250]], 30, 200, 8);             // the Zagros
+  range([[1390, 262], [1420, 290], [1360, 236], [1450, 320]], 18, 100, 8);                     // the Aravalli
+  range([[330, 90], [360, 140], [300, 200]], 14, 90, 7);                                         // the Hejaz
+  const dune = (x, y, n) => { for (let i = 0; i < n; i++) { const xx = x + i * 26 + rnd() * 8, yy = y + Math.sin(i) * 6; el("path", { d: `M${xx},${yy} q10,-8 22,0`, "stroke-opacity": 0.6 }, hills); } };
+  dune(1180, 392, 6); dune(1210, 422, 5); dune(1150, 440, 5);                                  // the Thar
+
+  /* ----- water ticks in the open sea ----- */
+  const wave = document.getElementById("wave");
+  for (let i = 0; i < 70; i++) {
+    const x = 640 + rnd() * 900, y = 560 + rnd() * 330; if (x > 1312 && y < 600) continue; if (x > 1280 && y > 576) continue;
+    el("path", { d: `M${x},${y} q8,-5 16,0 q8,5 16,0` }, wave);
+  }
+
+  /* ----- decoration: a sea serpent, a whale, ships at anchor, a mountain-top cartouche is left out (no text in the picture) ----- */
+  const decor = document.getElementById("decor");
+  const serpent = el("g", {}, decor);
+  {
+    const g = serpent;
+    for (let i = 0; i < 4; i++) { const x = i * 46; el("path", { d: `M${x},0 a23,30 0 0 1 46,0`, fill: "#efe0bd", "fill-opacity": 0.4, stroke: "#2b1d14", "stroke-width": 2 }, g); for (let j = 0; j < 4; j++) el("path", { d: `M${x + 6 + j * 8},-2 q2,-12 5,-22`, stroke: "#3a2a1d", "stroke-opacity": 0.5, "stroke-width": 1, fill: "none" }, g); }
+    el("path", { d: "M184,0 q14,-34 30,-46 q16,-8 26,6 q-6,6 -14,2 q-6,12 -2,22", fill: "#efe0bd", "fill-opacity": 0.5, stroke: "#2b1d14", "stroke-width": 2, "stroke-linejoin": "round" }, g);
+    el("circle", { cx: 224, cy: -34, r: 2.4, fill: "#2b1d14" }, g);
+    el("path", { d: "M-8,0 q-16,4 -28,-8 q16,-2 28,-2", fill: "#efe0bd", "fill-opacity": 0.4, stroke: "#2b1d14", "stroke-width": 2 }, g);
+  }
+  const whale = el("g", {}, decor);
+  el("path", { d: "M0,0 q30,-34 84,-24 q30,6 40,22 q-18,18 -44,18 q-50,2 -80,-16 Z", fill: "#efe0bd", "fill-opacity": 0.4, stroke: "#2b1d14", "stroke-width": 2, "stroke-linejoin": "round" }, whale);
+  el("path", { d: "M-2,-2 q-18,-14 -26,-6 q8,4 10,14 q6,-4 16,-8", fill: "#efe0bd", "fill-opacity": 0.4, stroke: "#2b1d14", "stroke-width": 2 }, whale);
+  el("circle", { cx: 100, cy: -8, r: 2.4, fill: "#2b1d14" }, whale);
+  for (let i = 0; i < 3; i++) el("path", { d: `M60,-26 q${-6 + i * 6},${-14 - i * 3} ${-10 + i * 10},-22`, stroke: "#3a2a1d", "stroke-opacity": 0.6, "stroke-width": 1.4, fill: "none" }, whale);
+
+  /* a dhow, facing right, centred on its waterline */
+  function dhow(parent, s = 1) {
+    const g = el("g", { transform: `scale(${s})` }, parent);
+    el("path", { d: "M-34,2 Q-28,16 0,17 Q28,16 38,0 L31,3 L-30,3 Z", fill: "#2b1d14" }, g);
+    el("path", { d: "M-34,2 q-6,-6 -4,-12", stroke: "#2b1d14", "stroke-width": 2.2, fill: "none" }, g);
+    el("path", { d: "M-2,2 L-5,-42 Q14,-30 32,0 Z", fill: "#f4e6c4", "fill-opacity": 0.92, stroke: "#2b1d14", "stroke-width": 1.8, "stroke-linejoin": "round" }, g);
+    for (let i = 1; i < 5; i++) el("path", { d: `M${-3 + i * 1.5},${2 - i * 8} L${i * 6.5 - 1},${0 - i * 1.2}`, stroke: "#3a2a1d", "stroke-opacity": 0.45, "stroke-width": 1, fill: "none" }, g);
+    el("path", { d: "M-18,3 L-20,-22 Q-8,-14 0,2 Z", fill: "#f4e6c4", "fill-opacity": 0.92, stroke: "#2b1d14", "stroke-width": 1.6, "stroke-linejoin": "round" }, g);
+    el("path", { d: "M-5,-42 L-5,4 M-20,-22 L-20,3", stroke: "#2b1d14", "stroke-width": 1.8 }, g);
+    el("path", { d: "M-5,-42 l-10,3 l10,3 Z", fill: "#8a3322" }, g);
+    return g;
+  }
+  /* a carrack (a European ship, as old charts carry) */
+  function carrack(parent, s = 1) {
+    const g = el("g", { transform: `scale(${s})` }, parent);
+    el("path", { d: "M-38,0 Q-34,16 0,18 Q34,16 40,-2 L30,0 L-30,0 Z", fill: "#2b1d14" }, g);
+    el("path", { d: "M-38,0 l-6,-12 l10,4 Z M40,-2 l10,-10 l-4,12 Z", fill: "#2b1d14" }, g);
+    for (const [x, h, w] of [[-14, 44, 17], [10, 52, 20]]) {
+      el("path", { d: `M${x},0 L${x},${-h}`, stroke: "#2b1d14", "stroke-width": 2 }, g);
+      el("path", { d: `M${x - w},${-h + 8} Q${x},${-h + 16} ${x + w},${-h + 8} L${x + w - 2},${-8} Q${x},0 ${x - w + 2},${-8} Z`, fill: "#f4e6c4", "fill-opacity": 0.92, stroke: "#2b1d14", "stroke-width": 1.6 }, g);
+      el("path", { d: `M${x - 3},${-h + 22} h6 M${x},${-h + 19} v6`, stroke: "#8a3322", "stroke-width": 2 }, g);
+      el("path", { d: `M${x},${-h} l12,4 l-12,4 Z`, fill: "#8a3322" }, g);
+    }
+    return g;
+  }
+  const decoShips = [
+    { g: carrack(decor, 1.05), x: 560, y: 790, ph: 0.3 },
+    { g: carrack(decor, 0.8), x: 1230, y: 650, ph: 1.9 },
+    { g: dhow(decor, 0.8), x: 820, y: 640, ph: 3.1 },
+  ];
+
+  /* ----- the compass rose ----- */
+  const rose = document.getElementById("rose");
+  {
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      el("line", { x1: 0, y1: 0, x2: Math.cos(a) * 2400, y2: Math.sin(a) * 2400, stroke: "#2b1d14", "stroke-opacity": 0.1, "stroke-width": 1.2 }, rose);
+    }
+    el("circle", { r: 104, fill: "#efe0bd", "fill-opacity": 0.35, stroke: "#2b1d14", "stroke-width": 2 }, rose);
+    el("circle", { r: 90, fill: "none", stroke: "#2b1d14", "stroke-width": 1, "stroke-dasharray": "2 5" }, rose);
+    for (let i = 0; i < 16; i++) {
+      const long = i % 4 === 0 ? 100 : i % 2 === 0 ? 74 : 52, a = (i / 16) * Math.PI * 2, w = 0.11;
+      const p = (r, d) => `${Math.cos(a + d) * r},${Math.sin(a + d) * r}`;
+      el("path", { d: `M0,0 L${p(long * 0.28, -w * 2.4)} L${p(long, 0)} Z`, fill: i % 2 ? "#efe0bd" : "#2b1d14", stroke: "#2b1d14", "stroke-width": 1.2 }, rose);
+      el("path", { d: `M0,0 L${p(long * 0.28, w * 2.4)} L${p(long, 0)} Z`, fill: i % 2 ? "#2b1d14" : "#efe0bd", stroke: "#2b1d14", "stroke-width": 1.2 }, rose);
+    }
+    el("circle", { r: 7, fill: "#8a3322", stroke: "#2b1d14", "stroke-width": 1.4 }, rose);
+  }
+
+  /* ----- places, routes and who travels them ----- */
+  const PLACES = {
+    aden: [200, 799], muscat: [744, 410], hormuz: [652, 284], debal: [1116, 371], cambay: [1304, 457], qandahar: [1028, 122], kabul: [1168, 18], marwar: [1320, 313], delhi: [1488, 230],
+  };
+  const ROUTES = [
+    { id: "sea1", d: "M200,780 C 420,700 760,560 1010,520 C 1160,500 1260,480 1304,457", a: 3.0, b: 10.0, sea: true },
+    { id: "sea2", d: "M744,410 C 880,420 1010,400 1116,371", a: 5.2, b: 9.6, sea: true },
+    { id: "pass1", d: "M652,284 C 780,230 920,150 1028,122", a: 11.0, b: 13.8 },
+    { id: "pass2", d: "M1168,18 C 1220,90 1300,150 1360,190 C 1420,210 1460,220 1488,230", a: 12.4, b: 16.2 },
+    { id: "pass3", d: "M1028,122 C 1120,190 1220,250 1320,313", a: 13.8, b: 17.4 },
+  ];
+  const routes = document.getElementById("routes");
+  const R = {};
+  for (const r of ROUTES) {
+    const m = el("mask", { id: r.id + "-mask", maskUnits: "userSpaceOnUse", x: -50, y: -50, width: 1700, height: 1000 }, routes);
+    const mp = el("path", { d: r.d, pathLength: 1, fill: "none", stroke: "#fff", "stroke-width": 16, "stroke-linecap": "round", "stroke-dasharray": 1, "stroke-dashoffset": 1 }, m);
+    const g = el("g", { mask: `url(#${r.id}-mask)` }, routes);
+    el("path", { d: r.d, fill: "none", stroke: "#efe0bd", "stroke-opacity": 0.55, "stroke-width": 9, "stroke-linecap": "round" }, g);
+    el("path", { d: r.d, fill: "none", stroke: r.sea ? "#8a3322" : "#493126", "stroke-width": r.sea ? 4.2 : 3.6, "stroke-linecap": "round", "stroke-dasharray": r.sea ? "11 8" : "3 11" }, g);
+    const path = el("path", { d: r.d, fill: "none", stroke: "none" }, routes);
+    R[r.id] = { ...r, mp, path, len: path.getTotalLength() };
+  }
+  const ships = document.getElementById("ships");
+  const dhowA = dhow(ships, 1.6), dhowB = dhow(ships, 1.35);
+  const horses = [];
+  const caravan = document.getElementById("caravan");
+  function horse(parent, s) {
+    const g = el("g", { transform: `scale(${s})` }, parent);
+    const legs = [0, 1, 2, 3].map(() => el("path", { d: "", stroke: "#2b1d14", "stroke-width": 3.2, "stroke-linecap": "round", fill: "none" }, g));
+    el("path", { d: "M-13,-3 Q-12,-9 -2,-9 Q8,-9.5 12,-5 L12,3 Q6,7 -2,6.5 Q-10,6.5 -13,2 Z", fill: "#2b1d14" }, g);          // the barrel and the rump
+    el("path", { d: "M8,-6 Q12,-16 17,-22 L22,-22 Q24,-17 20,-13 Q15,-8 12,0 Z", fill: "#2b1d14" }, g);                           // the arched neck
+    el("path", { d: "M17,-23 L26,-19 Q28,-17 26,-14 L22,-14 Q19,-17 17,-18 Z", fill: "#2b1d14" }, g);                              // the head
+    el("path", { d: "M17,-23 q-2,-4 0,-6.5 q1.6,2.2 2.4,6 M20,-22.5 q0,-4 3.2,-6 q-.6,3.4 -1.8,6", fill: "#2b1d14", stroke: "#2b1d14", "stroke-width": 1.2 }, g); // ears curving inward
+    el("path", { d: "M9,-8 Q13,-18 17,-23", stroke: "#2b1d14", "stroke-width": 3.4, fill: "none", "stroke-linecap": "round" }, g);    // the mane
+    el("path", { d: "M-13,-4 Q-23,0 -20,13", stroke: "#2b1d14", "stroke-width": 3.2, fill: "none", "stroke-linecap": "round" }, g); // the tail
+    return { g, legs };
+  }
+  for (let i = 0; i < 6; i++) horses.push(horse(caravan, 1.05 - (i % 2) * 0.1));
+  function walk(h, ph) {
+    const sw = Math.sin(ph) * 4;
+    h.legs[0].setAttribute("d", `M8,4 L${9 + sw},16`); h.legs[1].setAttribute("d", `M4,4 L${2 - sw},16`);
+    h.legs[2].setAttribute("d", `M-8,4 L${-9 - sw},16`); h.legs[3].setAttribute("d", `M-4,4 L${-2 + sw},16`);
+  }
+
+  /* ----- labels ----- */
+  const labels = document.getElementById("labels");
+  const LABELS = [
+    { t: "ARABIA", x: 470, y: 520, cls: "reg", size: 34, at: 2.0 },
+    { t: "PERSIA", x: 740, y: 160, cls: "reg", size: 30, at: 2.3 },
+    { t: "Arabian Sea", x: 960, y: 690, cls: "sea", size: 36, at: 2.6 },
+    { t: "Aden", x: 230, y: 836, cls: "place", size: 26, at: 3.0, dot: "aden" },
+    { t: "Muscat", x: 704, y: 444, cls: "place", size: 26, at: 5.2, dot: "muscat" },
+    { t: "Sindh", x: 1086, y: 336, cls: "place", size: 26, at: 9.2, dot: "debal" },
+    { t: "Gujarat", x: 1392, y: 494, cls: "place", size: 26, at: 9.8, dot: "cambay" },
+    { t: "Hormuz", x: 626, y: 258, cls: "place", size: 26, at: 11.0, dot: "hormuz" },
+    { t: "Qandahar", x: 1010, y: 92, cls: "place", size: 26, at: 13.5, dot: "qandahar" },
+    { t: "Kabul", x: 1218, y: 40, cls: "place", size: 26, at: 12.5, dot: "kabul" },
+    { t: "Delhi", x: 1500, y: 270, cls: "place", size: 26, at: 16.0, dot: "delhi" },
+    { t: "Marwar", x: 1330, y: 360, cls: "reg", size: 30, at: 17.0, dot: "marwar" },
+  ];
+  for (const l of LABELS) {
+    l.g = el("g", { opacity: 0 }, labels);
+    if (l.dot) { const [x, y] = PLACES[l.dot]; el("circle", { cx: x, cy: y, r: l.dot === "marwar" ? 9 : 6.5, fill: l.dot === "marwar" ? "#8a3322" : "#2b1d14", stroke: "#efe0bd", "stroke-width": 1.6 }, l.g); }
+    const t = el("text", { x: l.x, y: l.y, "text-anchor": "middle", class: l.cls, "font-size": l.size }, l.g); t.textContent = l.t;
+  }
+  const marks = document.getElementById("marks");
+  const rings3 = [0, 1, 2].map(() => el("circle", { cx: PLACES.marwar[0], cy: PLACES.marwar[1], r: 10, fill: "none", stroke: "#8a3322", "stroke-width": 2.4, opacity: 0 }, marks));
+
+  /* ----- the film ----- */
+  function at(route, p) { const r = R[route]; const pt = r.path.getPointAtLength(clamp(p, 0, 1) * r.len); return pt; }
+  function place(g, route, p, bob, t, tilt = 0.5) {
+    const a = at(route, p), b = at(route, Math.min(1, p + 0.012)), c = at(route, Math.max(0, p - 0.012));
+    const ang = Math.atan2(b.y - c.y, b.x - c.x) * (180 / Math.PI) * tilt;
+    g.setAttribute("transform", `translate(${a.x} ${a.y - 4 + Math.sin(t * 1.6 + bob) * 2.2}) rotate(${ang + Math.sin(t * 1.3 + bob) * 1.6}) scale(1)`);
+  }
+  window.seek = function seek(t) {
+    // camera and fade
+    const [x, y, w, h] = camera(t);
+    svg.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+    document.getElementById("fade").setAttribute("opacity", String(1 - easeOut(prog(t, 0, 1.4))));
+    // the engraved water-lines come in outward from the coast, then the land
+    ringEls.forEach((r, i) => r.setAttribute("opacity", String(easeOut(prog(t, 0.6 + i * 0.22, 1.6 + i * 0.22)))));
+    document.getElementById("land").setAttribute("opacity", String(easeOut(prog(t, 0.4, 1.8))));
+    document.getElementById("hills").setAttribute("opacity", String(easeOut(prog(t, 1.2, 2.6))));
+    document.getElementById("wave").setAttribute("opacity", String(easeOut(prog(t, 1.4, 2.8))));
+    document.getElementById("decor").setAttribute("opacity", String(easeOut(prog(t, 1.6, 3.2))));
+    document.getElementById("rose").setAttribute("opacity", String(easeOut(prog(t, 1.0, 2.4))));
+    document.getElementById("rose").setAttribute("transform", `translate(1440 770) rotate(${Math.sin(t * 0.4) * 1.5})`);
+    document.getElementById("frame").setAttribute("opacity", String(easeOut(prog(t, 0.2, 1.4))));
+    serpent.setAttribute("transform", `translate(${860},${770 + Math.sin(t * 1.1) * 3}) scale(1.15)`);
+    whale.setAttribute("transform", `translate(${1040},${838 + Math.sin(t * 0.9 + 1) * 3}) scale(0.9) rotate(${-4 + Math.sin(t * 0.7) * 2})`);
+    for (const s of decoShips) s.g.setAttribute("transform", `translate(${s.x} ${s.y + Math.sin(t * 1.3 + s.ph) * 3}) rotate(${Math.sin(t * 1.1 + s.ph) * 2.2})`);
+    // routes draw; the dhows sail their head
+    for (const r of ROUTES) { const p = ease(prog(t, r.a, r.b)); R[r.id].mp.setAttribute("stroke-dashoffset", String(1 - p)); }
+    const pA = ease(prog(t, ROUTES[0].a, ROUTES[0].b)), pB = ease(prog(t, ROUTES[1].a, ROUTES[1].b));
+    place(dhowA, "sea1", pA, 0.2, t); place(dhowB, "sea2", pB, 1.4, t);
+    dhowA.setAttribute("opacity", String(easeOut(prog(t, 2.6, 3.4)))); dhowB.setAttribute("opacity", String(easeOut(prog(t, 4.8, 5.6))));
+    // the caravan walks the pass road from Hormuz to Qandahar and on to Marwar, spaced by distance along the joined road
+    const L1 = R.pass1.len, L3 = R.pass3.len;
+    const sHead = ease(prog(t, 11.0, 17.4)) * (L1 + L3);
+    horses.forEach((h, i) => {
+      const s2 = Math.max(0, sHead - i * 56);   // the leader reaches Marwar and the others stop in a column behind it
+      const onFirst = s2 <= L1, route = onFirst ? "pass1" : "pass3", p = (onFirst ? s2 : s2 - L1) / (onFirst ? L1 : L3);
+      const pt = at(route, p), a2 = at(route, Math.min(1, p + 0.012)), b2 = at(route, Math.max(0, p - 0.012));
+      const ang = Math.atan2(a2.y - b2.y, a2.x - b2.x) * (180 / Math.PI) * 0.5;
+      const sc = 1.5 - (i % 2) * 0.12;
+      h.g.setAttribute("transform", `translate(${pt.x} ${pt.y - 20}) rotate(${ang}) scale(${sc})`);
+      h.g.setAttribute("opacity", String(easeOut(prog(t, 11.0 + i * 0.12, 11.9 + i * 0.12)) * (1 - prog(t, 22.6, 23.8) * 0)));
+      walk(h, t * 7 + i * 1.3);
+    });
+    // labels and ports
+    for (const l of LABELS) l.g.setAttribute("opacity", String(easeOut(prog(t, l.at, l.at + 0.9))));
+    // Marwar: slow rings once the road arrives
+    rings3.forEach((c, i) => { const u = (((t - 17.4) * 0.45 + i / 3) % 1 + 1) % 1; const on = t > 17.4; c.setAttribute("r", String(10 + u * 54)); c.setAttribute("opacity", String(on ? (1 - u) * 0.8 * easeOut(prog(t, 17.4, 18.2)) : 0)); });
+  };
+  document.fonts.ready.then(() => { window.seek(0); window.ready = true; });
+</script>

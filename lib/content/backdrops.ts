@@ -5,8 +5,9 @@ import type { RecipeName } from "@/lib/motion/dither";
 /**
  * Pictures behind text (owner, 1 Dec 2026). Two kinds:
  *  - `dither`: the large quotation sections (ReplayHeadline, the /why anchor line) carry an ordered-dither picture that breathes
- *    ("Ink Garden"), and the Desert Ancestry on /legend shows an Arabian horse in the shimmering "Portrait art" recipe.
- *    components/motion/fx/DitherBackdrop.tsx draws them.
+ *    ("Ink Garden"). components/motion/fx/DitherBackdrop.tsx draws them. (The Desert Ancestry panel on /legend held an Arabian horse in
+ *    the shimmering "Portrait art" recipe until 2 Dec 2026, when the owner's gallop film replaced it: components/sections/legend/GallopPanel.tsx.
+ *    The recipe stays in lib/motion/dither.ts; the picture public/images/backdrops/dither/legend-arabian.webp is kept, unused.)
  *  - `painted`: a chosen set of text-only story sections sit on a dark oil painting, text in light ink
  *    (components/film/PaintedBackdrop.tsx).
  *
@@ -29,9 +30,9 @@ export type DitherSlot = {
   ready: boolean;
   /** Shown until then; null leaves the section as it was. */
   interim: MediaKey | null;
-  /** A supplied photograph instead of a generated one (the Arabian horse): its credit and licence. */
+  /** A supplied photograph instead of a generated one: its credit and licence. */
   credit?: string;
-  /** What the delivered picture shows, where the section describes it (the Arabian panel's caption). */
+  /** What the delivered picture shows, where the section describes it (a caption or alt text). */
   alt?: string;
 };
 
@@ -43,14 +44,13 @@ export const dither = {
   "fleet-replay": { slug: "fleet-registry", route: "/fleet", section: "Beyond the registry · No two horses tell the same story.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 38%", ready: true, interim: "ledgerBond" },
   "cadets-replay": { slug: "cadets-hello", route: "/cadets", section: "The first lesson, remembered · Confidence begins with a quiet hello.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 50%", ready: true, interim: "bondField" },
   "parents-replay": { slug: "parents-vow", route: "/parents", section: "The guardian vow · You watch them discover who they are.", recipe: "inkGarden", maxLuma: 0.5, focus: "50% 30%", ready: true, interim: "cadetZayd" },
-  "desert-ancestry": { slug: "legend-arabian", route: "/legend", section: "The Desert Ancestry · Before the crest of Marwar, there was the wind of Arabia.", recipe: "portraitArt", maxLuma: 1, focus: "66% 45%", ready: true, interim: "rearing", alt: "An Arabian stallion rearing" },
 } satisfies Record<string, DitherSlot>;
 
 export type DitherId = keyof typeof dither;
 
 /**
- * The picture a quotation (or the Arabian panel) dithers, or null while it has none. `alt` describes the picture actually shown:
- * the delivered one's own description, or the interim's (so the Arabian panel never announces a breed it is not showing).
+ * The picture a quotation dithers, or null while it has none. `alt` describes the picture actually shown:
+ * the delivered one's own description, or the interim's (so a caption never announces a subject it is not showing).
  */
 export function ditherFor(id: string): { src: string; recipe: RecipeName; maxLuma: number; focus: string; alt: string } | null {
   const slot = (dither as Record<string, DitherSlot>)[id];

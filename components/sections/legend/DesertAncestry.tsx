@@ -2,9 +2,8 @@ import Link from "next/link";
 import { Headline } from "@/components/film/Headline";
 import { Label } from "@/components/film/Marks";
 import { CurtainChapters } from "@/components/motion/fx/CurtainChapters";
-import { DitherBackdrop } from "@/components/motion/fx/DitherBackdrop";
-import { ditherFor } from "@/lib/content/backdrops";
-import { ancestryScenes, desertAncestry as d } from "@/lib/content/desert-ancestry";
+import { GallopPanel } from "@/components/sections/legend/GallopPanel";
+import { ancestryScenes, desertAncestry as d, gallopFilm } from "@/lib/content/desert-ancestry";
 
 /** The four pillars: a three-column ledger (pillar · the Arabian foundation · the Marwari expression), stacked on phones. */
 function Pillars() {
@@ -53,32 +52,17 @@ function Quote({ className }: { className?: string }) {
  * five-scene film on the shared curtain (crossfade + slow drift; scene 02 is the parchment chart drawn in code). Copy and the owner's
  * framing-as-tradition decision: lib/content/desert-ancestry.ts.
  */
-/**
- * The Arabian horse beside the narrative (owner, 1 Dec 2026): a rearing Arabian stallion in the shimmering "Portrait art" dither
- * (lib/content/backdrops.ts `desert-ancestry`). No text sits on it. Sticky beside the paragraphs on wide screens (not under reduced
- * motion); above them, wider, on phones. The caption describes the picture actually shown (until the Arabian arrives, the interim
- * Marwari), so a screen reader never names the wrong breed.
- */
-function ArabianPanel({ src, focus, alt }: { src: string; focus: string; alt: string }) {
-  return (
-    <figure className="tone-photo relative isolate aspect-[4/3] overflow-hidden bg-night lg:sticky lg:top-28 lg:aspect-[4/5] lg:self-start motion-reduce:lg:static">
-      <DitherBackdrop src={src} recipe="portraitArt" focus={focus} />
-      <figcaption className="sr-only">{alt}, drawn in shimmering points of light.</figcaption>
-    </figure>
-  );
-}
-
 export function DesertAncestry() {
-  const arabian = ditherFor("desert-ancestry");
   return (
     <>
       <section id={d.id} aria-labelledby="desert-ancestry-h" className="gutter relative scroll-mt-24 py-[clamp(6rem,14vh,12rem)]">
         <Label>{d.eyebrow}</Label>
         <Headline id="desert-ancestry-h" className="mt-4 max-w-5xl" inscription={d.inscription} voice={d.voice} />
-        <div className={arabian ? "mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] lg:gap-14" : undefined}>
-          {arabian && <ArabianPanel src={arabian.src} focus={arabian.focus} alt={arabian.alt} />}
-          <div className={arabian ? "lg:order-first" : undefined}>
-            <p className={`t-story max-w-3xl text-xl italic leading-relaxed text-sand ${arabian ? "" : "mt-8"}`}>{d.subtitle}</p>
+        {/* The owner's gallop film (2 Dec 2026) stands beside the narrative: above it on phones, sticky on its right from lg. */}
+        <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+          <GallopPanel film={gallopFilm} />
+          <div className="lg:order-first">
+            <p className="t-story max-w-3xl text-xl italic leading-relaxed text-sand">{d.subtitle}</p>
             <div className="mt-10 grid max-w-3xl gap-6">
               {d.body.map((p) => (
                 <p key={p.slice(0, 24)} className="t-story text-lg leading-relaxed text-sand">
