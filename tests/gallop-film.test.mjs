@@ -43,7 +43,7 @@ test("the words say what the film shows and never call it Arabian or desert", ()
 test("DesertAncestry plays the film in the old panel's place; the dither slot is retired", () => {
   const src = read("components/sections/legend/DesertAncestry.tsx");
   assert.match(src, /<GallopPanel film=\{gallopFilm\}/);
-  assert.doesNotMatch(src, /DitherBackdrop|ditherFor|ArabianPanel/);
+  assert.doesNotMatch(src, /DitherBackdrop|quotePictureFor|ArabianPanel/);
   assert.match(src, /lg:order-first/, "the text stays first on wide screens, the film above it on phones");
 });
 

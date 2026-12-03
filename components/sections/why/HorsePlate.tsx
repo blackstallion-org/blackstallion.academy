@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Headline } from "@/components/film/Headline";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Label } from "@/components/film/Marks";
@@ -20,7 +21,11 @@ export function HorsePlate() {
         </Reveal>
         <Reveal as="figure" delay={0.1} className="mx-auto w-full max-w-[34rem] lg:mx-0 lg:justify-self-end">
           <div className="relative aspect-[4/5] overflow-hidden border border-line bg-ember">
-            <FilmImage name="kalaPortrait" grade="none" position="50% 40%" sizes="(min-width: 1024px) 34rem, 92vw" />
+            {whyPlate.horse.ready ? (
+              <Image src={whyPlate.horse.src} alt={whyPlate.horse.alt} fill sizes="(min-width: 1024px) 34rem, 92vw" className="object-cover" style={{ objectPosition: "50% 40%" }} />
+            ) : (
+              <FilmImage name="kalaPortrait" grade="none" position="50% 40%" sizes="(min-width: 1024px) 34rem, 92vw" />
+            )}
           </div>
           <figcaption className="mt-4 flex items-baseline gap-3 border-t border-line pt-3">
             <span className="shrink-0 whitespace-nowrap font-mono text-[0.65rem] tracking-[0.12em] text-brass">PLATE I</span>

@@ -1065,6 +1065,61 @@
    ],
    "prompt": "An antique hand-painted relief map of the lands around the Arabian Sea, drawn to follow the attached reference image exactly: the light shapes in the reference are land and the dark shapes are sea, and every coastline must stay in the same place and the same shape (Arabia on the left, the Gulf of Aden at bottom left, the Persian Gulf across the top left narrowing to the Strait of Hormuz at top middle, the Gulf of Oman, the coast of Sindh, the Gulf of Khambhat and the west coast of India on the right). Teal-blue sea, deeper towards the open ocean, with soft pale depth bands along every coast. Land in warm sand and ochre. Painted shaded mountains: the Zagros ranges across Persia at the top, the Hindu Kush and Sulaiman ranges at top right, the low Aravalli hills in the middle right; the Arabian interior as pale desert with soft dunes; the Thar desert as pale dunes between Sindh and the Aravalli; the Indus as one thin blue river reaching the sea at Sindh. Aged-paper grain, soft vignette, muted warm antique-gold grade, gentle light from the upper left. Purely the land and sea: no text, no labels, no names, no borders, no frame, no compass, no routes or lines, no ships, no cities, no legend.",
    "out": "public/images/backdrops/horse-roads-relief.webp"
+  },
+  {
+   "id": "rank-medal-squire",
+   "group": "ranks",
+   "suffix": "none",
+   "aspect": "1:1",
+   "refs": [
+    "public/images/cadet-uniform-pin.webp"
+   ],
+   "prompt": "Macro product photograph of a real cast-metal school rank badge pinned to the lapel of a navy wool blazer, photographed like a premium uniform-supplier catalogue: shallow depth of field, a soft out-of-focus school courtyard behind, gentle daylight from the upper left, every thread of the navy wool and every fine line of the metal sharp. The badge is exactly the design of the attached reference pin: a round cap-badge with a raised rim, the words SOVEREIGN CADET in raised capitals around the top of the ring, a rearing Marwari stallion in relief in the centre, BSAH below it, and a curved ribbon banner at the bottom carrying the rank name in raised capitals. Real die-struck metal with a slightly worn, hand-finished edge, small and understated, never glossy plastic, never a cartoon, never a game icon. Spell every word exactly as given. This badge is rank I: the metal is aged bronze with a warm copper-brown patina; the ribbon banner reads SQUIRE. Frame the badge centred and filling about half the picture, the lapel running diagonally behind it. Nothing else in frame, no hand, no face.",
+   "out": "public/images/ranks/medal-squire.webp"
+  },
+  {
+   "id": "rank-medal-outrider",
+   "group": "ranks",
+   "suffix": "none",
+   "aspect": "1:1",
+   "refs": [
+    "public/images/cadet-uniform-pin.webp"
+   ],
+   "prompt": "Macro product photograph of a real cast-metal school rank badge pinned to the lapel of a navy wool blazer, photographed like a premium uniform-supplier catalogue: shallow depth of field, a soft out-of-focus school courtyard behind, gentle daylight from the upper left, every thread of the navy wool and every fine line of the metal sharp. The badge is exactly the design of the attached reference pin: a round cap-badge with a raised rim, the words SOVEREIGN CADET in raised capitals around the top of the ring, a rearing Marwari stallion in relief in the centre, BSAH below it, and a curved ribbon banner at the bottom carrying the rank name in raised capitals. Real die-struck metal with a slightly worn, hand-finished edge, small and understated, never glossy plastic, never a cartoon, never a game icon. Spell every word exactly as given. This badge is rank II: the metal is brushed sterling silver with a cool grey patina; the ribbon banner reads OUTRIDER. Frame the badge centred and filling about half the picture, the lapel running diagonally behind it. Nothing else in frame, no hand, no face.",
+   "out": "public/images/ranks/medal-outrider.webp"
+  },
+  {
+   "id": "rank-medal-cavalier",
+   "group": "ranks",
+   "suffix": "none",
+   "aspect": "1:1",
+   "refs": [
+    "public/images/cadet-uniform-pin.webp"
+   ],
+   "prompt": "Macro product photograph of a real cast-metal school rank badge pinned to the lapel of a navy wool blazer, photographed like a premium uniform-supplier catalogue: shallow depth of field, a soft out-of-focus school courtyard behind, gentle daylight from the upper left, every thread of the navy wool and every fine line of the metal sharp. The badge is exactly the design of the attached reference pin: a round cap-badge with a raised rim, the words SOVEREIGN CADET in raised capitals around the top of the ring, a rearing Marwari stallion in relief in the centre, BSAH below it, and a curved ribbon banner at the bottom carrying the rank name in raised capitals. Real die-struck metal with a slightly worn, hand-finished edge, small and understated, never glossy plastic, never a cartoon, never a game icon. Spell every word exactly as given. This badge is rank III: the metal is polished yellow gold with a soft satin finish; the ribbon banner reads CAVALIER. Frame the badge centred and filling about half the picture, the lapel running diagonally behind it. Nothing else in frame, no hand, no face.",
+   "out": "public/images/ranks/medal-cavalier.webp"
+  },
+  {
+   "id": "rank-medal-sovereign",
+   "group": "ranks",
+   "suffix": "none",
+   "aspect": "1:1",
+   "refs": [
+    "public/images/cadet-uniform-pin.webp"
+   ],
+   "prompt": "Macro product photograph of a real cast-metal school rank badge pinned to the lapel of a navy wool blazer, photographed like a premium uniform-supplier catalogue: shallow depth of field, a soft out-of-focus school courtyard behind, gentle daylight from the upper left, every thread of the navy wool and every fine line of the metal sharp. The badge is exactly the design of the attached reference pin: a round cap-badge with a raised rim, the words SOVEREIGN CADET in raised capitals around the top of the ring, a rearing Marwari stallion in relief in the centre, BSAH below it, and a curved ribbon banner at the bottom carrying the rank name in raised capitals. Real die-struck metal with a slightly worn, hand-finished edge, small and understated, never glossy plastic, never a cartoon, never a game icon. Spell every word exactly as given. This badge is rank IV: the metal is antique brass, as in the reference pin; the ribbon banner reads SOVEREIGN CADET. Frame the badge centred and filling about half the picture, the lapel running diagonally behind it. Nothing else in frame, no hand, no face.",
+   "out": "public/images/ranks/medal-sovereign.webp"
+  },
+  {
+   "id": "why-horse-plate",
+   "group": "why",
+   "suffix": "none",
+   "aspect": "4:5",
+   "refs": [
+    "public/media/lore-kala.png"
+   ],
+   "prompt": "Editorial studio portrait of a black Marwari stallion for a premium equestrian magazine: three-quarter view of the head, neck and shoulder, the lyre-shaped ears curving inward at the tips until they nearly touch, a small white star on the forehead, calm attentive dark eye looking just past the camera, a plain black rope halter. Real coat texture: every hair of the mane and the blue-black sheen of the neck in sharp focus, natural muscle and vein detail, no retouching gloss. Soft large-window studio light from the upper left, a clean seamless warm-ivory background, a faint soft shadow, generous empty space above the ears. Shot on an 85mm lens at f/4, documentary and dignified, not stylised. No text, no logos, no watermark.",
+   "out": "public/images/why/horse-plate.webp"
   }
  ]
 }
