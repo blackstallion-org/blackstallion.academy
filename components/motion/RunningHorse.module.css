@@ -8,6 +8,8 @@
   aspect-ratio: 500 / 333;
   user-select: none;
   opacity: 0;
+  -webkit-mask-image: var(--mask);
+  mask-image: var(--mask);
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
@@ -16,6 +18,8 @@
   mask-position: center;
 }
 .horse[data-ready] { opacity: 1; }
+/* phones: the 300 px mask (lib/opening/config.ts LOADER_IMAGE_SM) */
+@media (max-width: 767px) { .horse { -webkit-mask-image: var(--mask-sm); mask-image: var(--mask-sm); } }
 
 /* Slow internal drift of the whole set of paintings; each layer drifts the opposite way to its neighbour. */
 .stack { position: absolute; inset: 0; animation: drift 1s ease-in-out infinite alternate; }
@@ -34,5 +38,5 @@
 @media (prefers-reduced-motion: reduce) {
   .stack { animation: none !important; }
   .layer { animation: none !important; transform: scale(1.1); }
-  .layer:not(:first-child) { display: none; }
+  picture:not(:first-child) > .layer { display: none; }
 }
