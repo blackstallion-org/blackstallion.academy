@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import styles from "./RunningHorse.module.css";
-import { LOADER_IMAGE, LOADER_STORY, LOADER_STORY_STEP } from "@/lib/opening/config";
+import { LOADER_IMAGE, LOADER_IMAGE_SM, LOADER_PHONE_QUERY, LOADER_STORY, LOADER_STORY_STEP, loaderStorySm } from "@/lib/opening/config";
 
 /**
  * The loader's horse. The supplied gallop silhouette (an animated WebP with a transparent ground) is now the horse's MASK, not its
@@ -37,20 +37,23 @@ export function RunningHorse({ settling, onSettled }: { settling: boolean; onSet
     const probe = new Image();
     probe.crossOrigin = "anonymous"; // same request mode as the CSS mask and the preload, so all three share one download
     probe.onload = probe.onerror = () => setReady(true);
-    probe.src = LOADER_IMAGE;
+    probe.src = window.matchMedia(LOADER_PHONE_QUERY).matches ? LOADER_IMAGE_SM : LOADER_IMAGE;
     return () => { probe.onload = probe.onerror = null; };
   }, []);
 
   const count = LOADER_STORY.length;
   const cycle = count * LOADER_STORY_STEP;
-  const mask = `url(${LOADER_IMAGE})`;
+  // 4 Dec 2026 (phone speed pass): phones get the small mask and small paintings (lib/opening/config.ts), chosen by the browser from
+  // the media query, and no painting is "high" priority any more: the page's own main picture must win the first seconds of a slow line.
   const layer = (src: string, key: string, i: number, animation?: string) => (
-    // eslint-disable-next-line @next/next/no-img-element -- painted stills inside a CSS mask; next/image's wrapper adds nothing here
-    <img key={key} className={styles.layer} src={src} alt="" draggable={false} decoding="async" fetchPriority={i === 0 ? "high" : "low"}
-      style={{ ["--dir" as string]: i % 2 ? -1 : 1, animation }} />
+    <picture key={key} className="contents">
+      <source media={LOADER_PHONE_QUERY} srcSet={loaderStorySm(src)} />
+      <img className={styles.layer} src={src} alt="" draggable={false} decoding="async" fetchPriority="low"
+        style={{ ["--dir" as string]: i % 2 ? -1 : 1, animation }} />
+    </picture>
   );
   return (
-    <div className={styles.horse} data-ready={ready || undefined} style={{ WebkitMaskImage: mask, maskImage: mask }}>
+    <div className={styles.horse} data-ready={ready || undefined} style={{ ["--mask" as string]: `url(${LOADER_IMAGE})`, ["--mask-sm" as string]: `url(${LOADER_IMAGE_SM})` }}>
       <style>{storyCss(count)}</style>
       <div className={styles.stack} style={{ animationDuration: `${cycle}s` }}>
         {LOADER_STORY.map((src, i) => layer(src, src, i, i === 0 ? undefined : `bsahStory${i} ${cycle}s linear infinite`))}

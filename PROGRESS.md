@@ -2352,6 +2352,19 @@ progress in another session. Not tested: Safari and a real phone.
     vote), build, e2e 28/28 (film check moved to /legend; new anonymous-vote delivery check), 0 page errors in the screenshot
     run. `scripts/test-engineering-browser.mjs` still references the old home films (stale before this session).
 
+- [x] **Session 4 Dec 2026 · Phone speed and bug pass, Android and iOS (change 24).** Full report with the before/after table:
+  `docs/MOBILE_AUDIT_2026-12-04.md`. Measured as a first visit on a Pixel 7 profile at 1.6 Mbit/s with a 4× slower CPU
+  (`scripts/measure-mobile.mjs`) and laid out at six sizes from 320 to 768 px on 40 pages (`scripts/mobile-matrix.mjs`).
+  - **Speed:** loader pictures 549 → 147 KB on phones; 109 stills get a 960 px phone copy (18% of the bytes); /cadets and /vote
+    heroes load first; GSAP parallax loads after hydration; the footer no longer prefetches every chapter. Main picture time:
+    /cadets 10.2 → 5.2 s, /curriculum 7.2 → 2.9 s, /contact 5.2 → 2.3 s, /parents 4.8 → 2.5 s, /schools 8.9 → 4.5 s,
+    /vote 4.6 → 3.3 s; passport page script 988 → 365 KB.
+  - **Touch:** footer links 18 → about 44 px on touch screens; larger hit areas on label links, /anatomy points, /statue dots.
+  - **Layout:** no sideways scroll, broken pictures, page errors or zooming fields at any of the six sizes.
+  - **Guard:** `tests/mobile-budget.test.mjs`. **Not done** (listed in the report): the loader still covers the page until script
+    arrives (needs the owner's decision), a lighter phone cut of the opening film, fonts, /schools 3D on tap, a lite mode.
+  - Lab numbers only (no GPU, Chromium only): real iPhone and Android checks are listed at the end of the report.
+
 - [x] **Session 3 Dec 2026 · Raj's review of the passport, quotes and horse (6 screenshots): changes 20–23.** Screenshots in
   `docs/screenshots/2026-12-03/`; Gemini prompts in `docs/IMAGE_PROMPTS_2026-12-03.md`.
   20. **Rank pins removed ("they look like toys").** `RankPin.tsx` and its CSS are deleted (this withdraws change 10); the rank

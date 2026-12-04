@@ -21,7 +21,7 @@ export default function VotePage() {
     <>
       <section aria-labelledby="vote-h" className="tone-photo relative isolate overflow-hidden bg-night pb-[clamp(3rem,8vh,6rem)] pt-[clamp(7rem,14vh,10rem)]">
         <div aria-hidden className="absolute inset-0 -z-10">
-          <FilmImage name="schoolPartnership" grade="deep" sizes="100vw" position="60% 50%" />
+          <FilmImage name="schoolPartnership" grade="deep" priority sizes="100vw" position="60% 50%" />
           {/* a dark scrim holds the words on the photograph in both themes (the ivory shade gradients are too light for this picture) */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/15 max-md:from-black/70 max-md:via-black/65 max-md:to-black/55" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />

@@ -31,7 +31,7 @@ export function CadetsTitle() {
           <p className="t-story mt-6 max-w-lg text-sand">Cadets earn their place: hour by hour, rank by rank, sealed in brass.</p>
         </div>
         <motion.div className="tone-photo relative h-[62svh] overflow-hidden lg:h-[min(76svh,52rem)]" initial={{ clipPath: "inset(100% 0 0 0)" }} animate={{ clipPath: "inset(0% 0 0 0)" }} transition={{ duration: 1.6, ease: ease.citadel, delay: 0.3 }}>
-          <Image src={asset("/images/academy-uniforms/ceremonial-reference-lyre.webp")} alt="A cadet in navy and gold ceremonial dress standing beside a black Marwari with lyre-curved ears" fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_14%]" />
+          <Image src={asset("/images/academy-uniforms/ceremonial-reference-lyre.webp")} alt="A cadet in navy and gold ceremonial dress standing beside a black Marwari with lyre-curved ears" fill preload fetchPriority="high" sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_14%]" />
           {/* 1 Dec 2026 (owner): no caption on the photo. */}
         </motion.div>
       </div>
@@ -219,7 +219,7 @@ export function MilestoneReels() {
         {reels.map((rl) => (
           <li key={rl.title} className="relative w-[80vw] shrink-0 snap-start border-x-8 border-ember/80 sm:w-[46vw] lg:w-[30vw]">
             <div className="tone-photo relative aspect-[9/12] overflow-hidden">
-              <FilmImage name={rl.image} sizes="(min-width: 1024px) 30vw, 80vw" priority />
+              <FilmImage name={rl.image} sizes="(min-width: 1024px) 30vw, 80vw" />
               <div aria-hidden className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-black/60 to-transparent" />
               <span className="font-mono absolute right-3 top-3 text-[0.65rem] text-bone">0:10</span>
               <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
