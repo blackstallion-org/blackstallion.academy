@@ -365,7 +365,7 @@ export function HorseRiderStudy() {
                           aria-controls={open ? noteId : undefined}
                           onClick={() => setOpenId((cur) => (cur === spot.id ? null : spot.id))}
                           style={spotVars(spot)}
-                          className="hrs-at group pointer-events-auto absolute grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full outline-hidden focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-gold sm:size-10"
+                          className="hrs-at group pointer-events-auto absolute grid size-8 before:absolute before:-inset-1.5 before:content-[''] sm:before:hidden -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full outline-hidden focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-gold sm:size-10"
                         >
                           <span
                             aria-hidden

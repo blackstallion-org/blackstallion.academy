@@ -48,7 +48,6 @@ export function RunningHorse({ settling, onSettled }: { settling: boolean; onSet
   const layer = (src: string, key: string, i: number, animation?: string) => (
     <picture key={key} className="contents">
       <source media={LOADER_PHONE_QUERY} srcSet={loaderStorySm(src)} />
-      {/* eslint-disable-next-line @next/next/no-img-element -- painted stills inside a CSS mask; next/image's wrapper adds nothing here */}
       <img className={styles.layer} src={src} alt="" draggable={false} decoding="async" fetchPriority="low"
         style={{ ["--dir" as string]: i % 2 ? -1 : 1, animation }} />
     </picture>
