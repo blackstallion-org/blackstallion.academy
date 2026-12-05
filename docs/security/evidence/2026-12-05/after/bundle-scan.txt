@@ -1,0 +1,2 @@
+security bundle scan: 181 text files in .next/static, public
+PASS  no secrets, server setting names or source maps in browser-facing files

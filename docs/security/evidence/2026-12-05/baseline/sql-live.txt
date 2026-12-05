@@ -1,0 +1,926 @@
+PASS  EVIDENCE baseline: a parent can promote themself to SUPER_ADMIN
+PASS  EVIDENCE baseline: sign-up metadata grants SUPER_ADMIN
+apply 20261023001000_website_layer.sql (twice)
+psql:supabase/live/migrations/20261023001000_website_layer.sql:50: NOTICE:  policy "audit_events_staff_read" for relation "public.audit_events" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:63: NOTICE:  trigger "audit_events_no_update" for relation "public.audit_events" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:112: NOTICE:  policy "onboarding_leads_staff_read" for relation "public.onboarding_leads" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:115: NOTICE:  policy "onboarding_leads_staff_update" for relation "public.onboarding_leads" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:119: NOTICE:  trigger "onboarding_leads_updated" for relation "public.onboarding_leads" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:122: NOTICE:  trigger "audit_onboarding_leads" for relation "public.onboarding_leads" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:278: NOTICE:  policy "generated_documents_staff_read" for relation "public.generated_documents" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:281: NOTICE:  policy "generated_documents_staff_insert" for relation "public.generated_documents" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:284: NOTICE:  policy "media_assets_public_read" for relation "public.media_assets" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:286: NOTICE:  policy "media_assets_staff_insert" for relation "public.media_assets" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:289: NOTICE:  policy "media_assets_staff_delete" for relation "public.media_assets" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:293: NOTICE:  trigger "audit_generated_documents" for relation "public.generated_documents" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:296: NOTICE:  trigger "audit_media_assets" for relation "public.media_assets" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:307: NOTICE:  policy "website-assets staff insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:310: NOTICE:  policy "website-assets staff update" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:313: NOTICE:  policy "website-assets staff delete" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:317: NOTICE:  policy "user-uploads owner insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:320: NOTICE:  policy "user-uploads owner or staff read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:323: NOTICE:  policy "user-uploads owner delete" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:327: NOTICE:  policy "private-documents staff read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:330: NOTICE:  policy "private-documents staff insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:333: NOTICE:  policy "private-documents staff delete" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:18: NOTICE:  schema "app_private" already exists, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:45: NOTICE:  relation "audit_events" already exists, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:46: NOTICE:  relation "audit_events_created_idx" already exists, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:103: NOTICE:  relation "onboarding_leads" already exists, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:104: NOTICE:  relation "onboarding_leads_status_idx" already exists, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:105: NOTICE:  relation "onboarding_leads_gate_idx" already exists, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:106: NOTICE:  relation "onboarding_leads_assigned_idx" already exists, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:132: NOTICE:  relation "rate_limits" already exists, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:256: NOTICE:  relation "generated_documents" already exists, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:257: NOTICE:  relation "generated_documents_created_idx" already exists, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:258: NOTICE:  relation "generated_documents_created_by_idx" already exists, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:268: NOTICE:  relation "media_assets" already exists, skipping
+psql:supabase/live/migrations/20261023001000_website_layer.sql:269: NOTICE:  relation "media_assets_uploaded_by_idx" already exists, skipping
+PASS  layer: existing policies, functions and columns unchanged
+PASS  layer: RLS on every new public table
+PASS  leads: anon cannot read leads
+PASS  leads: anon cannot insert directly
+PASS  leads: MOU stored and mirrored
+PASS  leads: same key again is a duplicate
+PASS  leads: one row for the key
+PASS  leads: unknown attribution keys dropped
+PASS  mirror: mou_requests row with reference
+PASS  leads: MOU without phone stored, mirror skipped
+PASS  leads: board audit mirrored to executive_appointments
+PASS  mirror: appointment date and slot
+PASS  leads: QR parent enquiry mirrored to qr_lead_captures
+PASS  mirror: QR capture source and hub
+PASS  leads: plain parent enquiry has no mirror
+PASS  leads: refused without consent
+PASS  leads: refused with bad email
+PASS  leads: refused without any contact
+PASS  leads: refused with bad key
+PASS  leads: SUPER_ADMIN reads all leads
+PASS  leads: parent reads none
+PASS  leads: school admin reads none
+PASS  leads: SUPER_ADMIN updates status
+PASS  leads: parent cannot update status
+PASS  leads: contact details are read-only even for staff
+PASS  audit: each stored lead audited
+PASS  audit: status change audited without values
+PASS  audit: staff can read the trail
+PASS  audit: parent cannot read the trail
+PASS  audit: trail is append-only
+PASS  rate: first hit allowed
+PASS  rate: over the limit refused
+PASS  rate: malformed bucket rejected
+PASS  rate: anon cannot read the counters
+PASS  verify: known passport is valid with rank and date only
+PASS  verify: unknown code
+PASS  verify: malformed code
+PASS  verify: switched off by site_settings
+PASS  storage: existing buckets kept
+PASS  storage: three website buckets added
+PASS  storage: staff adds a website asset
+PASS  storage: parent cannot add a website asset
+PASS  storage: anon cannot add a website asset
+PASS  storage: parent uploads into own folder
+PASS  storage: parent cannot upload into another folder
+PASS  storage: school admin cannot see the parent upload
+PASS  storage: staff stores a private document
+PASS  storage: parent cannot read private documents
+PASS  storage: operations buckets stay closed to the website roles
+PASS  docs: staff records a document
+PASS  docs: staff cannot attribute to someone else
+PASS  docs: parent cannot read documents
+PASS  docs: path traversal rejected
+PASS  media: staff records an asset
+PASS  media: anon lists public assets
+PASS  media: parent cannot add assets
+PASS  media: svg refused
+apply 20261023001100_security_fixes.sql (twice)
+psql:supabase/live/migrations/20261023001100_security_fixes.sql:15: NOTICE:  schema "app_private" already exists, skipping
+psql:supabase/live/migrations/20261023001100_security_fixes.sql:30: NOTICE:  trigger "users_guard_privileges" for relation "public.users" does not exist, skipping
+psql:supabase/live/migrations/20261023001100_security_fixes.sql:15: NOTICE:  schema "app_private" already exists, skipping
+PASS  F1: parent cannot promote themself
+PASS  F1: parent cannot move themself to another hub
+PASS  F1: parent can still edit own name and phone
+PASS  F1: instructor cannot promote themself
+PASS  F1: SUPER_ADMIN can change a role
+PASS  F1: trusted server context (no JWT) can change a role
+PASS  F1: parent is still PARENT
+PASS  F2: sign-up metadata no longer grants a role
+PASS  F2: role provisioned through app metadata is honoured
+PASS  F2: unknown role falls back to PARENT
+PASS  F2: full name still taken from sign-up
+PASS  fixes: website staff check still works
+PASS  EVIDENCE 001200: anon reads a live stall-cam stream link
+PASS  EVIDENCE 001200: anon reads horse microchip ids
+PASS  EVIDENCE 001200: anon reads a hub revenue share and contact e-mail
+PASS  EVIDENCE 001200: anon reads a child's achievements by cadet_id
+PASS  EVIDENCE 001200: anon reads session_skills
+PASS  EVIDENCE 001200: anon stores a junk QR capture (blank name, bad slug, 20 kB text)
+PASS  EVIDENCE 001200: anon bursts 10 QR captures from one address, all accepted
+PASS  EVIDENCE 001200: anon stores an MOU request with a blank school, bad e-mail and bad phone
+apply 20261023001200_anon_privacy_hardening.sql (twice)
+PASS  hardening: operations policies, functions and columns unchanged
+PASS  hardening: authenticated privileges unchanged
+PASS  hardening: applied twice, every object exists once
+PASS  hardening: all 13 checks are NOT VALID
+PASS  hardening: an older row that breaks the checks is kept
+PASS  hardening: mark trigger runs as the inserting role, limit trigger as owner, both pin search_path
+PASS  hardening: anon cannot read the salt
+PASS  hardening: authenticated cannot read the salt
+PASS  hardening: anon keeps INSERT on the three intake tables
+PASS  anon: cannot read equine_fleet.stall_cctv_rtsp_url
+PASS  anon: cannot read equine_fleet.microchip_iso_id
+PASS  anon: select * from equine_fleet is refused
+PASS  anon: cannot filter on a hidden column (no microchip oracle)
+PASS  anon: cannot reach hidden columns through a whole-row reference
+PASS  anon: reads every safe column of active horses only
+PASS  anon: counts active horses
+PASS  anon: joins horses to hubs on safe columns
+PASS  anon: readable equine_fleet columns are exactly the safe list
+PASS  anon: cannot read school_hubs.revenue_share_percentage
+PASS  anon: cannot read school_hubs.contact_email
+PASS  anon: select * from school_hubs is refused
+PASS  anon: reads hub names and slugs
+PASS  anon: readable school_hubs columns are exactly the safe list
+PASS  anon: cannot read achievements
+PASS  anon: cannot read session_skills
+PASS  parent: still reads a horse stall-cam link (as today)
+PASS  parent: select * on equine_fleet still works (active horses, as today)
+PASS  parent: still reads achievements (as today)
+PASS  parent: still reads session_skills (as today)
+PASS  instructor: still reads microchip ids (as today)
+PASS  SUPER_ADMIN: still reads revenue share and contact e-mail
+PASS  SUPER_ADMIN: still reads every horse column, retired horses included
+PASS  insert: anon stores a valid QR capture
+PASS  insert: blank parent name refused
+PASS  insert: hub slug with spaces or markup refused
+PASS  insert: one-character hub slug refused
+PASS  insert: oversized device_info refused
+PASS  insert: oversized name refused (column type, as before)
+PASS  insert: phone with letters refused
+PASS  insert: phone with too few digits refused
+PASS  insert: QR campaign code in capitals accepted
+PASS  insert: phone with spaces, a no-break space, parentheses and hyphens accepted
+PASS  insert: name and phone may still be left empty (NULL)
+PASS  rate: 5th insert from one client allowed
+PASS  rate: 6th insert in the window from the same client refused
+PASS  rate: the refusal says what happened
+PASS  rate: refused and invalid attempts use no quota (5 hits, salted bucket)
+PASS  rate: a different client is allowed
+PASS  rate: cf-connecting-ip wins over a forged x-forwarded-for
+PASS  rate: limits are per table (same client, MOU request)
+PASS  rate: dashboard / postgres inserts are not limited
+PASS  rate: IPv6 addresses in one /64 count as one client
+PASS  rate: another /64 is another client
+PASS  rate: requests without an address share one generous bucket (100 per window)
+PASS  rate: an address that is not an IP falls into the shared bucket
+PASS  rate: malformed request.headers falls back to the shared bucket (no crash)
+PASS  rate: staff (SUPER_ADMIN, INSTRUCTOR) are not limited (12 of 12 from one client)
+PASS  rate: signed-in parents are limited like anon
+PASS  insert: anon stores a valid MOU request
+PASS  insert: MOU request with a malformed e-mail refused
+PASS  insert: MOU request with a blank school name refused
+PASS  insert: MOU request with a blank representative refused
+PASS  insert: MOU request with a non-numeric phone refused
+PASS  insert: MOU request with oversized notes refused
+PASS  insert: anon stores a valid executive appointment
+PASS  insert: appointment with a malformed e-mail refused
+PASS  insert: appointment with a blank school name refused
+PASS  insert: appointment with a three-digit phone refused
+PASS  rate: 6th MOU request from one client refused
+PASS  website: submit_lead_v2 from a client over its limit still stores and mirrors (6 of 6)
+PASS  website: the six mirrors are in qr_lead_captures
+PASS  website: MOU enquiry still mirrored into mou_requests
+PASS  website: board audit still mirrored into executive_appointments
+PASS  website: QR code Q-17 still mirrored
+PASS  website: mirrors use no anon quota
+PASS  website: a QR code that is not slug-like is stored but not mirrored (documented)
+PASS  caveat: an UPDATE of an older row that breaks a check is refused
+PASS  cleanup: intake tables back to their earlier rows
+apply rollback of the anon privacy hardening (twice)
+PASS  rollback 001200: anon privileges identical to before the migration
+PASS  rollback 001200: authenticated privileges identical to before
+PASS  rollback 001200: operations policies, functions and columns unchanged
+PASS  rollback 001200: triggers, functions, salt and checks removed
+PASS  rollback 001200: the limiter's own counters removed
+PASS  rollback 001200: anon reads the stall-cam link again (old behaviour)
+PASS  rollback 001200: anon select * on equine_fleet works again
+PASS  rollback 001200: anon reads revenue share and contact e-mail again
+PASS  rollback 001200: anon reads achievements and session_skills again
+PASS  rollback 001200: unchecked rows accepted again (old behaviour)
+PASS  rollback 001200: no rate limit any more (6 of 6 from one client)
+re-apply 20261023001200_anon_privacy_hardening.sql
+apply 20261029001300_bsah_media_library.sql (twice)
+psql:supabase/live/migrations/20261029001300_bsah_media_library.sql:22: NOTICE:  policy "bsah-media staff read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261029001300_bsah_media_library.sql:25: NOTICE:  policy "bsah-media staff insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261029001300_bsah_media_library.sql:28: NOTICE:  policy "bsah-media staff update" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261029001300_bsah_media_library.sql:32: NOTICE:  policy "bsah-media staff delete" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261029001300_bsah_media_library.sql:42: NOTICE:  constraint "media_assets_library_rules" of relation "media_assets" does not exist, skipping
+psql:supabase/live/migrations/20261029001300_bsah_media_library.sql:37: NOTICE:  column "bucket" of relation "media_assets" already exists, skipping
+psql:supabase/live/migrations/20261029001300_bsah_media_library.sql:38: NOTICE:  column "kind" of relation "media_assets" already exists, skipping
+psql:supabase/live/migrations/20261029001300_bsah_media_library.sql:40: NOTICE:  constraint "media_assets_mime_type_check" of relation "media_assets" does not exist, skipping
+psql:supabase/live/migrations/20261029001300_bsah_media_library.sql:41: NOTICE:  constraint "media_assets_bytes_check" of relation "media_assets" does not exist, skipping
+psql:supabase/live/migrations/20261029001300_bsah_media_library.sql:50: NOTICE:  relation "media_assets_bucket_created_idx" already exists, skipping
+PASS  bucket: exists, public, 50 MB limit
+PASS  bucket: only images, video and GLB
+PASS  bucket: the earlier website buckets are untouched
+PASS  bucket: exactly one row for it
+PASS  objects: staff adds a video
+PASS  objects: staff adds a model
+PASS  objects: staff lists the bucket
+PASS  objects: staff replaces a file
+PASS  objects: parent cannot add
+PASS  objects: school admin cannot add
+PASS  objects: anonymous visitor cannot add
+PASS  objects: anonymous visitor cannot list
+PASS  objects: parent cannot list
+PASS  objects: parent cannot delete
+PASS  objects: anonymous visitor cannot delete
+PASS  objects: staff deletes a file
+PASS  objects: staff cannot write to an operations bucket through these policies
+PASS  rows: the earlier image upload still records unchanged
+PASS  rows: the old row defaults to website-assets and image
+PASS  rows: staff records a video
+PASS  rows: staff records a WebM
+PASS  rows: staff records a 3D model
+PASS  rows: staff records an AVIF
+PASS  rows: a 50 MB video is allowed
+PASS  rows: over 50 MB is refused
+PASS  rows: the website-assets bucket still stops at 8 MB
+PASS  rows: a video cannot go into website-assets
+PASS  rows: a kind that does not match the type is refused
+PASS  rows: a QuickTime movie is refused
+PASS  rows: an SVG is refused
+PASS  rows: a GIF is refused
+PASS  rows: an unknown bucket is refused
+PASS  rows: a path with .. is refused
+PASS  rows: parent cannot record a file
+PASS  rows: anonymous visitor cannot record a file
+PASS  rows: staff cannot attribute a file to someone else
+PASS  rows: the public reads the library
+PASS  rows: staff deletes a record
+PASS  rows: parent cannot delete a record
+PASS  rows: uploads and deletes are in the audit trail
+the media library rollback must refuse while library rows exist
+PASS  media library rollback refuses while library rows exist
+apply rollback of the media library (twice)
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:35: NOTICE:  constraint "media_assets_mime_type_check" of relation "media_assets" does not exist, skipping
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:35: NOTICE:  constraint "media_assets_bytes_check" of relation "media_assets" does not exist, skipping
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:18: NOTICE:  policy "bsah-media staff read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:19: NOTICE:  policy "bsah-media staff insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:20: NOTICE:  policy "bsah-media staff update" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:21: NOTICE:  policy "bsah-media staff delete" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:35: NOTICE:  index "media_assets_bucket_created_idx" does not exist, skipping
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:35: NOTICE:  constraint "media_assets_library_rules" of relation "media_assets" does not exist, skipping
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:35: NOTICE:  column "kind" of relation "media_assets" does not exist, skipping
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:35: NOTICE:  column "bucket" of relation "media_assets" does not exist, skipping
+PASS  rollback: library columns removed
+PASS  rollback: library rule removed
+PASS  rollback: library policies removed
+PASS  rollback: the old type rule is back (AVIF refused again)
+PASS  rollback: the old image upload works
+PASS  rollback: the earlier website-assets policies are intact
+PASS  rollback: the bucket and its files are left alone
+apply 20261104001400_registration_admissions.sql (twice)
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:21: NOTICE:  schema "app_private" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:78: NOTICE:  policy "programs_public_read" for relation "public.programs" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:80: NOTICE:  policy "programs_member_read" for relation "public.programs" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:82: NOTICE:  policy "programs_admin_write" for relation "public.programs" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:102: NOTICE:  trigger "guardian_children_updated" for relation "public.guardian_children" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:110: NOTICE:  policy "children_guardian_read" for relation "public.guardian_children" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:113: NOTICE:  policy "children_guardian_insert" for relation "public.guardian_children" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:116: NOTICE:  policy "children_guardian_update" for relation "public.guardian_children" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:157: NOTICE:  trigger "applications_updated" for relation "public.applications" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:172: NOTICE:  trigger "applications_stamp" for relation "public.applications" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:181: NOTICE:  policy "applications_read" for relation "public.applications" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:184: NOTICE:  policy "applications_insert_own" for relation "public.applications" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:187: NOTICE:  policy "applications_update_own_editable" for relation "public.applications" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:191: NOTICE:  policy "applications_delete_own_draft" for relation "public.applications" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:196: NOTICE:  policy "children_guardian_delete" for relation "public.guardian_children" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:216: NOTICE:  policy "application_events_read" for relation "public.application_events" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:220: NOTICE:  trigger "application_events_no_update" for relation "public.application_events" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:242: NOTICE:  policy "application_documents_read" for relation "public.application_documents" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:246: NOTICE:  policy "application_documents_insert_own" for relation "public.application_documents" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:253: NOTICE:  policy "application_documents_delete_own" for relation "public.application_documents" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:262: NOTICE:  policy "application-documents owner insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:265: NOTICE:  policy "application-documents owner or reviewer read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:269: NOTICE:  policy "application-documents owner delete" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:291: NOTICE:  policy "enrollments_read" for relation "public.enrollments" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:319: NOTICE:  policy "payment_events_staff_read" for relation "public.payment_events" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:338: NOTICE:  policy "notification_log_staff_read" for relation "public.notification_log" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:521: NOTICE:  trigger "programs_audit" for relation "public.programs" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:523: NOTICE:  trigger "enrollments_audit" for relation "public.enrollments" does not exist, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:21: NOTICE:  schema "app_private" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:73: NOTICE:  relation "programs" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:100: NOTICE:  relation "guardian_children" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:101: NOTICE:  relation "guardian_children_guardian_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:145: NOTICE:  relation "applications" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:146: NOTICE:  relation "applications_applicant_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:147: NOTICE:  relation "applications_status_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:148: NOTICE:  relation "applications_child_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:149: NOTICE:  relation "applications_program_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:150: NOTICE:  relation "applications_hub_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:151: NOTICE:  relation "applications_decided_by_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:154: NOTICE:  relation "applications_one_open_per_child" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:156: NOTICE:  relation "applications_one_open_per_kind" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:211: NOTICE:  relation "application_events" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:212: NOTICE:  relation "application_events_app_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:235: NOTICE:  relation "application_documents" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:236: NOTICE:  relation "application_documents_app_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:237: NOTICE:  relation "application_documents_uploader_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:283: NOTICE:  relation "enrollments" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:284: NOTICE:  relation "enrollments_cadet_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:285: NOTICE:  relation "enrollments_program_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:286: NOTICE:  relation "enrollments_hub_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:287: NOTICE:  relation "enrollments_by_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:297: NOTICE:  column "application_id" of relation "payment_records" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:298: NOTICE:  column "invoice_number" of relation "payment_records" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:299: NOTICE:  column "amount_paise" of relation "payment_records" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:300: NOTICE:  column "paid_at" of relation "payment_records" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:301: NOTICE:  column "refunded_paise" of relation "payment_records" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:302: NOTICE:  relation "payment_records_invoice_number_key" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:303: NOTICE:  relation "payment_records_application_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:304: NOTICE:  column "application_id" of relation "consent_records" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:305: NOTICE:  relation "consent_records_application_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:314: NOTICE:  relation "payment_events" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:315: NOTICE:  relation "payment_events_order_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:332: NOTICE:  relation "notification_log" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:333: NOTICE:  relation "notification_log_app_idx" already exists, skipping
+psql:supabase/live/migrations/20261104001400_registration_admissions.sql:334: NOTICE:  relation "notification_log_recipient_idx" already exists, skipping
+PASS  roles: ADMISSIONS comes from app metadata
+PASS  roles: a role typed into the sign-up form is ignored
+PASS  roles: ADMISSIONS typed into the sign-up form is ignored
+PASS  roles: an applicant cannot make themselves ADMISSIONS
+PASS  programmes: the public sees the open programme
+PASS  programmes: a parent cannot create one
+PASS  programmes: ADMISSIONS cannot set prices
+PASS  programmes: SUPER_ADMIN sets the fee
+PASS  children: guardian adds a child
+PASS  children: guardian adds a second child
+PASS  children: a guardian cannot file a child under someone else
+PASS  children: another parent cannot see them
+PASS  children: the guardian sees both
+PASS  children: admissions sees them
+PASS  children: a guardian cannot link a cadet record
+PASS  children: anonymous visitors cannot read them
+PASS  apply: the guardian starts a draft
+PASS  apply: the name and e-mail are stamped from the account
+PASS  apply: nobody can start a submitted application
+PASS  apply: another parent cannot apply for this child
+PASS  apply: a second open application for the same child is refused
+PASS  apply: the applicant cannot set the status
+PASS  apply: the applicant cannot set the payment state
+PASS  apply: another parent cannot see it
+PASS  apply: an instructor cannot see it
+PASS  documents: a path outside the applicant's folder is refused
+PASS  documents: an executable file type is refused
+PASS  submit: refused without proof of age
+PASS  documents: the applicant files proof of age
+PASS  storage: the applicant uploads into their own folder
+PASS  storage: nobody uploads into another person's folder
+PASS  storage: another parent cannot read the file
+PASS  storage: admissions reads the file
+PASS  storage: the bucket is private
+PASS  submit: refused without consent
+PASS  submit: refused for someone else's application
+PASS  submit: the guardian submits
+PASS  submit: guardian consent is recorded against the application
+PASS  submit: a submitted application cannot be edited
+PASS  submit: documents cannot be added after submission
+PASS  submit: cannot submit twice
+PASS  review: a parent cannot review
+PASS  review: a school admin cannot review
+PASS  review: no jump straight to enrolled
+PASS  review: admissions takes it under review
+PASS  review: asking for information needs a note
+PASS  review: admissions asks for more information
+PASS  review: the applicant can edit again
+PASS  review: the applicant adds the photo
+PASS  review: the applicant resubmits
+PASS  review: admissions approves
+PASS  review: approval fixes the programme fee and a pending payment
+PASS  review: a decided application cannot be reviewed again
+PASS  history: the applicant sees their visible steps only
+PASS  history: admissions sees every step
+PASS  history: append-only, even for a SUPER_ADMIN
+PASS  audit: every step is in the audit trail
+PASS  enrol: refused before the fee is paid
+PASS  payment: a signed-in user cannot ingest gateway events
+PASS  payment: the parent cannot mark their payment paid
+PASS  payment: a wrong amount is not accepted
+PASS  payment: the verified capture marks it paid
+PASS  payment: a replayed event changes nothing
+PASS  payment: a second capture event is harmless
+PASS  payment: a late failure does not undo a payment
+PASS  payment: the application shows paid and an invoice number exists
+PASS  payment: the parent sees their own payment
+PASS  payment: another parent does not
+PASS  enrol: admissions enrols the paid application
+PASS  enrol: the operations cadet exists under the guardian
+PASS  enrol: the child record is linked
+PASS  enrol: the application is enrolled
+PASS  enrol: the guardian sees the cadet (existing policy)
+PASS  enrol: the guardian sees the enrolment
+PASS  enrol: another parent does not
+PASS  enrol: cannot enrol twice
+PASS  children: a linked child cannot be edited by the guardian
+PASS  apply: the guardian starts a draft for the younger child
+PASS  submit: refused when the child is outside the programme's ages
+PASS  withdraw: the guardian withdraws it
+PASS  withdraw: an enrolled application cannot be withdrawn
+PASS  staff: an unconfirmed account cannot submit
+PASS  staff: ...and is stopped at submit
+PASS  staff: the applicant starts an application
+PASS  staff: one open application per person
+PASS  staff: someone else's child cannot be attached
+PASS  apply: a child belongs only on a cadet application
+PASS  staff: refused without a CV
+PASS  staff: submitted with a CV
+PASS  staff: submitting grants no role
+PASS  staff: admissions approves
+PASS  staff: approval alone grants no role
+PASS  staff: ADMISSIONS cannot activate accounts
+PASS  staff: activation never hands out SUPER_ADMIN
+PASS  staff: a staff applicant cannot become a school admin
+PASS  staff: SUPER_ADMIN activates the instructor
+PASS  staff: the account is now an INSTRUCTOR
+PASS  notifications: a parent cannot read the log
+PASS  notifications: admissions reads it
+PASS  payments: payment events are SUPER_ADMIN only
+PASS  anon: applications are closed to anonymous visitors
+PASS  anon: cannot call submit
+PASS  ops: the parent policy on cadets still works for the old parent
+the payment order guard must refuse while an application has two PENDING orders
+PASS  payment order guard refuses while two pending orders exist
+apply 20261118001900_payment_order_guard.sql (twice)
+psql:supabase/live/migrations/20261118001900_payment_order_guard.sql:31: NOTICE:  relation "payment_records_one_pending_per_application" already exists, skipping
+after
+PASS  guard: the one-pending-order index exists
+PASS  guard: an application's first capture is paid
+PASS  guard: and the application shows paid
+PASS  guard: a second PENDING order for one application is refused
+PASS  guard: a capture on a second order of a paid application is flagged, not counted as paid
+PASS  guard: the duplicate capture is still recorded as money taken
+PASS  guard: the application itself is unchanged by the duplicate
+PASS  guard: the duplicate is in the audit trail
+PASS  guard: refunding the duplicate works
+PASS  guard: refunding the duplicate leaves the application paid (its first order still stands)
+PASS  guard: a replayed event is still a duplicate
+PASS  guard: refunding the first order in full
+PASS  guard: with every order refunded the application shows refunded
+PASS  guard: a capture after a full refund is the live payment, not a duplicate
+PASS  guard: and the application is paid again
+PASS  guard: an order without an application is paid as before
+PASS  guard: a signed-in user still cannot ingest gateway events
+apply rollback of the payment order guard (twice), check it, then re-apply it
+psql:supabase/live/rollback/20261118001900_payment_order_guard_rollback.sql:5: NOTICE:  index "payment_records_one_pending_per_application" does not exist, skipping
+rolled-back
+PASS  guard rollback: the index is gone
+PASS  guard rollback: the original ingest function is back
+PASS  guard rollback: anon and signed-in users still cannot run it
+PASS  before: a phone-only sign-up is refused by the current trigger (users.email is NOT NULL)
+PASS  before: and no account row was left behind
+apply 20261104001500_phone_and_oauth_signup.sql (twice)
+
+PASS  phone: a phone-only sign-up creates an operations row
+PASS  phone: it is a PARENT (least privilege)
+PASS  phone: the placeholder address can never receive mail
+PASS  phone: the verified number is stored in E.164
+PASS  phone: the name falls back to the neutral default
+PASS  phone: a number already held by another account is not taken over
+PASS  phone: and the holder keeps it
+PASS  phone: the sign-up still got its own row
+PASS  phone: a role typed into sign-up data is ignored
+PASS  phone: ADMISSIONS from app metadata is still honoured
+PASS  google: full_name is used first
+PASS  google: the e-mail is kept as it is
+PASS  google: with only a name claim the name is used
+PASS  google: a Google user has no phone number
+PASS  rls: the new phone user reads exactly their own row
+PASS  rls: and cannot raise their own role
+PASS  code: the role is read from app metadata only
+PASS  phone: a number too long for the column is dropped instead of failing the sign-up
+PASS  policies: no policy on any public table changed
+apply rollback of the phone sign-up change (twice), then the evidence must hold again
+PASS  rollback: a phone-only sign-up is refused again, as before the change
+PASS  rollback: the function no longer mentions the placeholder address
+PASS  rollback: e-mail sign-ups still work
+PASS  rollback: accounts made while it was applied are kept
+PASS  rollback: ADMISSIONS still comes from app metadata only
+apply 20261106001700_motion_lab.sql (twice)
+psql:supabase/live/migrations/20261106001700_motion_lab.sql:38: NOTICE:  policy "motion_sessions_owner_select" for relation "public.motion_sessions" does not exist, skipping
+psql:supabase/live/migrations/20261106001700_motion_lab.sql:41: NOTICE:  policy "motion_sessions_owner_insert" for relation "public.motion_sessions" does not exist, skipping
+psql:supabase/live/migrations/20261106001700_motion_lab.sql:44: NOTICE:  policy "motion_sessions_owner_update" for relation "public.motion_sessions" does not exist, skipping
+psql:supabase/live/migrations/20261106001700_motion_lab.sql:47: NOTICE:  policy "motion_sessions_owner_delete" for relation "public.motion_sessions" does not exist, skipping
+psql:supabase/live/migrations/20261106001700_motion_lab.sql:56: NOTICE:  policy "motion-lab owner read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261106001700_motion_lab.sql:59: NOTICE:  policy "motion-lab owner insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261106001700_motion_lab.sql:62: NOTICE:  policy "motion-lab owner update" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261106001700_motion_lab.sql:66: NOTICE:  policy "motion-lab owner delete" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261106001700_motion_lab.sql:31: NOTICE:  relation "motion_sessions" already exists, skipping
+psql:supabase/live/migrations/20261106001700_motion_lab.sql:32: NOTICE:  relation "motion_sessions_owner_recorded_idx" already exists, skipping
+PASS  table: motion_sessions exists with RLS on
+PASS  bucket: private, 50 MB, JSON and video only
+PASS  anon: cannot read sessions
+PASS  anon: cannot save a session
+PASS  owner: can save their own session
+PASS  owner: a second save of the same browser session is refused (one row per client id)
+PASS  owner: cannot save a row in someone else's name
+PASS  owner: reads their own row
+PASS  other user: sees nothing of it
+PASS  other user: cannot change it
+PASS  other user: cannot delete it
+PASS  owner: cannot hand the row to someone else
+PASS  owner: can complete the row after uploading
+PASS  staff: SUPER_ADMIN gets no special read access to recordings
+PASS  rules: a negative duration is refused
+PASS  rules: a source other than camera or upload is refused
+PASS  rules: a storage path that escapes the owner folder shape is refused
+PASS  rules: an over-large summary is refused
+PASS  storage: owner can add a file in their own folder
+PASS  storage: owner cannot add a file in someone else's folder
+PASS  storage: owner reads their file
+PASS  storage: another user cannot see it
+PASS  storage: another user cannot delete it
+PASS  storage: anonymous visitors cannot add or read
+PASS  storage: the policies do not touch other buckets
+PASS  cascade: deleting the account deletes its sessions
+the motion lab rollback must refuse while a stored file exists, then work once it is gone (twice)
+PASS  motion lab rollback refuses while sessions exist
+psql:supabase/live/rollback/20261106001700_motion_lab_rollback.sql:12: NOTICE:  policy "motion-lab owner read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261106001700_motion_lab_rollback.sql:13: NOTICE:  policy "motion-lab owner insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261106001700_motion_lab_rollback.sql:14: NOTICE:  policy "motion-lab owner update" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261106001700_motion_lab_rollback.sql:15: NOTICE:  policy "motion-lab owner delete" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261106001700_motion_lab_rollback.sql:17: NOTICE:  table "motion_sessions" does not exist, skipping
+PASS  motion lab rollback removes the table
+apply 20261104001600_application_documents_storage_status.sql (twice)
+PASS  setup: the guardian adds a child
+PASS  setup: the guardian starts a draft
+PASS  setup: that application is past editing
+PASS  storage F-10: upload into an own draft is allowed
+PASS  storage F-10: upload into a submitted application is refused
+PASS  storage F-10: upload under a made-up application id is refused
+PASS  storage F-10: upload straight into the folder root is refused
+PASS  storage F-10: another parent still cannot upload into the guardian's draft
+PASS  storage F-10: a file behind a submitted application cannot be deleted
+PASS  storage F-10: the submitted file is still there
+PASS  storage F-10: another parent cannot delete the draft file
+PASS  storage F-10: the guardian deletes a file from the own draft
+PASS  storage F-10: the guardian still reads the submitted file
+PASS  storage F-10: admissions still reads it
+PASS  storage F-10: another parent still reads nothing
+PASS  storage F-10: anonymous still reads nothing
+apply rollback of the application-document storage rule (twice), check it, then re-apply it
+PASS  storage F-10 rollback: owner insert is own-folder only again
+PASS  storage F-10 rollback: owner delete is own-folder only again
+PASS  storage F-10 rollback: reviewer read policy untouched
+apply 20261130002000_passport_tokens.sql (twice)
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:56: NOTICE:  constraint "school_hubs_city_code_format" of relation "school_hubs" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:92: NOTICE:  policy "passport_tokens_super_admin_all" for relation "public.passport_tokens" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:95: NOTICE:  policy "passport_tokens_hub_staff_read" for relation "public.passport_tokens" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:98: NOTICE:  policy "passport_tokens_parent_read" for relation "public.passport_tokens" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:428: NOTICE:  policy "session_attendance_super_admin_all" for relation "public.session_attendance" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:433: NOTICE:  policy "session_attendance_instructor_insert" for relation "public.session_attendance" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:444: NOTICE:  policy "session_attendance_instructor_update" for relation "public.session_attendance" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:459: NOTICE:  policy "session_attendance_hub_staff_read" for relation "public.session_attendance" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:462: NOTICE:  policy "session_attendance_parent_read" for relation "public.session_attendance" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:473: NOTICE:  policy "session-clips instructor insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:479: NOTICE:  policy "session-clips instructor update" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:490: NOTICE:  policy "session-clips hub staff read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:496: NOTICE:  policy "session-clips parent read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:501: NOTICE:  policy "session-clips super admin all" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:527: NOTICE:  policy "stall_cameras_super_admin_all" for relation "public.stall_cameras" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:530: NOTICE:  policy "stall_cameras_hub_staff_read" for relation "public.stall_cameras" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:533: NOTICE:  policy "stall_cameras_parent_read" for relation "public.stall_cameras" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:53: NOTICE:  column "city_code" of relation "school_hubs" already exists, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:83: NOTICE:  relation "passport_tokens" already exists, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:84: NOTICE:  relation "passport_tokens_hub_idx" already exists, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:85: NOTICE:  relation "passport_tokens_batch_idx" already exists, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:160: NOTICE:  relation "passport_rate_salt" already exists, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:418: NOTICE:  relation "session_attendance" already exists, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:419: NOTICE:  relation "session_attendance_cadet_idx" already exists, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:420: NOTICE:  relation "session_attendance_hub_idx" already exists, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:421: NOTICE:  relation "session_attendance_instructor_idx" already exists, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:519: NOTICE:  relation "stall_cameras" already exists, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:520: NOTICE:  relation "stall_cameras_hub_idx" already exists, skipping
+PASS  tables: passport_tokens, session_attendance, stall_cameras exist with RLS on
+PASS  city_code: three capitals accepted
+PASS  city_code: lower case refused
+PASS  city_code: four letters refused
+PASS  code: BSAH-HYD-26-8K4M9P accepted
+PASS  code: BSAH-DEMO-26-7M2K accepted as DEMO
+PASS  code: letter O refused
+PASS  code: digit 0 refused
+PASS  code: digit 1 refused
+PASS  code: letter I refused
+PASS  code: letter L refused (L is not in the alphabet)
+PASS  code: demo with O refused
+PASS  code: five-character cadet suffix refused
+PASS  code: seven-character cadet suffix refused
+PASS  code: three-character demo suffix refused
+PASS  code: five-character demo suffix refused
+PASS  code: lower case refused
+PASS  code: two-letter city refused
+PASS  code: three-digit year refused
+PASS  kind: a DEMO code filed as CADET is refused
+PASS  kind: a cadet code filed as DEMO is refused
+PASS  kind: only CADET or DEMO
+PASS  unique: the same code twice is refused
+PASS  status: DEMO cards are never CLAIMED
+PASS  status: CLAIMED needs a cadet and a claim time
+PASS  status: an unknown status is refused
+PASS  generator: SUPER_ADMIN gets 25 unique, valid cadet codes
+PASS  generator: the 25 codes are stored as UNCLAIMED cadet cards of that batch
+PASS  generator: DEMO codes are BSAH-DEMO-<YY>-XXXX
+PASS  generator: the city defaults to the hub's city_code and the cards are bound to the hub
+PASS  generator: hub-bound cards carry the hub
+PASS  generator: the owner (SQL editor) may run it
+PASS  generator: the service role has no grant on app_private (not exposed through the API)
+PASS  generator: a parent is refused
+PASS  generator: an instructor is refused
+PASS  generator: anon is refused
+PASS  generator: count 0 is refused
+PASS  generator: count 5001 is refused
+PASS  generator: a cadet batch without a city is refused
+PASS  generator: a malformed batch code is refused
+PASS  generator: refused calls stored nothing
+PASS  generator: every stored code uses the 31-character alphabet only
+PASS  status: unknown code
+PASS  status: malformed code
+PASS  status: null code
+PASS  status: unclaimed card (any case, surrounding spaces)
+PASS  status: demo card
+PASS  status: revoked card
+PASS  status: switched off by site_settings
+PASS  status: anon may call it, the generator and claim stay closed
+PASS  claim: anon is refused
+PASS  claim: a session without a user is refused
+PASS  claim: staff accounts cannot claim
+PASS  claim: a blank first name is refused
+PASS  claim: a date of birth in the future is refused
+PASS  claim: an inactive hub is refused
+PASS  claim: the guardian claims an unclaimed card
+PASS  claim: returns the new cadet id
+PASS  claim: the cadet carries the card code as passport_code, the guardian as parent, the hub, the default rank
+PASS  claim: the card is CLAIMED, bound to the cadet and the hub, with a claim time
+PASS  claim: a guardian_children record links the child (date of birth kept there)
+PASS  claim: the guardian's empty name is filled in
+PASS  claim: a second claim of the same card is refused
+PASS  claim: the same guardian cannot claim it twice either
+PASS  claim: a DEMO card is refused
+PASS  claim: a REVOKED card is refused
+PASS  claim: an unknown card is refused
+PASS  claim: a card printed for another hub is refused
+PASS  claim: a card of another city is refused at a hub with a city code, even when printed without a hub
+PASS  claim: refused claims changed nothing
+PASS  claim: a second family claims their own card
+PASS  claim: the horse printed on the card is assigned
+PASS  claim: a guardian name that is already set is kept
+PASS  claim: the guardian cannot write passport_tokens directly
+PASS  claim: nor mint a card
+PASS  claim: ten guesses are answered
+PASS  claim: the eleventh guess within the hour is rate limited
+PASS  seal: exactly the public keys, nothing else
+PASS  seal: first name, last initial, rank, hub
+PASS  seal: riding hours = sessions x 45 min
+PASS  seal: not EFI registered yet
+PASS  seal: no surname, date of birth, guardian, e-mail or phone in it
+PASS  seal: EFI registration shows as a yes/no only
+PASS  status: 1000 lookups from one address are answered
+PASS  status: the 1001st is rate limited
+PASS  status: another address still gets answers
+PASS  tokens: anon has no access at all
+PASS  tokens: a parent sees only their own child's card
+PASS  tokens: the other parent sees only theirs
+PASS  tokens: a parent without a claim sees none
+PASS  tokens: an instructor sees their hub's cards
+PASS  tokens: an instructor sees no card of another hub
+PASS  tokens: a school admin sees their hub's cards
+PASS  tokens: a groom sees none
+PASS  tokens: SUPER_ADMIN sees every card
+PASS  tokens: SUPER_ADMIN can revoke a card
+PASS  attendance: anon has no access at all
+PASS  attendance: an instructor logs a cadet of their own hub
+PASS  attendance: instructor_id defaults to the caller
+PASS  attendance: instructor of hub A cannot log a hub-B cadet (filed under hub A)
+PASS  attendance: nor filed under hub B
+PASS  attendance: nor in another instructor's name
+PASS  attendance: nor with a horse of another hub
+PASS  attendance: a school admin cannot log
+PASS  attendance: a parent cannot log
+PASS  attendance: instructor of hub B logs their own cadet
+PASS  attendance: parent A sees only their child's rows
+PASS  attendance: parent B sees only their child's row
+PASS  attendance: a parent without a cadet sees none
+PASS  attendance: instructor A sees hub A only
+PASS  attendance: school admin A sees hub A only
+PASS  attendance: instructor B sees hub B only
+PASS  attendance: a groom sees none
+PASS  attendance: SUPER_ADMIN sees all
+PASS  attendance: the instructor marks a clip as pending upload
+PASS  attendance: a clip path under another cadet is refused
+PASS  attendance: a malformed clip path is refused
+PASS  attendance: a clip status needs a clip path
+PASS  attendance: an unknown clip status is refused
+PASS  attendance: instructor A cannot touch hub B's row
+PASS  attendance: instructor A cannot move their row to a hub-B cadet
+PASS  attendance: a parent cannot change a row
+PASS  attendance: an instructor cannot delete
+PASS  clips: bucket private, 8 MB, MP4 only
+PASS  clips: instructor uploads a clip for a cadet of their hub
+PASS  clips: instructor A cannot upload for a hub-B cadet
+PASS  clips: a path outside cadets/<id>/sessions/<id>.mp4 is refused
+PASS  clips: a .mov name is refused
+PASS  clips: a traversal path is refused
+PASS  clips: a school admin cannot upload
+PASS  clips: a parent cannot upload
+PASS  clips: instructor B uploads for their own cadet
+PASS  clips: parent A reads only their child's clip
+PASS  clips: parent B reads only their child's clip
+PASS  clips: a parent without a cadet reads none
+PASS  clips: instructor A reads hub A's clip only
+PASS  clips: school admin A reads hub A's clip only
+PASS  clips: a groom reads none
+PASS  clips: anon reads none
+PASS  clips: anon cannot upload
+PASS  clips: SUPER_ADMIN reads both
+PASS  clips: instructor A can replace their hub's clip (update)
+PASS  clips: instructor A cannot move a clip to a hub-B cadet
+PASS  clips: instructor B cannot touch hub A's clip
+PASS  clips: an instructor cannot delete
+PASS  clips: a parent cannot delete
+PASS  clips: the policies do not touch other buckets
+PASS  clips: the five policies are in place (re-run made no duplicates)
+PASS  cameras: anon has no access at all
+PASS  cameras: parent A sees only the camera of their child's horse
+PASS  cameras: parent B sees only theirs
+PASS  cameras: a parent without a cadet sees none
+PASS  cameras: a horse of another hub than the child's shows no camera
+PASS  cameras: an inactive camera is hidden from the family
+PASS  cameras: instructor A sees hub A's camera only
+PASS  cameras: school admin A sees hub A's camera only
+PASS  cameras: groom B sees hub B's camera only
+PASS  cameras: SUPER_ADMIN sees both
+PASS  cameras: a parent cannot add one
+PASS  cameras: an instructor cannot change one
+PASS  cameras: one camera per horse
+PASS  cameras: a stream path with a scheme or upper case is refused
+PASS  cameras: this migration never reads the stall_cctv_rtsp_url column
+PASS  fixture: the baseline cadet is untouched
+the passport rollback must refuse while cards, attendance rows or clips exist, then work once they are gone (twice)
+PASS  passport rollback refuses while cards and clips exist
+PASS  passport rollback refuses while printed cards exist
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:26: NOTICE:  policy "session-clips instructor insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:27: NOTICE:  policy "session-clips instructor update" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:28: NOTICE:  policy "session-clips hub staff read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:29: NOTICE:  policy "session-clips parent read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:30: NOTICE:  policy "session-clips super admin all" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:34: NOTICE:  table "stall_cameras" does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:35: NOTICE:  table "session_attendance" does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:36: NOTICE:  function public.claim_passport(text,text,text,date,uuid,text) does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:37: NOTICE:  function public.passport_token_status(text) does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:38: NOTICE:  function app_private.generate_passport_tokens(text,pg_catalog.int4,pg_catalog.int4,text,text,uuid) does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:39: NOTICE:  table "passport_tokens" does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:40: NOTICE:  function app_private.session_clip_cadet(text) does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:41: NOTICE:  function app_private.passport_rate_ok(text,text,pg_catalog.int4,pg_catalog.int4) does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:42: NOTICE:  function app_private.passport_client_key() does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:43: NOTICE:  function app_private.passport_random_chars(pg_catalog.int4) does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:44: NOTICE:  table "passport_rate_salt" does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:51: NOTICE:  constraint "school_hubs_city_code_format" of relation "school_hubs" does not exist, skipping
+psql:supabase/live/rollback/20261130002000_passport_tokens_rollback.sql:52: NOTICE:  column "city_code" of relation "school_hubs" does not exist, skipping
+PASS  rollback: the passport tables are gone
+PASS  rollback: the public passport functions are gone
+PASS  rollback: the private helpers and the generator are gone
+PASS  rollback: the rate-limit salt is gone
+PASS  rollback: its rate-limit counters are gone
+PASS  rollback: the session-clips bucket is gone
+PASS  rollback: the session-clips policies are gone
+PASS  rollback: school_hubs.city_code and its check are gone
+PASS  rollback: school_hubs has exactly the snapshot columns again (001200 / 001800 can run)
+PASS  rollback: cadets created by claims are kept (operations records)
+PASS  rollback: their guardian_children records are kept
+PASS  rollback: the website layer and registration helpers it used are untouched
+PASS  rollback: the other buckets are kept
+re-apply 20261130002000_passport_tokens.sql after its rollback, then roll it back again (001800 later needs school_hubs without city_code)
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:56: NOTICE:  constraint "school_hubs_city_code_format" of relation "school_hubs" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:92: NOTICE:  policy "passport_tokens_super_admin_all" for relation "public.passport_tokens" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:95: NOTICE:  policy "passport_tokens_hub_staff_read" for relation "public.passport_tokens" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:98: NOTICE:  policy "passport_tokens_parent_read" for relation "public.passport_tokens" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:428: NOTICE:  policy "session_attendance_super_admin_all" for relation "public.session_attendance" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:433: NOTICE:  policy "session_attendance_instructor_insert" for relation "public.session_attendance" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:444: NOTICE:  policy "session_attendance_instructor_update" for relation "public.session_attendance" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:459: NOTICE:  policy "session_attendance_hub_staff_read" for relation "public.session_attendance" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:462: NOTICE:  policy "session_attendance_parent_read" for relation "public.session_attendance" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:473: NOTICE:  policy "session-clips instructor insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:479: NOTICE:  policy "session-clips instructor update" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:490: NOTICE:  policy "session-clips hub staff read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:496: NOTICE:  policy "session-clips parent read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:501: NOTICE:  policy "session-clips super admin all" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:527: NOTICE:  policy "stall_cameras_super_admin_all" for relation "public.stall_cameras" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:530: NOTICE:  policy "stall_cameras_hub_staff_read" for relation "public.stall_cameras" does not exist, skipping
+psql:supabase/live/migrations/20261130002000_passport_tokens.sql:533: NOTICE:  policy "stall_cameras_parent_read" for relation "public.stall_cameras" does not exist, skipping
+PASS  passport migration re-applies after its rollback
+the registration rollback must refuse while ADMISSIONS accounts exist
+PASS  registration rollback refuses while ADMISSIONS accounts exist
+apply rollback of the registration layer (twice)
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:12: NOTICE:  function public.ingest_payment_event(text,text,text,text,pg_catalog.int4) does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:13: NOTICE:  function public.application_activate_account(uuid,text,uuid) does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:14: NOTICE:  function public.application_enrol(uuid) does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:15: NOTICE:  type "public.application_status" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:16: NOTICE:  function public.application_withdraw(uuid) does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:17: NOTICE:  function public.application_submit(uuid,text) does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:19: NOTICE:  policy "application-documents owner insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:20: NOTICE:  policy "application-documents owner or reviewer read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:21: NOTICE:  policy "application-documents owner delete" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:25: NOTICE:  column "application_id" of relation "payment_records" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:26: NOTICE:  column "invoice_number" of relation "payment_records" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:27: NOTICE:  column "amount_paise" of relation "payment_records" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:28: NOTICE:  column "paid_at" of relation "payment_records" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:29: NOTICE:  column "refunded_paise" of relation "payment_records" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:30: NOTICE:  column "application_id" of relation "consent_records" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:32: NOTICE:  relation "public.guardian_children" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:33: NOTICE:  table "notification_log" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:34: NOTICE:  table "payment_events" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:35: NOTICE:  table "enrollments" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:36: NOTICE:  table "application_documents" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:37: NOTICE:  table "application_events" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:38: NOTICE:  table "applications" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:39: NOTICE:  table "guardian_children" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:40: NOTICE:  table "programs" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:41: NOTICE:  type "public.application_status" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:42: NOTICE:  function app_private.application_stamp() does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:43: NOTICE:  type "public.application_status" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:44: NOTICE:  type "public.application_kind" does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:45: NOTICE:  function app_private.is_admissions() does not exist, skipping
+psql:supabase/live/rollback/20261104001400_registration_admissions_rollback.sql:46: NOTICE:  function app_private.is_super_admin() does not exist, skipping
+PASS  rollback: the registration tables are gone
+PASS  rollback: the added payment and consent columns are gone
+PASS  rollback: the role check is back to five roles
+PASS  rollback: the cadet created by enrolment is kept
+PASS  rollback: the bucket is gone once empty
+PASS  rollback: sign-up still makes a PARENT
+apply rollback of the website layer
+PASS  rollback: website tables removed
+PASS  rollback: website RPCs removed
+PASS  rollback: operations tables and rows intact
+PASS  rollback: mirrored operations rows kept
+PASS  after layer rollback: the website limiter is gone
+PASS  after layer rollback: anon still cannot read stall-cam links
+PASS  after layer rollback: anon still reads safe horse columns
+PASS  after layer rollback: anon still cannot read revenue shares
+PASS  after layer rollback: anon still cannot read achievements
+PASS  after layer rollback: checks still apply
+PASS  after layer rollback: anon inserts keep working, the rate limit fails open (6 of 6)
+the media library rollback is harmless after the layer rollback (no media_assets left)
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:18: NOTICE:  policy "bsah-media staff read" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:19: NOTICE:  policy "bsah-media staff insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:20: NOTICE:  policy "bsah-media staff update" for relation "storage.objects" does not exist, skipping
+psql:supabase/live/rollback/20261029001300_bsah_media_library_rollback.sql:21: NOTICE:  policy "bsah-media staff delete" for relation "storage.objects" does not exist, skipping
+apply 20261117001800_authenticated_read_hardening.sql (twice); it must refuse to run before 001200
+psql:supabase/live/migrations/20261117001800_authenticated_read_hardening.sql:45: NOTICE:  policy "parent_own_achievements" for relation "public.achievements" does not exist, skipping
+psql:supabase/live/migrations/20261117001800_authenticated_read_hardening.sql:48: NOTICE:  policy "hub_staff_achievements" for relation "public.achievements" does not exist, skipping
+psql:supabase/live/migrations/20261117001800_authenticated_read_hardening.sql:54: NOTICE:  policy "visible_session_skills" for relation "public.session_skills" does not exist, skipping
+psql:supabase/live/migrations/20261117001800_authenticated_read_hardening.sql:60: NOTICE:  policy "parent_assigned_horses" for relation "public.equine_fleet" does not exist, skipping
+psql:supabase/live/migrations/20261117001800_authenticated_read_hardening.sql:63: NOTICE:  policy "hub_staff_horses" for relation "public.equine_fleet" does not exist, skipping
+psql:supabase/live/migrations/20261117001800_authenticated_read_hardening.sql:44: NOTICE:  policy "public_read_achievements" for relation "public.achievements" does not exist, skipping
+psql:supabase/live/migrations/20261117001800_authenticated_read_hardening.sql:53: NOTICE:  policy "read_session_skills" for relation "public.session_skills" does not exist, skipping
+after
+PASS  S7 stranger: achievements of other children are hidden
+PASS  S7 stranger: session skills are hidden
+PASS  S7 stranger: horses are hidden
+PASS  S7 stranger: hub rows still list (the enrolment form needs them)
+PASS  S7 stranger: hub names and slugs readable
+PASS  S7 stranger: revenue share is refused
+PASS  S7 stranger: hub contact e-mail is refused
+PASS  S7 stranger: select * on hubs is refused (no column leaks through *)
+PASS  S7 parent: own child's achievement
+PASS  S7 parent: own child's session skills
+PASS  S7 parent: only the horse assigned to their child
+PASS  S7 parent: that horse's stall camera
+PASS  S7 school admin: own hub's achievements
+PASS  S7 instructor: own hub's horse, not the other hub's
+PASS  S7 groom: own hub's horse, not the other hub's
+PASS  S7 instructor: skills of their own sessions
+PASS  S7 groom: no achievements (not an academic role)
+PASS  S7 super admin: every horse
+PASS  S7 super admin: every achievement
+PASS  S7 anon: active horses still listed
+PASS  S7 anon: microchip still hidden (001200)
+PASS  S7 anon: achievements still refused (001200)
+PASS  S7 instructor: can still add a session skill
+apply rollback of the signed-in read hardening (twice)
+psql:supabase/live/rollback/20261117001800_authenticated_read_hardening_rollback.sql:7: NOTICE:  policy "public_read_achievements" for relation "public.achievements" does not exist, skipping
+psql:supabase/live/rollback/20261117001800_authenticated_read_hardening_rollback.sql:11: NOTICE:  policy "read_session_skills" for relation "public.session_skills" does not exist, skipping
+psql:supabase/live/rollback/20261117001800_authenticated_read_hardening_rollback.sql:5: NOTICE:  policy "parent_own_achievements" for relation "public.achievements" does not exist, skipping
+psql:supabase/live/rollback/20261117001800_authenticated_read_hardening_rollback.sql:6: NOTICE:  policy "hub_staff_achievements" for relation "public.achievements" does not exist, skipping
+psql:supabase/live/rollback/20261117001800_authenticated_read_hardening_rollback.sql:10: NOTICE:  policy "visible_session_skills" for relation "public.session_skills" does not exist, skipping
+psql:supabase/live/rollback/20261117001800_authenticated_read_hardening_rollback.sql:14: NOTICE:  policy "parent_assigned_horses" for relation "public.equine_fleet" does not exist, skipping
+psql:supabase/live/rollback/20261117001800_authenticated_read_hardening_rollback.sql:15: NOTICE:  policy "hub_staff_horses" for relation "public.equine_fleet" does not exist, skipping
+rolled-back
+PASS  S7 rollback: a stranger reads every achievement again
+PASS  S7 rollback: a stranger reads every horse again
+PASS  S7 rollback: a stranger reads revenue share again
+PASS  S7 rollback: no column-level grants left on school_hubs for authenticated
+PASS  S7 rollback: the horse list policy is for everyone again
+with 001200 rolled back, the signed-in hardening refuses to run
+PASS  signed-in hardening refuses to run before 001200
+---- 640 passed, 0 failed
+exit 0

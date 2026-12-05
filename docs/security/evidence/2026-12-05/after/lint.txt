@@ -1,0 +1,42 @@
+
+> blackstallion-website@0.1.0 lint
+> eslint
+
+
+components/sections/fleet/FleetCovenantCanvas.tsx
+  96:26  warning  'scrollProgress' is defined but never used  @typescript-eslint/no-unused-vars
+
+components/sections/home/Matrix.tsx
+   700:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+   729:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  1104:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+tools/qa-marwari/base_2x.mjs
+  6:59  warning  'camOff' is defined but never used  @typescript-eslint/no-unused-vars
+
+tools/qa-marwari/base_desktop.mjs
+   4:36  warning  'SCRATCH' is defined but never used        @typescript-eslint/no-unused-vars
+   5:77  warning  'hideDevChrome' is defined but never used  @typescript-eslint/no-unused-vars
+  23:7   warning  'log' is assigned a value but never used   @typescript-eslint/no-unused-vars
+
+tools/qa-marwari/base_tod.mjs
+  15:9  warning  'lum' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+tools/qa-marwari/lifecycle_switching.mjs
+  10:7  warning  'sharp' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  43:9  warning  'glb' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  44:9  warning  'gait' is assigned a value but never used   @typescript-eslint/no-unused-vars
+  81:9  warning  'msaa' is assigned a value but never used   @typescript-eslint/no-unused-vars
+
+tools/qa-marwari/loadtime.mjs
+  50:13  warning  'stageJs' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+tools/qa-marwari/perf.mjs
+  6:19  warning  'openStage' is defined but never used  @typescript-eslint/no-unused-vars
+
+tools/qa-marwari/stage.mjs
+  61:15  warning  'P' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 16 problems (0 errors, 16 warnings)
+
+lint exit 0

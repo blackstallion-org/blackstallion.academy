@@ -1,3 +1,4 @@
+import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { AUTH_COOKIE_OPTIONS, supabaseConfig } from "@/lib/supabase/rest";

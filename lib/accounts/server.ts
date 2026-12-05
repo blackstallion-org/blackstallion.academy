@@ -1,3 +1,4 @@
+import "server-only";
 import { redirect } from "next/navigation";
 import { fetchStaffProfile, isStaffRole } from "@/lib/auth/admin";
 import { isMemberKind, type MemberKind, type MemberStatus } from "@/lib/accounts/kinds";

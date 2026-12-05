@@ -11,6 +11,8 @@
  * Every send carries an Idempotency-Key so a retried request never sends a duplicate. Logs never include addresses
  * or message content.
  */
+import { outboundUrl, RESEND_HOSTS } from "@/lib/env";
+
 export type EmailMessage = { to: string[]; subject: string; html: string; text: string; replyTo?: string; idempotencyKey: string; tag: string };
 export type SendResult = { ok: true; id: string } | { ok: false; reason: "not_configured" | "rejected" | "network"; status?: number };
 
@@ -26,7 +28,7 @@ export async function sendEmail(message: EmailMessage, fetchImpl: typeof fetch =
   const to = message.to.map((a) => a.trim()).filter(Boolean);
   if (!to.length) return { ok: false, reason: "not_configured" };
   try {
-    const res = await fetchImpl(process.env.RESEND_API_URL || "https://api.resend.com/emails", {
+    const res = await fetchImpl(outboundUrl("RESEND_API_URL", process.env.RESEND_API_URL, "https://api.resend.com/emails", RESEND_HOSTS), {
       method: "POST",
       headers: {
         "content-type": "application/json",

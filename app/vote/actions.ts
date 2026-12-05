@@ -6,6 +6,7 @@ import { consumeRateLimit } from "@/lib/security/rate-limit";
 import { verifyTurnstile } from "@/lib/security/turnstile";
 import { restHeaders, supabaseConfig } from "@/lib/supabase/rest";
 import { forwardToFormspree } from "@/lib/leads/formspree";
+import { webhookUrl } from "@/lib/env";
 
 /**
  * The student vote (/vote, owner, 1 Dec 2026). Anonymous: the vote, a school, a city and an optional class; no name, e-mail
@@ -54,7 +55,7 @@ export async function submitVote(_prev: VoteState, formData: FormData): Promise<
   if (!parsed.success || Object.keys(errors).length) return { ok: false, status: "invalid", message: "Please check the highlighted fields.", errors, values };
 
   const supabase = supabaseConfig();
-  const hook = process.env.LEAD_WEBHOOK_URL;
+  const hook = webhookUrl("LEAD_WEBHOOK_URL", process.env.LEAD_WEBHOOK_URL);
   const formspree = process.env.FORMSPREE_ENDPOINT;
   if (!(supabase?.url && supabase.publishable) && !hook && !formspree) {
     return { ok: false, status: "not_configured", message: "Your vote is valid but was NOT counted: online voting is not connected yet. Please try again soon.", values };
@@ -76,7 +77,7 @@ export async function submitVote(_prev: VoteState, formData: FormData): Promise<
     try {
       const res = await fetch(`${supabase.url}/rest/v1/rpc/submit_school_vote`, {
         method: "POST",
-        headers: restHeaders(supabase.publishable),
+        headers: restHeaders(supabase.secret ?? supabase.publishable),
         body: JSON.stringify({ p_vote: vote === "yes", p_school: school, p_city: city, p_class: classLevel || null, p_attribution: attribution, p_idempotency_key: idem }),
         signal: AbortSignal.timeout(8000),
       });

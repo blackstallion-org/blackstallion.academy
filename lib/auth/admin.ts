@@ -1,3 +1,4 @@
+import "server-only";
 import { redirect } from "next/navigation";
 import { needsSecondFactor } from "@/lib/auth/mfa";
 import { createSupabaseServerClient } from "@/lib/supabase/server";

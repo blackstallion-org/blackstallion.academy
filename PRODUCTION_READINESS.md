@@ -6,6 +6,25 @@ nothing is claimed live that was not observed. No credential appears in this fil
 Status words: **Complete** (works in the intended environment, evidence below) · **Partial** · **Blocked** (needs an
 external account or approval) · **Deferred** (excluded from launch scope by instruction) · **Not started**.
 
+## 0. Security update, 5 December 2026 (newer than the sections below)
+
+Full security audit on branch `security/audit-2026-12-05` (details, tests and remaining risks: `docs/security/SECURITY-AUDIT.md` §0).
+
+- **Live database, applied with the owner's approval:** `001600` (document storage follows the application status), `001800`
+  (signed-in accounts no longer read horse microchips and camera links, hub terms or other families' records: S7 closed), `001900`
+  (one pending payment order per application) and `002200` (the database itself requires the staff second factor once a staff account
+  has one; visitors can no longer set workflow columns on the intake tables; media bucket limits). The never-used seed accounts are banned (S8).
+- **Prepared, not applied:** `002300` (lead-intake and rate-limit functions for the server only). Apply after this branch is in production
+  **and** `SUPABASE_SECRET_KEY` is set there.
+- **Still not on the live database (other sessions' feature work):** `001300` and `001700` (media library, gallery feed), `002000` and
+  `002100` (passport tokens, school votes); until they are applied the `/gallery` feed does not load, and `/p/<token>` and `/vote` run on their fallbacks.
+- **Code:** outbound API and webhook addresses restricted, sign-in rate limits fail closed, applications search sanitised, database
+  messages allow-listed, `server-only` on every secret-reading module, start-up environment check, unused 3D packages removed.
+- **Tests:** `npm test` 555 / 555, SQL 235 + 640 + 683, lint, types, build, bundle scan, `npm audit` 0.
+- **Verdict for the security gate: conditional GO.** It waits on two owner actions: confirming the 23 Oct key rotation (S9), and every
+  staff account enrolling an authenticator at `/admin/mfa` (the database check applies per account once it has one). Then come the merge,
+  `SUPABASE_SECRET_KEY` and `002300`. Also for the owner: leaked-password protection, branch protection, Turnstile, backups.
+
 ## 1. Verdict
 
 - **Verified website readiness: 82.5 % (weighted, §3; 100 % is not claimed).** The score is flat against the previous
