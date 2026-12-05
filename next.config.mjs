@@ -41,9 +41,8 @@ const MEDIA_BASE = parseMediaBase(process.env.NEXT_PUBLIC_MEDIA_BASE_URL);
 const MEDIA_BASE_URL = MEDIA_BASE ? new URL(MEDIA_BASE) : null;
 // Higgsfield CDN media, plus the project's Supabase Storage for images uploaded through the staff console (and the media bucket).
 const MEDIA = [...new Set(["https://d8j0ntlcm91z4.cloudfront.net", "https://d2ol7oe51mr4n9.cloudfront.net", "https://images.higgs.ai", SUPABASE_ORIGIN, MEDIA_BASE_URL?.origin].filter(Boolean))];
-// Spline hosts the 3D scene on /science (components/ui/splite.tsx): the scene file and its textures come from prod/assets,
-// and the runtime fetches two WebAssembly files of its own. unpkg is narrowed to Spline's own packages by path.
-const SPLINE = ["https://prod.spline.design", "https://assets.spline.design", "https://cdn.spline.design", "https://unpkg.com/@splinetool/"];
+// 5 Dec 2026 (security audit): the Spline 3D scene component and its package were unused and are gone, and with them the four
+// Spline / unpkg origins this policy allowed for images and connections.
 // MapTiler serves the satellite map on /schools (style, tiles, glyphs, sprites and its logo) from this one origin.
 const MAPTILER = "https://api.maptiler.com";
 const csp = [
@@ -51,10 +50,10 @@ const csp = [
   `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://checkout.razorpay.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
-  `img-src 'self' data: blob: ${MEDIA.join(" ")} ${SPLINE.join(" ")} ${MAPTILER}`,
-  // `data:` because the robot's face on /command is a video texture that Spline inlines in the scene file (its dotted eyes); media cannot run code.
+  `img-src 'self' data: blob: ${MEDIA.join(" ")} ${MAPTILER}`,
+  // `data:` was added for an inlined video texture in the former Spline scene; kept because media cannot run code.
   `media-src 'self' blob: data: ${MEDIA.join(" ")}`,
-  `connect-src 'self' blob: data: ${MEDIA.join(" ")} ${SPLINE.join(" ")} ${MAPTILER} https://challenges.cloudflare.com https://api.razorpay.com https://lumberjack.razorpay.com${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self' blob: data: ${MEDIA.join(" ")} ${MAPTILER} https://challenges.cloudflare.com https://api.razorpay.com https://lumberjack.razorpay.com${isDev ? " ws: wss:" : ""}`,
   "worker-src 'self' blob:",
   // Razorpay Checkout (the enrolment fee) loads its script from checkout.razorpay.com and opens its own frame.
   // 29 Nov 2026: the YouTube film on /legend was replaced by the self-hosted Marwar Journey, so youtube-nocookie left frame-src.

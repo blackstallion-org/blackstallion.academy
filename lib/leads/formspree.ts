@@ -1,3 +1,4 @@
+import "server-only";
 /**
  * Formspree forwarding (server side). The site's forms are React server actions with server validation, consent,
  * de-duplication and Supabase storage, so the Formspree React hook (`@formspree/react`, client-side) would bypass all

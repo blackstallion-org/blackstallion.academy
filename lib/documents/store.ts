@@ -1,3 +1,4 @@
+import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { buildMouPdf, mouDraftSchema } from "@/lib/documents/mou-pdf";
 import { objectPath } from "@/lib/storage/validate";

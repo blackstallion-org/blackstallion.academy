@@ -9,6 +9,7 @@ import { emailConfigured, sendEmail } from "@/lib/email/resend";
 import { gateTitle, leadNotification, leadReceipt } from "@/lib/email/templates";
 import { forwardToFormspree } from "@/lib/leads/formspree";
 import { storeMouDraftForLead } from "@/lib/documents/store";
+import { webhookUrl } from "@/lib/env";
 
 /**
  * Lead capture for every form on the site (contact gates, hub enquiries, MOU requests).
@@ -166,8 +167,10 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
   const ip = await clientKey();
   const supabase = supabaseConfig();
   const supabaseUrl = supabase?.url;
-  const supabaseKey = supabase?.publishable;
-  const hook = process.env.LEAD_WEBHOOK_URL;
+  // The server's own key when it has one (security audit, 5 Dec 2026): the intake function is then not needed by the public
+  // key at all, and 20261205002300 can take it away from anonymous callers. The public key keeps working until then.
+  const supabaseKey = supabase?.secret ?? supabase?.publishable;
+  const hook = webhookUrl("LEAD_WEBHOOK_URL", process.env.LEAD_WEBHOOK_URL);
   const formspree = process.env.FORMSPREE_ENDPOINT;
   const mail = emailConfigured() && Boolean(process.env.LEAD_NOTIFY_EMAIL);
   if (!(supabaseUrl && supabaseKey) && !hook && !formspree && !mail) {

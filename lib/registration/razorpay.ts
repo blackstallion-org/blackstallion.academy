@@ -1,9 +1,12 @@
+import "server-only";
 /**
  * Razorpay over its REST API (no SDK). Server only.
  *   RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET  create orders (Basic auth); the key id is also given to Checkout in the browser.
  *   RAZORPAY_WEBHOOK_SECRET              verifies webhook signatures (lib/payments/core.ts verifyWebhookSignature).
  * Nothing here can mark a payment paid: only the verified webhook does (app/api/payments/razorpay/route.ts).
  */
+import { outboundUrl, RAZORPAY_HOSTS } from "@/lib/env";
+
 export function razorpayConfigured(): boolean {
   return Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET && process.env.RAZORPAY_WEBHOOK_SECRET);
 }
@@ -19,7 +22,7 @@ export async function createRazorpayOrder(
   if (!id || !secret) return { ok: false, reason: "not_configured" };
   if (!Number.isInteger(input.amountPaise) || input.amountPaise < 100) return { ok: false, reason: "rejected" };
   try {
-    const res = await fetchImpl(process.env.RAZORPAY_API_URL || "https://api.razorpay.com/v1/orders", {
+    const res = await fetchImpl(outboundUrl("RAZORPAY_API_URL", process.env.RAZORPAY_API_URL, "https://api.razorpay.com/v1/orders", RAZORPAY_HOSTS), {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}` },
       body: JSON.stringify({ amount: input.amountPaise, currency: "INR", receipt: input.receipt.slice(0, 40), notes: input.notes }),

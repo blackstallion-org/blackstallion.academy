@@ -3,7 +3,8 @@ import { createHash, createHmac, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 
-const source = readFileSync(new URL('../lib/security/trustee.ts', import.meta.url), 'utf8');
+// The module is server-only; that marker is resolved by Next, not by this data: URL import, so it is dropped here.
+const source = readFileSync(new URL('../lib/security/trustee.ts', import.meta.url), 'utf8').replace(/^import "server-only";\n/m, '');
 const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } });
 const security = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
 const secret = randomBytes(48).toString('hex');
