@@ -46,6 +46,8 @@ jobs:
         run: npm test
       - name: Production build
         run: npm run build
+      - name: Browser bundle secret scan (security audit, 5 Dec 2026)
+        run: node scripts/security-bundle-scan.mjs
       - name: Dependency audit (production, high and above)
         run: npm audit --omit=dev --audit-level=high
 
@@ -64,6 +66,8 @@ jobs:
         run: bash supabase/tests/run.sh
       - name: Live operations replica tests (supabase/live)
         run: bash supabase/live/tests/run.sh
+      - name: Live project, as applied (5 Dec 2026 chain, each step twice, rollbacks, 002300 rehearsal)
+        run: bash supabase/live/tests/run_as_applied.sh
       - name: Backup and restore rehearsal (supabase/live; the procedure in docs/DEPLOYMENT_RUNBOOK.md section 8)
         run: bash supabase/live/tests/backup_restore_rehearsal.sh
 
