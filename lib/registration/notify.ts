@@ -1,3 +1,4 @@
+import "server-only";
 import { emailConfigured, sendEmail } from "@/lib/email/resend";
 import { esc, shell } from "@/lib/email/templates";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";

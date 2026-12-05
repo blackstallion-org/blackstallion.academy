@@ -1,6 +1,6 @@
 # BSAH production security audit
 
-4 Nov 2026 · working tree of `claude/site-refinement-2026-11-02` · architecture and inventory: `01-architecture-audit.md`.
+Latest pass: **5 Dec 2026 (§0)**. Previous pass: 4 Nov 2026 · working tree of `claude/site-refinement-2026-11-02` · architecture and inventory: `01-architecture-audit.md`.
 Earlier audit (24 Oct, findings S1 to S18): `docs/SECURITY_AUDIT.md`; its open items were re-checked here and keep their S numbers.
 
 **Limits of this audit.** The Supabase account connected to this session cannot reach the BSAH project (`tgwadczrfbljnepoaqtb`; it
@@ -8,6 +8,83 @@ lists two unrelated projects, which were not touched), so the live schema, polic
 only from the outside: read-only anonymous REST and Storage requests with the public key, printing status codes, row counts and
 column names (never values). Vercel environment settings were not readable. No account was created, no record was written, and no
 real payment was attempted.
+
+## 0. Full audit and hardening, 5 Dec 2026 (latest)
+
+Branch `security/audit-2026-12-05`, cut from `main` at `c49d5b1`. Command output before and after the changes is in
+`docs/security/evidence/2026-12-05/baseline/` and `.../after/`. Every check of the live system was read-only except the database changes
+the owner approved on 5 Dec (listed below). Probe output, account details and catalog dumps stay out of this public repository and
+went to the owner directly. Sections 1 to 6 are the 4 Nov pass, kept for history; their statuses are updated in §0.4.
+
+### 0.1 Found and fixed
+
+| ID | Sev. | Area | Problem | Fix | Test | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| D-01 | High | live database | the database did not check the second factor that the staff console requires | `20261205002200`: the website staff helpers require an `aal2` session once the account has a verified factor (Supabase's documented pattern; nobody is locked out) | `supabase/live/tests/95_security_hardening_tests.sql` via `run_as_applied.sh` | **Applied live; takes effect for each staff account when it enrols an authenticator** (gate condition, §0.5) |
+| S7 | High | live database | any signed-in account read horse microchip ids and camera links, hub revenue shares and contact e-mails, every child's achievements and session skills | `20261117001800_authenticated_read_hardening.sql` | replica stage 90 | **Fixed, applied live** |
+| S8 | High | live Auth | never-used seed accounts, one with SUPER_ADMIN | banned (reversible); nothing deleted | catalog check after the change | **Fixed live** |
+| D-02 | Medium | live database | visitors inserting into the three public intake tables could also set the workflow column (an MOU signed, an appointment confirmed, a lead converted) | `20261205002200`: restrictive insert policies hold those columns at their defaults | stage 95 | **Fixed, applied live** |
+| M4 | Medium | live database | an application could hold several pending payment orders | `20261118001900_payment_order_guard.sql` | replica stage 78 | **Fixed, applied live** |
+| F-10 | Low | live storage | applicants could change files behind a submitted application | `20261104001600_application_documents_storage_status.sql` | replica stages 76, 77 | **Fixed, applied live** |
+| D-03 | Low | live database | two trigger functions without a fixed `search_path` (advisor 0011); public media bucket without size and type limits | `20261205002200` | stage 95; advisors re-run | **Fixed, applied live** |
+| C-01 | Medium | outbound calls | `RESEND_API_URL` / `RAZORPAY_API_URL` overrides would have sent the API keys to any host; webhook and stream URLs accepted plain http and embedded credentials | `lib/env.ts`: API keys go to the official hosts only (a loopback test receiver outside production); webhooks need https (or a loopback receiver, which never leaves the machine) and no credentials, otherwise they are not called | `tests/security-env.test.mjs` | **Fixed (code)** |
+| C-02 | Medium | rate limiting | sign-in, sign-up and SMS limits fell back to each server instance's memory when the shared limiter failed, multiplying the limits | those kinds now refuse while the shared limiter is down; a configuration answer (401/403/404) is logged and never locks anyone out | `tests/security-rate-limit.test.mjs` | **Fixed (code)** |
+| C-03 | Low | admin search | the applications search term went into a PostgREST `or()` filter unsanitised (staff only; RLS still applied) | `sanitizeSearchTerm` + `applicationSearchFilter`; a test forbids raw `.or()` strings anywhere | `tests/security-input.test.mjs` | **Fixed (code)** |
+| C-04 | Low | error messages | raw database messages (SQLSTATE 22023) were shown to people | allow-list of the registration functions' own sentences; anything else is generic | `tests/security-input.test.mjs` | **Fixed (code)** |
+| C-05 | Low | secret handling | 14 modules that read server secrets could be imported by client code without a build error | `import "server-only"`; a test requires it of every module that reads a secret name | `tests/security-env.test.mjs` | **Fixed (code)** |
+| C-06 | Low | configuration | no check of the environment at start-up | `lib/env.ts` `checkEnv()` from `instrumentation.ts`: logs public secret names, a secret key in a public variable, non-https or credentialed URLs, short secrets, MFA switched off in production (logs only; unsafe values are refused where they are used) | `tests/security-env.test.mjs` | **Fixed (code)** |
+| C-07 | Low | supply chain | unused `@splinetool/react-spline` and `ogl` (9 packages), their dead components, and two third-party origins in the CSP | removed | `tests/security-config.test.mjs` | **Fixed (code)** |
+| C-08 | Low | search engines | robots.txt did not exclude the private, token and API paths | disallow list | `tests/security-config.test.mjs` | **Fixed (code)** |
+| C-09 | Info | dev dependencies | one low advisory (`minimatch`, ESLint chain) | `npm audit fix` within range | `npm audit`: 0 | **Fixed** |
+| C-10 | Info | CI | no scan of the browser bundle for secrets; the live migration order was not tested in CI | `scripts/security-bundle-scan.mjs` after the build; `run_as_applied.sh` in the database job | CI | **Fixed** |
+
+Prepared, **not applied**: `20261205002300_rpc_execute_revoke.sql` takes the lead-intake and rate-limit functions away from visitors
+(advisor 0028). The code on this branch already calls them with the server's secret key; apply the file only after this branch is the
+production deployment **and** `SUPABASE_SECRET_KEY` is set there (its header lists the check). Rollback and replica test (stage 96) ready.
+
+### 0.2 Tests executed on 5 Dec (all on this branch)
+
+| Suite | Result |
+| --- | --- |
+| `npm test` | **555 / 555** (516 existing + 39 new in `tests/security-{authz-coverage,env,rate-limit,input,config}.test.mjs`) |
+| Mutation check | removing `requireStaff` from one staff action makes `security-authz-coverage` fail (restored) |
+| `npm run lint` / `typecheck` / `build` | 0 errors (16 warnings, as at baseline) / pass / pass |
+| Bundle secret scan | 181 browser-facing files, 0 findings; a planted fake build is caught (exit 1) |
+| `supabase/tests/run.sh` | 235 / 235 |
+| `supabase/live/tests/run.sh` | 640 / 640 |
+| `supabase/live/tests/run_as_applied.sh` | 683 / 683 (live migration order, each step twice, rollbacks, the 002300 rehearsal including the server's calls before and after it); also green in CI on PostgreSQL 16 |
+| `npm audit` | 0 vulnerabilities (production and all) |
+| Live read-only probe (`scripts/security-live-probe.mjs`) | database and storage as a visitor: 45 / 45. The site checks were challenged by Vercel's bot protection for scripted clients (reported as blocked, not passed) and were then run from a real browser: private pages redirect to sign-in, environment, git and configuration files and `/dev/*` answer 404, the camera-token route refuses, the health check returns status fields only |
+| Supabase security advisors | re-run after the changes: only the items in §0.3 remain |
+| Screenshots 390 / 1440 px | `/science`, `/command`, `/admin/login` (and `/admin/applications` signed out), reduced motion and keyboard focus checked; no CSP violations in the console |
+| Secret scan | gitleaks over the full history and over every object of the old local store: every match is a synthetic test value or the passport alphabet constant. Untracked local folders: nothing, apart from build tokens in a git-ignored local Vercel build output that was never committed |
+
+### 0.3 Remaining risks (owner)
+
+1. **S9**: confirm the Resend and Supabase secret keys pasted on 23 Oct were rotated, or rotate them now.
+2. **S15 / F-14**: the repository is public and `main` has no branch protection.
+3. Supabase Auth settings: leaked-password protection is off and only one MFA method is enabled (advisors). Staff authenticator enrolment: §0.5.
+4. Vercel environment (not readable from this session): set `SUPABASE_SECRET_KEY` for production, then apply `20261205002300`.
+5. Operations-app tables: policy changes there need the operations apps' contract (owner decision; details in the owner's report).
+6. The remaining advisor 0028 / 0029 items are reviewed in the owner's report; `verify_passport` is public by design.
+7. Turnstile keys (S11), backups (S13), CSP `unsafe-inline` (F-08, accepted).
+8. The live migrations were applied through the SQL API, so Supabase's migration history does not list them; the files' headers record it.
+
+### 0.4 Status of the earlier findings
+
+S3, S4, S5 closed by 001200 (applied before this pass); S7, S8, F-10 closed today; S16: the console requires MFA in production on `main`, and the database
+check takes effect per account on enrolment (§0.5); F-09 closed on `main` (refunds keyed by the signed refund id); F-14 SHA pins done, branch protection open; F-15 now 0
+advisories; F-12 still mitigated (the start-up check warns when `NEXT_PUBLIC_SITE_URL` is missing or not https); F-13 (`*` CORS header added by
+Vercel's edge, without credentials) still not applicable: the application itself sends no CORS header (checked on a local production build).
+Open: S9, S11, S13, S15, F-08 (accepted).
+
+### 0.5 Release gate: **conditional GO**
+
+No Critical is open. Two conditions remain, both with the owner: **S9** (credential rotation not confirmed) and **every staff account enrols
+an authenticator** at `/admin/mfa` (D-01 binds an account only once it has a verified factor). Order: confirm S9 → staff enrol → merge this
+branch (CI green) → check the production deployment → set `SUPABASE_SECRET_KEY` → apply `20261205002300` → re-run the probe.
+Not verified in this pass (counted as blocked, not passed): a signed-in run of `/admin/applications` in a browser, auth-cookie flags on a real
+session, two-account isolation on the live project (replica only), and the Vercel environment settings.
 
 ## 1. Findings
 

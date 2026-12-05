@@ -2558,3 +2558,11 @@ progress in another session. Not tested: Safari and a real phone.
     fitted and checked clean): `media/school-partnership-v2` and `media/bg-charge-v2`, WebP + AVIF, 928x1152.
   - The circuit band has its own new key `homeCircuitCadet` (frame now square, so the whole rider shows); `bgCharge` stays on /tournaments, whose caption
     describes a lance at the peg. Checked at 1440 and 390 px. Lint 0 errors, types, 516 tests, e2e 28/28.
+- [x] **Session 5 Dec 2026 · Full security audit and production hardening** (owner: "make it production"; branch `security/audit-2026-12-05`).
+  - Re-audited `main`; fixes in code (outbound URL allow-lists, rate limiter fails closed for sign-in kinds, sanitised applications search,
+    allow-listed database messages, `server-only` on 14 modules, `lib/env.ts` start-up check, Spline/ogl removed with their CSP origins, robots).
+  - Live database (owner approved): 001600, 001800, 001900 and the new 002200 applied; seed accounts banned; 002300 prepared for after the deploy.
+  - New tests: `tests/security-{authz-coverage,env,rate-limit,input,config}.test.mjs` (39), `supabase/live/tests/95`, `96`, `run_as_applied.sh`,
+    `scripts/security-bundle-scan.mjs` (CI) and `scripts/security-live-probe.mjs` (read-only, output kept out of the repo).
+  - `npm test` 555/555, SQL 235/640/683, lint 0 errors, types, build, bundle scan clean, `npm audit` 0. Screenshots at 390 and 1440 of
+    `/science`, `/command` and `/admin/login`; reduced motion and focus checked. Report: `docs/security/SECURITY-AUDIT.md` §0.

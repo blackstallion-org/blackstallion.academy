@@ -1,4 +1,6 @@
--- Signed-in read hardening (security audit S7 / H1, written 17 Nov 2026). NOT APPLIED ANYWHERE.
+-- Signed-in read hardening (security audit S7 / H1, written 17 Nov 2026).
+-- APPLIED to the live project on 5 Dec 2026 (owner's approval, security audit; through the SQL API, so it is not listed in
+-- Supabase's migration history).
 -- Apply only with the owner's approval, AFTER 20261023001200_anon_privacy_hardening.sql (this file refuses to run before it).
 -- Rollback: supabase/live/rollback/20261117001800_authenticated_read_hardening_rollback.sql. Replica test: tests/run.sh (stage 90).
 --

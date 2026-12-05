@@ -8,8 +8,11 @@ import { restHeaders, supabaseConfig } from "@/lib/supabase/rest";
  *  1. An in-process fixed-window counter. Always on. On serverless hosting each instance keeps its own counts, so
  *     this alone is a speed bump, not a guarantee.
  *  2. The database limiter `public.consume_rate_limit` (supabase/migrations/20261023000700_website_intake.sql),
- *     shared by every instance, used whenever Supabase is configured. If that call fails the in-process limit
- *     still applies; the request is never silently waved through on layer 1's behalf.
+ *     shared by every instance, used whenever Supabase is configured. It is called with the server's secret key when one
+ *     is set (security audit, 5 Dec 2026), so migration 20261205002300 can stop visitors calling it directly.
+ *     If that call fails: the sign-in and sign-up kinds (AUTH_KINDS) are refused, because Supabase Auth shares the outage and
+ *     a password-guessing run must not get the weaker per-instance limit; every other kind keeps the in-process limit.
+ *     A configuration answer (401/403/404: wrong key, function missing or revoked) is logged and never locks anyone out.
  *
  * The client key (usually the forwarded IP) is hashed with a server-only salt before it leaves this module, so the
  * raw address is never stored and a visitor cannot target someone else's bucket.
@@ -81,32 +84,48 @@ export function resetMemoryLimiter() {
 }
 
 type DbConfig = { url?: string; key?: string; fetchImpl?: typeof fetch };
+type Layer = "memory" | "database" | "unavailable";
+
+/** Kinds that guard Supabase Auth (passwords, codes, sign-ups): refused while the shared limiter cannot be reached. */
+export const AUTH_KINDS: ReadonlySet<RateKind> = new Set<RateKind>(["login", "signup", "smssend", "smsphone", "smscheck"]);
+
+function dbUnavailable(kind: RateKind, reason: string): { allowed: boolean; layer: Layer } {
+  console.error(JSON.stringify({ event: "rate_limit.db_unavailable", kind, reason }));
+  return AUTH_KINDS.has(kind) ? { allowed: false, layer: "unavailable" } : { allowed: true, layer: "memory" };
+}
 
 /**
- * Consume one hit for `kind` and `clientKey`. Resolves to { allowed, layer } where layer says which limiter decided.
+ * Consume one hit for `kind` and `clientKey`. Resolves to { allowed, layer } where layer says which limiter decided
+ * ("unavailable": the shared limiter could not be reached and this kind fails closed).
  */
-export async function consumeRateLimit(kind: RateKind, clientKey: string, db: DbConfig = {}): Promise<{ allowed: boolean; layer: "memory" | "database" }> {
+export async function consumeRateLimit(kind: RateKind, clientKey: string, db: DbConfig = {}): Promise<{ allowed: boolean; layer: Layer }> {
   const rule = RATE_RULES[kind];
   const bucket = bucketFor(kind, clientKey);
   if (!consumeMemory(bucket, rule)) return { allowed: false, layer: "memory" };
   // Same settings as every other Supabase call (lib/supabase/rest.ts), including the NEXT_PUBLIC_ names; reading only
   // SUPABASE_URL here silently dropped to the per-instance memory limit when the project used the other names (17 Nov 2026 audit).
-  // A database error still falls back to the memory limit (fail open): the in-memory counter above is always the backstop.
   const config = supabaseConfig();
   const url = db.url ?? config?.url;
-  const key = db.key ?? config?.publishable;
-  if (!url || !key) return { allowed: true, layer: "memory" };
+  const key = db.key ?? config?.secret ?? config?.publishable;
+  if (!url || !key) return { allowed: true, layer: "memory" }; // no database configured (local development): memory only
+  let res: Response;
   try {
-    const res = await (db.fetchImpl ?? fetch)(`${url}/rest/v1/rpc/consume_rate_limit`, {
+    res = await (db.fetchImpl ?? fetch)(`${url}/rest/v1/rpc/consume_rate_limit`, {
       method: "POST",
       headers: restHeaders(key),
       body: JSON.stringify({ p_bucket: bucket, p_limit: rule.limit, p_window_seconds: rule.windowSeconds }),
       signal: AbortSignal.timeout(4000),
     });
-    if (!res.ok) return { allowed: true, layer: "memory" };
-    const body: unknown = await res.json().catch(() => null);
-    return body === false ? { allowed: false, layer: "database" } : { allowed: true, layer: "database" };
   } catch {
+    return dbUnavailable(kind, "network");
+  }
+  if (res.status === 401 || res.status === 403 || res.status === 404) {
+    console.error(JSON.stringify({ event: "rate_limit.db_misconfigured", kind, status: res.status }));
     return { allowed: true, layer: "memory" };
   }
+  if (!res.ok) return dbUnavailable(kind, `status ${res.status}`);
+  const body: unknown = await res.json().catch(() => null);
+  if (body === false) return { allowed: false, layer: "database" };
+  if (body === true) return { allowed: true, layer: "database" };
+  return dbUnavailable(kind, "unexpected answer");
 }

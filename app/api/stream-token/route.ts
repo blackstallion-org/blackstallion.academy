@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { cameraForViewer, signStreamToken, streamKey } from "@/lib/stream/token";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { webhookUrl } from "@/lib/env";
 
 /**
  * "My Stallion Live" playback token (founder's engineering directive, Part 04). It requires a signed-in session. RLS resolves the
@@ -20,7 +21,8 @@ export async function GET(request: Request) {
   const cam = await cameraForViewer(supabase, cadet);
   if ("error" in cam) return Response.json({ error: cam.error }, { status: cam.error === "signin" ? 401 : 404, headers: NO_STORE });
   const signed = signStreamToken(key, { subject: cam.userId, path: cam.path });
-  const base = process.env.STREAM_BASE_URL?.replace(/\/$/, "");
+  // https only in production: the signed viewing token travels in this URL
+  const base = webhookUrl("STREAM_BASE_URL", process.env.STREAM_BASE_URL)?.replace(/\/$/, "");
   return Response.json(
     { ...signed, hls: base ? `${base}/${cam.path}/index.m3u8?jwt=${signed.token}` : null, whep: base ? `${base}/${cam.path}/whep` : null },
     { headers: NO_STORE },

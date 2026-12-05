@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { formatDateTimeIST } from "@/lib/admin/present";
 import { APPLICATION_KINDS, APPLICATION_STATUSES, KIND_INFO, STATUS_INFO, type ApplicationKind, type ApplicationStatus } from "@/lib/registration/model";
 import { requireAdmissions } from "@/lib/registration/server";
+import { applicationSearchFilter, sanitizeSearchTerm } from "@/lib/admin/filters";
 import { AdminShell } from "../AdminShell";
 import { EmptyState, FilterForm, LoadError, PageHeading, SelectFilter, TableRegion, TextFilter, td, th } from "../ui";
 
@@ -15,12 +16,12 @@ export default async function ApplicationsPage({ searchParams }: PageProps<"/adm
   const sp = await searchParams;
   const kind = APPLICATION_KINDS.find((k) => k === one(sp.kind));
   const status = APPLICATION_STATUSES.find((s) => s === one(sp.status));
-  const q = (one(sp.q) ?? "").trim().slice(0, 80).replace(/[%,()]/g, "");
+  const q = sanitizeSearchTerm(one(sp.q)) ?? "";
   let list = supabase.from("applications").select("id, reference, kind, status, applicant_name, applicant_email, submitted_at, payment_status", { count: "exact" })
     .neq("status", "draft").order("submitted_at", { ascending: false, nullsFirst: false }).limit(200);
   if (kind) list = list.eq("kind", kind);
   if (status) list = list.eq("status", status);
-  if (q) list = list.or(`reference.ilike.%${q}%,applicant_name.ilike.%${q}%,applicant_email.ilike.%${q}%`);
+  if (q) list = list.or(applicationSearchFilter(q));
   const { data, error, count } = await list;
   const rows = (data ?? []) as { id: string; reference: string; kind: ApplicationKind; status: ApplicationStatus; applicant_name: string | null; applicant_email: string | null; submitted_at: string | null; payment_status: string }[];
   const filtered = Boolean(kind || status || q);

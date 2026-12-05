@@ -1,3 +1,4 @@
+import "server-only";
 /**
  * "Did this person prove who they are just now?" for sensitive changes such as a new password (security audit M2, 17 Nov 2026).
  * A session that is merely still signed in (a laptop left open, a stolen cookie) is not enough to replace the password; the

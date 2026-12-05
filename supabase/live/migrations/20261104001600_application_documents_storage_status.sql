@@ -1,5 +1,6 @@
 -- Application-document storage follows the application's status (security audit F-10, 4 Nov 2026).
--- NOT APPLIED. Apply only with the owner's explicit approval, after 20261104001400_registration_admissions.sql.
+-- APPLIED to the live project on 5 Dec 2026 (owner's approval, security audit; through the SQL API, so it is not listed in
+-- Supabase's migration history). Elsewhere: apply after 20261104001400_registration_admissions.sql.
 --
 -- Before: an applicant could add or delete objects anywhere in their own folder of the private bucket
 -- application-documents, whatever happened to the application: files could be removed from behind a submitted

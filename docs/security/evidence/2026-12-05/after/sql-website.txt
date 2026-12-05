@@ -1,0 +1,269 @@
+apply 20261011000100_core_schema.sql
+apply 20261011000200_security_and_functions.sql
+apply 20261011000300_seed_reference_data.sql
+apply 20261011000400_audit_log_coverage.sql
+apply 20261012000500_advisor_hardening.sql
+apply 20261012000600_rls_initplan_and_fk_indexes.sql
+apply 20261023000700_website_intake.sql
+apply 20261023000800_auth_storage_documents.sql
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:21: NOTICE:  trigger "on_auth_user_created_profile" for relation "auth.users" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:52: NOTICE:  policy "generated_documents_admin_read" for relation "public.generated_documents" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:55: NOTICE:  policy "generated_documents_admin_insert" for relation "public.generated_documents" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:59: NOTICE:  policy "media_assets_public_read" for relation "public.media_assets" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:61: NOTICE:  policy "media_assets_admin_insert" for relation "public.media_assets" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:64: NOTICE:  policy "media_assets_admin_delete" for relation "public.media_assets" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:82: NOTICE:  policy "website-assets admin insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:85: NOTICE:  policy "website-assets admin update" for relation "storage.objects" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:88: NOTICE:  policy "website-assets admin delete" for relation "storage.objects" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:93: NOTICE:  policy "user-uploads owner insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:96: NOTICE:  policy "user-uploads owner or admin read" for relation "storage.objects" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:99: NOTICE:  policy "user-uploads owner delete" for relation "storage.objects" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:104: NOTICE:  policy "private-documents admin read" for relation "storage.objects" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:107: NOTICE:  policy "private-documents admin insert" for relation "storage.objects" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:110: NOTICE:  policy "private-documents admin delete" for relation "storage.objects" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:115: NOTICE:  trigger "audit_generated_documents" for relation "public.generated_documents" does not exist, skipping
+psql:supabase/migrations/20261023000800_auth_storage_documents.sql:118: NOTICE:  trigger "audit_media_assets" for relation "public.media_assets" does not exist, skipping
+apply 20261028000900_member_accounts.sql
+psql:supabase/migrations/20261028000900_member_accounts.sql:37: NOTICE:  trigger "member_accounts_updated" for relation "public.member_accounts" does not exist, skipping
+psql:supabase/migrations/20261028000900_member_accounts.sql:79: NOTICE:  policy "member_accounts_read" for relation "public.member_accounts" does not exist, skipping
+psql:supabase/migrations/20261028000900_member_accounts.sql:83: NOTICE:  policy "member_accounts_update_own" for relation "public.member_accounts" does not exist, skipping
+apply 20261129001000_ten_circuits.sql
+apply 20261201002100_school_votes.sql
+psql:supabase/migrations/20261201002100_school_votes.sql:25: NOTICE:  policy "school_votes_staff_read" for relation "public.school_votes" does not exist, skipping
+PASS  seed: 13 pillars
+PASS  seed: pillars per phase command/crucible/foundation = 4/6/3
+PASS  seed: 10 zones (Chapter 13: ten circuits)
+PASS  seed: zone 03 is the Rajasthan circuit
+PASS  seed: zone 10 is the Eastern India circuit
+PASS  seed: hub 01B renamed
+PASS  seed: hub 01C is the Vijayawada corridor
+PASS  seed: hub 01C still in zone 01
+PASS  seed: three prospect hubs only
+PASS  seed: no cadets/partners beyond fixtures
+PASS  anon: cannot read cadets
+PASS  anon: cannot read leads
+PASS  anon: cannot read profiles
+PASS  anon: cannot read credentials
+PASS  anon: cannot read audit
+PASS  anon: cannot read school_hubs (contract fields)
+PASS  anon: cannot insert a lead directly
+PASS  anon: can read the 13 pillars
+PASS  anon: public hub labels visible
+PASS  anon: hub labels expose no finance/contract columns
+PASS  anon: cannot issue credentials
+PASS  lead: anon valid submission accepted
+PASS  lead: row stored
+PASS  lead: bad email rejected
+PASS  lead: no contact rejected
+PASS  lead: missing privacy version rejected
+PASS  lead: oversize payload rejected
+PASS  lead: guardian cannot read leads
+PASS  lead: admin can read leads
+PASS  lead: admin cannot rewrite contact fields (column grant)
+PASS  lead: admin can update status
+PASS  guardian1 sees only own child
+PASS  guardian2 sees only own child
+PASS  cadet sees only self
+PASS  instructor A sees only assigned cadet
+PASS  instructor B sees only assigned cadet
+PASS  admin sees all cadets
+PASS  school partner sees no cadets
+PASS  guardian1 cannot see other child sessions
+PASS  guardian cannot edit cadet
+PASS  instructor A cannot create session for unassigned cadet
+PASS  instructor A can create session for assigned cadet
+PASS  instructor A can log pillar on own session
+PASS  instructor A cannot log pillar on other instructor session
+PASS  instructor cannot spoof assessor
+PASS  cadet cannot self-promote to executive_admin
+PASS  operations cannot self-promote
+PASS  cadet cannot change another profile
+PASS  cadet can change own display name
+PASS  executive_admin can change a role
+PASS  role change is audited
+PASS  rank: instructor cannot approve
+PASS  rank: guardian cannot approve
+PASS  rank: admin cannot skip a rank
+PASS  rank: evidence required
+PASS  rank: cannot spoof assessor
+PASS  rank: admin approves next rank
+PASS  rank: cadet current_rank updated
+PASS  rank: from_rank recorded by trigger
+PASS  rank: history cannot be updated
+PASS  rank: history cannot be deleted
+PASS  rank: trigger rejects UPDATE for superuser
+PASS  rank: history cannot be deleted even by superuser trigger
+PASS  rank: guardian sees own child history only
+PASS  rank: other guardian sees none
+PASS  rank: reversal restores previous rank
+PASS  rank: after reversal back to squire
+PASS  rank: reversal needs a prior approval
+PASS  rank: rejection keeps rank
+PASS  rank: rank unchanged after rejection
+PASS  rank: decisions are audited
+PASS  passport: instructor cannot issue
+PASS  passport: guardian cannot issue
+PASS  passport: admin issues, code returned once
+PASS  passport: raw code is not stored
+PASS  passport: stored hash is SHA-256 hex
+PASS  verify: valid status
+PASS  verify: output is minimal
+PASS  verify: unknown code
+PASS  verify: null/short code
+PASS  verify: anon cannot read credential table
+PASS  passport: guardian sees own child credentials
+PASS  passport: other guardian sees none
+PASS  passport: expiry must be in the future
+PASS  verify: unexpired dated credential valid
+PASS  verify: expired
+PASS  passport: instructor cannot revoke
+PASS  passport: admin revokes
+PASS  verify: revoked
+PASS  verify: revoked output reveals nothing else
+PASS  hub: cannot be marked active without evidence
+PASS  hub: contracted needs verification date too
+PASS  hub: contracted with evidence accepted
+PASS  hub: status change audited
+PASS  hub: partner member sees own hub
+PASS  hub: guardian sees no hub records
+PASS  hub: partner cannot change status
+PASS  hub: public label shows contracted status only as label (no contract ref column)
+PASS  claim: cannot go live without evidence
+PASS  claim: inactive draft accepted
+PASS  claim: anon sees no draft claims
+PASS  claim: guardian update changes zero rows (RLS)
+PASS  claim: still no active claims
+PASS  audit: executive can read
+PASS  audit: operations cannot read
+PASS  audit: cannot be edited
+PASS  audit: authenticated cannot insert audit rows
+PASS  audit: row-change function not callable by users
+PASS  audit: admin can change guardian link flag
+PASS  audit: guardian link change recorded
+PASS  audit: only column names are logged
+PASS  audit: acting user recorded
+PASS  access: guardian with can_view_records=false loses the child immediately
+PASS  audit: assignment removal recorded
+PASS  audit: delete event exists
+PASS  audit: lead status change recorded
+PASS  audit: lead audit stores no contact data
+PASS  audit: no-op update accepted
+PASS  audit: no-op update writes nothing
+PASS  audit: claim draft insert recorded
+PASS  role: ops reads leads while operations
+PASS  role: same user loses lead access right after demotion
+PASS  role: demoted user cannot issue credentials
+PASS  role: access returns right after promotion
+PASS  role: role changes were audited (4 in total)
+PASS  view: public_hub_labels closed to anon
+PASS  fn: list_public_hubs has no contract or finance columns
+PASS  intake: anon stores a consented lead
+PASS  intake: same idempotency key is a duplicate, not a second row
+PASS  intake: exactly one row for the key
+PASS  intake: attribution keeps allowed keys
+PASS  intake: attribution drops ip and user agent
+PASS  intake: consent time recorded
+PASS  intake: gate recorded
+PASS  intake: submission audited with gate
+PASS  intake: no consent rejected
+PASS  intake: null consent rejected
+PASS  intake: malformed idempotency key rejected
+PASS  intake: invalid gate rejected
+PASS  intake: missing contact rejected
+PASS  intake: anon cannot read leads
+PASS  intake: guardian cannot read leads
+PASS  intake: operations can read the stored lead
+PASS  intake: anon cannot insert directly
+PASS  rate: first hit allowed
+PASS  rate: second hit allowed
+PASS  rate: third hit refused
+PASS  rate: other bucket unaffected
+PASS  rate: raw value as bucket rejected
+PASS  rate: absurd limit rejected
+PASS  rate: anon cannot read the limiter table
+PASS  intake: v1 submit_lead still accepted
+PASS  auth: sign-up creates a profile
+PASS  auth: new profile is least-privilege
+PASS  auth: new member cannot promote self
+PASS  auth: new member is not admin
+PASS  storage: three buckets exist
+PASS  storage: only website-assets is public
+PASS  storage: private-documents accepts PDF only
+PASS  storage: admin can add a website asset
+PASS  storage: member cannot add a website asset
+PASS  storage: anon cannot add a website asset
+PASS  storage: member uploads into own folder
+PASS  storage: member cannot upload into another folder
+PASS  storage: other user cannot see the upload
+PASS  storage: owner sees own upload
+PASS  storage: admin sees uploads
+PASS  storage: admin stores a private document
+PASS  storage: member cannot read private documents
+PASS  storage: anon cannot read private documents
+PASS  storage: member cannot write private documents
+PASS  docs: admin records a document
+PASS  docs: admin cannot attribute to someone else
+PASS  docs: member cannot read documents
+PASS  docs: anon cannot read documents
+PASS  docs: bad storage path rejected
+PASS  docs: document insert audited
+PASS  media: admin records an asset
+PASS  media: anon can list public assets
+PASS  media: member cannot add assets
+PASS  media: svg mime refused
+PASS  members: every sign-up still gets a profile
+PASS  members: self-service sign-ups stay least-privilege
+PASS  members: display name comes from the form
+PASS  members: student is active at once
+PASS  members: parent is active at once
+PASS  members: teacher waits for review
+PASS  members: school waits for review
+PASS  members: unknown kind creates no member row
+PASS  members: a self-claimed admin kind is not a staff role
+PASS  members: oversize details are dropped, account kept
+PASS  members: bad phone is dropped, account kept
+PASS  members: phone kept when valid
+PASS  members: school keeps organisation and city
+PASS  members: member reads only own row
+PASS  members: staff read every row
+PASS  members: anon reads nothing
+PASS  members: member edits own city
+PASS  members: member cannot approve self
+PASS  members: member cannot change kind
+PASS  members: member cannot edit another member
+PASS  members: member cannot insert a row for themselves
+PASS  members: member cannot delete
+PASS  members: member cannot review
+PASS  members: anon cannot review
+PASS  members: staff approve a teacher
+PASS  members: approval is stored
+PASS  members: approval records the reviewer
+PASS  members: approval is audited
+PASS  members: staff can suspend
+PASS  members: a suspended member cannot edit own row
+PASS  members: unknown account is reported
+PASS  members: an unchanged status is a no-op
+PASS  members: an unchanged status writes no second audit row
+PASS  members: enquiries by the confirmed e-mail are listed (case-insensitive)
+PASS  members: progress is coarse, never the internal status
+PASS  members: an unconfirmed e-mail sees nothing
+PASS  members: anon cannot list enquiries
+PASS  members: a member still cannot read the lead table
+PASS  vote: anon stores a vote
+PASS  vote: same key is a duplicate
+PASS  vote: one row for the key
+PASS  vote: attribution drops ip and user agent
+PASS  vote: attribution keeps utm
+PASS  vote: a second spelling of the same school
+PASS  vote: null vote refused
+PASS  vote: empty school refused
+PASS  vote: class 4 refused
+PASS  vote: bad key refused
+PASS  vote: anon cannot read votes
+PASS  vote: anon cannot read the tally
+PASS  vote: anon cannot insert directly
+PASS  vote: an instructor sees no votes
+PASS  vote: operations staff read the votes
+PASS  vote: the tally folds spellings into one school
+---- 235 passed, 0 failed
+exit 0

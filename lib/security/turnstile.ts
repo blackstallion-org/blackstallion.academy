@@ -1,3 +1,4 @@
+import "server-only";
 /**
  * Cloudflare Turnstile server-side check. Turned on only when TURNSTILE_SECRET_KEY is set (and the matching
  * NEXT_PUBLIC_TURNSTILE_SITE_KEY renders the widget). Until the BSAH account is provisioned this is skipped and the

@@ -1,4 +1,6 @@
--- Payment order guard (18 Nov 2026 technical audit, finding M4). NOT APPLIED ANYWHERE.
+-- Payment order guard (18 Nov 2026 technical audit, finding M4).
+-- APPLIED to the live project on 5 Dec 2026 (owner's approval, security audit; through the SQL API, so it is not listed in
+-- Supabase's migration history).
 -- Apply only with the owner's approval, after 20261104001400_registration_admissions.sql. Re-runnable, one transaction.
 -- Rollback: supabase/live/rollback/20261118001900_payment_order_guard_rollback.sql. Replica test: tests/run.sh (stage 78).
 --
