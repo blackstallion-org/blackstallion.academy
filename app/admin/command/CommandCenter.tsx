@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { AlertTriangle, CheckCircle2, CircleSlash, OctagonAlert, PlugZap, RefreshCw } from "lucide-react";
+import { AlertTriangle, CheckCircle2, CircleHelp, CircleSlash, Info, OctagonAlert, PlugZap, RefreshCw } from "lucide-react";
 import {
   COMMAND_REFRESH_MS, OVERDUE_GRACE_MIN, rupees,
   type CommandSnapshot, type HubRow, type HubStatus, type Section,
@@ -69,7 +69,12 @@ const STATUS: Record<HubStatus, { word: string; Icon: typeof CheckCircle2; tone:
   ok: { word: "OK", Icon: CheckCircle2, tone: "text-brass" },
   attention: { word: "Attention", Icon: AlertTriangle, tone: "text-copper" },
   critical: { word: "Critical", Icon: OctagonAlert, tone: "text-blood" },
+  unknown: { word: "Unknown", Icon: CircleHelp, tone: "text-dust" },
 };
+
+/** Anomaly severity: icon and word; LOW and MEDIUM get a neutral "info" icon, never the green OK check. */
+const SEVERITY = (sev: string) =>
+  sev === "CRITICAL" ? STATUS.critical : sev === "HIGH" ? STATUS.attention : { word: sev, Icon: Info, tone: "text-sand" };
 
 /** Status is always an icon and a word, never colour alone. */
 function StatusBadge({ status }: { status: HubStatus }) {
@@ -102,23 +107,25 @@ function Body<T>({ section, children }: { section: Section<T>; children: (data: 
   return section.state === "ok" ? <>{children(section.data)}</> : <Missing state={section.state} />;
 }
 
-function Stat({ label, value, sub }: { label: string; value: ReactNode; sub?: ReactNode }) {
+function Stat({ label, value, sub, money = false }: { label: string; value: ReactNode; sub?: ReactNode; money?: boolean }) {
   return (
-    <div>
+    <div className="min-w-0">
       <dt className="label text-dust">{label}</dt>
-      <dd className="t-voice mt-1 text-3xl text-bone tabular-nums">{value}</dd>
+      <dd className={cn("t-voice mt-1 whitespace-nowrap text-bone tabular-nums", money ? "text-xl sm:text-2xl" : "text-3xl")}>{value}</dd>
       {sub && <dd className="t-ui mt-1 text-xs text-dust">{sub}</dd>}
     </div>
   );
 }
 
-type Alert = { tone: HubStatus; text: string };
+type Alert = { tone: "critical" | "attention"; text: string };
 
 function alerts(s: CommandSnapshot): Alert[] {
   const out: Alert[] = [];
   const hubName = new Map(s.hubs.map((h) => [h.hubId, h.name]));
-  if (s.care.state === "ok" && s.care.data.overdue > 0)
-    out.push({ tone: s.care.data.overdue >= 3 ? "critical" : "attention", text: `${s.care.data.overdue} care ${s.care.data.overdue === 1 ? "task is" : "tasks are"} more than ${OVERDUE_GRACE_MIN} minutes overdue (groom logs).` });
+  if (s.unavailable.length > 0)
+    out.push({ tone: "attention", text: `${s.unavailable.length} ${s.unavailable.length === 1 ? "part" : "parts"} of this screen could not be loaded (${s.unavailable.join(", ")}): the figures shown may be incomplete.` });
+  if (s.care.state === "ok" && s.care.data.late > 0)
+    out.push({ tone: "attention", text: `${s.care.data.late} care ${s.care.data.late === 1 ? "task was" : "tasks were"} logged more than ${OVERDUE_GRACE_MIN} minutes late today (groom logs).` });
   if (s.ops.state === "ok" && s.ops.data.care) {
     const c = s.ops.data.care;
     if (c.escalated > 0) out.push({ tone: c.escalated_high > 0 ? "critical" : "attention", text: `${c.escalated} overdue care ${c.escalated === 1 ? "task has" : "tasks have"} been escalated by the app${c.escalated_high ? ` (${c.escalated_high} high priority)` : ""}.` });
@@ -137,6 +144,8 @@ function alerts(s: CommandSnapshot): Alert[] {
     if (o.purge && o.purge.dead_letters > 0) out.push({ tone: "attention", text: `${o.purge.dead_letters} private ${o.purge.dead_letters === 1 ? "file" : "files"} could not be deleted on schedule.` });
   }
   for (const h of s.hubs) if (h.status === "critical" && s.scope.kind === "all") out.push({ tone: "critical", text: `${hubName.get(h.hubId) ?? "A hub"} is critical.` });
+  const unknown = s.hubs.filter((h) => h.status === "unknown").length;
+  if (unknown) out.push({ tone: "attention", text: `${unknown} ${unknown === 1 ? "hub has" : "hubs have"} no figures right now (status unknown).` });
   if (s.messaging?.state === "ok" && s.messaging.data.failed24h > 0)
     out.push({ tone: "attention", text: `${s.messaging.data.failed24h} ${s.messaging.data.failed24h === 1 ? "message" : "messages"} failed to send in the last 24 hours.` });
   return out.sort((a, b) => (a.tone === b.tone ? 0 : a.tone === "critical" ? -1 : 1));
@@ -152,9 +161,9 @@ function HubTable({ hubs, owner, app }: { hubs: HubRow[]; owner: boolean; app: b
         <thead>
           <tr className="border-b border-line">
             <th scope="col" className={th}>Hub</th><th scope="col" className={th}>Status</th><th scope="col" className={th}>Cadets</th><th scope="col" className={th}>Horses</th>
-            <th scope="col" className={th}>Care today</th><th scope="col" className={th}>Overdue</th><th scope="col" className={th}>On shift</th>
+            <th scope="col" className={th}>Care logged</th><th scope="col" className={th}>Logged late</th><th scope="col" className={th}>On shift</th>
             {owner && <th scope="col" className={th}>Anomalies</th>}
-            {app && <><th scope="col" className={th}>Checked in</th><th scope="col" className={th}>To review</th><th scope="col" className={th}>Escalated</th></>}
+            {app && <><th scope="col" className={th}>Overdue (app)</th><th scope="col" className={th}>Escalated</th><th scope="col" className={th}>Checked in</th><th scope="col" className={th}>To review</th></>}
           </tr>
         </thead>
         <tbody>
@@ -163,11 +172,12 @@ function HubTable({ hubs, owner, app }: { hubs: HubRow[]; owner: boolean; app: b
               <th scope="row" className="t-ui py-3 pr-4 text-left text-sm font-semibold text-bone">{h.name}</th>
               <td className={td}><StatusBadge status={h.status} /></td>
               <td className={td}>{num(h.cadets)}</td><td className={td}>{num(h.horses)}</td>
-              <td className={td}>{num(h.careDue)}</td>
-              <td className={cn(td, (h.careOverdue ?? 0) > 0 && "font-semibold text-copper")}>{num(h.careOverdue)}</td>
+              <td className={td}>{num(h.careLogged)}</td>
+              <td className={cn(td, (h.careLate ?? 0) > 0 && "font-semibold text-copper")}>{num(h.careLate)}</td>
               <td className={td}>{num(h.staffOnShift)}</td>
               {owner && <td className={td}>{num(h.anomaliesOpen)}</td>}
-              {app && <><td className={td}>{num(h.checkedIn)}</td><td className={td}>{num(h.reviewOpen)}</td><td className={td}>{num(h.appEscalated)}</td></>}
+              {app && <><td className={cn(td, (h.appOverdue ?? 0) > 0 && "font-semibold text-blood")}>{num(h.appOverdue)}</td><td className={td}>{num(h.appEscalated)}</td>
+                <td className={td}>{num(h.checkedIn)}</td><td className={td}>{num(h.reviewOpen)}</td></>}
             </tr>
           ))}
         </tbody>
@@ -191,7 +201,7 @@ export function CommandCenter({ initial, refresh }: { initial: CommandSnapshot; 
         <div>
           <h1 className="t-voice text-[clamp(1.8rem,4vw,3rem)] leading-tight text-bone">Command Center</h1>
           <p className="t-ui mt-1 text-sm text-dust">
-            {owner ? `All ${s.hubs.length} active hubs` : (s.hubs[0]?.name ?? "Your hub")} · {s.localDate} · As of {istTime(s.generatedAt)} IST
+            {owner ? (s.unavailable.includes("hubs") ? "Hub list could not be loaded" : `All ${s.hubs.length} active hubs`) : (s.hubs[0]?.name ?? "Your hub")} · {s.localDate} · As of {istTime(s.generatedAt)} IST
             {s.sample && <strong className="ml-2 text-copper">Sample data</strong>}
           </p>
         </div>
@@ -217,28 +227,35 @@ export function CommandCenter({ initial, refresh }: { initial: CommandSnapshot; 
         )}
       </section>
 
-      <dl className="mt-6 grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-3 xl:grid-cols-6">
+      <dl className="mt-6 grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-4 xl:grid-cols-7">
         <div className="bg-night p-5"><Stat label={owner ? "Hubs" : "Hub status"} value={owner ? s.hubs.length : (s.hubs[0] ? STATUS[s.hubs[0].status].word : "–")}
           sub={owner ? `${counts.critical} critical · ${counts.attention} attention` : undefined} /></div>
-        <div className="bg-night p-5"><Stat label="Care overdue" value={s.care.state === "ok" ? num(s.care.data.overdue) : "–"}
-          sub={s.care.state === "ok" ? `${s.care.data.completed} of ${s.care.data.scheduled} done today` : "Could not be loaded"} /></div>
+        <div className="bg-night p-5"><Stat label="Care overdue (app)" value={s.ops.state === "ok" && s.ops.data.care ? num(s.ops.data.care.due_now) : "–"}
+          sub={s.ops.state === "ok" && s.ops.data.care ? undefined : s.ops.state === "unavailable" ? "Could not be loaded" : "Not connected yet"} /></div>
+        <div className="bg-night p-5"><Stat label="Care logged late" value={s.care.state === "ok" ? num(s.care.data.late) : "–"}
+          sub={s.care.state === "ok" ? `${num(s.care.data.logged)} groom logs today` : "Could not be loaded"} /></div>
         <div className="bg-night p-5"><Stat label="Staff on shift" value={s.staff.state === "ok" ? num(s.staff.data.onShift) : "–"} /></div>
         <div className="bg-night p-5"><Stat label="Training today" value={s.training.state === "ok" ? num(s.training.data.today) : "–"} /></div>
         <div className="bg-night p-5"><Stat label="Cadets · horses" value={s.fleet.state === "ok" ? `${num(s.fleet.data.cadets)} · ${num(s.fleet.data.horses)}` : "–"} /></div>
         <div className="bg-night p-5">{owner && s.anomalies
           ? <Stat label="Open anomalies" value={s.anomalies.state === "ok" ? num(s.anomalies.data.open) : "–"} />
-          : <Stat label="Checked in today" value={s.ops.state === "ok" && s.ops.data.checkins ? num(s.ops.data.checkins.checked_in) : "–"} sub={s.ops.state === "ok" ? undefined : "Not connected yet"} />}</div>
+          : <Stat label="Checked in today" value={s.ops.state === "ok" && s.ops.data.checkins ? num(s.ops.data.checkins.checked_in) : "–"}
+              sub={s.ops.state === "ok" && s.ops.data.checkins ? undefined : s.ops.state === "unavailable" ? "Could not be loaded" : "Not connected yet"} />}</div>
       </dl>
 
       <div className="mt-8"><Panel title={owner ? "Hubs, worst first" : "Your hub"}><HubTable hubs={s.hubs} owner={owner} app={app} /></Panel></div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
-        <Panel title="Care overdue" note={`Not completed ${OVERDUE_GRACE_MIN} minutes after the scheduled time (groom logs, today in IST).`}>
-          <Body section={s.care}>{(c) => c.items.length === 0 ? <p className="t-ui flex items-center gap-2 text-sm text-brass"><CheckCircle2 className="h-4 w-4" aria-hidden />Nothing overdue.</p> : (
+        <Panel title="Care logged late" note={`Groom logs completed more than ${OVERDUE_GRACE_MIN} minutes after the scheduled time (today in IST).`}>
+          <Body section={s.care}>{(c) => c.items.length === 0 ? <p className="t-ui flex items-center gap-2 text-sm text-brass"><CheckCircle2 className="h-4 w-4" aria-hidden />Nothing logged late today.</p> : (
             <ul className="space-y-2">{c.items.map((it, i) => (
-              <li key={i} className="t-ui flex justify-between gap-3 text-sm"><span className="text-bone">{it.logType.replaceAll("_", " ").toLowerCase()} · {hubName.get(it.hubId) ?? "hub"}</span><span className="tabular-nums text-copper">{it.minutesLate} min late</span></li>
-            ))}{c.overdue > c.items.length && <li className="t-ui text-xs text-dust">and {c.overdue - c.items.length} more</li>}</ul>
+              <li key={i} className="t-ui flex justify-between gap-3 text-sm"><span className="text-bone">{it.logType.replaceAll("_", " ").toLowerCase()} · {hubName.get(it.hubId) ?? "hub"}</span><span className="tabular-nums text-copper">{it.open ? `${it.minutesLate} min, not completed` : `${it.minutesLate} min late`}</span></li>
+            ))}{c.late > c.items.length && <li className="t-ui text-xs text-dust">and {c.late - c.items.length} more</li>}</ul>
           )}</Body>
+          {s.ops.state !== "ok" || !s.ops.data.care ? (
+            <p className="t-ui mt-4 flex items-start gap-2 border-t border-line pt-3 text-xs text-sand"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+              <span>A groom log is only written when a task is done, so a task that was never done does not appear here. Missed tasks show under &quot;Care overdue (app)&quot; once the app&apos;s care data is connected.</span></p>
+          ) : null}
         </Panel>
 
         <Panel title="App operations" note="Check-ins, review queue and escalations from the mobile app.">
@@ -256,8 +273,7 @@ export function CommandCenter({ initial, refresh }: { initial: CommandSnapshot; 
           <Panel title="Open anomalies" note="Newest first.">
             <Body section={s.anomalies}>{(a) => a.latest.length === 0 ? <p className="t-ui flex items-center gap-2 text-sm text-brass"><CheckCircle2 className="h-4 w-4" aria-hidden />None open.</p> : (
               <ul className="space-y-2">{a.latest.map((x) => {
-                const tone: HubStatus = x.severity === "CRITICAL" ? "critical" : x.severity === "HIGH" ? "attention" : "ok";
-                const t = STATUS[tone];
+                const t = SEVERITY(x.severity);
                 return <li key={x.id} className="t-ui text-sm"><span className={cn("inline-flex items-center gap-1 font-semibold", t.tone)}><t.Icon className="h-3.5 w-3.5" aria-hidden />{x.severity}</span> <span className="text-bone">{x.title || "Untitled"}</span> <span className="text-dust">· {x.hubId ? hubName.get(x.hubId) ?? "hub" : "academy"} · {istDateTime(x.at)}</span></li>;
               })}</ul>
             )}</Body>
@@ -291,8 +307,8 @@ export function CommandCenter({ initial, refresh }: { initial: CommandSnapshot; 
           <Panel title="Revenue, last 6 months" note="Provisional: the accounting rules are not signed yet (FR-016).">
             <Body section={s.revenue}>{(r) => (
               <dl className="grid grid-cols-2 gap-4">
-                <Stat label="Paid" value={rupees(r.paidPaise)} /><Stat label="Pending" value={rupees(r.pendingPaise)} />
-                <Stat label="Failed orders" value={num(r.failedOrders)} /><Stat label="Refunded" value={rupees(r.refundedPaise)} />
+                <Stat money label="Paid" value={rupees(r.paidPaise)} /><Stat money label="Pending" value={rupees(r.pendingPaise)} />
+                <Stat label="Failed orders" value={num(r.failedOrders)} /><Stat money label="Refunded" value={rupees(r.refundedPaise)} />
               </dl>
             )}</Body>
           </Panel>

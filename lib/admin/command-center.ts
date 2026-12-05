@@ -29,7 +29,10 @@ export function istDay(now: number): { date: string; startIso: string; endIso: s
   return { date, startIso: new Date(start).toISOString(), endIso: new Date(start + 86_400_000).toISOString() };
 }
 
-/** Overdue: not completed and more than the grace period past its scheduled time (exactly at the grace is not yet late). */
+/**
+ * Overdue: not completed and more than the grace period past its scheduled time (exactly at the grace is not yet late).
+ * Used for the app's care tasks (G38 does the same in SQL) and for a groom-log row that somehow has no completion time.
+ */
 export function isOverdue(scheduledIso: string | null, completedIso: string | null, now: number, graceMin: number = OVERDUE_GRACE_MIN): boolean {
   if (completedIso || !scheduledIso) return false;
   const due = Date.parse(scheduledIso);
@@ -37,15 +40,30 @@ export function isOverdue(scheduledIso: string | null, completedIso: string | nu
   return now - due > graceMin * 60_000;
 }
 
-export type HubStatus = "ok" | "attention" | "critical";
+/**
+ * Logged late: a website groom log completed more than the grace period after its scheduled time. On the live database a
+ * groom log row only exists once a groom has done the task (completed_time defaults to now() and the proof photo is
+ * required), so the website can only see tasks done late, never tasks not done at all: those come from the app's care
+ * data (G5 through G38's care.due_now) once it is connected.
+ */
+export function isLate(scheduledIso: string | null, completedIso: string | null, graceMin: number = OVERDUE_GRACE_MIN): boolean {
+  if (!scheduledIso || !completedIso) return false;
+  const due = Date.parse(scheduledIso);
+  const done = Date.parse(completedIso);
+  if (!Number.isFinite(due) || !Number.isFinite(done)) return false;
+  return done - due > graceMin * 60_000;
+}
+
+export type HubStatus = "ok" | "attention" | "critical" | "unknown";
 
 export type HubRow = {
   hubId: string;
   name: string;
   cadets: number | null;
   horses: number | null;
-  careDue: number | null;
-  careOverdue: number | null;
+  /** Website groom logs received today, and how many of them were completed late. */
+  careLogged: number | null;
+  careLate: number | null;
   staffOnShift: number | null;
   anomaliesOpen: number | null;
   anomaliesCritical: number | null;
@@ -58,11 +76,17 @@ export type HubRow = {
   status: HubStatus;
 };
 
-/** One hub's status from its numbers. Unknown (null) numbers never raise a status on their own. */
+/**
+ * One hub's status from its numbers. Critical: the app reports this many care tasks not done 15 minutes after they were
+ * due (or escalated), or a CRITICAL anomaly is open. Attention: anything overdue, care logged late, a HIGH anomaly, or a
+ * long review queue. Unknown numbers never raise a status, and a hub with no known number at all is "unknown", never "OK".
+ */
 export function hubStatus(h: Omit<HubRow, "status" | "hubId" | "name">): HubStatus {
-  const overdue = Math.max(h.careOverdue ?? 0, 0) + Math.max(h.appOverdue ?? 0, h.appEscalated ?? 0, 0);
+  const signals = [h.careLate, h.appOverdue, h.appEscalated, h.anomaliesCritical, h.anomaliesHigh, h.reviewOpen];
+  if (signals.every((v) => v === null)) return "unknown";
+  const overdue = Math.max(h.appOverdue ?? 0, h.appEscalated ?? 0, 0);
   if (overdue >= CC_THRESHOLDS.criticalOverdue || (h.anomaliesCritical ?? 0) > 0) return "critical";
-  if (overdue > 0 || (h.anomaliesHigh ?? 0) > 0 || (h.reviewOpen ?? 0) >= CC_THRESHOLDS.attentionReviewQueue) return "attention";
+  if (overdue > 0 || (h.careLate ?? 0) > 0 || (h.anomaliesHigh ?? 0) > 0 || (h.reviewOpen ?? 0) >= CC_THRESHOLDS.attentionReviewQueue) return "attention";
   return "ok";
 }
 
@@ -74,7 +98,8 @@ export type Section<T> =
 
 export type Scope = { kind: "all" } | { kind: "hub"; hubId: string };
 
-export type OverdueItem = { hubId: string; logType: string; scheduledAt: string; minutesLate: number };
+/** A groom log done late (or, rarely, with no completion time: `open`). */
+export type LateItem = { hubId: string; logType: string; scheduledAt: string; minutesLate: number; open: boolean };
 export type AnomalyItem = { id: string; hubId: string | null; severity: string; title: string; at: string };
 
 export type CommandSnapshot = {
@@ -82,7 +107,7 @@ export type CommandSnapshot = {
   localDate: string;
   scope: Scope;
   hubs: HubRow[];
-  care: Section<{ scheduled: number; completed: number; overdue: number; items: OverdueItem[]; truncated: boolean }>;
+  care: Section<{ logged: number; late: number; items: LateItem[] }>;
   staff: Section<{ onShift: number }>;
   training: Section<{ today: number }>;
   fleet: Section<{ horses: number; cadets: number }>;
@@ -92,7 +117,7 @@ export type CommandSnapshot = {
   messaging: Section<{ failed24h: number; sent24h: number }> | null;
   ops: Section<OpsData>;
   revenue: Section<RevenueData> | null;
-  /** Names of the parts that could not be loaded. */
+  /** Names of the parts that could not be loaded (or had too many rows to count here). */
   unavailable: string[];
   sample?: boolean;
 };

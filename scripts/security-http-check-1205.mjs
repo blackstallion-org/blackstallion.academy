@@ -18,13 +18,13 @@ try {
   check("H05 home: CSP no unsafe-eval in script-src", !/script-src[^;]*'unsafe-eval'/.test(h.get("content-security-policy") ?? ""));
   check("H06 home: no x-powered-by", !h.has("x-powered-by"));
   check("H07 home: no Access-Control-Allow-Origin", !h.has("access-control-allow-origin"));
-  for (const p of ["/admin", "/admin/leads", "/admin/applications", "/account", "/enroll", "/sovereign"]) {
+  for (const p of ["/admin", "/admin/command", "/admin/leads", "/admin/applications", "/account", "/enroll", "/sovereign"]) {
     const r = await fetch(base + p, { redirect: "manual" });
     const loc = r.headers.get("location") ?? "";
     check(`H08 ${p}: signed-out visitor is redirected to sign-in`, r.status >= 300 && r.status < 400 && /\/admin\/login/.test(loc), `${r.status} ${loc}`);
     check(`H09 ${p}: no-store`, /no-store/.test(r.headers.get("cache-control") ?? ""), r.headers.get("cache-control") ?? "");
   }
-  for (const p of ["/dev/admin-dashboard", "/dev/rigs", "/.env", "/.git/config", "/next.config.mjs", "/package.json", "/supabase/live/baseline/20261023_live_snapshot.sql", "/all_website_data.json"]) {
+  for (const p of ["/dev/admin-dashboard", "/dev/command-center", "/dev/rigs", "/.env", "/.git/config", "/next.config.mjs", "/package.json", "/supabase/live/baseline/20261023_live_snapshot.sql", "/all_website_data.json"]) {
     const r = await fetch(base + p, { redirect: "manual" });
     check(`H10 ${p}: not served`, r.status === 404 || (r.status >= 300 && r.status < 400), String(r.status));
   }
