@@ -7,8 +7,9 @@
  *    code below already refuses each unsafe setting where it is used.
  * 2. `outboundUrl()` and `webhookUrl()` decide where a secret may be sent. An API key is only ever sent over https to the
  *    provider's own host; a plain-http or foreign address in RESEND_API_URL / RAZORPAY_API_URL is ignored (the official
- *    address is used and the mistake is logged), and LEAD_WEBHOOK_URL / STREAM_BASE_URL must be https in production.
- *    Outside production a loopback http address is allowed, for the test suite's local receivers.
+ *    address is used and the mistake is logged), and LEAD_WEBHOOK_URL / STREAM_BASE_URL must be https.
+ *    Plain http is accepted only on a loopback host (it never leaves the machine), for the test suites' local receivers; the
+ *    browser smoke test runs a production build against one. API keys go to a loopback host only outside production.
  *
  * No `import "server-only"`: instrumentation.ts loads this outside the React server layer. Nothing here returns a secret.
  */
@@ -27,10 +28,10 @@ function parse(value: string | undefined): URL | null {
   }
 }
 
-/** True for https, or (outside production) http on a loopback host. */
-function secureTransport(url: URL, env: Env): boolean {
+/** True for https, or for http on a loopback host (traffic that never leaves the machine). */
+function secureTransport(url: URL): boolean {
   if (url.protocol === "https:") return true;
-  return !isProduction(env) && url.protocol === "http:" && LOOPBACK.test(url.hostname);
+  return url.protocol === "http:" && LOOPBACK.test(url.hostname);
 }
 
 const warned = new Set<string>();
@@ -48,16 +49,16 @@ function warnOnce(name: string, problem: string) {
 export function outboundUrl(name: string, configured: string | undefined, fallback: string, hosts: readonly string[], env: Env = process.env): string {
   if (!configured) return fallback;
   const url = parse(configured);
-  if (url && secureTransport(url, env) && (hosts.includes(url.hostname) || (!isProduction(env) && LOOPBACK.test(url.hostname)))) return url.toString();
+  if (url && secureTransport(url) && (hosts.includes(url.hostname) || (!isProduction(env) && LOOPBACK.test(url.hostname)))) return url.toString();
   warnOnce(name, `ignored: must be https on ${hosts.join(" or ")}; using the official address`);
   return fallback;
 }
 
-/** A configured https address (loopback http outside production), or null when unset or unsafe (the feature stays off). */
-export function webhookUrl(name: string, configured: string | undefined, env: Env = process.env): string | null {
+/** A configured https address (or loopback http), or null when unset or unsafe (the feature stays off). */
+export function webhookUrl(name: string, configured: string | undefined): string | null {
   if (!configured) return null;
   const url = parse(configured);
-  if (url && secureTransport(url, env) && !url.username && !url.password) return url.toString();
+  if (url && secureTransport(url) && !url.username && !url.password) return url.toString();
   warnOnce(name, "ignored: must be an https address without credentials in it");
   return null;
 }
@@ -104,13 +105,14 @@ export function checkEnv(env: Env = process.env): EnvIssue[] {
     if (!value) continue;
     const url = parse(value);
     if (!url) add(name, "error", "is not a valid URL");
-    else if (!secureTransport(url, env)) add(name, "error", "must use https");
+    else if (!secureTransport(url)) add(name, "error", "must use https");
     else if (url.username || url.password) add(name, "error", "must not carry credentials in the URL");
+    else if (prod && LOOPBACK.test(url.hostname)) add(name, "warn", "points at this machine (loopback): only useful for local tests");
   }
   for (const [name, hosts] of [["RESEND_API_URL", RESEND_HOSTS], ["RAZORPAY_API_URL", RAZORPAY_HOSTS]] as const) {
     if (!env[name]) continue;
     const url = parse(env[name]);
-    const allowed = url !== null && secureTransport(url, env) && ((hosts as readonly string[]).includes(url.hostname) || (!prod && LOOPBACK.test(url.hostname)));
+    const allowed = url !== null && secureTransport(url) && ((hosts as readonly string[]).includes(url.hostname) || (!prod && LOOPBACK.test(url.hostname)));
     if (!allowed) add(name, "error", `ignored unless https on ${hosts.join(" or ")}`);
   }
   if (env.FORMSPREE_ENDPOINT && !/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(env.FORMSPREE_ENDPOINT) && prod) {

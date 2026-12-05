@@ -57,7 +57,7 @@ test("env: secrets in public variables, swapped Supabase keys and weak secrets a
   for (const issue of issues) assert.doesNotMatch(JSON.stringify(issue), /sb_secret_swapped|tooShortValue|eyJ|anything/, "an issue never repeats a value");
 });
 
-test("env: insecure or foreign service addresses are flagged; loopback is allowed only outside production", async () => {
+test("env: insecure or foreign service addresses are flagged; loopback http never leaves the machine, API keys go there only in tests", async () => {
   const { checkEnv } = await loadTs("lib/env.ts");
   const bad = { SUPABASE_URL: "http://project.supabase.co", LEAD_WEBHOOK_URL: "http://hooks.example.com/x", STREAM_BASE_URL: "http://cam.example.com",
     RESEND_API_URL: "https://evil.example.com/emails", RAZORPAY_API_URL: "http://api.razorpay.com/v1/orders", FORMSPREE_ENDPOINT: "https://example.com/f/abc",
@@ -65,7 +65,7 @@ test("env: insecure or foreign service addresses are flagged; loopback is allowe
   assert.deepEqual(names(checkEnv({ ...clean, ...bad })), ["error:FORMSPREE_ENDPOINT", "error:LEAD_WEBHOOK_URL", "error:NEXT_PUBLIC_SITE_URL", "error:RAZORPAY_API_URL", "error:RESEND_API_URL", "error:STREAM_BASE_URL", "error:SUPABASE_URL"]);
   const loop = { LEAD_WEBHOOK_URL: "http://127.0.0.1:4000/hook", RESEND_API_URL: "http://127.0.0.1:4001/emails" };
   assert.deepEqual(checkEnv({ ...clean, NODE_ENV: "test", ...loop }), []);
-  assert.deepEqual(names(checkEnv({ ...clean, ...loop })), ["error:LEAD_WEBHOOK_URL", "error:RESEND_API_URL"]);
+  assert.deepEqual(names(checkEnv({ ...clean, ...loop })), ["error:RESEND_API_URL", "warn:LEAD_WEBHOOK_URL"], "production: the API key never goes to loopback; a loopback hook is only warned about");
 });
 
 test("env: production without the server key, the human check or with half the payment keys is warned about", async () => {
@@ -96,19 +96,19 @@ test("outboundUrl: an API key is only sent over https to the provider's own host
   }
 });
 
-test("webhookUrl: https only in production, never with credentials in the address", async () => {
+test("webhookUrl: https (or a loopback receiver), never plain http off the machine, never credentials in the address", async () => {
   const { webhookUrl } = await loadTs("lib/env.ts");
-  const prod = { NODE_ENV: "production" };
   const errors = console.error;
   console.error = () => {};
   try {
-    assert.equal(webhookUrl("H", undefined, prod), null);
-    assert.equal(webhookUrl("H", "https://hooks.example.com/lead", prod), "https://hooks.example.com/lead");
-    assert.equal(webhookUrl("H", "http://hooks.example.com/lead", prod), null);
-    assert.equal(webhookUrl("H", "https://user:pw@hooks.example.com/lead", prod), null);
-    assert.equal(webhookUrl("H", "javascript:alert(1)", prod), null);
-    assert.equal(webhookUrl("H", "http://127.0.0.1:9/x", prod), null);
-    assert.equal(webhookUrl("H", "http://127.0.0.1:9/x", { NODE_ENV: "test" }), "http://127.0.0.1:9/x");
+    assert.equal(webhookUrl("H", undefined), null);
+    assert.equal(webhookUrl("H", "https://hooks.example.com/lead"), "https://hooks.example.com/lead");
+    assert.equal(webhookUrl("H", "http://hooks.example.com/lead"), null);
+    assert.equal(webhookUrl("H", "https://user:pw@hooks.example.com/lead"), null);
+    assert.equal(webhookUrl("H", "javascript:alert(1)"), null);
+    assert.equal(webhookUrl("H", "http://127.0.0.1:9/x"), "http://127.0.0.1:9/x", "loopback receiver (the browser smoke test runs a production build)");
+    assert.equal(webhookUrl("H", "http://[::1]:9/x"), "http://[::1]:9/x");
+    assert.equal(webhookUrl("H", "http://127.0.0.1.evil.example/x"), null, "a look-alike host is not loopback");
   } finally {
     console.error = errors;
   }
