@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, type MotionValue } from "motion/react";
 import { useState } from "react";
-import { avifTwin, LOCAL_MEDIA, media, mediaSrc, type MediaKey } from "@/lib/content/media";
+import { avifTwin, LOCAL_MEDIA, media, mediaSrc, PHONE_MEDIA_QUERY, phoneTwin, type MediaKey } from "@/lib/content/media";
 import { cn } from "@/lib/utils";
 
 type FilmImageProps = {
@@ -70,6 +70,8 @@ export function FilmImage({
   // Shipped stills have an AVIF copy at the same size (about a third of the bytes); browsers that cannot read it keep the WebP.
   // A `priority` still would preload its WebP while the picture loads the AVIF, so with a copy it is marked eager and high priority.
   const twin = src ? avifTwin(src) : null;
+  // Phones get a 960 px copy where one exists (4 Dec 2026): about a quarter of the bytes of the full still.
+  const phone = twin && src ? phoneTwin(src) : null;
   const hints = twin ? (priority ? { loading: "eager" as const, fetchPriority: "high" as const, preload: false } : {}) : { priority };
   const image = src ? (
     <Image
@@ -103,6 +105,7 @@ export function FilmImage({
         >
           {twin ? (
             <picture className="contents">
+              {phone && <source media={PHONE_MEDIA_QUERY} srcSet={phone} type="image/avif" />}
               <source srcSet={twin} type="image/avif" />
               {image}
             </picture>

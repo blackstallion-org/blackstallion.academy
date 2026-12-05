@@ -1,0 +1,2885 @@
+{
+ "when": "2026-12-04T18:13:17.938Z",
+ "findings": [
+  {
+   "device": "small-android-320",
+   "route": "/",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/",
+   "kind": "small-tap-target",
+   "detail": "10 under 32 px: button.label.min-h-11 32x44 | button.label.min-h-11 32x44 | a.label.group 195x15 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/legend",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | p.label.text-brass \"ACT I\" | h2#act-land-h.t-voice.mt-2 \"The land\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/legend",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/worlds",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/worlds",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/anatomy",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/anatomy",
+   "kind": "small-tap-target",
+   "detail": "15 under 32 px: button.label.min-h-11 32x44 | button.label.min-h-11 32x44 | button.absolute.grid 28x28 | button.absolute.grid 28x28"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/director",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#role-h.sr-only \"His role\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/director",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/statue",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/statue",
+   "kind": "small-tap-target",
+   "detail": "13 under 32 px: button.flex.items-center 36x27 | button.flex.items-center 34x26 | button.flex.items-center 34x26 | button.flex.items-center 34x26"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/science",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/science",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/stride",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/stride",
+   "kind": "small-tap-target",
+   "detail": "13 under 32 px: button.absolute.grid 28x28 | button.absolute.grid 28x28 | button.absolute.grid 28x28 | button.absolute.grid 28x28"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/why",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/why",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/curriculum",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h1#curr-h.sr-only \"An athletic curriculum that bu\" | h3.sr-only \"Riding\" | h3.sr-only \"Ground\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/curriculum",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/fleet",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/fleet",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.inline-block 193x20 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/cadets",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/cadets",
+   "kind": "small-tap-target",
+   "detail": "14 under 32 px: a.mt-3.inline-block 158x21 | a.mt-3.inline-block 166x21 | a.mt-3.inline-block 151x21 | a.mt-3.inline-block 140x21"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/parents",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/parents",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.group 167x15 | a.label.mt-3 238x30 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/safety",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#safety-kit-h.sr-only \"The riding kit, piece by piece\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/safety",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/equipment",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/equipment",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: button.inline-flex.items-center 181x30 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/schools",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/schools",
+   "kind": "small-tap-target",
+   "detail": "15 under 32 px: a.label.inline-flex 180x15 | a.label.mt-5 181x20 | a.label.mt-5 168x20 | a.label.mt-5 136x20"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/app",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/app",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/verify",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/verify",
+   "kind": "small-tap-target",
+   "detail": "10 under 32 px: button.font-mono.text-xs 133x16 | button.font-mono.text-xs 133x16 | button.font-mono.text-xs 133x16 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/tournaments",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/tournaments",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.self-center 45x15 | a.label.self-center 45x15 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/command",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/command",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.mt-10 139x24 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/journal",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/journal",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.text-sand 213x15 | a.label.text-sand 236x15 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/about",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#truths-h.sr-only \"Six truths we stand behind\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/about",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/contact",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#gates-h.sr-only \"Choose a corridor\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/contact",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: input.mt-1.h-4 16x16 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/privacy",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/privacy",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/film",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/film",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/gallery",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/gallery",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/story/pratap-chetak",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/story/pratap-chetak",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/story/rani-lakshmibai",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/story/rani-lakshmibai",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/story/alexander-bucephalus",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/story/alexander-bucephalus",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/history/marwar",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/history/marwar",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/history/india",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/history/india",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/history/world",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/history/world",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/history/pushkar",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/history/pushkar",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/icons-of-valour",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/icons-of-valour",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/horses-of-india-and-the-world",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/horses-of-india-and-the-world",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/sovereign-ledger",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/sovereign-ledger",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/motion-lab",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/motion-lab",
+   "kind": "small-tap-target",
+   "detail": "11 under 32 px: input.h-4.w-4 16x16 | input.h-4.w-4 16x16 | input.h-4.w-4 16x16 | input.h-4.w-4 16x16"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/stpci",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#stpci-duties-h.sr-only \"What the council does\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/stpci",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/vote",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/vote",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: input.mt-1.h-4 16x16 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "small-android-320",
+   "route": "/p/BSAH-DEMO-26-AAAA",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "small-android-320",
+   "route": "/p/BSAH-DEMO-26-AAAA",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/",
+   "kind": "small-tap-target",
+   "detail": "10 under 32 px: button.label.min-h-11 32x44 | button.label.min-h-11 32x44 | a.label.group 195x15 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/legend",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | p.label.text-brass \"ACT I\" | h2#act-land-h.t-voice.mt-2 \"The land\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/legend",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/worlds",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/worlds",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/anatomy",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/anatomy",
+   "kind": "small-tap-target",
+   "detail": "15 under 32 px: button.label.min-h-11 32x44 | button.label.min-h-11 32x44 | button.absolute.grid 28x28 | button.absolute.grid 28x28"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/director",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#role-h.sr-only \"His role\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/director",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/statue",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/statue",
+   "kind": "small-tap-target",
+   "detail": "13 under 32 px: button.flex.items-center 36x27 | button.flex.items-center 34x26 | button.flex.items-center 34x26 | button.flex.items-center 34x26"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/science",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/science",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/stride",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/stride",
+   "kind": "small-tap-target",
+   "detail": "13 under 32 px: button.absolute.grid 28x28 | button.absolute.grid 28x28 | button.absolute.grid 28x28 | button.absolute.grid 28x28"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/why",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/why",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/curriculum",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h1#curr-h.sr-only \"An athletic curriculum that bu\" | h3.sr-only \"Riding\" | h3.sr-only \"Ground\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/curriculum",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/fleet",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/fleet",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.inline-block 193x20 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/cadets",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/cadets",
+   "kind": "small-tap-target",
+   "detail": "14 under 32 px: a.mt-3.inline-block 158x21 | a.mt-3.inline-block 166x21 | a.mt-3.inline-block 151x21 | a.mt-3.inline-block 140x21"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/parents",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/parents",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.group 167x15 | a.label.mt-3 238x30 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/safety",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#safety-kit-h.sr-only \"The riding kit, piece by piece\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/safety",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/equipment",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/equipment",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: button.inline-flex.items-center 181x30 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/schools",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/schools",
+   "kind": "small-tap-target",
+   "detail": "15 under 32 px: a.label.inline-flex 180x15 | a.label.mt-5 181x20 | a.label.mt-5 168x20 | a.label.mt-5 136x20"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/app",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/app",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/verify",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/verify",
+   "kind": "small-tap-target",
+   "detail": "10 under 32 px: button.font-mono.text-xs 133x16 | button.font-mono.text-xs 133x16 | button.font-mono.text-xs 133x16 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/tournaments",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/tournaments",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.self-center 45x15 | a.label.self-center 45x15 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/command",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/command",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.mt-10 139x24 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/journal",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/journal",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.text-sand 213x15 | a.label.text-sand 236x15 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/about",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#truths-h.sr-only \"Six truths we stand behind\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/about",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/contact",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#gates-h.sr-only \"Choose a corridor\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/contact",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: input.mt-1.h-4 16x16 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/privacy",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/privacy",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/film",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/film",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/gallery",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/gallery",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/story/pratap-chetak",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/story/pratap-chetak",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/story/rani-lakshmibai",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/story/rani-lakshmibai",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/story/alexander-bucephalus",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/story/alexander-bucephalus",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/history/marwar",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/history/marwar",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/history/india",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/history/india",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/history/world",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/history/world",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/history/pushkar",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/history/pushkar",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/icons-of-valour",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/icons-of-valour",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/horses-of-india-and-the-world",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/horses-of-india-and-the-world",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/sovereign-ledger",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/sovereign-ledger",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/motion-lab",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/motion-lab",
+   "kind": "small-tap-target",
+   "detail": "11 under 32 px: input.h-4.w-4 16x16 | input.h-4.w-4 16x16 | input.h-4.w-4 16x16 | input.h-4.w-4 16x16"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/stpci",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#stpci-duties-h.sr-only \"What the council does\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/stpci",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/vote",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/vote",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: input.mt-1.h-4 16x16 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/p/BSAH-DEMO-26-AAAA",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-se-375",
+   "route": "/p/BSAH-DEMO-26-AAAA",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/",
+   "kind": "small-tap-target",
+   "detail": "10 under 32 px: button.label.min-h-11 32x44 | button.label.min-h-11 32x44 | a.label.group 195x15 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/legend",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | p.label.text-brass \"ACT I\" | h2#act-land-h.t-voice.mt-2 \"The land\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/legend",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/worlds",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/worlds",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/anatomy",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/anatomy",
+   "kind": "small-tap-target",
+   "detail": "15 under 32 px: button.label.min-h-11 32x44 | button.label.min-h-11 32x44 | button.absolute.grid 28x28 | button.absolute.grid 28x28"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/director",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#role-h.sr-only \"His role\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/director",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/statue",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/statue",
+   "kind": "small-tap-target",
+   "detail": "13 under 32 px: button.flex.items-center 36x27 | button.flex.items-center 34x26 | button.flex.items-center 34x26 | button.flex.items-center 34x26"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/science",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/science",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/stride",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/stride",
+   "kind": "small-tap-target",
+   "detail": "13 under 32 px: button.absolute.grid 28x28 | button.absolute.grid 28x28 | button.absolute.grid 28x28 | button.absolute.grid 28x28"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/why",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/why",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/curriculum",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h1#curr-h.sr-only \"An athletic curriculum that bu\" | h3.sr-only \"Riding\" | h3.sr-only \"Ground\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/curriculum",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/fleet",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/fleet",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.inline-block 193x20 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/cadets",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/cadets",
+   "kind": "small-tap-target",
+   "detail": "14 under 32 px: a.mt-3.inline-block 158x21 | a.mt-3.inline-block 166x21 | a.mt-3.inline-block 151x21 | a.mt-3.inline-block 140x21"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/parents",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/parents",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.group 167x15 | a.label.mt-3 308x30 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/safety",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#safety-kit-h.sr-only \"The riding kit, piece by piece\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/safety",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/equipment",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/equipment",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: button.inline-flex.items-center 181x30 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/schools",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/schools",
+   "kind": "small-tap-target",
+   "detail": "15 under 32 px: a.label.inline-flex 180x15 | a.label.mt-5 181x20 | a.label.mt-5 168x20 | a.label.mt-5 136x20"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/app",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/app",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/verify",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/verify",
+   "kind": "small-tap-target",
+   "detail": "10 under 32 px: button.font-mono.text-xs 133x16 | button.font-mono.text-xs 133x16 | button.font-mono.text-xs 133x16 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/tournaments",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/tournaments",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.self-center 45x15 | a.label.self-center 45x15 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/command",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/command",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.mt-10 139x24 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/journal",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/journal",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.text-sand 213x15 | a.label.text-sand 236x15 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/about",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#truths-h.sr-only \"Six truths we stand behind\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/about",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.mt-10 353x20 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/contact",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#gates-h.sr-only \"Choose a corridor\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/contact",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: input.mt-1.h-4 16x16 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/privacy",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/privacy",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/film",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/film",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/gallery",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/gallery",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/story/pratap-chetak",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/story/pratap-chetak",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/story/rani-lakshmibai",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/story/rani-lakshmibai",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/story/alexander-bucephalus",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/story/alexander-bucephalus",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/history/marwar",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/history/marwar",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/history/india",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/history/india",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.hs-link.font-[family-name:var(--font-sans)] 353x20 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/history/world",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/history/world",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/history/pushkar",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/history/pushkar",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/icons-of-valour",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/icons-of-valour",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/horses-of-india-and-the-world",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/horses-of-india-and-the-world",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/sovereign-ledger",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/sovereign-ledger",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/motion-lab",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/motion-lab",
+   "kind": "small-tap-target",
+   "detail": "11 under 32 px: input.h-4.w-4 16x16 | input.h-4.w-4 16x16 | input.h-4.w-4 16x16 | input.h-4.w-4 16x16"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/stpci",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#stpci-duties-h.sr-only \"What the council does\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/stpci",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/vote",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/vote",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: input.mt-1.h-4 16x16 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/p/BSAH-DEMO-26-AAAA",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-390",
+   "route": "/p/BSAH-DEMO-26-AAAA",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/",
+   "kind": "small-tap-target",
+   "detail": "10 under 32 px: button.label.min-h-11 32x44 | button.label.min-h-11 32x44 | a.label.group 195x15 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/legend",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | p.label.text-brass \"ACT I\" | h2#act-land-h.t-voice.mt-2 \"The land\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/legend",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/worlds",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/worlds",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/anatomy",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/anatomy",
+   "kind": "small-tap-target",
+   "detail": "15 under 32 px: button.label.min-h-11 32x44 | button.label.min-h-11 32x44 | button.absolute.grid 28x28 | button.absolute.grid 28x28"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/director",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#role-h.sr-only \"His role\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/director",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/statue",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/statue",
+   "kind": "small-tap-target",
+   "detail": "13 under 32 px: button.flex.items-center 36x27 | button.flex.items-center 34x26 | button.flex.items-center 34x26 | button.flex.items-center 34x26"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/science",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/science",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/stride",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/stride",
+   "kind": "small-tap-target",
+   "detail": "13 under 32 px: button.absolute.grid 28x28 | button.absolute.grid 28x28 | button.absolute.grid 28x28 | button.absolute.grid 28x28"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/why",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/why",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/curriculum",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h1#curr-h.sr-only \"An athletic curriculum that bu\" | h3.sr-only \"Riding\" | h3.sr-only \"Ground\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/curriculum",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/fleet",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/fleet",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.inline-block 193x20 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/cadets",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/cadets",
+   "kind": "small-tap-target",
+   "detail": "14 under 32 px: a.mt-3.inline-block 158x21 | a.mt-3.inline-block 166x21 | a.mt-3.inline-block 151x21 | a.mt-3.inline-block 140x21"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/parents",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/parents",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.group 167x15 | a.label.mt-3 329x30 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/safety",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#safety-kit-h.sr-only \"The riding kit, piece by piece\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/safety",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/equipment",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/equipment",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: button.inline-flex.items-center 181x30 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/schools",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/schools",
+   "kind": "small-tap-target",
+   "detail": "15 under 32 px: a.label.inline-flex 180x15 | a.label.mt-5 181x20 | a.label.mt-5 168x20 | a.label.mt-5 136x20"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/app",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/app",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/verify",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/verify",
+   "kind": "small-tap-target",
+   "detail": "10 under 32 px: button.font-mono.text-xs 133x16 | button.font-mono.text-xs 133x16 | button.font-mono.text-xs 133x16 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/tournaments",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/tournaments",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.self-center 45x15 | a.label.self-center 45x15 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/command",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/command",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.mt-10 139x24 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/journal",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/journal",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.text-sand 213x15 | a.label.text-sand 236x15 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/about",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#truths-h.sr-only \"Six truths we stand behind\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/about",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.mt-10 353x20 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/contact",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#gates-h.sr-only \"Choose a corridor\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/contact",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: input.mt-1.h-4 16x16 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/privacy",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/privacy",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/film",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/film",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/gallery",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/gallery",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/story/pratap-chetak",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/story/pratap-chetak",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/story/rani-lakshmibai",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/story/rani-lakshmibai",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/story/alexander-bucephalus",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/story/alexander-bucephalus",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/history/marwar",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/history/marwar",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/history/india",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/history/india",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.hs-link.font-[family-name:var(--font-sans)] 353x20 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/history/world",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/history/world",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/history/pushkar",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/history/pushkar",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/icons-of-valour",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/icons-of-valour",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/horses-of-india-and-the-world",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/horses-of-india-and-the-world",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/sovereign-ledger",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/sovereign-ledger",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/motion-lab",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/motion-lab",
+   "kind": "small-tap-target",
+   "detail": "11 under 32 px: input.h-4.w-4 16x16 | input.h-4.w-4 16x16 | input.h-4.w-4 16x16 | input.h-4.w-4 16x16"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/stpci",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#stpci-duties-h.sr-only \"What the council does\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/stpci",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/vote",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/vote",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: input.mt-1.h-4 16x16 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/p/BSAH-DEMO-26-AAAA",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "pixel-7-412",
+   "route": "/p/BSAH-DEMO-26-AAAA",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/",
+   "kind": "small-tap-target",
+   "detail": "10 under 32 px: button.label.min-h-11 32x44 | button.label.min-h-11 32x44 | a.label.group 195x15 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/legend",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | p.label.text-brass \"ACT I\" | h2#act-land-h.t-voice.mt-2 \"The land\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/legend",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/worlds",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/worlds",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/anatomy",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/anatomy",
+   "kind": "small-tap-target",
+   "detail": "15 under 32 px: button.label.min-h-11 32x44 | button.label.min-h-11 32x44 | button.absolute.grid 28x28 | button.absolute.grid 28x28"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/director",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#role-h.sr-only \"His role\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/director",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/statue",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/statue",
+   "kind": "small-tap-target",
+   "detail": "13 under 32 px: button.flex.items-center 36x27 | button.flex.items-center 34x26 | button.flex.items-center 34x26 | button.flex.items-center 34x26"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/science",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/science",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/stride",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/stride",
+   "kind": "small-tap-target",
+   "detail": "13 under 32 px: button.absolute.grid 28x28 | button.absolute.grid 28x28 | button.absolute.grid 28x28 | button.absolute.grid 28x28"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/why",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/why",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/curriculum",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h1#curr-h.sr-only \"An athletic curriculum that bu\" | h3.sr-only \"Riding\" | h3.sr-only \"Ground\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/curriculum",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/fleet",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/fleet",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.inline-block 193x20 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/cadets",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/cadets",
+   "kind": "small-tap-target",
+   "detail": "14 under 32 px: a.mt-3.inline-block 158x21 | a.mt-3.inline-block 166x21 | a.mt-3.inline-block 151x21 | a.mt-3.inline-block 140x21"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/parents",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/parents",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.group 167x15 | a.label.mt-3 346x30 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/safety",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#safety-kit-h.sr-only \"The riding kit, piece by piece\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/safety",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/equipment",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/equipment",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: button.inline-flex.items-center 181x30 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/schools",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/schools",
+   "kind": "small-tap-target",
+   "detail": "15 under 32 px: a.label.inline-flex 180x15 | a.label.mt-5 181x20 | a.label.mt-5 168x20 | a.label.mt-5 136x20"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/app",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/app",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/verify",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/verify",
+   "kind": "small-tap-target",
+   "detail": "10 under 32 px: button.font-mono.text-xs 133x16 | button.font-mono.text-xs 133x16 | button.font-mono.text-xs 133x16 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/tournaments",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/tournaments",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.self-center 45x15 | a.label.self-center 45x15 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/command",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/command",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.mt-10 139x24 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/journal",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/journal",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.text-sand 213x15 | a.label.text-sand 236x15 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/about",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#truths-h.sr-only \"Six truths we stand behind\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/about",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.mt-10 353x20 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/contact",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#gates-h.sr-only \"Choose a corridor\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/contact",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: input.mt-1.h-4 16x16 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/privacy",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/privacy",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/film",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/film",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/gallery",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/gallery",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/story/pratap-chetak",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/story/pratap-chetak",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/story/rani-lakshmibai",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/story/rani-lakshmibai",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/story/alexander-bucephalus",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/story/alexander-bucephalus",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/history/marwar",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/history/marwar",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/history/india",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/history/india",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.hs-link.font-[family-name:var(--font-sans)] 353x20 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/history/world",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/history/world",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/history/pushkar",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/history/pushkar",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/icons-of-valour",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/icons-of-valour",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/horses-of-india-and-the-world",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/horses-of-india-and-the-world",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/sovereign-ledger",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/sovereign-ledger",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/motion-lab",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/motion-lab",
+   "kind": "small-tap-target",
+   "detail": "11 under 32 px: input.h-4.w-4 16x16 | input.h-4.w-4 16x16 | input.h-4.w-4 16x16 | input.h-4.w-4 16x16"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/stpci",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#stpci-duties-h.sr-only \"What the council does\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/stpci",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/vote",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/vote",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: input.mt-1.h-4 16x16 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/p/BSAH-DEMO-26-AAAA",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "iphone-14-pro-max-430",
+   "route": "/p/BSAH-DEMO-26-AAAA",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.group 195x15 | a.mt-2.hidden 216x24 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/legend",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | p.label.text-brass \"ACT I\" | h2#act-land-h.t-voice.mt-2 \"The land\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/legend",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/worlds",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/worlds",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/anatomy",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/anatomy",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/director",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#role-h.sr-only \"His role\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/director",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/statue",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/statue",
+   "kind": "small-tap-target",
+   "detail": "13 under 32 px: button.flex.items-center 95x27 | button.flex.items-center 34x26 | button.flex.items-center 34x26 | button.flex.items-center 34x26"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/science",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/science",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/stride",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/stride",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/why",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/why",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/curriculum",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h1#curr-h.sr-only \"An athletic curriculum that bu\" | h3.sr-only \"Riding\" | h3.sr-only \"Ground\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/curriculum",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/fleet",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/fleet",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.inline-block 193x20 | a.group.inline-flex 175x32 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/cadets",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/cadets",
+   "kind": "small-tap-target",
+   "detail": "14 under 32 px: a.mt-3.inline-block 158x21 | a.mt-3.inline-block 166x21 | a.mt-3.inline-block 151x21 | a.mt-3.inline-block 140x21"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/parents",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/parents",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.group 167x15 | a.label.mt-3 352x15 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/safety",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#safety-kit-h.sr-only \"The riding kit, piece by piece\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/safety",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/equipment",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/equipment",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: button.inline-flex.items-center 181x30 | button.hidden.sm:inline-flex 79x30 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/schools",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/schools",
+   "kind": "small-tap-target",
+   "detail": "15 under 32 px: a.label.inline-flex 180x15 | a.label.mt-5 181x20 | a.label.mt-5 168x20 | a.label.mt-5 136x20"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/app",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/app",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/verify",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/verify",
+   "kind": "small-tap-target",
+   "detail": "10 under 32 px: button.font-mono.text-xs 133x16 | button.font-mono.text-xs 133x16 | button.font-mono.text-xs 133x16 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/tournaments",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/tournaments",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.self-center 45x15 | a.label.self-center 45x15 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/command",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/command",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.mt-10 139x24 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/journal",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/journal",
+   "kind": "small-tap-target",
+   "detail": "9 under 32 px: a.label.text-sand 213x15 | a.label.text-sand 236x15 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/about",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#truths-h.sr-only \"Six truths we stand behind\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/about",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.label.mt-10 353x20 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/contact",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#gates-h.sr-only \"Choose a corridor\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/contact",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: input.mt-1.h-4 16x16 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/privacy",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/privacy",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/film",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/film",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/gallery",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/gallery",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/story/pratap-chetak",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/story/pratap-chetak",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/story/rani-lakshmibai",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/story/rani-lakshmibai",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/story/alexander-bucephalus",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/story/alexander-bucephalus",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/history/marwar",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/history/marwar",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/history/india",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/history/india",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: a.hs-link.font-[family-name:var(--font-sans)] 353x20 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/history/world",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/history/world",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/history/pushkar",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/history/pushkar",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/icons-of-valour",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/icons-of-valour",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/horses-of-india-and-the-world",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/horses-of-india-and-the-world",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/sovereign-ledger",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/sovereign-ledger",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/motion-lab",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/motion-lab",
+   "kind": "small-tap-target",
+   "detail": "11 under 32 px: input.h-4.w-4 16x16 | input.h-4.w-4 16x16 | input.h-4.w-4 16x16 | input.h-4.w-4 16x16"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/stpci",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\" | h2#stpci-duties-h.sr-only \"What the council does\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/stpci",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/vote",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/vote",
+   "kind": "small-tap-target",
+   "detail": "8 under 32 px: input.mt-1.h-4 16x16 | a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18"
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/p/BSAH-DEMO-26-AAAA",
+   "kind": "clipped-text",
+   "detail": "a.label.sr-only \"SKIP TO CONTENT\""
+  },
+  {
+   "device": "ipad-mini-768",
+   "route": "/p/BSAH-DEMO-26-AAAA",
+   "kind": "small-tap-target",
+   "detail": "7 under 32 px: a.footer-meridian__corridor-link 261x18 | a.footer-meridian__corridor-link 269x18 | a.footer-meridian__corridor-link 261x18 | a 86x18"
+  }
+ ]
+}

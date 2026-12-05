@@ -61,7 +61,9 @@ function PublicFooter() {
                 <ul>
                   {footerNav.filter((link) => reels.find((r) => r.href === link.href)?.act === act).map((link) => (
                     <li key={link.href}>
-                      <Link href={link.href}>
+                      {/* prefetch off (4 Dec 2026): the footer lists every chapter, and prefetching all of them as it scrolled into view cost a phone
+                          about 600 KB of script it had not asked for; a link still prefetches when it is touched or hovered */}
+                      <Link href={link.href} prefetch={false}>
                         <span className="mr-1.5 font-mono text-[0.72em] text-gold/80">{String(link.n).padStart(2, "0")}</span>
                         {link.label}
                       </Link>
@@ -97,7 +99,7 @@ function PublicFooter() {
           </p>
           <div className="footer-meridian__legal">
             {legalNav.map((l) => (
-              <Link key={l.href} href={l.href}>
+              <Link key={l.href} href={l.href} prefetch={false}>
                 {l.label}
               </Link>
             ))}

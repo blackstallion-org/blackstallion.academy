@@ -9,6 +9,7 @@
  */
 
 import { asset, MEDIA_REMOTE } from "./asset";
+import { PHONE_STILLS } from "./media-phone";
 
 const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_3KHOl32PLtCsaNMEkJTP0HHT06X/";
 
@@ -204,6 +205,19 @@ export const shippedFile = (file: string) => file.replace(/^(\/media\/[^/]+)\.(p
  */
 export const avifTwin = (src: string): string | null =>
   !LOCAL_MEDIA && !MEDIA_REMOTE && /^\/media\/[^/?#]+\.webp$/.test(src) ? src.replace(/\.webp$/, ".avif") : null;
+
+/**
+ * The 960 px phone copy of a shipped still (scripts/make-still-phone.mjs, 4 Dec 2026): offered below 768 px, where the full 2048 px
+ * still is about four times the bytes a phone screen can show. Same rules as `avifTwin` (this site's own /media stills only), and only
+ * for the stills listed in lib/content/media-phone.ts; anything else gets null and keeps its full file.
+ */
+export const phoneTwin = (src: string): string | null => {
+  if (LOCAL_MEDIA || MEDIA_REMOTE) return null;
+  const m = /^\/media\/([^/?#]+)\.webp$/.exec(src);
+  return m && PHONE_STILLS.has(m[1]) ? `/media/sm/${m[1]}.avif` : null;
+};
+/** Phones and small tablets in portrait: the same breakpoint the films use for their phone cuts. */
+export const PHONE_MEDIA_QUERY = "(max-width: 767px)";
 
 export function mediaSrc(key: MediaKey): string | null {
   const item: Media = media[key];

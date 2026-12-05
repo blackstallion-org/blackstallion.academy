@@ -12,6 +12,13 @@ export const LOADER_HORSE: LoaderHorse = process.env.NEXT_PUBLIC_LOADER_HORSE ==
 
 /** The running rider shown by the loader (R31, 2 Nov 2026): the supplied gallop silhouettes, one fixed Marwari-coat fill, transparent. */
 export const LOADER_IMAGE = "/opening/loader-marwari.webp";
+/**
+ * Phone copies (4 Dec 2026, phone speed pass): on a phone the horse is about 150 px wide, so below 768 px the loader uses a 300 px
+ * mask (58 KB instead of 164) and 360 px paintings (`-sm`, 89 KB for the six instead of 385). The same pictures, sized for the screen.
+ */
+export const LOADER_IMAGE_SM = "/opening/loader-marwari-sm.webp";
+export const LOADER_PHONE_QUERY = "(max-width: 767px)";
+export const loaderStorySm = (src: string) => src.replace(/\.webp$/, "-sm.webp");
 
 /**
  * The paintings that play inside the horse's silhouette, in story order (origins, royal breeding, Rajput cavalry...), one per

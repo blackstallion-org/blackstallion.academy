@@ -36,6 +36,19 @@ test("first visit: the loader shows, and the running-rider picture is requested 
   assert.deepEqual(v.links.map((l) => [l.href, l.as, l.rel]), [["/opening/loader-marwari.webp", "image", "preload"]]);
 });
 
+test("first visit on a phone: the small copy of the running-rider picture is requested", () => {
+  const dataset = {};
+  const links = [];
+  const sandbox = {
+    document: { documentElement: { dataset }, createElement: () => ({}), head: { appendChild: (link) => links.push(link.href) } },
+    sessionStorage: { getItem: () => null },
+    matchMedia: (q) => ({ matches: q === "(max-width: 767px)" }),
+    location: { search: "" },
+  };
+  vm.runInNewContext(buildLoaderBootScript({ sessionKey: LOADER_SESSION_KEY, horse: "silhouette" }), sandbox);
+  assert.deepEqual(links, ["/opening/loader-marwari-sm.webp"]);
+});
+
 test("a visit later in the same session, reduced motion, and ?noload show neither the loader nor the opening", () => {
   for (const options of [{ seen: true }, { reduced: true }, { search: "?noload" }]) {
     const v = visit(options);
@@ -81,8 +94,14 @@ test("the supplied animation is kept untouched as the source of the loader; the 
   }
   // 2 Nov 2026 (R31): the loader shows a derivative of it (same silhouettes, one fixed site-image fill, transparent WebP).
   // 4 Nov 2026: the silhouette is now the horse's mask, and a sequence of painted stills changes inside it.
-  assert.match(read("components/motion/RunningHorse.tsx"), /maskImage: mask/);
+  assert.match(read("components/motion/RunningHorse.module.css"), /mask-image: var\(--mask\)/);
   assert.match(read("components/motion/RunningHorse.tsx"), /url\(\$\{LOADER_IMAGE\}\)/);
+  // 4 Dec 2026 (phone speed pass): phones get a 300 px mask and 360 px paintings, and no painting outranks the page's own picture.
+  assert.match(read("components/motion/RunningHorse.module.css"), /@media \(max-width: 767px\) \{ \.horse \{[^}]*mask-image: var\(--mask-sm\)/);
+  assert.doesNotMatch(read("components/motion/RunningHorse.tsx"), /fetchPriority=\{?"?high/);
+  for (const f of ["loader-marwari-sm.webp", "story-origins-sm.webp", "story-breeding-sm.webp", "story-cavalry-sm.webp", "story-battle-sm.webp", "story-heritage-sm.webp", "story-academy-sm.webp"]) {
+    assert.ok(readFileSync(path.join(root, "public/opening", f)).length < 64 * 1024, `${f} stays under 64 KB`);
+  }
   assert.equal(readFileSync(path.join(root, "public/opening/loader-marwari.webp")).subarray(8, 12).toString("ascii"), "WEBP");
 });
 
