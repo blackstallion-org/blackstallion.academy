@@ -129,8 +129,9 @@ if (!SB || !KEY) {
     ["submit_lead_v2", "p_type=cadet&p_gate=parents&p_name=probe&p_email=&p_phone=&p_payload=%7B%7D&p_privacy_version=probe&p_consent=true&p_attribution=%7B%7D&p_idempotency_key=probe_readonly_000001"]]) {
     const res = await get(`${SB}/rest/v1/rpc/${fn}?${qs}`, hdr);
     const body = await res.json().catch(() => null);
+    // server-only since 20261205002300 (applied live on 5 Dec 2026): a visitor reaching either one is a failure
     const refused = [401, 403].includes(res.status) || body?.code === "42501";
-    out(null, `rpc ${fn}: ${refused ? "visitor refused (20261205002300 applied)" : `still reachable by visitors (HTTP ${res.status}${body?.code ? ` ${body.code}` : ""}); apply 20261205002300 after the deploy`}`);
+    out(refused, `rpc ${fn}: visitor ${refused ? "refused" : `can call it (HTTP ${res.status}${body?.code ? ` ${body.code}` : ""}); re-apply 20261205002300`}`);
   }
   // ---- 6. storage: no bucket list, no listing of private buckets
   {

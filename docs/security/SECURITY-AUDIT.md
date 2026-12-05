@@ -27,6 +27,7 @@ went to the owner directly. Sections 1 to 6 are the 4 Nov pass, kept for history
 | M4 | Medium | live database | an application could hold several pending payment orders | `20261118001900_payment_order_guard.sql` | replica stage 78 | **Fixed, applied live** |
 | F-10 | Low | live storage | applicants could change files behind a submitted application | `20261104001600_application_documents_storage_status.sql` | replica stages 76, 77 | **Fixed, applied live** |
 | D-03 | Low | live database | two trigger functions without a fixed `search_path` (advisor 0011); public media bucket without size and type limits | `20261205002200` | stage 95; advisors re-run | **Fixed, applied live** |
+| D-04 | Medium | live database | visitors could call the lead-intake and rate-limit functions directly with the public key (advisor 0028), past the website's Turnstile check and per-visitor limit | `20261205002300`: both functions for the server's secret key only; the website calls them with it | stage 96; live probe | **Fixed, applied live after the merge** (§0.2a) |
 | C-01 | Medium | outbound calls | `RESEND_API_URL` / `RAZORPAY_API_URL` overrides would have sent the API keys to any host; webhook and stream URLs accepted plain http and embedded credentials | `lib/env.ts`: API keys go to the official hosts only (a loopback test receiver outside production); webhooks need https (or a loopback receiver, which never leaves the machine) and no credentials, otherwise they are not called | `tests/security-env.test.mjs` | **Fixed (code)** |
 | C-02 | Medium | rate limiting | sign-in, sign-up and SMS limits fell back to each server instance's memory when the shared limiter failed, multiplying the limits | those kinds now refuse while the shared limiter is down; a configuration answer (401/403/404) is logged and never locks anyone out | `tests/security-rate-limit.test.mjs` | **Fixed (code)** |
 | C-03 | Low | admin search | the applications search term went into a PostgREST `or()` filter unsanitised (staff only; RLS still applied) | `sanitizeSearchTerm` + `applicationSearchFilter`; a test forbids raw `.or()` strings anywhere | `tests/security-input.test.mjs` | **Fixed (code)** |
@@ -38,9 +39,9 @@ went to the owner directly. Sections 1 to 6 are the 4 Nov pass, kept for history
 | C-09 | Info | dev dependencies | one low advisory (`minimatch`, ESLint chain) | `npm audit fix` within range | `npm audit`: 0 | **Fixed** |
 | C-10 | Info | CI | no scan of the browser bundle for secrets; the live migration order was not tested in CI | `scripts/security-bundle-scan.mjs` after the build; `run_as_applied.sh` in the database job | CI | **Fixed** |
 
-Prepared, **not applied**: `20261205002300_rpc_execute_revoke.sql` takes the lead-intake and rate-limit functions away from visitors
-(advisor 0028). The code on this branch already calls them with the server's secret key; apply the file only after this branch is the
-production deployment **and** `SUPABASE_SECRET_KEY` is set there (its header lists the check). Rollback and replica test (stage 96) ready.
+`20261205002300_rpc_execute_revoke.sql` (D-04) went in last, after the merge: only once this branch was the production deployment
+**and** production was seen calling the limiter with the server's secret key (its header records the check). Rollback and replica test
+(stage 96) are in the repository.
 
 ### 0.2 Tests executed on 5 Dec (all on this branch)
 
@@ -59,12 +60,26 @@ production deployment **and** `SUPABASE_SECRET_KEY` is set there (its header lis
 | Screenshots 390 / 1440 px | `/science`, `/command`, `/admin/login` (and `/admin/applications` signed out), reduced motion and keyboard focus checked; no CSP violations in the console |
 | Secret scan | gitleaks over the full history and over every object of the old local store: every match is a synthetic test value or the passport alphabet constant. Untracked local folders: nothing, apart from build tokens in a git-ignored local Vercel build output that was never committed |
 
+### 0.2a After the merge, 5 Dec (PR #53, production deployment of `main` at `da7b2b1`)
+
+| Check | Result |
+| --- | --- |
+| CI on `main` (verify, database, e2e) and the Vercel production deployment | all green |
+| Live site from a real browser (Vercel's firewall challenges scripted clients) | 36 / 36: the new CSP is served (no Spline or unpkg), HSTS, frame denial, nosniff, no `X-Powered-By`, no credentialed CORS; 15 environment, git, configuration, backup and `/dev/*` paths answer 404; 7 private pages send a visitor to sign-in; the camera-token route refuses without a CORS header; the health check returns status fields only; `/admin/login` is `private, no-store`; robots keeps the private paths out. No CSP violations in the console. Requests the firewall challenged were repeated after its checkpoint, not counted |
+| Production uses the server's secret key | the API logs show production's `consume_rate_limit` call made with a secret key, answering 200, before and after `20261205002300`. Whether it is the key from before or after the rotation is not visible from here (Vercel is not readable, the API logs keep one day) |
+| `20261205002300` applied | visitors and signed-in users can no longer execute either function, the server's role still can (`has_function_privilege` before and after); a server-role call of `submit_lead_v2` succeeded inside a rolled-back transaction, leaving no row; no real enquiry was sent |
+| Live probe after the change | database and storage as a visitor 45 / 45; both functions now refuse a visitor (`scripts/security-live-probe.mjs` counts that as a pass from now on) |
+| Supabase security advisors | 0028 no longer lists the two functions; the rest of §0.3 remains |
+
 ### 0.3 Remaining risks (owner)
 
-1. **S9**: confirm the Resend and Supabase secret keys pasted on 23 Oct were rotated, or rotate them now.
+1. **S9**: the owner reported a rotation on 5 Dec, but which secret key production holds is unconfirmed (§0.2a). Open until production runs on the
+   new Supabase and Resend keys and the old ones are revoked. Safe order: new key into Vercel production → redeploy → confirm in the API logs that
+   production's key changed and still answers 200 → only then revoke the old key. Revoking first, or removing the variable, now loses the
+   database record of enquiries (and deployments without the key, such as previews, no longer record them).
 2. **S15 / F-14**: the repository is public and `main` has no branch protection.
 3. Supabase Auth settings: leaked-password protection is off and only one MFA method is enabled (advisors). Staff authenticator enrolment: §0.5.
-4. Vercel environment (not readable from this session): set `SUPABASE_SECRET_KEY` for production, then apply `20261205002300`.
+4. Vercel environment: not readable from this session; production's secret key was confirmed only through its effect (API logs, §0.2a).
 5. Operations-app tables: policy changes there need the operations apps' contract (owner decision; details in the owner's report).
 6. The remaining advisor 0028 / 0029 items are reviewed in the owner's report; `verify_passport` is public by design.
 7. Turnstile keys (S11), backups (S13), CSP `unsafe-inline` (F-08, accepted).
@@ -76,13 +91,14 @@ S3, S4, S5 closed by 001200 (applied before this pass); S7, S8, F-10 closed toda
 check takes effect per account on enrolment (§0.5); F-09 closed on `main` (refunds keyed by the signed refund id); F-14 SHA pins done, branch protection open; F-15 now 0
 advisories; F-12 still mitigated (the start-up check warns when `NEXT_PUBLIC_SITE_URL` is missing or not https); F-13 (`*` CORS header added by
 Vercel's edge, without credentials) still not applicable: the application itself sends no CORS header (checked on a local production build).
-Open: S9, S11, S13, S15, F-08 (accepted).
+Open: S9 (rotation reported on 5 Dec, not confirmed), S11, S13, S15, F-08 (accepted).
 
 ### 0.5 Release gate: **conditional GO**
 
-No Critical is open. Two conditions remain, both with the owner: **S9** (credential rotation not confirmed) and **every staff account enrols
-an authenticator** at `/admin/mfa` (D-01 binds an account only once it has a verified factor). Order: confirm S9 → staff enrol → merge this
-branch (CI green) → check the production deployment → set `SUPABASE_SECRET_KEY` → apply `20261205002300` → re-run the probe.
+No Critical is open. Done on 5 Dec: the merge (PR #53), the production check, `20261205002300` and the probe re-run (§0.2a). Two
+conditions remain, both with the owner: **S9** (production on the new keys, old keys revoked: §0.3) and **every staff account enrols an
+authenticator** at `/admin/mfa` (D-01 binds
+an account only once it has a verified factor). Also for the owner: the Supabase Auth settings in §0.3.
 Not verified in this pass (counted as blocked, not passed): a signed-in run of `/admin/applications` in a browser, auth-cookie flags on a real
 session, two-account isolation on the live project (replica only), and the Vercel environment settings.
 

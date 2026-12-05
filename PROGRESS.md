@@ -2566,3 +2566,8 @@ progress in another session. Not tested: Safari and a real phone.
     `scripts/security-bundle-scan.mjs` (CI) and `scripts/security-live-probe.mjs` (read-only, output kept out of the repo).
   - `npm test` 555/555, SQL 235/640/683, lint 0 errors, types, build, bundle scan clean, `npm audit` 0. Screenshots at 390 and 1440 of
     `/science`, `/command` and `/admin/login`; reduced motion and focus checked. Report: `docs/security/SECURITY-AUDIT.md` §0.
+  - Later the same day (owner: "rotated the key and merge pr and apply the migration and re run check"): PR #53 merged (`da7b2b1`),
+    CI and the Vercel production deployment green; live site checked from a browser (36/36); production's limiter seen in the API logs
+    using the secret key; 002300 applied live; probe 45/45 with both functions refusing visitors; advisor 0028 no longer lists them.
+    The probe now fails if a visitor can call either function. S9 stays open: which secret key production holds is unconfirmed.
+    Report: `docs/security/SECURITY-AUDIT.md` §0.2a and §0.3.

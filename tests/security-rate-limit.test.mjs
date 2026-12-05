@@ -119,5 +119,5 @@ test("migration 20261205002300 takes both functions from visitors and gives them
   assert.match(sql, /revoke (all|execute) on function public\.consume_rate_limit\(text, integer, integer\) from public, anon, authenticated/i);
   assert.match(sql, /grant execute on function public\.consume_rate_limit\(text, integer, integer\) to service_role/i);
   assert.match(sql, /submit_lead_v2/);
-  assert.match(sql, /NOT APPLIED/);
+  assert.match(sql, /APPLIED to the live project on 5 Dec 2026/);
 });

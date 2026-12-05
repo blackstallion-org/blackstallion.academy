@@ -1,12 +1,14 @@
 -- Server-only intake and rate-limit functions (security audit, 5 Dec 2026). Re-runnable, one transaction.
 --
--- NOT APPLIED. Apply only when BOTH are true:
+-- APPLIED to the live project on 5 Dec 2026 (owner's request) through the SQL API, so Supabase's migration history does not
+-- list it. It went in only once BOTH were true, and both were checked on production first:
 --   1. the website from branch security/audit-2026-12-05 (or later) is the live production deployment, because older code
 --      calls these two functions with the publishable key and would lose its database rate limit and its lead record;
 --   2. SUPABASE_SECRET_KEY is set for that production deployment (lib/supabase/rest.ts reads it; the code falls back to the
 --      publishable key without it).
--- Check first: in the API logs, calls to /rest/v1/rpc/consume_rate_limit and /rest/v1/rpc/submit_lead_v2 must come with the
--- secret key (role service_role), and an enquiry form must still arrive.
+-- The check, before and after: in the API logs, production's calls to /rest/v1/rpc/consume_rate_limit came with the secret key
+-- and answered 200; afterwards a service_role call of submit_lead_v2 succeeded in a rolled-back transaction (no enquiry was
+-- sent) and visitors are refused (scripts/security-live-probe.mjs). Re-applying it is harmless.
 -- Rollback: supabase/live/rollback/20261205002300_rpc_execute_revoke_rollback.sql. Replica test: tests/run_as_applied.sh (stage 96).
 --
 -- Why: both are SECURITY DEFINER and executable by anon (Supabase advisor 0028). With the publishable key anyone could write
