@@ -13,8 +13,8 @@ export const OVERDUE_GRACE_MIN = 15;
 export const COMMAND_REFRESH_MS = 60_000;
 
 /**
- * Hub status thresholds. PROPOSED (not signed by the owner): kept here, in one place, so they can change without touching
- * a screen. Critical: this many overdue care tasks at a hub, or any open CRITICAL anomaly. Attention: anything overdue,
+ * Hub status thresholds. Approved by the owner as proposed (chat, 5 Dec 2026; decision register Revision 7, CC-1): kept
+ * here, in one place, so they can change without touching a screen. Critical: this many overdue care tasks at a hub, or any open CRITICAL anomaly. Attention: anything overdue,
  * any open HIGH anomaly, or a review queue at least this long.
  */
 export const CC_THRESHOLDS = { criticalOverdue: 3, attentionReviewQueue: 10 } as const;
