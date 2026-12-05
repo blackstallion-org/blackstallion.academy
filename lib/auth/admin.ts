@@ -47,6 +47,8 @@ export async function requireStaff() {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect("/admin/login");
   const profile = await fetchStaffProfile(supabase as unknown as RowQuery, auth.user.id);
+  // A hub administrator has one page in the console, the Command Center for their own hub (it checks them itself).
+  if (profile?.role === "SCHOOL_ADMIN") redirect("/admin/command");
   if (!profile || !isStaffRole(profile.role)) redirect("/admin/login?e=forbidden");
   if (await needsSecondFactor(supabase)) redirect("/admin/mfa");
   return { supabase, user: auth.user, profile };

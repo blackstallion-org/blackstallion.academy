@@ -22,12 +22,12 @@ function walk(dir, out = []) {
 }
 
 const GUARDS = [
-  "requireStaff(", "requireAdmissions(", "requirePrivilegedSession(", "requireAccount(", "auth.getUser(",
+  "requireStaff(", "requireAdmissions(", "requireCommandCenter(", "requirePrivilegedSession(", "requireAccount(", "auth.getUser(",
   "consumeRateLimit(", "lookupCredentialCore(", "instructorCadet(",
 ];
 // Public by design, each reviewed in the audit: sign-out only ends the caller's own session; locking clears the caller's
-// own trustee cookie; refreshSample throws outside development and returns sample data only.
-const PUBLIC_OK = new Set(["app/admin/actions.ts#signOut", "app/schools/access/actions.ts#lockInstitution", "app/dev/admin-dashboard/sample-actions.ts#refreshSample"]);
+// own trustee cookie; refreshSample and refreshCommandSample throw outside development and return sample data only.
+const PUBLIC_OK = new Set(["app/admin/actions.ts#signOut", "app/schools/access/actions.ts#lockInstitution", "app/dev/admin-dashboard/sample-actions.ts#refreshSample", "app/dev/command-center/sample-actions.ts#refreshCommandSample"]);
 
 function serverActions() {
   const files = [...walk(path.join(root, "app")), ...walk(path.join(root, "lib"))].filter((f) => /^\s*["']use server["']/m.test(readFileSync(f, "utf8").slice(0, 400)));

@@ -511,7 +511,9 @@ test("every /admin page except sign-in and reset calls requireStaff() before que
     // /admin/mfa (security audit S16) is where the second factor is added and passed, so it checks the staff or admissions
     // role WITHOUT the second-factor step (requireStaff() there would redirect to itself). Only that page may do so.
     const privileged = /[/\\]mfa[/\\]page\.tsx$/.test(file) ? source.indexOf("await requirePrivilegedSession()") : -1;
-    const check = staff > -1 ? staff : privileged > -1 ? privileged : source.indexOf("await requireAdmissions()");
+    // /admin/command (5 Dec 2026) also admits a hub administrator for their own hub, through requireCommandCenter(). Only that page may.
+    const command = /[/\\]command[/\\]page\.tsx$/.test(file) ? source.indexOf("await requireCommandCenter()") : -1;
+    const check = staff > -1 ? staff : privileged > -1 ? privileged : command > -1 ? command : source.indexOf("await requireAdmissions()");
     const query = source.indexOf(".from(");
     assert.ok(check > -1, `${path.relative(root, file)} calls requireStaff() or requireAdmissions()`);
     assert.ok(query === -1 || check < query, `${path.relative(root, file)} checks staff before its first query`);

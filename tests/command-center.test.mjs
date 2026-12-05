@@ -1,0 +1,291 @@
+// Command Center (FR-015; 5 Dec 2026). Offline tests only: no server, no network, no database. Synthetic data only.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { loadTs, loadTsWith, root } from "./helpers/load-ts.mjs";
+
+const cc = await loadTs("lib/admin/command-center.ts");
+const HX = "11111111-1111-4111-8111-111111111111";
+const HY = "22222222-2222-4222-8222-222222222222";
+const NOW = Date.parse("2026-12-05T06:30:00Z"); // 12:00 IST
+
+// ------------------------------------------------------------------ pure rules
+test("IST day: the UTC instants of the IST midnight on both sides of the boundary", () => {
+  assert.deepEqual(cc.istDay(Date.parse("2026-12-04T18:29:59Z")), { date: "2026-12-04", startIso: "2026-12-03T18:30:00.000Z", endIso: "2026-12-04T18:30:00.000Z" });
+  assert.deepEqual(cc.istDay(Date.parse("2026-12-04T18:30:00Z")), { date: "2026-12-05", startIso: "2026-12-04T18:30:00.000Z", endIso: "2026-12-05T18:30:00.000Z" });
+});
+
+test("overdue (D20): strictly more than 15 minutes past the scheduled time, and not completed", () => {
+  const at = (mins) => new Date(NOW - mins * 60_000).toISOString();
+  assert.equal(cc.OVERDUE_GRACE_MIN, 15);
+  assert.equal(cc.isOverdue(at(14 + 59 / 60), null, NOW), false, "14:59 late");
+  assert.equal(cc.isOverdue(at(15), null, NOW), false, "exactly 15:00 late is not yet overdue");
+  assert.equal(cc.isOverdue(at(15 + 1 / 60), null, NOW), true, "15:01 late");
+  assert.equal(cc.isOverdue(at(120), at(1), NOW), false, "completed is never overdue");
+  assert.equal(cc.isOverdue(null, null, NOW), false);
+  assert.equal(cc.isOverdue("not a date", null, NOW), false);
+  assert.equal(cc.isOverdue(at(20), null, NOW, 30), false, "grace is a parameter");
+});
+
+test("hub status: critical at 3 overdue or any critical anomaly; attention for any overdue, high anomaly or long review queue", () => {
+  const base = { cadets: 1, horses: 1, careDue: 1, careOverdue: 0, staffOnShift: 1, anomaliesOpen: 0, anomaliesCritical: 0, anomaliesHigh: 0, appOverdue: null, appEscalated: null, checkedIn: null, reviewOpen: null };
+  assert.equal(cc.hubStatus(base), "ok");
+  assert.equal(cc.hubStatus({ ...base, careOverdue: 1 }), "attention");
+  assert.equal(cc.hubStatus({ ...base, careOverdue: 2 }), "attention");
+  assert.equal(cc.hubStatus({ ...base, careOverdue: 3 }), "critical");
+  assert.equal(cc.hubStatus({ ...base, careOverdue: 1, appEscalated: 2 }), "critical", "website and app overdue add up");
+  assert.equal(cc.hubStatus({ ...base, anomaliesCritical: 1 }), "critical");
+  assert.equal(cc.hubStatus({ ...base, anomaliesHigh: 1 }), "attention");
+  assert.equal(cc.hubStatus({ ...base, reviewOpen: 9 }), "ok");
+  assert.equal(cc.hubStatus({ ...base, reviewOpen: 10 }), "attention");
+  assert.equal(cc.hubStatus({ ...base, careOverdue: null, anomaliesCritical: null }), "ok", "unknown numbers never raise a status");
+  assert.deepEqual(cc.CC_THRESHOLDS, { criticalOverdue: 3, attentionReviewQueue: 10 });
+});
+
+const opsAnswer = (over = {}) => ({
+  generated_at: "2026-12-05T06:30:00Z", local_date: "2026-12-05", scope: { kind: "all" },
+  sections: {
+    care: { status: "ok", total: 5, pending: 3, submitted: 1, completed: 1, due_now: 1, escalated: 1, escalated_high: 1, oldest_escalated_at: null },
+    checkins: { status: "ok", session_date: "2026-12-05", checked_in: 2 },
+    review: { status: "ok", open_total: 1, by_kind: [{ kind: "care_evidence", open: 1 }] },
+    billing_cases: { status: "not_connected" }, push: { status: "not_connected" }, purge: { status: "not_connected" },
+    by_hub: [{ hub_id: HX, care_due_now: 1, care_escalated: 1, checked_in: 2, review_open: 1 }],
+    ...over,
+  },
+});
+
+test("G38 answer: parsed when valid; not-connected parts become null; anything malformed is refused", () => {
+  const o = cc.parseOps(opsAnswer());
+  assert.equal(o.care.due_now, 1);
+  assert.equal(o.billingCases, null);
+  assert.deepEqual(o.byHub[HX], { dueNow: 1, escalated: 1, checkedIn: 2, reviewOpen: 1 });
+  assert.equal(cc.opsAllDisconnected(o), false);
+  const off = cc.parseOps(opsAnswer({ care: { status: "not_connected" }, checkins: { status: "not_connected" }, review: { status: "not_connected" } }));
+  assert.equal(cc.opsAllDisconnected(off), true);
+  for (const bad of [
+    opsAnswer({ care: { status: "ok", total: -1, pending: 0, submitted: 0, completed: 0, due_now: 0, escalated: 0, escalated_high: 0 } }),
+    opsAnswer({ checkins: { status: "ok", session_date: "x", checked_in: "2" } }),
+    opsAnswer({ review: { status: "maybe" } }),
+    opsAnswer({ by_hub: [{ hub_id: "not-a-uuid" }] }),
+    { ...opsAnswer(), scope: { kind: "hub" } },
+    null, "[]",
+  ]) assert.throws(() => cc.parseOps(bad));
+});
+
+test("revenue (FR-016): always provisional; refunds use the refunded amount", () => {
+  const m = { orders: 1, paise: 100 };
+  const r = cc.parseRevenue({ provisional: false, months: [{ month: "2026-12", totals: { paid: m, pending: m, failed: m, refunded: m } }], total: { paid: { orders: 2, paise: 500 }, pending: m, failed: m, refunded: m, refundedPaise: 40 } });
+  assert.equal(r.provisional, true);
+  assert.equal(r.paidPaise, 500);
+  assert.equal(r.refundedPaise, 40);
+  assert.throws(() => cc.parseRevenue({ provisional: true, months: [{ month: "Dec", totals: {} }], total: {} }));
+});
+
+test("missing database function: PGRST202 and 42883 only", () => {
+  assert.equal(cc.isMissingFunction({ code: "PGRST202" }), true);
+  assert.equal(cc.isMissingFunction({ code: "42883" }), true);
+  for (const e of [{ code: "42501" }, { code: "PGRST301" }, null, "PGRST202"]) assert.equal(cc.isMissingFunction(e), false);
+  assert.equal(cc.rupees(12345678), "₹1,23,457");
+});
+
+// ------------------------------------------------------------------ who sees what
+const guard = await loadTsWith("lib/auth/command.ts", { "@/lib/supabase/server": "tests/helpers/fake-supabase-server.mjs" });
+
+test("scope: console staff see all hubs; a hub admin with a hub sees that hub; everyone else nothing", () => {
+  for (const role of ["SUPER_ADMIN", "operations", "executive_admin"]) assert.deepEqual(guard.commandScope({ display_name: "x", role, hub_id: HX }), { kind: "all" });
+  assert.deepEqual(guard.commandScope({ display_name: "x", role: "SCHOOL_ADMIN", hub_id: HX }), { kind: "hub", hubId: HX });
+  for (const role of ["SCHOOL_ADMIN", "PARENT", "INSTRUCTOR", "GROOM", "ADMISSIONS", "", "super_admin"]) {
+    assert.equal(guard.commandScope({ display_name: "x", role, hub_id: role === "SCHOOL_ADMIN" ? null : HX }), null, role);
+  }
+  assert.equal(guard.commandScope(null), null);
+});
+
+function sessionClient({ user = { id: "u1" }, row = null, aal = "aal2" } = {}) {
+  const calls = [];
+  return {
+    calls,
+    auth: { getUser: async () => ({ data: { user } }), mfa: { getAuthenticatorAssuranceLevel: async () => ({ data: { currentLevel: aal }, error: null }) } },
+    from: (table) => ({ select: (cols) => ({ eq: () => ({ maybeSingle: async () => { calls.push(`${table}:${cols}`); return table === "users" ? { data: row, error: null } : { data: null, error: { code: "42P01" } }; } }) }) }),
+  };
+}
+async function redirectOf(promise) {
+  try { await promise; return null; } catch (e) { return String(e?.digest ?? e?.message ?? e).split(";")[2] ?? String(e); }
+}
+
+test("requireCommandCenter: signed out, wrong roles and a hub admin without a hub are sent away; role read with the hub", async () => {
+  const prevMfa = process.env.STAFF_MFA_REQUIRED;
+  process.env.STAFF_MFA_REQUIRED = "1";
+  try {
+    globalThis.__bsahTest = { supabase: sessionClient({ user: null }) };
+    assert.equal(await redirectOf(guard.requireCommandCenter()), "/admin/login");
+    for (const role of ["PARENT", "INSTRUCTOR", "GROOM", "ADMISSIONS"]) {
+      globalThis.__bsahTest = { supabase: sessionClient({ row: { full_name: "T", role, hub_id: HX } }) };
+      assert.equal(await redirectOf(guard.requireCommandCenter()), "/admin/login?e=forbidden", role);
+    }
+    globalThis.__bsahTest = { supabase: sessionClient({ row: { full_name: "T", role: "SCHOOL_ADMIN", hub_id: null } }) };
+    assert.equal(await redirectOf(guard.requireCommandCenter()), "/admin/login?e=forbidden", "hub admin without a hub");
+    globalThis.__bsahTest = { supabase: sessionClient({ row: { full_name: "T", role: "SCHOOL_ADMIN", hub_id: HX }, aal: "aal1" }) };
+    assert.equal(await redirectOf(guard.requireCommandCenter()), "/admin/mfa", "second factor first");
+    const c = sessionClient({ row: { full_name: "T", role: "SCHOOL_ADMIN", hub_id: HX } });
+    globalThis.__bsahTest = { supabase: c };
+    const ok = await guard.requireCommandCenter();
+    assert.deepEqual(ok.scope, { kind: "hub", hubId: HX });
+    assert.deepEqual(c.calls, ["users:full_name, role, hub_id"]);
+    globalThis.__bsahTest = { supabase: sessionClient({ row: { full_name: "T", role: "SUPER_ADMIN", hub_id: null } }) };
+    assert.deepEqual((await guard.requireCommandCenter()).scope, { kind: "all" });
+  } finally {
+    if (prevMfa === undefined) delete process.env.STAFF_MFA_REQUIRED; else process.env.STAFF_MFA_REQUIRED = prevMfa;
+    delete globalThis.__bsahTest;
+  }
+});
+
+test("requireStaff sends a hub admin to their Command Center; the MFA page lets them enrol and returns them there", () => {
+  const staff = readFileSync(path.join(root, "lib/auth/admin.ts"), "utf8");
+  assert.match(staff, /if \(profile\?\.role === "SCHOOL_ADMIN"\) redirect\("\/admin\/command"\);\n\s+if \(!profile \|\| !isStaffRole\(profile\.role\)\) redirect\("\/admin\/login\?e=forbidden"\);/);
+  const mfa = readFileSync(path.join(root, "lib/auth/mfa-session.ts"), "utf8");
+  assert.match(mfa, /hubAdmin \? "\/admin\/command"/);
+});
+
+// ------------------------------------------------------------------ the loader
+function stubSupabase(answers = {}) {
+  const reqs = [];
+  const builder = (table) => {
+    const r = { table, select: null, filters: [], head: false };
+    reqs.push(r);
+    const b = new Proxy({}, {
+      get(_, prop) {
+        if (prop === "then") {
+          const ans = typeof answers[table] === "function" ? answers[table](r) : answers[table];
+          const res = ans ?? { data: [], error: null, count: 0 };
+          return (ok, ko) => Promise.resolve(res).then(ok, ko);
+        }
+        return (...args) => {
+          if (prop === "select") { r.select = args[0]; r.head = Boolean(args[1]?.head); }
+          else r.filters.push([prop, ...args]);
+          return b;
+        };
+      },
+    });
+    return b;
+  };
+  return {
+    reqs,
+    from: (t) => builder(t),
+    rpc: async (name, params) => { reqs.push({ rpc: name, params }); const a = answers[`rpc:${name}`]; return typeof a === "function" ? a(params) : a ?? { data: null, error: { code: "PGRST202" } }; },
+  };
+}
+const loader = await loadTsWith("lib/admin/command-center-server.ts", {});
+const OWNER_ONLY = ["system_anomalies", "applications", "enrollments", "onboarding_leads", "mou_requests", "executive_appointments", "payment_records", "notification_log"];
+const at = (mins) => new Date(NOW - mins * 60_000).toISOString();
+
+test("loader, hub scope: only the hub's tables, each filtered to the hub; no owner-only table or revenue is asked for", async () => {
+  const sb = stubSupabase({
+    school_hubs: { data: [{ id: HX, school_name: "Hub X", is_active: true }], error: null },
+    groom_daily_logs: { data: [
+      { hub_id: HX, log_type: "FEED_MORNING", scheduled_time: at(16), completed_time: null },
+      { hub_id: HX, log_type: "WATER_MIDDAY", scheduled_time: at(10), completed_time: null },
+      { hub_id: HX, log_type: "VET_MED", scheduled_time: at(90), completed_time: at(80) },
+    ], error: null },
+  });
+  const s = await loader.loadCommandCenter(sb, { kind: "hub", hubId: HX }, NOW);
+  const tables = sb.reqs.filter((r) => r.table).map((r) => r.table);
+  for (const t of OWNER_ONLY) assert.ok(!tables.includes(t), `${t} must not be requested for a hub admin`);
+  assert.ok(!sb.reqs.some((r) => r.rpc === "billing_revenue_summary"));
+  for (const r of sb.reqs.filter((x) => x.table)) {
+    const col = r.table === "school_hubs" ? "id" : r.table === "training_sessions" ? "cadets.hub_id" : "hub_id";
+    assert.ok(r.filters.some(([op, c, v]) => op === "eq" && c === col && v === HX), `${r.table} filtered to the hub`);
+  }
+  assert.deepEqual(sb.reqs.find((r) => r.rpc === "command_center_ops").params, { p_hub: HX });
+  assert.equal(s.care.state, "ok");
+  assert.equal(s.care.data.overdue, 1, "16 minutes late counts, 10 minutes does not, done does not");
+  assert.equal(s.care.data.completed, 1);
+  assert.equal(s.ops.state, "not_connected", "G38 missing reads as not connected");
+  assert.equal(s.anomalies, null); assert.equal(s.payments, null); assert.equal(s.revenue, null); assert.equal(s.admissions, null);
+  assert.equal(s.hubs.length, 1); assert.equal(s.hubs[0].status, "attention");
+});
+
+test("loader, all scope: owner panels read; a refused table marks only its own panel; G38 and revenue parsed", async () => {
+  const sb = stubSupabase({
+    school_hubs: { data: [{ id: HX, school_name: "Hub X", is_active: true }, { id: HY, school_name: "Hub Y", is_active: true }, { id: "33333333-3333-4333-8333-333333333333", school_name: "Closed", is_active: false }], error: null },
+    staff_attendance: { data: null, error: { code: "42501", message: "permission denied for someone@example.test" } },
+    system_anomalies: { data: [{ id: "a1", hub_id: HY, severity: "CRITICAL", title: "Synthetic", created_at: at(5) }], error: null },
+    payment_records: { data: [{ status: "PAID", amount_paise: 1000 }, { status: "PAID", amount_paise: 500 }, { status: "FAILED", amount_paise: 300 }], error: null },
+    enrollments: { data: null, error: null, count: 7 },
+    "rpc:command_center_ops": { data: opsAnswer(), error: null },
+    "rpc:billing_revenue_summary": { data: { provisional: true, months: [], total: { paid: { orders: 1, paise: 9 }, pending: { orders: 0, paise: 0 }, failed: { orders: 0, paise: 0 }, refunded: { orders: 0, paise: 0 } } }, error: null },
+  });
+  const errors = []; const orig = console.error; console.error = (m) => errors.push(String(m));
+  let s;
+  try { s = await loader.loadCommandCenter(sb, { kind: "all" }, NOW); } finally { console.error = orig; }
+  assert.deepEqual(s.hubs.map((h) => h.name).sort(), ["Hub X", "Hub Y"], "inactive hubs left out");
+  assert.equal(s.hubs[0].name, "Hub Y", "worst first (critical anomaly)");
+  assert.equal(s.hubs[0].status, "critical");
+  assert.equal(s.staff.state, "unavailable");
+  assert.ok(s.unavailable.includes("staff"));
+  assert.equal(s.hubs[0].staffOnShift, null, "a refused read is unknown, never zero");
+  assert.equal(s.payments.data.byStatus.PAID.count, 2); assert.equal(s.payments.data.byStatus.PAID.paise, 1500);
+  assert.equal(s.ops.state, "ok"); assert.equal(s.hubs.find((h) => h.hubId === HX).checkedIn, 2);
+  assert.equal(s.revenue.state, "ok"); assert.equal(s.revenue.data.provisional, true);
+  assert.ok(!errors.join(" ").includes("example.test"), "logs carry codes only");
+});
+
+test("loader: a G38 error other than 'missing' is unavailable, not 'not connected'; malformed answers are refused", async () => {
+  const refused = await loader.loadCommandCenter(stubSupabase({ "rpc:command_center_ops": { data: null, error: { code: "42501" } } }), { kind: "all" }, NOW);
+  assert.equal(refused.ops.state, "unavailable");
+  const bad = await loader.loadCommandCenter(stubSupabase({ "rpc:command_center_ops": { data: { sections: {} }, error: null } }), { kind: "all" }, NOW);
+  assert.equal(bad.ops.state, "unavailable");
+  const off = await loader.loadCommandCenter(stubSupabase({ "rpc:command_center_ops": { data: opsAnswer({ care: { status: "not_connected" }, checkins: { status: "not_connected" }, review: { status: "not_connected" } }), error: null } }), { kind: "all" }, NOW);
+  assert.equal(off.ops.state, "not_connected");
+  assert.equal(off.revenue.state, "not_connected", "missing revenue function");
+});
+
+test("loader privacy: no read selects a name, contact, URL, camera, chip or free-text column", async () => {
+  const sb = stubSupabase();
+  await loader.loadCommandCenter(sb, { kind: "all" }, NOW);
+  for (const r of sb.reqs.filter((x) => x.table)) {
+    assert.doesNotMatch(r.select ?? "", /(first_name|last_name|full_name|email|phone|rtsp|microchip|url|description|notes|representative|detail|latitude|longitude|token|passport)/, `${r.table}: ${r.select}`);
+  }
+});
+
+// ------------------------------------------------------------------ action, page, nav, preview
+test("refreshCommandCenter re-runs the guard and loads in the server's scope, never one from the browser", async () => {
+  const seen = [];
+  globalThis.__bsahTest = { requireCommandCenter: async () => { seen.push("guard"); return { supabase: stubSupabase(), scope: { kind: "hub", hubId: HX } }; } };
+  try {
+    const actions = await loadTsWith("app/admin/command/actions.ts", { "@/lib/auth/command": "tests/helpers/fake-command.mjs" });
+    const s = await actions.refreshCommandCenter({ kind: "all" });
+    assert.deepEqual(seen, ["guard"]);
+    assert.deepEqual(s.scope, { kind: "hub", hubId: HX });
+    globalThis.__bsahTest = { requireCommandCenter: async () => { throw new Error("NEXT_REDIRECT"); } };
+    await assert.rejects(actions.refreshCommandCenter(), /NEXT_REDIRECT/);
+  } finally { delete globalThis.__bsahTest; }
+});
+
+test("page: guard before the loader; preview is development only; refresh is 60 seconds", () => {
+  const page = readFileSync(path.join(root, "app/admin/command/page.tsx"), "utf8");
+  assert.ok(page.indexOf("await requireCommandCenter()") > -1 && page.indexOf("await requireCommandCenter()") < page.indexOf("loadCommandCenter(supabase"));
+  assert.match(page, /hubOnly=\{scope\.kind === "hub"\}/);
+  const dev = readFileSync(path.join(root, "app/dev/command-center/page.tsx"), "utf8");
+  assert.match(dev, /if \(process\.env\.NODE_ENV === "production"\) notFound\(\);/);
+  assert.match(readFileSync(path.join(root, "app/dev/command-center/sample-actions.ts"), "utf8"), /if \(process\.env\.NODE_ENV === "production"\) throw/);
+  assert.equal(cc.COMMAND_REFRESH_MS, 60_000);
+});
+
+test("nav: a hub admin sees only the Command Center; staff see it first", async () => {
+  const nav = await loadTs("app/admin/AdminNav.tsx");
+  const hub = nav.visibleGroups(true).flatMap((g) => g.items.map((i) => i.key));
+  assert.deepEqual(hub, ["command"]);
+  const all = nav.visibleGroups(false).flatMap((g) => g.items.map((i) => i.key));
+  assert.equal(all[0], "command");
+  assert.ok(all.includes("enquiries") || all.includes("leads"));
+});
+
+test("sample preview: invented data only, both scopes and the not-connected state", async () => {
+  const sample = await loadTs("lib/admin/command-center-sample.ts");
+  const own = sample.sampleCommand(NOW, { scope: "all", connected: true });
+  const hub = sample.sampleCommand(NOW, { scope: "hub", connected: false });
+  assert.equal(own.sample, true); assert.equal(own.hubs.length, 3); assert.equal(own.ops.state, "ok");
+  assert.equal(hub.hubs.length, 1); assert.equal(hub.ops.state, "not_connected"); assert.equal(hub.payments, null);
+  assert.ok(own.hubs.every((h) => /^Sample Hub/.test(h.name)));
+});
