@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { AlertTriangle, CheckCircle2, CircleHelp, CircleSlash, Info, OctagonAlert, PlugZap, RefreshCw } from "lucide-react";
 import {
@@ -206,7 +207,8 @@ export function CommandCenter({ initial, refresh }: { initial: CommandSnapshot; 
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <p className="t-ui text-xs text-dust" role="status" aria-live="polite">{stateWord}</p>
+          <p className="t-ui text-xs text-dust" role="status" aria-live="polite">{stateWord}
+            {state === "retrying" && <> · <Link href="/admin/login" className="inline-flex min-h-12 items-center underline hover:text-gold">Sign in again</Link> if your session ended</>}</p>
           <button type="button" onClick={refreshNow} disabled={busy}
             className="label inline-flex min-h-12 items-center gap-2 border border-line px-4 text-bone hover:border-gold hover:text-gold disabled:opacity-60">
             <RefreshCw className={cn("h-4 w-4", busy && "motion-safe:animate-spin")} aria-hidden />{busy ? "Refreshing" : "Refresh"}

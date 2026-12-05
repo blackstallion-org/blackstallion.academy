@@ -26,6 +26,7 @@ M = [
   ('C19 older payments counted as zero', 'lib/admin/command-center-server.ts', 'if (typeof p.amount_paise === "number" && Number.isFinite(p.amount_paise)) return Math.max(0, p.amount_paise);', 'return Math.max(0, p.amount_paise ?? 0);', 'loader, all scope'),
   ('C20 totals include inactive and no-hub rows', 'lib/admin/command-center-server.ts', '=> !!hub && (inView === null || inView.has(hub));', '=> hub !== undefined;', 'loader, all scope'),
   ('C21 hub admin signs in to the parent area', 'lib/auth/destination.ts', '  if (profile?.role === "SCHOOL_ADMIN") return "/admin/command";\n', '', 'sign-in: a hub admin'),
+  ('C23 a G38 answer for another scope is shown', 'lib/admin/command-center-server.ts', 'if (!same) {', 'if (false) {', 'answer for another scope'),
   ('C22 failed parts raise no alert', 'app/admin/command/CommandCenter.tsx', '  if (s.unavailable.length > 0)\n', '  if (false)\n', 'screen: failed parts'),
 ]
 ok = subprocess.run(T, capture_output=True, text=True).returncode == 0

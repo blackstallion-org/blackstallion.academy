@@ -21,6 +21,7 @@ export function sampleCommand(now: number, opts: { scope: "all" | "hub"; connect
   });
   const ops: Section<OpsData> = opts.connected
     ? { state: "ok", data: {
+        scope,
         care: { status: "ok", total: 95, pending: 9, submitted: 6, completed: 80, due_now: 2, escalated: 1, escalated_high: 1, oldest_escalated_at: new Date(now - 47 * 60_000).toISOString() },
         checkins: { status: "ok", session_date: day.date, checked_in: opts.scope === "all" ? 120 : 52 },
         review: { status: "ok", open_total: opts.scope === "all" ? 15 : 4, by_kind: [{ kind: "care_evidence", open: 9 }, { kind: "shift_attendance", open: 6 }] },
