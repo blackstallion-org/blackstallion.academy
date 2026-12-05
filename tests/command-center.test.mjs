@@ -347,3 +347,99 @@ test("sample preview: invented data only, both scopes and the not-connected stat
   assert.equal(hub.hubs.length, 1); assert.equal(hub.ops.state, "not_connected"); assert.equal(hub.payments, null);
   assert.ok(own.hubs.every((h) => /^Sample Hub/.test(h.name)));
 });
+
+// ------------------------------------------------------------------ QA additions (5 Dec 2026): behaviour the tests above did not pin down
+const HZ = "33333333-3333-4333-8333-333333333333";
+const hubsAnswer = (...hs) => ({ data: hs.map(([id, school_name]) => ({ id, school_name, is_active: true })), error: null });
+
+test("QA loader, hub scope with G38 connected: the hub's own G38 totals feed its row; a hub admin gets no by_hub of other hubs; rows of other hubs never count", async () => {
+  const ops = opsAnswer({
+    care: { status: "ok", total: 9, pending: 5, submitted: 0, completed: 1, due_now: 3, escalated: 0, escalated_high: 0, oldest_escalated_at: null },
+    checkins: { status: "ok", session_date: "2026-12-05", checked_in: 4 },
+    review: { status: "ok", open_total: 2, by_kind: [] },
+    by_hub: [{ hub_id: HY, care_due_now: 0, checked_in: 99, review_open: 99 }], // must not leak into HX's row
+  });
+  ops.scope = { kind: "hub", hub_id: HX };
+  const sb = stubSupabase({
+    school_hubs: hubsAnswer([HX, "Hub X"]),
+    cadets: { data: [{ hub_id: HX }, { hub_id: HY }], error: null, count: 2 }, // an over-broad read (e.g. a policy gap) must not inflate the hub's totals
+    staff_attendance: { data: [{ hub_id: HX }, { hub_id: HY }, { hub_id: HY }], error: null, count: 3 },
+    "rpc:command_center_ops": { data: ops, error: null },
+  });
+  const s = await loader.loadCommandCenter(sb, { kind: "hub", hubId: HX }, NOW);
+  assert.equal(s.ops.state, "ok");
+  const row = s.hubs[0];
+  assert.equal(row.appOverdue, 3); assert.equal(row.checkedIn, 4); assert.equal(row.reviewOpen, 2);
+  assert.equal(row.status, "critical", "3 tasks not done 15 min after due makes the hub critical");
+  assert.equal(s.fleet.data.cadets, 1); assert.equal(row.cadets, 1);
+  assert.equal(s.staff.data.onShift, 1); assert.equal(row.staffOnShift, 1);
+  assert.equal(s.hubs.length, 1);
+  assert.equal(s.revenue, null);
+});
+
+test("QA loader, hub scope: a refused hub list still shows the admin's own hub (named 'Unnamed hub') and says the hub list failed", async () => {
+  const errors = []; const orig = console.error; console.error = (m) => errors.push(String(m));
+  let s;
+  try {
+    s = await loader.loadCommandCenter(stubSupabase({ school_hubs: { data: null, error: { code: "42501" } } }), { kind: "hub", hubId: HX }, NOW);
+  } finally { console.error = orig; }
+  assert.equal(s.hubs.length, 1);
+  assert.equal(s.hubs[0].hubId, HX);
+  assert.ok(s.unavailable.includes("hubs"));
+});
+
+test("QA loader: revenue 'unavailable' (refused or malformed) is told apart from 'not_connected' (missing function), and is listed as a failed part", async () => {
+  const errors = []; const orig = console.error; console.error = (m) => errors.push(String(m));
+  try {
+    const refused = await loader.loadCommandCenter(stubSupabase({ "rpc:billing_revenue_summary": { data: null, error: { code: "42501" } } }), { kind: "all" }, NOW);
+    assert.equal(refused.revenue.state, "unavailable");
+    assert.ok(refused.unavailable.includes("revenue"));
+    const bad = await loader.loadCommandCenter(stubSupabase({ "rpc:billing_revenue_summary": { data: { provisional: true, months: "x" }, error: null } }), { kind: "all" }, NOW);
+    assert.equal(bad.revenue.state, "unavailable");
+    assert.ok(bad.unavailable.includes("revenue"));
+    const missing = await loader.loadCommandCenter(stubSupabase({ "rpc:billing_revenue_summary": { data: null, error: { code: "42883" } } }), { kind: "all" }, NOW);
+    assert.equal(missing.revenue.state, "not_connected");
+    assert.ok(!missing.unavailable.includes("revenue"), "a missing function is not a failure");
+  } finally { console.error = orig; }
+});
+
+test("QA loader: hubs sort critical, attention, ok (ties by name); late items longest first and capped at 20 while the count stays exact", async () => {
+  const logs = [];
+  for (let i = 0; i < 25; i++) logs.push({ hub_id: HX, log_type: "FEED_MORNING", scheduled_time: at(300 - i), completed_time: at(300 - i - 0 - 0) && new Date(NOW - (300 - i) * 60_000 + (16 + i) * 60_000).toISOString() }); // 16..40 min late
+  const sb = stubSupabase({
+    school_hubs: hubsAnswer([HX, "Beta"], [HY, "Alpha"], [HZ, "Gamma"], ["44444444-4444-4444-8444-444444444444", "Aardvark"]),
+    groom_daily_logs: { data: logs, error: null, count: 25 },
+    system_anomalies: { data: [{ id: "a1", hub_id: HZ, severity: "CRITICAL", title: "t", created_at: at(1) }, { id: "a2", hub_id: HY, severity: "HIGH", title: "t", created_at: at(2) }], error: null, count: 2 },
+  });
+  const s = await loader.loadCommandCenter(sb, { kind: "all" }, NOW);
+  // Beta (HX) has 25 late logs -> attention; Alpha (HY) HIGH -> attention; Gamma critical; Aardvark ok
+  assert.deepEqual(s.hubs.map((h) => [h.name, h.status]), [["Gamma", "critical"], ["Alpha", "attention"], ["Beta", "attention"], ["Aardvark", "ok"]]);
+  assert.equal(s.care.data.late, 25);
+  assert.equal(s.care.data.items.length, 20);
+  const mins = s.care.data.items.map((i) => i.minutesLate);
+  assert.deepEqual(mins, [...mins].sort((a, b) => b - a));
+  assert.equal(mins[0], 40);
+});
+
+test("QA loader: every hub 'unknown' when care, anomalies and G38 are all unreadable (never OK), sorted by name", async () => {
+  const errors = []; const orig = console.error; console.error = (m) => errors.push(String(m));
+  let s;
+  try {
+    s = await loader.loadCommandCenter(stubSupabase({
+      school_hubs: hubsAnswer([HX, "Beta"], [HY, "Alpha"]),
+      groom_daily_logs: { data: null, error: { code: "42501" } },
+      system_anomalies: { data: null, error: { code: "42501" } },
+      "rpc:command_center_ops": { data: null, error: { code: "42501" } },
+    }), { kind: "all" }, NOW);
+  } finally { console.error = orig; }
+  assert.deepEqual(s.hubs.map((h) => [h.name, h.status]), [["Alpha", "unknown"], ["Beta", "unknown"]]);
+  assert.equal(s.care.state, "unavailable");
+});
+
+// Defence in depth: the database pins the scope; the loader also checks the scope G38 echoes back.
+test("loader, hub scope: a G38 answer for another scope is refused, never shown as the hub's figures", async () => {
+  const sb = stubSupabase({ school_hubs: hubsAnswer([HX, "Hub X"]), "rpc:command_center_ops": { data: opsAnswer(), error: null } }); // opsAnswer() says scope all
+  const s = await loader.loadCommandCenter(sb, { kind: "hub", hubId: HX }, NOW);
+  assert.equal(s.ops.state, "unavailable");
+  assert.ok(s.unavailable.includes("ops"));
+});

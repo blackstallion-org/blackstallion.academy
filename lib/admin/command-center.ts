@@ -149,6 +149,8 @@ const opsSchema = z.object({
 });
 type Part<T> = T | null; // null = that part is not connected
 export type OpsData = {
+  /** The scope G38 says it answered for; the loader refuses an answer for a different scope. */
+  scope: Scope;
   care: Part<z.infer<typeof careOk>>;
   checkins: Part<z.infer<typeof checkOk>>;
   review: Part<z.infer<typeof reviewOk>>;
@@ -165,6 +167,7 @@ export function parseOps(json: unknown): OpsData {
   const v = opsSchema.parse(json);
   const s = v.sections;
   return {
+    scope: v.scope.kind === "all" ? { kind: "all" } : { kind: "hub", hubId: v.scope.hub_id },
     care: ok(s.care), checkins: ok(s.checkins), review: ok(s.review),
     billingCases: ok(s.billing_cases), push: ok(s.push), purge: ok(s.purge),
     byHub: Object.fromEntries((s.by_hub ?? []).map((h) => [h.hub_id, { dueNow: h.care_due_now, escalated: h.care_escalated, checkedIn: h.checked_in, reviewOpen: h.review_open }])),

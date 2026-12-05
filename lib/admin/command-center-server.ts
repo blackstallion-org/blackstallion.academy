@@ -128,7 +128,9 @@ export async function loadCommandCenter(supabase: SupabaseClient, scope: Scope, 
   } else {
     try {
       const parsed = parseOps(opsRes.data);
-      ops = opsAllDisconnected(parsed) ? { state: "not_connected" } : { state: "ok", data: parsed };
+      const same = parsed.scope.kind === scope.kind && (scope.kind === "all" || (parsed.scope.kind === "hub" && parsed.scope.hubId === scope.hubId));
+      if (!same) { logAdminError("admin.command_ops_scope", { code: "scope" }); unavailable.add("ops"); }
+      else ops = opsAllDisconnected(parsed) ? { state: "not_connected" } : { state: "ok", data: parsed };
     } catch {
       logAdminError("admin.command_ops_shape", { code: "shape" });
       unavailable.add("ops");
