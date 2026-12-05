@@ -2,14 +2,15 @@
  * The staff console's sections, in the order the sidebar lists them. The shell (AdminShell.tsx) draws them; this file holds only the
  * data, so a new section is one line here. The icon names are lucide-react components.
  */
-export type AdminSection = "overview" | "leads" | "accounts" | "mou" | "qr" | "documents" | "audit" | "media" | "admissions" | "applications" | "cadets" | "schools";
+export type AdminSection = "command" | "overview" | "leads" | "accounts" | "mou" | "qr" | "documents" | "audit" | "media" | "admissions" | "applications" | "cadets" | "schools";
 
-export type SectionIcon = "overview" | "leads" | "accounts" | "mou" | "qr" | "documents" | "audit" | "media";
+export type SectionIcon = "command" | "overview" | "leads" | "accounts" | "mou" | "qr" | "documents" | "audit" | "media";
 
-export const ADMIN_GROUPS: readonly { label: string; items: readonly { key: AdminSection; href: string; label: string; icon: SectionIcon; hint: string }[] }[] = [
+export const ADMIN_GROUPS: readonly { label: string; items: readonly { key: AdminSection; href: string; label: string; icon: SectionIcon; hint: string; hubAdmin?: true }[] }[] = [
   {
     label: "Workspace",
     items: [
+      { key: "command", href: "/admin/command", label: "Command Center", icon: "command", hint: "Every operation on one screen", hubAdmin: true },
       { key: "overview", href: "/admin", label: "Overview", icon: "overview", hint: "Live figures and activity" },
       { key: "leads", href: "/admin/enquiries", label: "Enquiries", icon: "leads", hint: "Every website enquiry" },
       { key: "accounts", href: "/admin/accounts", label: "Accounts", icon: "accounts", hint: "Members awaiting review" },
@@ -37,4 +38,13 @@ export const ADMIN_GROUPS: readonly { label: string; items: readonly { key: Admi
 ];
 
 export const ADMIN_SECTIONS = ADMIN_GROUPS.flatMap((g) => g.items);
+
+/**
+ * The groups a person sees. A hub administrator sees only the sections marked `hubAdmin` (today: the Command Center for
+ * their own hub). This only tidies the menu: every page checks the role on the server, and the database decides the rows.
+ */
+export function visibleGroups(hubOnly: boolean) {
+  if (!hubOnly) return ADMIN_GROUPS;
+  return ADMIN_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => i.hubAdmin) })).filter((g) => g.items.length > 0);
+}
 export const sectionTitle = (key: AdminSection) => ADMIN_SECTIONS.find((s) => s.key === key)?.label ?? "Staff console";

@@ -8,6 +8,7 @@ import {
   Bell,
   FileSignature,
   FileText,
+  Gauge,
   ImageIcon,
   Inbox,
   LayoutDashboard,
@@ -30,9 +31,10 @@ import { useReducedMotion } from "@/lib/motion/reduced";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 import { signOut } from "./actions";
-import { ADMIN_GROUPS, sectionTitle, type AdminSection, type SectionIcon } from "./AdminNav";
+import { sectionTitle, visibleGroups, type AdminSection, type SectionIcon } from "./AdminNav";
 
 const ICONS: Record<SectionIcon, LucideIcon> = {
+  command: Gauge,
   overview: LayoutDashboard,
   leads: Inbox,
   accounts: Users,
@@ -51,7 +53,7 @@ const ICONS: Record<SectionIcon, LucideIcon> = {
  * The dark theme is the site's own `.tone-dark` scope on the console's plate, so every token swaps the way it does on the dark
  * scenes of the public site; nothing is inverted by hand.
  */
-export function AdminShell({ name, current, inside = false, children }: { name: string; current: AdminSection; inside?: boolean; children: ReactNode }) {
+export function AdminShell({ name, current, inside = false, hubOnly = false, children }: { name: string; current: AdminSection; inside?: boolean; hubOnly?: boolean; children: ReactNode }) {
   const [collapsedPref, setCollapsedPref] = usePref("bsah-admin-side", "open");
   const [theme, setTheme] = usePref("bsah-admin-theme", "light");
   const [drawer, setDrawer] = useState(false);
@@ -82,7 +84,7 @@ export function AdminShell({ name, current, inside = false, children }: { name: 
             <CrestMark className="h-9 w-9 shrink-0" decorative />
             <span className={cn("t-ui text-sm font-bold leading-tight text-bone", collapsed && "sr-only")}>Black Stallion<span className="block text-[0.65rem] font-semibold uppercase tracking-wide text-dust">Staff console</span></span>
           </Link>
-          <SideNav current={current} inside={inside} collapsed={collapsed} />
+          <SideNav current={current} inside={inside} collapsed={collapsed} hubOnly={hubOnly} />
           <SideFoot name={name} collapsed={collapsed} onCollapse={() => setCollapsedPref(collapsed ? "open" : "collapsed")} />
         </div>
       </aside>
@@ -106,9 +108,11 @@ export function AdminShell({ name, current, inside = false, children }: { name: 
               <p className="label truncate text-[0.62rem] text-dust">{sectionTitle(current)}</p>
             </div>
             <div className="flex shrink-0 items-center gap-1">
-              <Link href="/admin/enquiries?status=new" aria-label="New enquiries" title="New enquiries" className="grid h-10 w-10 place-items-center rounded-full text-sand transition-colors hover:bg-umber hover:text-gold">
-                <Bell className="h-[1.05rem] w-[1.05rem]" aria-hidden />
-              </Link>
+              {!hubOnly && (
+                <Link href="/admin/enquiries?status=new" aria-label="New enquiries" title="New enquiries" className="grid h-10 w-10 place-items-center rounded-full text-sand transition-colors hover:bg-umber hover:text-gold">
+                  <Bell className="h-[1.05rem] w-[1.05rem]" aria-hidden />
+                </Link>
+              )}
               <ThemeButton dark={dark} onToggle={() => setTheme(dark ? "light" : "dark")} />
               <Link href="/" className="label hidden items-center gap-1.5 rounded-lg px-3 py-2 text-sand transition-colors hover:bg-umber hover:text-gold md:flex">
                 View site <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -155,7 +159,7 @@ export function AdminShell({ name, current, inside = false, children }: { name: 
                   <X className="h-5 w-5" aria-hidden />
                 </button>
               </div>
-              <SideNav current={current} inside={inside} collapsed={false} onNavigate={() => setDrawer(false)} />
+              <SideNav current={current} inside={inside} collapsed={false} hubOnly={hubOnly} onNavigate={() => setDrawer(false)} />
               <SideFoot name={name} collapsed={false} />
             </motion.div>
           </div>
@@ -165,10 +169,10 @@ export function AdminShell({ name, current, inside = false, children }: { name: 
   );
 }
 
-function SideNav({ current, inside, collapsed, onNavigate }: { current: AdminSection; inside: boolean; collapsed: boolean; onNavigate?: () => void }) {
+function SideNav({ current, inside, collapsed, hubOnly, onNavigate }: { current: AdminSection; inside: boolean; collapsed: boolean; hubOnly: boolean; onNavigate?: () => void }) {
   return (
     <nav aria-label="Console sections" className="no-scrollbar flex-1 overflow-y-auto px-4 py-3">
-      {ADMIN_GROUPS.map((group, gi) => (
+      {visibleGroups(hubOnly).map((group, gi) => (
         <div key={group.label} className={cn(gi > 0 && "mt-7")}>
           <p className={cn("px-3 text-xs font-semibold uppercase text-dust", collapsed && "sr-only")}>{group.label}</p>
           <ul className="mt-3 flex flex-col gap-0.5">

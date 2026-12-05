@@ -38,7 +38,7 @@ function exportsOf(src) {
   return found;
 }
 
-const IDENTITY = /\b(requireStaff|requireAdmissions|requireAccount|requireMember|requirePrivilegedSession|instructorCadet|cameraForViewer|readTrusteeSession)\(|\.auth\.getUser\(\)/;
+const IDENTITY = /\b(requireStaff|requireAdmissions|requireCommandCenter|requireAccount|requireMember|requirePrivilegedSession|instructorCadet|cameraForViewer|readTrusteeSession)\(|\.auth\.getUser\(\)/;
 const DATA = /\.from\(|\.rpc\(|\.storage\b|createSupabaseAdminClient\(|\bfetch\(/;
 const rl = (kind) => new RegExp(`consumeRateLimit\\("${kind}"`);
 
@@ -86,6 +86,7 @@ const POLICY = {
   "app/admin/library-actions.ts#recordLibraryUpload": { identity: true, must: [/requireStaff\(/] },
   "app/admin/library-actions.ts#deleteLibraryItem": { identity: true, must: [/requireStaff\(/] },
   "app/admin/overview-actions.ts#refreshOverview": { identity: true, must: [/requireStaff\(/] },
+  "app/admin/command/actions.ts#refreshCommandCenter": { identity: true, must: [/requireCommandCenter\(/] },
   "app/admin/accounts/actions.ts#reviewMemberAccount": { identity: true, must: [/requireStaff\(/] },
   "app/admin/applications/actions.ts#reviewApplication": { identity: true, must: [/requireAdmissions\(/] },
   "app/admin/applications/actions.ts#enrolApplication": { identity: true, must: [/requireAdmissions\(/] },
@@ -94,6 +95,7 @@ const POLICY = {
   "app/admin/mfa/actions.ts#verifyCode": { identity: true, must: [/requirePrivilegedSession\(/, rl("login")] },
   // development preview only
   "app/dev/admin-dashboard/sample-actions.ts#refreshSample": { why: "SAMPLE data, refused in production", must: [/^\s*if \(process\.env\.NODE_ENV === "production"\) throw/] },
+  "app/dev/command-center/sample-actions.ts#refreshCommandSample": { why: "SAMPLE data, refused in production", must: [/^\s*if \(process\.env\.NODE_ENV === "production"\) throw/] },
   // route handlers
   "app/auth/confirm/route.ts#GET": { why: "e-mail link landing", must: [/safeNext\(/] },
   "app/api/health/route.ts#GET": { why: "uptime probe; the deep check is cached (lib/monitoring/health.ts)", must: [/checkHealth\(/] },
@@ -157,7 +159,7 @@ test("every private page checks the session on the server, not only in the proxy
   assert.ok(pages.length >= 15, "pages found");
   for (const page of pages) {
     if (open.has(page)) continue;
-    assert.match(read(page), /\b(requireStaff|requireAdmissions|requireAccount|requireMember|requirePrivilegedSession)\(|\.auth\.getUser\(\)/, `${page}: no server-side session check`);
+    assert.match(read(page), /\b(requireStaff|requireAdmissions|requireCommandCenter|requireAccount|requireMember|requirePrivilegedSession)\(|\.auth\.getUser\(\)/, `${page}: no server-side session check`);
   }
 });
 
