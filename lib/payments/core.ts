@@ -1,3 +1,4 @@
+import "server-only"; // reads server secrets: a client import fails the build (security audit, 5 Dec 2026)
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { GST_RATE, price } from "@/lib/content/pricing";
 

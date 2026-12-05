@@ -1,3 +1,4 @@
+import "server-only"; // reads server secrets: a client import fails the build (security audit, 5 Dec 2026)
 /**
  * Razorpay over its REST API (no SDK). Server only.
  *   RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET  create orders (Basic auth); the key id is also given to Checkout in the browser.

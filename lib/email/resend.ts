@@ -1,3 +1,4 @@
+import "server-only"; // reads server secrets: a client import fails the build (security audit, 5 Dec 2026)
 /**
  * Resend e-mail delivery (server only). Uses the REST API directly (no SDK dependency).
  *

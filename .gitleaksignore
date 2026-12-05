@@ -1,0 +1,21 @@
+# Reviewed false positives (5 Dec 2026, security audit). Values were checked for shape only, never printed:
+# lib/passport/token.ts token alphabet constant; synthetic passport tokens in tests and supabase/live/tests; an idempotency-key
+# fixture; a 13-character sb_secret_ test value (real keys are longer); a sequential sk_live_ value in a redaction test.
+3c80501656ae495be67df744baef753a55174361:lib/passport/token.ts:generic-api-key:10
+3c80501656ae495be67df744baef753a55174361:tests/passport-route.test.mjs:generic-api-key:10
+3c80501656ae495be67df744baef753a55174361:supabase/live/tests/90_passport_tests.sql:generic-api-key:88
+3c80501656ae495be67df744baef753a55174361:supabase/live/tests/90_passport_tests.sql:generic-api-key:90
+3c80501656ae495be67df744baef753a55174361:supabase/live/tests/90_passport_tests.sql:generic-api-key:152
+18c9c027d1abcc49a60ebe5be377582dc36c2604:tests/upload-media.test.mjs:generic-api-key:408
+59b8bddc98a347159db93ce2cd7316290c8c92ea:tests/upload-media.test.mjs:generic-api-key:408
+866f77a00b0da52709fbfe03eebd0868cb7a2e86:tests/monitoring.test.mjs:stripe-access-token:19
+aa1109636066a76d23580767ec90a3224eac0990:tests/admin-console.test.mjs:generic-api-key:281
+# The same fixtures in working-tree (dir) form.
+lib/passport/token.ts:generic-api-key:10
+tests/monitoring.test.mjs:stripe-access-token:19
+tests/passport-route.test.mjs:generic-api-key:10
+tests/admin-console.test.mjs:generic-api-key:281
+tests/upload-media.test.mjs:generic-api-key:408
+supabase/live/tests/90_passport_tests.sql:generic-api-key:88
+supabase/live/tests/90_passport_tests.sql:generic-api-key:90
+supabase/live/tests/90_passport_tests.sql:generic-api-key:152

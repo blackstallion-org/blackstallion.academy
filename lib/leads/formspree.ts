@@ -1,3 +1,4 @@
+import "server-only"; // reads server secrets: a client import fails the build (security audit, 5 Dec 2026)
 /**
  * Formspree forwarding (server side). The site's forms are React server actions with server validation, consent,
  * de-duplication and Supabase storage, so the Formspree React hook (`@formspree/react`, client-side) would bypass all

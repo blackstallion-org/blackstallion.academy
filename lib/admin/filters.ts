@@ -72,6 +72,16 @@ export function leadSearchFilter(term: string): string {
   return LEAD_SEARCH_COLUMNS.map((column) => `${column}.ilike.${pattern}`).join(",");
 }
 
+/** Columns the applications search looks at. */
+export const APPLICATION_SEARCH_COLUMNS = ["reference", "applicant_name", "applicant_email"] as const;
+
+/** The `.or()` filter for the applications search; same rules as leadSearchFilter (sanitised input only, LIKE escaped). */
+export function applicationSearchFilter(term: string): string {
+  if (!ALLOWED_ONLY.test(term) || Array.from(term).length > SEARCH_MAX_LENGTH) throw new Error("applicationSearchFilter: unsanitised search term");
+  const pattern = containsPattern(term);
+  return APPLICATION_SEARCH_COLUMNS.map((column) => `${column}.ilike.${pattern}`).join(",");
+}
+
 /** "Came from a campaign": any utm_* attribution key present. A constant: no user input. */
 export const UTM_KEYS = ATTRIBUTION_KEYS.filter((k) => k.startsWith("utm_"));
 export const UTM_FILTER = UTM_KEYS.map((k) => `attribution->>${k}.not.is.null`).join(",");

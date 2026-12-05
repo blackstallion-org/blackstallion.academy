@@ -1,3 +1,4 @@
+import "server-only"; // reads server secrets: a client import fails the build (security audit, 5 Dec 2026)
 /**
  * Server error reporting (instrumentation.ts → onRequestError). No third-party service is needed:
  *

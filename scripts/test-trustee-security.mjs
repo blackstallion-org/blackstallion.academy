@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict';
 import { createHash, createHmac, randomBytes } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import ts from 'typescript';
 
-const source = readFileSync(new URL('../lib/security/trustee.ts', import.meta.url), 'utf8');
-const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } });
-const security = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
+// Loaded through the tests' jiti loader, which maps the "server-only" marker to an empty stand-in under plain Node.
+const { loadTs } = await import('../tests/helpers/load-ts.mjs');
+const security = await loadTs('lib/security/trustee.ts');
 const secret = randomBytes(48).toString('hex');
 const code = randomBytes(24).toString('hex');
 const invite = { id: 'test-school', institution: 'Test Institution', codeHash: createHash('sha256').update(code).digest('hex'), expiresAt: new Date(Date.now() + 86400000).toISOString() };

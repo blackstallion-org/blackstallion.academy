@@ -268,7 +268,7 @@ async function activate({ admin, appRow }) {
     rpc: async (name) => { calls.push(name); return { error: null }; },
     from: () => ({ select: () => ({ eq: () => ({ single: async () => ({ data: appRow }) }) }) }),
   };
-  globalThis.__bsahTest = { requireAdmissions: async () => ({ supabase }), admin };
+  globalThis.__bsahTest = { requireAdmissions: async () => ({ supabase, account: { role: "SUPER_ADMIN" } }), admin };
   const actions = await loadTsWith("app/admin/applications/actions.ts", {
     "@/lib/registration/server": "tests/helpers/fake-registration-server.mjs",
     "@/lib/supabase/admin": "tests/helpers/fake-supabase-admin.mjs",

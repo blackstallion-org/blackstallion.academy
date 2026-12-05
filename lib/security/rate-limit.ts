@@ -1,3 +1,4 @@
+import "server-only"; // reads server secrets: a client import fails the build (security audit, 5 Dec 2026)
 import { createHash, randomBytes } from "node:crypto";
 import { restHeaders, supabaseConfig } from "@/lib/supabase/rest";
 

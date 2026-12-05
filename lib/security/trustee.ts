@@ -1,3 +1,4 @@
+import "server-only"; // reads server secrets: a client import fails the build (security audit, 5 Dec 2026)
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 export const TRUSTEE_COOKIE = "bsah-trustee";
