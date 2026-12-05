@@ -8,11 +8,11 @@
 -- 1. Multi-factor sign-in is enforced by the database for website staff, not only by the website.
 --    The staff console already requires a second factor (aal2) in production (lib/auth/mfa.ts), but the three helpers that
 --    every website staff policy and RPC uses (app_private.is_website_staff / is_admissions / is_super_admin) only looked at
---    the role. A staff password alone, used against the API with the publishable key, therefore read what the console
---    protects with MFA. The helpers now also require an aal2 session whenever the account has a verified factor (Supabase's
+--    the role, so the database did not require the second factor the console requires. The helpers now also require an
+--    aal2 session whenever the account has a verified factor (Supabase's
 --    documented pattern). An account with no verified factor is unchanged: nobody is locked out by this file, and the
 --    console's own enrolment step (/admin/mfa) still applies.
---    Not covered here: the operations apps' tables whose policies call public.current_role_name() directly.
+--    Scope: these three website helpers only.
 -- 2. The three public intake tables (mou_requests, executive_appointments, qr_lead_captures) take inserts from visitors.
 --    A visitor could also set the workflow column (an MOU 'SIGNED', an appointment 'CONFIRMED', a QR lead
 --    'converted_to_enrollment'). Restrictive INSERT policies now hold those columns at their defaults for anon and for

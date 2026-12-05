@@ -20,7 +20,7 @@ went to the owner directly. Sections 1 to 6 are the 4 Nov pass, kept for history
 
 | ID | Sev. | Area | Problem | Fix | Test | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| D-01 | High | live database | the three helpers behind every website staff policy and staff function checked the role but not the second factor, so a staff password used directly against the API read what the console protects with MFA | `20261205002200`: the helpers require an `aal2` session whenever the account has a verified factor (Supabase's documented pattern; nobody is locked out) | `supabase/live/tests/95_security_hardening_tests.sql` via `run_as_applied.sh` | **Fixed, applied live** |
+| D-01 | High | live database | the database did not check the second factor that the staff console requires | `20261205002200`: the website staff helpers require an `aal2` session once the account has a verified factor (Supabase's documented pattern; nobody is locked out) | `supabase/live/tests/95_security_hardening_tests.sql` via `run_as_applied.sh` | **Applied live; takes effect for each staff account when it enrols an authenticator** (gate condition, §0.5) |
 | S7 | High | live database | any signed-in account read horse microchip ids and camera links, hub revenue shares and contact e-mails, every child's achievements and session skills | `20261117001800_authenticated_read_hardening.sql` | replica stage 90 | **Fixed, applied live** |
 | S8 | High | live Auth | never-used seed accounts, one with SUPER_ADMIN | banned (reversible); nothing deleted | catalog check after the change | **Fixed live** |
 | D-02 | Medium | live database | visitors inserting into the three public intake tables could also set the workflow column (an MOU signed, an appointment confirmed, a lead converted) | `20261205002200`: restrictive insert policies hold those columns at their defaults | stage 95 | **Fixed, applied live** |
@@ -52,7 +52,7 @@ production deployment **and** `SUPABASE_SECRET_KEY` is set there (its header lis
 | Bundle secret scan | 181 browser-facing files, 0 findings; a planted fake build is caught (exit 1) |
 | `supabase/tests/run.sh` | 235 / 235 |
 | `supabase/live/tests/run.sh` | 640 / 640 |
-| `supabase/live/tests/run_as_applied.sh` | 681 / 681 (live migration order, each step twice, rollbacks, the 002300 rehearsal) |
+| `supabase/live/tests/run_as_applied.sh` | 683 / 683 (live migration order, each step twice, rollbacks, the 002300 rehearsal including the server's calls before and after it); also green in CI on PostgreSQL 16 |
 | `npm audit` | 0 vulnerabilities (production and all) |
 | Live read-only probe (`scripts/security-live-probe.mjs`) | database and storage as a visitor: 45 / 45. The site checks were challenged by Vercel's bot protection for scripted clients (reported as blocked, not passed) and were then run from a real browser: private pages redirect to sign-in, environment, git and configuration files and `/dev/*` answer 404, the camera-token route refuses, the health check returns status fields only |
 | Supabase security advisors | re-run after the changes: only the items in §0.3 remain |
@@ -63,28 +63,28 @@ production deployment **and** `SUPABASE_SECRET_KEY` is set there (its header lis
 
 1. **S9**: confirm the Resend and Supabase secret keys pasted on 23 Oct were rotated, or rotate them now.
 2. **S15 / F-14**: the repository is public and `main` has no branch protection.
-3. Supabase Auth settings: leaked-password protection is off and only one MFA method is enabled (advisors). Every staff account should enrol an
-   authenticator: the database enforces the second factor once an account has one.
+3. Supabase Auth settings: leaked-password protection is off and only one MFA method is enabled (advisors). Staff authenticator enrolment: §0.5.
 4. Vercel environment (not readable from this session): set `SUPABASE_SECRET_KEY` for production, then apply `20261205002300`.
-5. Some operations-app policies check the role without the second factor, and two tables are shared with the operations apps; changing them
-   needs those apps' contract (owner decision).
-6. Two helper functions answer visitors (they return nothing for them; advisor 0028); `verify_passport` is public by design.
+5. Operations-app tables: policy changes there need the operations apps' contract (owner decision; details in the owner's report).
+6. The remaining advisor 0028 / 0029 items are reviewed in the owner's report; `verify_passport` is public by design.
 7. Turnstile keys (S11), backups (S13), CSP `unsafe-inline` (F-08, accepted).
 8. The live migrations were applied through the SQL API, so Supabase's migration history does not list them; the files' headers record it.
 
 ### 0.4 Status of the earlier findings
 
-S3, S4, S5 closed by 001200 (applied before this pass); S7, S8, F-10 closed today; S16 closed (MFA required in production on `main`, and now by
-the database); F-09 closed on `main` (refunds keyed by the signed refund id); F-14 SHA pins done, branch protection open; F-15 now 0
+S3, S4, S5 closed by 001200 (applied before this pass); S7, S8, F-10 closed today; S16: the console requires MFA in production on `main`, and the database
+check takes effect per account on enrolment (§0.5); F-09 closed on `main` (refunds keyed by the signed refund id); F-14 SHA pins done, branch protection open; F-15 now 0
 advisories; F-12 still mitigated (the start-up check warns when `NEXT_PUBLIC_SITE_URL` is missing or not https); F-13 (`*` CORS header added by
 Vercel's edge, without credentials) still not applicable: the application itself sends no CORS header (checked on a local production build).
 Open: S9, S11, S13, S15, F-08 (accepted).
 
 ### 0.5 Release gate: **conditional GO**
 
-No Critical is open and no High remains open in code or in the database. The one open High is S9 (credential rotation not confirmed), which
-only the owner can close. Order: confirm S9 → merge this branch (CI green) → check the production deployment → set `SUPABASE_SECRET_KEY` →
-apply `20261205002300` → re-run the probe.
+No Critical is open. Two conditions remain, both with the owner: **S9** (credential rotation not confirmed) and **every staff account enrols
+an authenticator** at `/admin/mfa` (D-01 binds an account only once it has a verified factor). Order: confirm S9 → staff enrol → merge this
+branch (CI green) → check the production deployment → set `SUPABASE_SECRET_KEY` → apply `20261205002300` → re-run the probe.
+Not verified in this pass (counted as blocked, not passed): a signed-in run of `/admin/applications` in a browser, auth-cookie flags on a real
+session, two-account isolation on the live project (replica only), and the Vercel environment settings.
 
 ## 1. Findings
 

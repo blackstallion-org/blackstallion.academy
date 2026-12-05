@@ -20,9 +20,10 @@ Full security audit on branch `security/audit-2026-12-05` (details, tests and re
   `002100` (passport tokens, school votes); until they are applied the `/gallery` feed does not load, and `/p/<token>` and `/vote` run on their fallbacks.
 - **Code:** outbound API and webhook addresses restricted, sign-in rate limits fail closed, applications search sanitised, database
   messages allow-listed, `server-only` on every secret-reading module, start-up environment check, unused 3D packages removed.
-- **Tests:** `npm test` 555 / 555, SQL 235 + 640 + 681, lint, types, build, bundle scan, `npm audit` 0.
-- **Verdict for the security gate: conditional GO.** It waits on the owner confirming the 23 Oct key rotation (S9). Then come the merge,
-  `SUPABASE_SECRET_KEY` and `002300`. Also for the owner: leaked-password protection, staff authenticator enrolment, branch protection, Turnstile, backups.
+- **Tests:** `npm test` 555 / 555, SQL 235 + 640 + 683, lint, types, build, bundle scan, `npm audit` 0.
+- **Verdict for the security gate: conditional GO.** It waits on two owner actions: confirming the 23 Oct key rotation (S9), and every
+  staff account enrolling an authenticator at `/admin/mfa` (the database check applies per account once it has one). Then come the merge,
+  `SUPABASE_SECRET_KEY` and `002300`. Also for the owner: leaked-password protection, branch protection, Turnstile, backups.
 
 ## 1. Verdict
 

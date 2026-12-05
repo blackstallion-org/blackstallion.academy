@@ -851,7 +851,9 @@ PASS  escalation: a visitor cannot run the staff helpers
 rolled-back
 PASS  rolled back: a visitor can call the limiter again
 PASS  rolled back: a visitor can write an enquiry again
+PASS  before the revoke: the server (service role) can call the limiter
+PASS  before the revoke: the server (service role) can write an enquiry
 PASS  rpc: a visitor's MOU request is still rate-limited and accepted (trigger path)
 PASS  rpc: the public passport check still answers visitors
----- 681 passed, 0 failed
+---- 683 passed, 0 failed
 exit 0

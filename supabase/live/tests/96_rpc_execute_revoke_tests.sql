@@ -21,6 +21,9 @@ begin
   else
     perform t.eq('rolled back: a visitor can call the limiter again', (t.scalar(null, 'anon', rate) in ('true', 'false'))::text, 'true');
     perform t.eq('rolled back: a visitor can write an enquiry again', (t.scalar(null, 'anon', format(lead, 'sec96_anon_000000002')) not like 'ERR:%')::text, 'true');
+    -- the state before 002300 (= the live project today): the server's secret-key calls from this branch already work
+    perform t.eq('before the revoke: the server (service role) can call the limiter', t.scalar(null, 'service_role', rate), 'true');
+    perform t.eq('before the revoke: the server (service role) can write an enquiry', (t.scalar(null, 'service_role', format(lead, 'sec96_srv_0000000002')) not like 'ERR:%')::text, 'true');
   end if;
   -- the database's own callers run as the function owner and are not affected
   perform t.eq('rpc: a visitor''s MOU request is still rate-limited and accepted (trigger path)', t.dml(null, 'anon',
