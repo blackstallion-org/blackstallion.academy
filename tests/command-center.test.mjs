@@ -28,18 +28,34 @@ test("overdue (D20): strictly more than 15 minutes past the scheduled time, and 
   assert.equal(cc.isOverdue(at(20), null, NOW, 30), false, "grace is a parameter");
 });
 
-test("hub status: critical at 3 overdue or any critical anomaly; attention for any overdue, high anomaly or long review queue", () => {
-  const base = { cadets: 1, horses: 1, careDue: 1, careOverdue: 0, staffOnShift: 1, anomaliesOpen: 0, anomaliesCritical: 0, anomaliesHigh: 0, appOverdue: null, appEscalated: null, checkedIn: null, reviewOpen: null };
+test("logged late (groom logs exist only once done): completed strictly more than 15 minutes after the scheduled time", () => {
+  const sched = "2026-12-05T05:00:00.000Z";
+  const done = (mins) => new Date(Date.parse(sched) + mins * 60_000).toISOString();
+  assert.equal(cc.isLate(sched, done(14 + 59 / 60)), false, "14:59 after");
+  assert.equal(cc.isLate(sched, done(15)), false, "exactly 15:00 after is on time");
+  assert.equal(cc.isLate(sched, done(15 + 1 / 60)), true, "15:01 after");
+  assert.equal(cc.isLate(sched, null), false, "no completion: not 'late' (that is isOverdue)");
+  assert.equal(cc.isLate(null, done(60)), false);
+  assert.equal(cc.isLate(sched, "nope"), false);
+  assert.equal(cc.isLate(sched, done(20), 30), false, "grace is a parameter");
+});
+
+test("hub status: critical at 3 app-overdue or any critical anomaly; attention for overdue, late logs, high anomaly or long review queue; unknown when nothing is known", () => {
+  const base = { cadets: 1, horses: 1, careLogged: 1, careLate: 0, staffOnShift: 1, anomaliesOpen: 0, anomaliesCritical: 0, anomaliesHigh: 0, appOverdue: null, appEscalated: null, checkedIn: null, reviewOpen: null };
   assert.equal(cc.hubStatus(base), "ok");
-  assert.equal(cc.hubStatus({ ...base, careOverdue: 1 }), "attention");
-  assert.equal(cc.hubStatus({ ...base, careOverdue: 2 }), "attention");
-  assert.equal(cc.hubStatus({ ...base, careOverdue: 3 }), "critical");
-  assert.equal(cc.hubStatus({ ...base, careOverdue: 1, appEscalated: 2 }), "critical", "website and app overdue add up");
+  assert.equal(cc.hubStatus({ ...base, careLate: 1 }), "attention", "a task logged late");
+  assert.equal(cc.hubStatus({ ...base, careLate: 5 }), "attention", "late logs alone never make a hub critical");
+  assert.equal(cc.hubStatus({ ...base, appOverdue: 1 }), "attention");
+  assert.equal(cc.hubStatus({ ...base, appOverdue: 2 }), "attention");
+  assert.equal(cc.hubStatus({ ...base, appOverdue: 3 }), "critical");
+  assert.equal(cc.hubStatus({ ...base, appOverdue: 1, appEscalated: 3 }), "critical", "escalated counts as overdue");
   assert.equal(cc.hubStatus({ ...base, anomaliesCritical: 1 }), "critical");
   assert.equal(cc.hubStatus({ ...base, anomaliesHigh: 1 }), "attention");
   assert.equal(cc.hubStatus({ ...base, reviewOpen: 9 }), "ok");
   assert.equal(cc.hubStatus({ ...base, reviewOpen: 10 }), "attention");
-  assert.equal(cc.hubStatus({ ...base, careOverdue: null, anomaliesCritical: null }), "ok", "unknown numbers never raise a status");
+  assert.equal(cc.hubStatus({ ...base, careLate: null, anomaliesCritical: null }), "ok", "unknown numbers never raise a status");
+  const blank = { ...base, careLate: null, anomaliesCritical: null, anomaliesHigh: null };
+  assert.equal(cc.hubStatus(blank), "unknown", "nothing known is 'unknown', never 'OK'");
   assert.deepEqual(cc.CC_THRESHOLDS, { criticalOverdue: 3, attentionReviewQueue: 10 });
 });
 
@@ -183,9 +199,10 @@ test("loader, hub scope: only the hub's tables, each filtered to the hub; no own
   const sb = stubSupabase({
     school_hubs: { data: [{ id: HX, school_name: "Hub X", is_active: true }], error: null },
     groom_daily_logs: { data: [
-      { hub_id: HX, log_type: "FEED_MORNING", scheduled_time: at(16), completed_time: null },
-      { hub_id: HX, log_type: "WATER_MIDDAY", scheduled_time: at(10), completed_time: null },
-      { hub_id: HX, log_type: "VET_MED", scheduled_time: at(90), completed_time: at(80) },
+      { hub_id: HX, log_type: "FEED_MORNING", scheduled_time: at(90), completed_time: at(70) }, // 20 min late
+      { hub_id: HX, log_type: "WATER_MIDDAY", scheduled_time: at(60), completed_time: at(45) }, // exactly 15: on time
+      { hub_id: HX, log_type: "VET_MED", scheduled_time: at(30), completed_time: at(29) }, // on time
+      { hub_id: HX, log_type: "GROOMING_HOOF", scheduled_time: at(16), completed_time: null }, // no completion, 16 min past
     ], error: null },
   });
   const s = await loader.loadCommandCenter(sb, { kind: "hub", hubId: HX }, NOW);
@@ -198,8 +215,10 @@ test("loader, hub scope: only the hub's tables, each filtered to the hub; no own
   }
   assert.deepEqual(sb.reqs.find((r) => r.rpc === "command_center_ops").params, { p_hub: HX });
   assert.equal(s.care.state, "ok");
-  assert.equal(s.care.data.overdue, 1, "16 minutes late counts, 10 minutes does not, done does not");
-  assert.equal(s.care.data.completed, 1);
+  assert.equal(s.care.data.logged, 4);
+  assert.equal(s.care.data.late, 2, "20 minutes late and an uncompleted row 16 minutes past count; exactly 15 and on time do not");
+  assert.deepEqual(s.care.data.items.map((i) => [i.logType, i.minutesLate, i.open]), [["FEED_MORNING", 20, false], ["GROOMING_HOOF", 16, true]]);
+  assert.equal(s.hubs[0].careLate, 2);
   assert.equal(s.ops.state, "not_connected", "G38 missing reads as not connected");
   assert.equal(s.anomalies, null); assert.equal(s.payments, null); assert.equal(s.revenue, null); assert.equal(s.admissions, null);
   assert.equal(s.hubs.length, 1); assert.equal(s.hubs[0].status, "attention");
@@ -210,7 +229,8 @@ test("loader, all scope: owner panels read; a refused table marks only its own p
     school_hubs: { data: [{ id: HX, school_name: "Hub X", is_active: true }, { id: HY, school_name: "Hub Y", is_active: true }, { id: "33333333-3333-4333-8333-333333333333", school_name: "Closed", is_active: false }], error: null },
     staff_attendance: { data: null, error: { code: "42501", message: "permission denied for someone@example.test" } },
     system_anomalies: { data: [{ id: "a1", hub_id: HY, severity: "CRITICAL", title: "Synthetic", created_at: at(5) }], error: null },
-    payment_records: { data: [{ status: "PAID", amount_paise: 1000 }, { status: "PAID", amount_paise: 500 }, { status: "FAILED", amount_paise: 300 }], error: null },
+    payment_records: { data: [{ status: "PAID", amount_paise: 1000 }, { status: "PAID", amount_paise: 500 }, { status: "PAID", amount_paise: null, amount_paid: "12.50" }, { status: "FAILED", amount_paise: 300 }], error: null },
+    cadets: { data: [{ hub_id: HX }, { hub_id: HY }, { hub_id: "33333333-3333-4333-8333-333333333333" }, { hub_id: null }], error: null, count: 4 },
     enrollments: { data: null, error: null, count: 7 },
     "rpc:command_center_ops": { data: opsAnswer(), error: null },
     "rpc:billing_revenue_summary": { data: { provisional: true, months: [], total: { paid: { orders: 1, paise: 9 }, pending: { orders: 0, paise: 0 }, failed: { orders: 0, paise: 0 }, refunded: { orders: 0, paise: 0 } } }, error: null },
@@ -224,7 +244,9 @@ test("loader, all scope: owner panels read; a refused table marks only its own p
   assert.equal(s.staff.state, "unavailable");
   assert.ok(s.unavailable.includes("staff"));
   assert.equal(s.hubs[0].staffOnShift, null, "a refused read is unknown, never zero");
-  assert.equal(s.payments.data.byStatus.PAID.count, 2); assert.equal(s.payments.data.byStatus.PAID.paise, 1500);
+  assert.equal(s.payments.data.byStatus.PAID.count, 3); assert.equal(s.payments.data.byStatus.PAID.paise, 2750, "an older row without paise uses the rupee amount");
+  assert.equal(s.fleet.data.cadets, 2, "totals count only the hubs in the table (the inactive hub and no-hub rows are left out)");
+  assert.equal(s.hubs.reduce((t, h) => t + (h.cadets ?? 0), 0), s.fleet.data.cadets, "the headline total equals the table");
   assert.equal(s.ops.state, "ok"); assert.equal(s.hubs.find((h) => h.hubId === HX).checkedIn, 2);
   assert.equal(s.revenue.state, "ok"); assert.equal(s.revenue.data.provisional, true);
   assert.ok(!errors.join(" ").includes("example.test"), "logs carry codes only");
@@ -238,6 +260,42 @@ test("loader: a G38 error other than 'missing' is unavailable, not 'not connecte
   const off = await loader.loadCommandCenter(stubSupabase({ "rpc:command_center_ops": { data: opsAnswer({ care: { status: "not_connected" }, checkins: { status: "not_connected" }, review: { status: "not_connected" } }), error: null } }), { kind: "all" }, NOW);
   assert.equal(off.ops.state, "not_connected");
   assert.equal(off.revenue.state, "not_connected", "missing revenue function");
+});
+
+test("loader: more rows than came back is 'could not be counted', never a short number; a failed hub list is not an empty academy", async () => {
+  const errors = []; const orig = console.error; console.error = (m) => errors.push(String(m));
+  try {
+    const cut = await loader.loadCommandCenter(stubSupabase({
+      school_hubs: { data: [{ id: HX, school_name: "Hub X", is_active: true }], error: null },
+      cadets: { data: [{ hub_id: HX }], error: null, count: 1001 },
+    }), { kind: "all" }, NOW);
+    assert.equal(cut.fleet.state, "unavailable");
+    assert.ok(cut.unavailable.includes("cadets (too many rows to count here)"));
+    assert.equal(cut.hubs[0].cadets, null, "the hub's count is unknown, not 1");
+    const noHubs = await loader.loadCommandCenter(stubSupabase({
+      school_hubs: { data: null, error: { code: "57014" } },
+      staff_attendance: { data: [{ hub_id: HX }, { hub_id: HY }, { hub_id: null }], error: null },
+    }), { kind: "all" }, NOW);
+    assert.ok(noHubs.unavailable.includes("hubs"));
+    assert.equal(noHubs.hubs.length, 0);
+    assert.equal(noHubs.staff.data.onShift, 2, "without the hub list, rows with a hub still count (never a false zero)");
+  } finally { console.error = orig; }
+});
+
+test("screen: failed parts raise an alert, unknown hubs are said so, a refusal is not 'not connected', LOW anomalies get no OK tick", () => {
+  const ui = readFileSync(path.join(root, "app/admin/command/CommandCenter.tsx"), "utf8");
+  assert.match(ui, /if \(s\.unavailable\.length > 0\)\n\s+out\.push\(\{ tone: "attention"/);
+  assert.match(ui, /unknown: \{ word: "Unknown", Icon: CircleHelp/);
+  assert.match(ui, /hubs have"\} no figures right now/);
+  assert.doesNotMatch(ui, /sub=\{s\.ops\.state === "ok" \? undefined : "Not connected yet"\}/, "a refused G38 read must not read 'not connected'");
+  assert.match(ui, /: \{ word: sev, Icon: Info, tone: "text-sand" \}/);
+  assert.doesNotMatch(ui, /x\.severity === "HIGH" \? "attention" : "ok"/);
+});
+
+test("sign-in: a hub admin lands on the Command Center", () => {
+  const dest = readFileSync(path.join(root, "lib/auth/destination.ts"), "utf8");
+  assert.match(dest, /if \(profile\?\.role === "SCHOOL_ADMIN"\) return "\/admin\/command";/);
+  assert.ok(dest.indexOf('"SCHOOL_ADMIN"') < dest.indexOf("member_accounts"), "decided before the member and parent routes");
 });
 
 test("loader privacy: no read selects a name, contact, URL, camera, chip or free-text column", async () => {

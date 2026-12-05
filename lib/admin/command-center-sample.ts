@@ -5,9 +5,9 @@ import { hubStatus, istDay, type CommandSnapshot, type HubRow, type OpsData, typ
  * so the layout, both scopes and every "not connected" state can be seen without a staff account or a database.
  */
 const HUBS: readonly [string, string, Partial<HubRow>][] = [
-  ["00000000-0000-4000-8000-0000000000a1", "Sample Hub North", { cadets: 84, horses: 12, careDue: 40, careOverdue: 3, staffOnShift: 6, anomaliesOpen: 2, anomaliesCritical: 1, anomaliesHigh: 0 }],
-  ["00000000-0000-4000-8000-0000000000a2", "Sample Hub East", { cadets: 61, horses: 9, careDue: 30, careOverdue: 1, staffOnShift: 4, anomaliesOpen: 1, anomaliesCritical: 0, anomaliesHigh: 1 }],
-  ["00000000-0000-4000-8000-0000000000a3", "Sample Hub South", { cadets: 47, horses: 8, careDue: 25, careOverdue: 0, staffOnShift: 3, anomaliesOpen: 0, anomaliesCritical: 0, anomaliesHigh: 0 }],
+  ["00000000-0000-4000-8000-0000000000a1", "Sample Hub North", { cadets: 84, horses: 12, careLogged: 40, careLate: 3, staffOnShift: 6, anomaliesOpen: 2, anomaliesCritical: 1, anomaliesHigh: 0 }],
+  ["00000000-0000-4000-8000-0000000000a2", "Sample Hub East", { cadets: 61, horses: 9, careLogged: 30, careLate: 1, staffOnShift: 4, anomaliesOpen: 1, anomaliesCritical: 0, anomaliesHigh: 1 }],
+  ["00000000-0000-4000-8000-0000000000a3", "Sample Hub South", { cadets: 47, horses: 8, careLogged: 25, careLate: 0, staffOnShift: 3, anomaliesOpen: 0, anomaliesCritical: 0, anomaliesHigh: 0 }],
 ];
 
 export function sampleCommand(now: number, opts: { scope: "all" | "hub"; connected: boolean }): CommandSnapshot {
@@ -15,7 +15,7 @@ export function sampleCommand(now: number, opts: { scope: "all" | "hub"; connect
   const scope: Scope = opts.scope === "all" ? { kind: "all" } : { kind: "hub", hubId: HUBS[0][0] };
   const app = (i: number) => (opts.connected ? { appOverdue: [2, 0, 0][i], appEscalated: [1, 0, 0][i], checkedIn: [52, 38, 30][i], reviewOpen: [4, 11, 0][i] } : { appOverdue: null, appEscalated: null, checkedIn: null, reviewOpen: null });
   const rows: HubRow[] = HUBS.filter((_, i) => opts.scope === "all" || i === 0).map(([hubId, name, base], i) => {
-    const b = { cadets: null, horses: null, careDue: null, careOverdue: null, staffOnShift: null, anomaliesOpen: null, anomaliesCritical: null, anomaliesHigh: null, ...base, ...app(i) };
+    const b = { cadets: null, horses: null, careLogged: null, careLate: null, staffOnShift: null, anomaliesOpen: null, anomaliesCritical: null, anomaliesHigh: null, ...base, ...app(i) };
     if (opts.scope === "hub") Object.assign(b, { anomaliesOpen: null, anomaliesCritical: null, anomaliesHigh: null });
     return { hubId, name, ...b, status: hubStatus(b) };
   });
@@ -33,11 +33,11 @@ export function sampleCommand(now: number, opts: { scope: "all" | "hub"; connect
   const owner = opts.scope === "all";
   return {
     generatedAt: new Date(now).toISOString(), localDate: day.date, scope, hubs: rows, sample: true,
-    care: { state: "ok", data: { scheduled: owner ? 95 : 40, completed: owner ? 71 : 29, overdue: owner ? 4 : 3, truncated: false, items: [
-      { hubId: HUBS[0][0], logType: "FEED_MORNING", scheduledAt: new Date(now - 62 * 60_000).toISOString(), minutesLate: 62 },
-      { hubId: HUBS[0][0], logType: "WATER_MIDDAY", scheduledAt: new Date(now - 31 * 60_000).toISOString(), minutesLate: 31 },
-      { hubId: HUBS[0][0], logType: "VET_MED", scheduledAt: new Date(now - 19 * 60_000).toISOString(), minutesLate: 19 },
-      ...(owner ? [{ hubId: HUBS[1][0], logType: "GROOMING_HOOF", scheduledAt: new Date(now - 24 * 60_000).toISOString(), minutesLate: 24 }] : []),
+    care: { state: "ok", data: { logged: owner ? 71 : 29, late: owner ? 4 : 3, items: [
+      { hubId: HUBS[0][0], logType: "FEED_MORNING", scheduledAt: new Date(now - 62 * 60_000).toISOString(), minutesLate: 62, open: false },
+      { hubId: HUBS[0][0], logType: "WATER_MIDDAY", scheduledAt: new Date(now - 31 * 60_000).toISOString(), minutesLate: 31, open: false },
+      { hubId: HUBS[0][0], logType: "VET_MED", scheduledAt: new Date(now - 19 * 60_000).toISOString(), minutesLate: 19, open: false },
+      ...(owner ? [{ hubId: HUBS[1][0], logType: "GROOMING_HOOF", scheduledAt: new Date(now - 24 * 60_000).toISOString(), minutesLate: 24, open: false }] : []),
     ] } },
     staff: { state: "ok", data: { onShift: owner ? 13 : 6 } },
     training: { state: "ok", data: { today: owner ? 58 : 21 } },

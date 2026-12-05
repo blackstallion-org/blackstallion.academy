@@ -109,7 +109,7 @@ export function AdminShell({ name, current, inside = false, hubOnly = false, chi
             </div>
             <div className="flex shrink-0 items-center gap-1">
               {!hubOnly && (
-                <Link href="/admin/enquiries?status=new" aria-label="New enquiries" title="New enquiries" className="grid h-10 w-10 place-items-center rounded-full text-sand transition-colors hover:bg-umber hover:text-gold">
+                <Link href="/admin/enquiries?status=new" aria-label="New enquiries" title="New enquiries" className="grid h-12 w-12 place-items-center rounded-full text-sand transition-colors hover:bg-umber hover:text-gold">
                   <Bell className="h-[1.05rem] w-[1.05rem]" aria-hidden />
                 </Link>
               )}
@@ -207,7 +207,7 @@ function SideNav({ current, inside, collapsed, hubOnly, onNavigate }: { current:
 
 function ThemeButton({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
   return (
-    <button type="button" onClick={onToggle} aria-pressed={dark} aria-label={dark ? "Switch to the light console" : "Switch to the dark console"} className="grid h-10 w-10 place-items-center rounded-full text-sand transition-colors hover:bg-umber hover:text-gold">
+    <button type="button" onClick={onToggle} aria-pressed={dark} aria-label={dark ? "Switch to the light console" : "Switch to the dark console"} className="grid h-12 w-12 place-items-center rounded-full text-sand transition-colors hover:bg-umber hover:text-gold">
       {dark ? <Sun className="h-[1.05rem] w-[1.05rem]" aria-hidden /> : <Moon className="h-[1.05rem] w-[1.05rem]" aria-hidden />}
     </button>
   );
@@ -224,13 +224,13 @@ function SideFoot({ name, collapsed, onCollapse }: { name: string; collapsed: bo
       </div>
       <div className={cn("flex gap-2", collapsed ? "flex-col" : "items-stretch")}>
         <form action={signOut} className={cn(!collapsed && "flex-1")}>
-          <button className="t-ui flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-umber px-3 text-sm font-medium text-bone transition-colors hover:text-gold" title="Sign out">
+          <button className="t-ui flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-umber px-3 text-sm font-medium text-bone transition-colors hover:text-gold" title="Sign out">
             <LogOut className="h-4 w-4 shrink-0" aria-hidden />
             <span className={cn(collapsed && "sr-only")}>Sign out</span>
           </button>
         </form>
         {onCollapse && (
-          <button type="button" onClick={onCollapse} aria-pressed={collapsed} aria-label={collapsed ? "Expand the sidebar" : "Collapse the sidebar"} className="grid min-h-10 w-10 shrink-0 place-items-center rounded-lg bg-umber text-sand transition-colors hover:text-gold">
+          <button type="button" onClick={onCollapse} aria-pressed={collapsed} aria-label={collapsed ? "Expand the sidebar" : "Collapse the sidebar"} className="grid min-h-12 w-12 shrink-0 place-items-center rounded-lg bg-umber text-sand transition-colors hover:text-gold">
             {collapsed ? <PanelLeftOpen className="h-4 w-4" aria-hidden /> : <PanelLeftClose className="h-4 w-4" aria-hidden />}
           </button>
         )}

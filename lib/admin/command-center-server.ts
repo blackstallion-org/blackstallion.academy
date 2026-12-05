@@ -2,31 +2,45 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { logAdminError } from "@/lib/admin/server";
 import {
-  hubStatus, isMissingFunction, isOverdue, istDay, opsAllDisconnected, parseOps, parseRevenue, tally,
-  type AnomalyItem, type CommandSnapshot, type HubRow, type OpsData, type OverdueItem, type RevenueData, type Scope, type Section,
+  OVERDUE_GRACE_MIN, hubStatus, isLate, isMissingFunction, isOverdue, istDay, opsAllDisconnected, parseOps, parseRevenue, tally,
+  type AnomalyItem, type CommandSnapshot, type HubRow, type LateItem, type OpsData, type RevenueData, type Scope, type Section,
 } from "@/lib/admin/command-center";
 
 /**
  * One round of reads for the Command Center, run as the signed-in user (their client, their Row Level Security).
- * - Hub scope (a hub administrator): only the tables live RLS lets a hub admin read for their own hub, each also filtered
- *   to that hub here; the owner-only panels are not requested at all (and RLS would refuse them anyway).
- * - All scope (SUPER_ADMIN): every hub, plus the owner-only panels.
+ * - Hub scope (a hub administrator): live RLS limits cadets, staff_attendance, groom_daily_logs and training_sessions to
+ *   their own hub; equine_fleet (active horses) and school_hubs are readable by anyone on live, so for those two the hub
+ *   filter here is the only scoping (counts and hub names only, nothing private). The owner-only panels are not
+ *   requested at all (and RLS would refuse them anyway).
+ * - All scope (SUPER_ADMIN): every active hub, plus the owner-only panels. Headline totals count only rows of the hubs in
+ *   the table (active hubs), so the totals and the table agree.
+ * Each row read also asks for the exact row count: if the database holds more rows than came back (the API's row limit),
+ *   that panel says it could not be counted here instead of showing a short number.
+ * Known limit: training_sessions.session_date defaults to the database's date (UTC); a session saved with that default
+ *   between 00:00 and 05:30 IST carries the previous day's date and is not counted as today's.
  * Each read stands alone: if one is refused or missing, that panel says so and the rest still shows. The app's
  * operations data comes from one read-only database function (G38 command_center_ops); where it is not installed yet
  * the panel reads "not connected yet". Only counts, hub names, anomaly titles and timestamps are returned.
  */
 
 const ROW_CAP = 5000;
-type Rows<T> = { data: T[] | null; error: unknown };
+type Rows<T> = { data: T[] | null; error: unknown; count?: number | null };
 type Count = { count: number | null; error: unknown };
 
+/** A read's rows, or null when it failed or came back short of the exact count (the panel then says so). */
 function rows<T>(label: string, res: Rows<T>, unavailable: Set<string>): T[] | null {
   if (res.error) {
     logAdminError(`admin.command_${label}_failed`, res.error);
     unavailable.add(label);
     return null;
   }
-  return res.data ?? [];
+  const data = res.data ?? [];
+  if (typeof res.count === "number" && res.count > data.length) {
+    logAdminError(`admin.command_${label}_truncated`, { code: "truncated" });
+    unavailable.add(`${label} (too many rows to count here)`);
+    return null;
+  }
+  return data;
 }
 function counted(label: string, res: Count, unavailable: Set<string>): number | null {
   if (res.error) {
@@ -44,7 +58,13 @@ type LogRec = { hub_id: string | null; log_type: string | null; scheduled_time: 
 type HubOnly = { hub_id: string | null };
 type TrainingRec = { id: string; cadets: { hub_id: string | null } | { hub_id: string | null }[] | null };
 type AnomalyRec = { id: string; hub_id: string | null; severity: string | null; title: string | null; created_at: string };
-type PaymentRec = { status: string | null; amount_paise: number | null };
+type PaymentRec = { status: string | null; amount_paise: number | null; amount_paid: number | string | null };
+/** Older payment rows have no amount_paise: fall back to the rupee amount (numeric) times 100. */
+const paiseOf = (p: PaymentRec) => {
+  if (typeof p.amount_paise === "number" && Number.isFinite(p.amount_paise)) return Math.max(0, p.amount_paise);
+  const rupeesPaid = Number(p.amount_paid);
+  return Number.isFinite(rupeesPaid) ? Math.max(0, Math.round(rupeesPaid * 100)) : 0;
+};
 type StatusRec = { status: string | null };
 
 export async function loadCommandCenter(supabase: SupabaseClient, scope: Scope, now: number = Date.now()): Promise<CommandSnapshot> {
@@ -56,25 +76,26 @@ export async function loadCommandCenter(supabase: SupabaseClient, scope: Scope, 
   type Filterable = { eq: (c: string, v: string) => unknown };
   const hubF = <Q,>(q: Q, col = "hub_id"): Q => (scope.kind === "hub" ? ((q as unknown as Filterable).eq(col, scope.hubId) as Q) : q);
   const head = (table: string) => supabase.from(table).select("id", { count: "exact", head: true });
+  const sel = (table: string, cols: string) => supabase.from(table).select(cols, { count: "exact" });
   const since = (ms: number) => new Date(now - ms).toISOString();
   const skip = Promise.resolve(null);
 
   const [hubsR, logsR, staffR, trainR, horsesR, cadetsR, anomR, appsR, enrolR, leadsR, mouR, visitsR, payR, notifR, opsR, revR] = await Promise.all([
-    hubF(supabase.from("school_hubs").select("id, school_name, is_active"), "id").limit(ROW_CAP),
-    hubF(supabase.from("groom_daily_logs").select("hub_id, log_type, scheduled_time, completed_time"))
-      .gte("scheduled_time", day.startIso).lt("scheduled_time", day.endIso).limit(ROW_CAP + 1),
-    hubF(supabase.from("staff_attendance").select("hub_id")).is("punch_out_time", null).gte("punch_in_time", since(86_400_000)).limit(ROW_CAP),
-    hubF(supabase.from("training_sessions").select("id, cadets!inner(hub_id)").eq("session_date", day.date), "cadets.hub_id").limit(ROW_CAP),
-    hubF(supabase.from("equine_fleet").select("hub_id")).eq("is_active", true).limit(ROW_CAP),
-    hubF(supabase.from("cadets").select("hub_id")).limit(ROW_CAP * 4),
-    owner ? supabase.from("system_anomalies").select("id, hub_id, severity, title, created_at").eq("resolved", false).order("created_at", { ascending: false }).limit(500) : skip,
-    owner ? supabase.from("applications").select("status").limit(ROW_CAP * 4) : skip,
+    hubF(sel("school_hubs", "id, school_name, is_active"), "id").limit(ROW_CAP),
+    hubF(sel("groom_daily_logs", "hub_id, log_type, scheduled_time, completed_time"))
+      .gte("scheduled_time", day.startIso).lt("scheduled_time", day.endIso).limit(ROW_CAP),
+    hubF(sel("staff_attendance", "hub_id")).is("punch_out_time", null).gte("punch_in_time", since(86_400_000)).limit(ROW_CAP),
+    hubF(sel("training_sessions", "id, cadets!inner(hub_id)").eq("session_date", day.date), "cadets.hub_id").limit(ROW_CAP),
+    hubF(sel("equine_fleet", "hub_id")).eq("is_active", true).limit(ROW_CAP),
+    hubF(sel("cadets", "hub_id")).limit(ROW_CAP),
+    owner ? sel("system_anomalies", "id, hub_id, severity, title, created_at").eq("resolved", false).order("created_at", { ascending: false }).limit(ROW_CAP) : skip,
+    owner ? sel("applications", "status").limit(ROW_CAP) : skip,
     owner ? head("enrollments").eq("status", "active") : skip,
     owner ? head("onboarding_leads").eq("status", "new") : skip,
     owner ? head("mou_requests").in("status", ["PENDING", "REVIEWING"]) : skip,
     owner ? head("executive_appointments").gte("preferred_date", day.date).in("status", ["SCHEDULED", "CONFIRMED"]) : skip,
-    owner ? supabase.from("payment_records").select("status, amount_paise").gte("created_at", since(30 * 86_400_000)).limit(ROW_CAP * 4) : skip,
-    owner ? supabase.from("notification_log").select("status").gte("created_at", since(86_400_000)).limit(ROW_CAP * 4) : skip,
+    owner ? sel("payment_records", "status, amount_paise, amount_paid").gte("created_at", since(30 * 86_400_000)).limit(ROW_CAP) : skip,
+    owner ? sel("notification_log", "status").gte("created_at", since(86_400_000)).limit(ROW_CAP) : skip,
     supabase.rpc("command_center_ops", scope.kind === "hub" ? { p_hub: scope.hubId } : {}),
     owner ? supabase.rpc("billing_revenue_summary", { p_months: 6 }) : skip,
   ]);
@@ -87,12 +108,16 @@ export async function loadCommandCenter(supabase: SupabaseClient, scope: Scope, 
   const cadets = rows<HubOnly>("cadets", cadetsR as Rows<HubOnly>, unavailable);
   const anomalies = anomR ? rows<AnomalyRec>("anomalies", anomR as Rows<AnomalyRec>, unavailable) : null;
 
-  // care (website-era groom logs): overdue = not completed 15 minutes after the scheduled time (D20)
-  const careLogs = logs ? logs.slice(0, ROW_CAP) : null;
-  const overdueLogs = careLogs ? careLogs.filter((l) => isOverdue(l.scheduled_time, l.completed_time, now)) : null;
-  const items: OverdueItem[] = (overdueLogs ?? [])
-    .map((l) => ({ hubId: l.hub_id ?? "", logType: l.log_type ?? "", scheduledAt: l.scheduled_time ?? "", minutesLate: Math.floor((now - Date.parse(l.scheduled_time ?? "")) / 60_000) }))
-    .sort((a, b) => b.minutesLate - a.minutesLate).slice(0, 20);
+  // care (website-era groom logs): a row exists only once a groom has done the task, so the website sees tasks done late
+  // (completed more than 15 minutes after the scheduled time, D20), not tasks never done: those come from the app (G38).
+  const lateLogs = logs ? logs.filter((l) => isLate(l.scheduled_time, l.completed_time, OVERDUE_GRACE_MIN) || isOverdue(l.scheduled_time, l.completed_time, now)) : null;
+  const items: LateItem[] = (lateLogs ?? [])
+    .map((l) => {
+      const due = Date.parse(l.scheduled_time ?? "");
+      const end = l.completed_time ? Date.parse(l.completed_time) : now;
+      return { hubId: l.hub_id ?? "", logType: l.log_type ?? "", scheduledAt: l.scheduled_time ?? "", minutesLate: Math.floor((end - due) / 60_000), open: !l.completed_time };
+    })
+    .sort((a, b) => b.minutesLate - a.minutesLate);
 
   // the app's operations (G38): not connected until the owner applies it
   let ops: Section<OpsData> = { state: "unavailable" };
@@ -123,10 +148,15 @@ export async function loadCommandCenter(supabase: SupabaseClient, scope: Scope, 
     }
   }
 
-  // one row per hub in scope
+  // one row per hub in scope (owner: active hubs; if the hub list itself failed, no rows and the screen says so)
   const hubList = (hubs ?? []).filter((h) => (scope.kind === "hub" ? h.id === scope.hubId : h.is_active !== false));
   if (scope.kind === "hub" && !hubList.length) hubList.push({ id: scope.hubId, school_name: null, is_active: true });
+  // the hubs the totals cover: the hub in scope, or the active hubs; if the hub list failed, any row that has a hub
+  // (never an empty set, which would turn every total into a false zero)
+  const inView: Set<string> | null = scope.kind === "hub" ? new Set([scope.hubId]) : hubs ? new Set(hubList.map((h) => h.id)) : null;
+  const visible = (hub: string | null | undefined) => !!hub && (inView === null || inView.has(hub));
   const trainingHub = (t: TrainingRec) => (Array.isArray(t.cadets) ? t.cadets[0]?.hub_id : t.cadets?.hub_id) ?? null;
+  const inHubs = <T extends { hub_id: string | null }>(list: T[]) => list.filter((r) => visible(r.hub_id));
   const hubRows: HubRow[] = hubList
     .map((h) => {
       const app = opsData?.byHub[h.id];
@@ -135,8 +165,8 @@ export async function loadCommandCenter(supabase: SupabaseClient, scope: Scope, 
       const base = {
         cadets: byHub(cadets, h.id),
         horses: byHub(horses, h.id),
-        careDue: careLogs ? careLogs.filter((l) => l.hub_id === h.id).length : null,
-        careOverdue: overdueLogs ? overdueLogs.filter((l) => l.hub_id === h.id).length : null,
+        careLogged: byHub(logs, h.id),
+        careLate: byHub(lateLogs, h.id),
         staffOnShift: byHub(staff, h.id),
         anomaliesOpen: open ? open.length : null,
         anomaliesCritical: open ? open.filter((a) => a.severity === "CRITICAL").length : null,
@@ -157,7 +187,7 @@ export async function loadCommandCenter(supabase: SupabaseClient, scope: Scope, 
   const payments: Record<string, { count: number; paise: number }> = {};
   for (const p of payRows ?? []) {
     const k = p.status ?? "UNKNOWN";
-    payments[k] = { count: (payments[k]?.count ?? 0) + 1, paise: (payments[k]?.paise ?? 0) + Math.max(0, p.amount_paise ?? 0) };
+    payments[k] = { count: (payments[k]?.count ?? 0) + 1, paise: (payments[k]?.paise ?? 0) + paiseOf(p) };
   }
   const notif = owner && notifR ? rows<StatusRec>("messaging", notifR as Rows<StatusRec>, unavailable) : null;
   const apps = owner && appsR ? rows<StatusRec>("applications", appsR as Rows<StatusRec>, unavailable) : null;
@@ -172,12 +202,10 @@ export async function loadCommandCenter(supabase: SupabaseClient, scope: Scope, 
     localDate: day.date,
     scope,
     hubs: hubRows,
-    care: careLogs && overdueLogs
-      ? { state: "ok", data: { scheduled: careLogs.length, completed: careLogs.filter((l) => l.completed_time).length, overdue: overdueLogs.length, items, truncated: (logs?.length ?? 0) > ROW_CAP } }
-      : { state: "unavailable" },
-    staff: sec(staff ? { onShift: staff.length } : null),
-    training: sec(training ? { today: training.filter((t) => scope.kind === "all" || trainingHub(t) === scope.hubId).length } : null),
-    fleet: sec(horses && cadets ? { horses: horses.length, cadets: cadets.length } : null),
+    care: logs && lateLogs ? { state: "ok", data: { logged: inHubs(logs).length, late: inHubs(lateLogs).length, items: items.filter((i) => visible(i.hubId)).slice(0, 20) } } : { state: "unavailable" },
+    staff: sec(staff ? { onShift: inHubs(staff).length } : null),
+    training: sec(training ? { today: training.filter((t) => visible(trainingHub(t))).length } : null),
+    fleet: sec(horses && cadets ? { horses: inHubs(horses).length, cadets: inHubs(cadets).length } : null),
     anomalies: owner ? sec(anomalies ? { open: anomalies.length, bySeverity: tally(anomalies.map((a) => a.severity)), latest } : null) : null,
     admissions: owner
       ? sec(admissionsOk ? { byStatus: tally(apps.map((a) => a.status)), activeEnrolments: enrol, newEnquiries: leads, mouOpen: mou, visitsUpcoming: visits } : null)
@@ -190,4 +218,4 @@ export async function loadCommandCenter(supabase: SupabaseClient, scope: Scope, 
   };
 }
 
-const rank = (s: HubRow["status"]) => (s === "critical" ? 2 : s === "attention" ? 1 : 0);
+const rank = (s: HubRow["status"]) => (s === "critical" ? 3 : s === "attention" ? 2 : s === "unknown" ? 1 : 0);

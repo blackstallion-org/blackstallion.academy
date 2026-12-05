@@ -16,6 +16,8 @@ export async function destinationAfterSignIn(supabase: Supabase, userId: string,
   const profile = await fetchStaffProfile(supabase as unknown as Parameters<typeof fetchStaffProfile>[0], userId);
   if (isStaffRole(profile?.role)) return "/admin";
   if (isAdmissionsRole(profile?.role)) return "/admin/applications";
+  // a hub administrator's console is their hub's Command Center (the page itself re-checks the role and the hub)
+  if (profile?.role === "SCHOOL_ADMIN") return "/admin/command";
   const member = await supabase.from("member_accounts").select("profile_id").eq("profile_id", userId).maybeSingle();
   if (member.data) return safeNext(next, "/account");
   // The live project has no member_accounts table: every account there has an operations row (public.users), which the
