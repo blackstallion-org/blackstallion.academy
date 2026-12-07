@@ -1,0 +1,435 @@
+{
+ "when": "2026-12-04T17:51:43.007Z",
+ "net": "1.6 Mbit/s, 150 ms RTT",
+ "cpu": "4x",
+ "device": "Pixel 7 (Chromium)",
+ "results": [
+  {
+   "route": "/",
+   "loadMs": 9807,
+   "fcp": 5812,
+   "lcp": 6852,
+   "lcpEl": "VIDEO the-lineage-intro-poster.webp",
+   "cls": 0,
+   "tbt": 227,
+   "longTasks": 5,
+   "requests": 56,
+   "totalKB": 3144,
+   "kb": {
+    "doc": 25,
+    "font": 305,
+    "css": 74,
+    "img": 888,
+    "js": 421,
+    "other": 25,
+    "media": 1406
+   },
+   "canvases": 9,
+   "videos": [
+    {
+     "src": "the-lineage-2611-mobile.mp4",
+     "preload": "auto",
+     "paused": false,
+     "inView": true
+    },
+    {
+     "src": "",
+     "preload": "none",
+     "paused": true,
+     "inView": false
+    }
+   ],
+   "dom": 725,
+   "big": [
+    "1406 KB media the-lineage-2611-mobile.mp4",
+    "205 KB img bsah-logo.webp",
+    "166 KB img loader-marwari.webp"
+   ]
+  },
+  {
+   "route": "/parents",
+   "loadMs": 12015,
+   "fcp": 2268,
+   "lcp": 4840,
+   "lcpEl": "IMG parents-rail-uniform.avif",
+   "cls": 0,
+   "tbt": 155,
+   "longTasks": 4,
+   "requests": 50,
+   "totalKB": 2368,
+   "kb": {
+    "doc": 21,
+    "css": 74,
+    "font": 305,
+    "img": 1564,
+    "js": 393,
+    "other": 11
+   },
+   "canvases": 2,
+   "videos": [],
+   "dom": 703,
+   "big": [
+    "301 KB img safety-instructor.avif",
+    "242 KB img cadet-rohan.avif",
+    "208 KB img bg-pavilion.avif",
+    "166 KB img loader-marwari.webp"
+   ]
+  },
+  {
+   "route": "/contact",
+   "loadMs": 8078,
+   "fcp": 2240,
+   "lcp": 5232,
+   "lcpEl": "IMG contact-gate.avif",
+   "cls": 0,
+   "tbt": 136,
+   "longTasks": 3,
+   "requests": 46,
+   "totalKB": 1569,
+   "kb": {
+    "doc": 20,
+    "css": 74,
+    "font": 305,
+    "img": 776,
+    "js": 383,
+    "other": 11
+   },
+   "canvases": 2,
+   "videos": [
+    {
+     "src": "",
+     "preload": "none",
+     "paused": true,
+     "inView": false
+    }
+   ],
+   "dom": 498,
+   "big": [
+    "166 KB img loader-marwari.webp"
+   ]
+  },
+  {
+   "route": "/curriculum",
+   "loadMs": 7704,
+   "fcp": 2280,
+   "lcp": 7248,
+   "lcpEl": "IMG image?url=%2Fimages%2Fcurriculum%2Fmarwari-black-head.webp&w",
+   "cls": 0,
+   "tbt": 187,
+   "longTasks": 2,
+   "requests": 47,
+   "totalKB": 1476,
+   "kb": {
+    "doc": 27,
+    "css": 74,
+    "font": 302,
+    "img": 669,
+    "js": 393,
+    "other": 11
+   },
+   "canvases": 1,
+   "videos": [],
+   "dom": 1085,
+   "big": [
+    "166 KB img loader-marwari.webp"
+   ]
+  },
+  {
+   "route": "/cadets",
+   "loadMs": 15392,
+   "fcp": 2276,
+   "lcp": 10228,
+   "lcpEl": "IMG image?url=%2Fimages%2Facademy-uniforms%2Fceremonial-referenc",
+   "cls": 0,
+   "tbt": 145,
+   "longTasks": 4,
+   "requests": 54,
+   "totalKB": 3068,
+   "kb": {
+    "doc": 29,
+    "css": 74,
+    "font": 302,
+    "img": 2261,
+    "js": 392,
+    "other": 11
+   },
+   "canvases": 2,
+   "videos": [],
+   "dom": 899,
+   "big": [
+    "355 KB img curr-tentpeg.avif",
+    "285 KB img cadet-ananya.avif",
+    "254 KB img day-tack.avif",
+    "242 KB img cadet-rohan.avif",
+    "193 KB img curr-archery.avif",
+    "178 KB img cadet-zayd.avif",
+    "166 KB img loader-marwari.webp"
+   ]
+  },
+  {
+   "route": "/vote",
+   "loadMs": 7636,
+   "fcp": 2216,
+   "lcp": 4588,
+   "lcpEl": "IMG school-partnership-v2.avif",
+   "cls": 0,
+   "tbt": 121,
+   "longTasks": 2,
+   "requests": 44,
+   "totalKB": 1475,
+   "kb": {
+    "doc": 15,
+    "css": 74,
+    "font": 302,
+    "img": 709,
+    "js": 364,
+    "other": 11
+   },
+   "canvases": 2,
+   "videos": [],
+   "dom": 335,
+   "big": [
+    "166 KB img loader-marwari.webp"
+   ]
+  },
+  {
+   "route": "/p/BSAH-DEMO-26-AAAA",
+   "loadMs": 7092,
+   "fcp": 1968,
+   "lcp": 1968,
+   "lcpEl": "H1",
+   "cls": 0,
+   "tbt": 71,
+   "longTasks": 2,
+   "requests": 97,
+   "totalKB": 2133,
+   "kb": {
+    "doc": 18,
+    "css": 74,
+    "font": 302,
+    "img": 632,
+    "js": 988,
+    "other": 118
+   },
+   "canvases": 1,
+   "videos": [],
+   "dom": 270,
+   "big": [
+    "205 KB js 3ttt2m_v_-yzk.js",
+    "166 KB img loader-marwari.webp"
+   ]
+  },
+  {
+   "route": "/legend",
+   "loadMs": 9812,
+   "fcp": 2204,
+   "lcp": 2204,
+   "lcpEl": "P",
+   "cls": 0,
+   "tbt": 260,
+   "longTasks": 6,
+   "requests": 52,
+   "totalKB": 1927,
+   "kb": {
+    "doc": 33,
+    "css": 74,
+    "font": 302,
+    "img": 1001,
+    "js": 387,
+    "media": 119,
+    "other": 11
+   },
+   "canvases": 3,
+   "videos": [
+    {
+     "src": "marwari-film-full-mobile.mp4",
+     "preload": "metadata",
+     "paused": true,
+     "inView": false
+    },
+    {
+     "src": "marwar-journey-v5-mobile.mp4",
+     "preload": "none",
+     "paused": true,
+     "inView": false
+    },
+    {
+     "src": "",
+     "preload": "none",
+     "paused": true,
+     "inView": false
+    },
+    {
+     "src": "sea-lanes-tall.mp4",
+     "preload": "none",
+     "paused": true,
+     "inView": false
+    }
+   ],
+   "dom": 1028,
+   "big": [
+    "166 KB img loader-marwari.webp"
+   ]
+  },
+  {
+   "route": "/journal",
+   "loadMs": 7667,
+   "fcp": 2212,
+   "lcp": 2212,
+   "lcpEl": "P",
+   "cls": 0,
+   "tbt": 110,
+   "longTasks": 2,
+   "requests": 45,
+   "totalKB": 1534,
+   "kb": {
+    "doc": 27,
+    "css": 74,
+    "font": 302,
+    "img": 662,
+    "js": 362,
+    "other": 11,
+    "media": 96
+   },
+   "canvases": 1,
+   "videos": [
+    {
+     "src": "storm-herd-mobile.mp4",
+     "preload": "metadata",
+     "paused": true,
+     "inView": false
+    }
+   ],
+   "dom": 575,
+   "big": [
+    "166 KB img loader-marwari.webp"
+   ]
+  },
+  {
+   "route": "/anatomy",
+   "loadMs": 9669,
+   "fcp": 2236,
+   "lcp": 2636,
+   "lcpEl": "IMG anatomy-black-stallion.avif",
+   "cls": 0,
+   "tbt": 124,
+   "longTasks": 4,
+   "requests": 49,
+   "totalKB": 1924,
+   "kb": {
+    "doc": 24,
+    "css": 74,
+    "font": 302,
+    "img": 999,
+    "js": 386,
+    "media": 128,
+    "other": 11
+   },
+   "canvases": 3,
+   "videos": [
+    {
+     "src": "stride-lab-mobile.mp4",
+     "preload": "metadata",
+     "paused": true,
+     "inView": false
+    },
+    {
+     "src": "lab-front-mobile.mp4",
+     "preload": "none",
+     "paused": true,
+     "inView": false
+    },
+    {
+     "src": "lab-above-mobile.mp4",
+     "preload": "none",
+     "paused": true,
+     "inView": false
+    }
+   ],
+   "dom": 767,
+   "big": [
+    "166 KB img loader-marwari.webp",
+    "157 KB img stride-lab-poster.jpg"
+   ]
+  },
+  {
+   "route": "/history/marwar",
+   "loadMs": 7531,
+   "fcp": 2148,
+   "lcp": 2148,
+   "lcpEl": "SPAN",
+   "cls": 0,
+   "tbt": 103,
+   "longTasks": 2,
+   "requests": 46,
+   "totalKB": 1462,
+   "kb": {
+    "doc": 24,
+    "css": 80,
+    "font": 302,
+    "img": 675,
+    "js": 371,
+    "other": 11
+   },
+   "canvases": 2,
+   "videos": [],
+   "dom": 867,
+   "big": [
+    "166 KB img loader-marwari.webp"
+   ]
+  },
+  {
+   "route": "/why",
+   "loadMs": 7542,
+   "fcp": 2352,
+   "lcp": 6992,
+   "lcpEl": "SPAN",
+   "cls": 0,
+   "tbt": 209,
+   "longTasks": 3,
+   "requests": 44,
+   "totalKB": 1460,
+   "kb": {
+    "doc": 20,
+    "css": 74,
+    "font": 302,
+    "img": 675,
+    "js": 378,
+    "other": 11
+   },
+   "canvases": 1,
+   "videos": [],
+   "dom": 567,
+   "big": [
+    "166 KB img loader-marwari.webp"
+   ]
+  },
+  {
+   "route": "/schools",
+   "loadMs": 8869,
+   "fcp": 2268,
+   "lcp": 8884,
+   "lcpEl": "P",
+   "cls": 0,
+   "tbt": 363,
+   "longTasks": 3,
+   "requests": 47,
+   "totalKB": 1690,
+   "kb": {
+    "doc": 27,
+    "css": 88,
+    "font": 302,
+    "img": 588,
+    "js": 674,
+    "other": 11
+   },
+   "canvases": 3,
+   "videos": [],
+   "dom": 809,
+   "big": [
+    "288 KB js 09frh9ffj6rlk.js",
+    "166 KB img loader-marwari.webp"
+   ]
+  }
+ ]
+}

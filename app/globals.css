@@ -2362,3 +2362,17 @@ html.theme-switching, html.theme-switching * {
 }
 html[data-theme="dark"] :is(.bg-\[\#f3ede2\], .bg-\[\#f4eee3\]) { background-color: var(--color-night); }
 html[data-theme="dark"] .footer-meridian { border-top-color: var(--color-line); }
+
+/* Touch targets (4 Dec 2026, phone pass): on a touch screen the footer's links, the e-mail corridors and the legal links were 18 px
+   high, and text links set as labels 15 to 21 px. Each now gives a thumb at least about 44 px. In the footer the rows really grow
+   (the links are stacked, so the hit areas must not overlap); a standalone label link keeps its place and only its hit area grows. */
+@media (pointer: coarse) {
+  .footer-meridian__nav a,
+  .footer-meridian__corridor-link,
+  .footer-meridian__legal a { display: inline-block; padding-block: 0.6rem; }
+  .footer-meridian__acts li { padding-block: 0; }
+  main a.label:not([class*="py-"]):not([class*="min-h-"]):not([class*="p-"]),
+  main a[class*="inline-block"][class*="mt-"]:not([class*="py-"]):not([class*="min-h-"]):not([class*="p-"]) { position: relative; }
+  main a.label:not([class*="py-"]):not([class*="min-h-"]):not([class*="p-"])::before,
+  main a[class*="inline-block"][class*="mt-"]:not([class*="py-"]):not([class*="min-h-"]):not([class*="p-"])::before { content: ""; position: absolute; inset: -0.8rem -0.25rem; }
+}

@@ -10,7 +10,7 @@ import { introBootScript } from "@/lib/opening/intro-boot";
 import { themeBootScript } from "@/lib/theme/theme";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { SiteParallax } from "@/components/motion/SiteParallax";
+import { SiteParallaxLazy } from "@/components/motion/SiteParallaxLazy";
 import { Footer } from "@/components/site/Footer";
 import { SiteNav } from "@/components/site/SiteNav";
 import { Soundscape } from "@/components/site/Soundscape";
@@ -69,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 canvas (BrassBorder draws 24 px outside each button) from widening the page when a button sits near the screen edge
                 (e2e: /schools/mou and /verify overflowed by 7 px at 390 px, 2 Dec 2026). */}
             <main id="main" className="overflow-x-clip">{children}</main>
-            <Suspense fallback={null}><SiteParallax /></Suspense>
+            <Suspense fallback={null}><SiteParallaxLazy /></Suspense>
             <Footer />
           </SmoothScroll>
         </MotionProvider>

@@ -611,7 +611,7 @@ export function CinematicStatueScroll({ editorial: requestedEditorial = false, m
                     onClick={() => scrollToChapter(i)}
                     aria-label={`Jump to Chapter ${sec.num}: ${sec.title}`}
                     className={cn(
-                      "flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] transition-all cursor-pointer",
+                      "relative flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] transition-all cursor-pointer before:absolute before:-inset-y-2.5 before:inset-x-0 before:content-['']",
                       isActive
                         ? "bg-[#C5A059] text-black font-semibold shadow-[0_0_12px_rgba(197,160,89,0.5)] scale-105"
                         : "text-[#FAF7F0]/40 hover:text-[#FAF7F0] hover:bg-white/5"
