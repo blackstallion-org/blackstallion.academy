@@ -7,7 +7,7 @@ const BASE = "https://blackstallion.academy";
 
 /**
  * Public, indexable pages only. Excluded on purpose: /schools/access and /schools/mou (behind the board access code, noindex) and /verify/<code> (sample
- * records, noindex). Hub and tournament pages are included because they are public, but they carry SAMPLE data.
+ * records, noindex), and the draft /terms, /refund-policy and /safeguarding (noindex until a lawyer signs them off, 7 Dec 2026). Hub and tournament pages are included because they are public, but they carry SAMPLE data.
  */
 const STATIC_ROUTES = [
   "/", "/legend", "/worlds", "/anatomy", "/director", "/statue", "/science", "/stride", "/why", "/curriculum", "/fleet", "/cadets",

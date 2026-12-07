@@ -3,6 +3,30 @@
 One sign-in page (`/admin/login`, short address `/login`) now offers three ways in. Members and staff use the same page;
 what a person can do still depends only on their role in the database, never on the method they used.
 
+## 0. Status re-checked on 7 Dec 2026 (newer than §1 to §3)
+
+Read-only checks only: catalog and count-only `SELECT`s on the live project and a browser GET of the Google authorize redirect (nothing typed
+into Google). No live data was written and no text message was sent; the 4 Nov fictional-number probe was **not** repeated, because
+with the fix in place it would now create a real account and send a real text.
+
+| 4 Nov failure | Now | Evidence |
+| --- | --- | --- |
+| Google: `Error 400: redirect_uri_mismatch` | **fixed at Google**: the authorize redirect opens Google's account picker with `redirect_uri=https://tgwadczrfbljnepoaqtb.supabase.co/auth/v1/callback` | browser GET, 7 Dec |
+| Google: return to the site after consent | **not verified, probably still broken on the vercel.app address.** `siteOrigin()` (`lib/site-origin.ts`) gives `NEXT_PUBLIC_SITE_URL`, else Vercel's production domain (`project-t9r95.vercel.app`). The last record (readiness B4) has that host missing from the Supabase Redirect URL list and the Site URL at `http://localhost:3000`; Supabase replaces a return address that is not listed with the Site URL, so the person would land on localhost. The authorize probe cannot show this (Supabase passes any `redirect_to` through to Google). Whether `NEXT_PUBLIC_SITE_URL` is set in Vercel production could not be read (no access to the Vercel team from this session). What the database shows: 2 Google accounts, both signed in, 7 sessions created 6–16 Nov 2026 by a `node` client (the website's server-side code exchange, or a local dev server: the host cannot be told from the database); none since 16 Nov. So Google sign-in has completed end to end, but not demonstrably on the production address | code; `PRODUCTION_READINESS.md` §2; live `SELECT` (counts only), 7 Dec |
+| Phone: HTTP 500 `null value in column "email"` | **database cause fixed**: 001500 is applied (the live `public.handle_new_user()` contains the `phone.invalid` fallback; `supabase/live/tests/run_as_applied.sh` lists it). **Never exercised end to end**: `auth.users` has no phone account at all, so Twilio, the DLT sender and the code expiry are untested | live `SELECT`, 7 Dec |
+| Code (`app/auth/actions.ts`, `app/auth/confirm/route.ts`) | no defect found: PKCE on the server, provider errors and stale codes handled, `safeNext` on every return, landing by role, rate limits on codes | code review, unit tests |
+
+**Owner checklist before launch** (dashboard access needed; nothing here can be done from the repository):
+
+1. Supabase → Authentication → URL Configuration: add `https://project-t9r95.vercel.app/**` to Redirect URLs and set the Site URL to
+   the production origin (not `http://localhost:3000`). Or set `NEXT_PUBLIC_SITE_URL` in Vercel production to an origin that is listed.
+2. Sign in once with a real Google account on the production address and confirm you land on `/admin`, `/account` or `/sovereign`
+   (by role), not on localhost. Check the Google consent screen is published, not "Testing".
+3. Twilio (Supabase → Sign In / Providers → Phone): real account SID, auth token and Messaging Service; a DLT-registered sender for
+   +91; Twilio geo permissions limited to India; read the SMS OTP expiry.
+4. Request a code to your own number and enter it (or add a Supabase test phone number for staff testing). That is the first real
+   phone sign-up the live project will have seen.
+
 | Method | Start | Return | Landing |
 | --- | --- | --- | --- |
 | Google | `signInWithGoogle` (`app/auth/actions.ts`) | `/auth/confirm?via=google` | by role (below) |
@@ -49,14 +73,12 @@ when no other row holds it (it is `UNIQUE`), the name also reads the provider's 
 app metadata only (F2). Rollback: `supabase/live/rollback/20261104001500_phone_and_oauth_signup_rollback.sql`.
 Tests: `supabase/live/tests/72` to `74` (evidence before, behaviour after, rollback).
 
-**Not applied to the live project** (shared with the operations apps; approval needed, like 001100 and 001400).
-Until it is applied, Google and e-mail work and phone sign-up of new numbers does not. An existing user who already has a
-confirmed phone number is not affected.
+**Status 7 Dec 2026: applied to the live project** (it was "not applied" when this section was written on 4 Nov; see §0).
 
 ## 3. Manual configuration still required before deployment
 
 1. **Google Cloud Console → Credentials → the OAuth client used in Supabase → Authorized redirect URIs**: add
-   `https://tgwadczrfbljnepoaqtb.supabase.co/auth/v1/callback`. Today Google answers `redirect_uri_mismatch`. Also check the consent
+   `https://tgwadczrfbljnepoaqtb.supabase.co/auth/v1/callback`. **Done by 7 Dec** (Google no longer answers `redirect_uri_mismatch`, §0). Also check the consent
    screen is published (not "Testing" with a short test-user list) and lists the production domain.
 2. **Supabase → Authentication → URL Configuration → Redirect URLs** must contain `https://blackstallion.academy/**`,
    `https://blackstallion-academy.vercel.app/**` and the live address `https://project-t9r95.vercel.app/**` (this last one is still
@@ -67,7 +89,7 @@ confirmed phone number is not affected.
    blocked. Allow only the countries you serve in the Twilio geo permissions (the form accepts any valid `+` number, so this is
    the cap on SMS fraud cost). Check the SMS OTP expiry setting (read it in the dashboard; this report could not): it has to be long enough to type a code, and
    "Confirm phone" must stay on. Use Supabase "test phone numbers" for staff testing instead of paying for texts.
-4. **Apply the phone sign-up migration** (§2) after approval, then request a code to your own number and enter it. That is the
+4. **Apply the phone sign-up migration** (§2; **applied by 7 Dec**, §0), then request a code to your own number and enter it. That is the
    end-to-end SMS test this report could not do.
 5. **Send a real e-mail**: Supabase's built-in mailer is rate-limited and meant for testing; configure custom SMTP (Resend is
    already in use for staff notices) and verify the sending domain, or confirmation and reset e-mails will be throttled or land in spam.

@@ -2579,3 +2579,18 @@ progress in another session. Not tested: Safari and a real phone.
     `scripts/security-bundle-scan.mjs` (CI) and `scripts/security-live-probe.mjs` (read-only, output kept out of the repo).
   - `npm test` 555/555, SQL 235/640/683, lint 0 errors, types, build, bundle scan clean, `npm audit` 0. Screenshots at 390 and 1440 of
     `/science`, `/command` and `/admin/login`; reduced motion and focus checked. Report: `docs/security/SECURITY-AUDIT.md` §0.
+- [x] **7 Dec 2026 · Draft legal pages (D9), sign-in re-audit, unapplied migrations.** Branch `legal/drafts-and-auth-audit-2026-12-07` (from `main` `af04b01`).
+  - New `/terms`, `/refund-policy`, `/safeguarding`: copy in `lib/content/legal.ts`, layout `components/sections/legal/LegalDocument.tsx` (the
+    `/privacy` measure, a `.plate` "Draft for lawyer review" banner). Every undecided rule is `[TO BE DECIDED: …]` or `[LAWYER: …]`; fees come
+    from `pricing.ts`; no insurance, named officer, CIN/GST or STPCI-sanction claim. `noindex` and left out of the sitemap until signed off.
+    Linked from `site.ts` only: footer small print (all three) and Academy → Safeguards ("Safeguarding policy").
+  - Sign-in re-audit (read-only live checks, `docs/AUTH_METHODS.md` §0): Google's `redirect_uri_mismatch` is fixed; the return to the vercel.app
+    address is unverified (Redirect URL list / Site URL, B4; Vercel env not readable this session; 7 Google sessions 6–16 Nov from a `node`
+    client, host unknown); 001500 is applied live but no phone sign-up
+    or SMS has ever gone through. No code defect found. `docs/supabase-setup.md` corrected.
+  - Still not on the live database (confirmed by catalog query): 001300, 001700, 002000, 002100. 002000 alters `school_hubs` and writes
+    `cadets`, `guardian_children`, `users` (the mobile contract); 001300 alters `media_assets` (listed in the mobile contract).
+  - Checks: typecheck, lint 0 errors (16 old warnings), `npm test` 562/562, build (three pages static). Production server screenshots of the three
+    pages at 1440×900 and 390×844 (nav clear, no horizontal scroll), footer at both widths, Academy menu at 1440 and the phone menu at 390
+    (each page once, same title), focus ring on in-page links, reduced motion (same render; the pages have no motion). Not verified: a real Google
+    sign-in, the Supabase URL settings, any SMS, and the legal text itself (lawyer).

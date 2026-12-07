@@ -232,7 +232,7 @@ export const navMenus: NavMenu[] = [
     lead: "Who we are, why the saddle, and how a child is kept safe.",
     columns: [
       column("The Mandate", [{ label: "The Mandate", href: "/about" }, "/director", "/science", "/why"]),
-      column("Safeguards", ["/safety", "/command", { label: "Privacy notice", href: "/privacy" }]),
+      column("Safeguards", ["/safety", "/command", { label: "Safeguarding policy", href: "/safeguarding" }, { label: "Privacy notice", href: "/privacy" }]),
       column("The Record", [introFilmEntry, "/contact", { label: "Gallery", href: "/gallery" }]),
     ],
   },
@@ -320,6 +320,10 @@ export const legalNav: NavMenuLink[] = links([
   introFilmEntry,
   { label: "About", href: "/about" },
   { label: "Privacy", href: "/privacy" },
+  // 7 Dec 2026 (D9): draft policies for lawyer review; labels are the pages' own titles (lib/content/legal.ts).
+  { label: "Terms of use", href: "/terms" },
+  { label: "Refund and cancellation policy", href: "/refund-policy" },
+  { label: "Safeguarding policy", href: "/safeguarding" },
   { label: "Film credits", href: "/worlds/credits" },
 ]);
 
