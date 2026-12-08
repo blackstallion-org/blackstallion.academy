@@ -53,7 +53,9 @@ export async function saveApplication(_prev: ApplyState, data: FormData): Promis
 
   const payload = parsePayload(kind, formObject(data));
   if (!payload.ok) return { error: payload.error, field: payload.field };
-  const row: Record<string, unknown> = { kind, payload: payload.value };
+  // `kind` is fixed when the draft is created: the database lets an applicant update only child_id, program_id, hub_id and
+  // payload (column grants in 20261104001400), so sending `kind` on an edit is refused (Lane 5, 8 Dec 2026).
+  const row: Record<string, unknown> = { payload: payload.value };
   if (kind === "cadet") {
     const child = uuid.safeParse(data.get("child_id"));
     const program = uuid.safeParse(data.get("program_id"));
@@ -73,7 +75,7 @@ export async function saveApplication(_prev: ApplyState, data: FormData): Promis
     if (!rows?.length) return { error: "This application can no longer be edited." };
     id = existing.data;
   } else {
-    const { data: created, error } = await supabase.from("applications").insert(row).select("id").single();
+    const { data: created, error } = await supabase.from("applications").insert({ kind, ...row }).select("id").single();
     if (error) return { error: friendlyDbError(error) };
     id = created.id as string;
   }

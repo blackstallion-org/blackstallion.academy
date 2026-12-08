@@ -35,7 +35,8 @@ export default function RegisterPage() {
             </li>
           ))}
         </ol>
-        <p className="t-ui mt-12 text-sm text-dust">Already applied? <Link href="/enroll/status" className="text-gold underline underline-offset-4">See your applications</Link> or <Link href="/login" className="text-gold underline underline-offset-4">sign in</Link>.</p>
+        <p className="t-ui mt-12 text-sm text-dust">New here? <Link href="/admin/login?mode=create&kind=parent" className="text-gold underline underline-offset-4">Create your account</Link> first, then come back to apply.</p>
+        <p className="t-ui mt-3 text-sm text-dust">Already applied? <Link href="/enroll/status" className="text-gold underline underline-offset-4">See your applications</Link> or <Link href="/login" className="text-gold underline underline-offset-4">sign in</Link>.</p>
       </RegistrationFrame>
     </section>
   );

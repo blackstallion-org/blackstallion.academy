@@ -13,7 +13,14 @@ export function AppTitle() {
       <ReelMark n={reelNo("/app")} act="ledger" />
       <Headline id="app-title" as="h1" size="1" animate="mount" className="mt-6 max-w-5xl" inscription={app.inscription} voice={app.voice} />
       <p className="t-story mt-8 max-w-2xl text-lede text-sand">{app.intro}</p>
-      <p className="label mt-8 text-[0.62rem] text-dust">{app.status}</p>
+      <div className="mt-10 max-w-2xl border-t border-line pt-6">
+        <p className="label text-gold">{app.status}</p>
+        <p className="t-ui mt-3 text-sm leading-relaxed text-sand">{app.availability}</p>
+        <ul className="t-ui mt-4 list-disc space-y-1 pl-5 text-sm leading-relaxed text-sand" aria-label="What the app will do">
+          {app.willDo.map((line) => <li key={line}>{line}</li>)}
+        </ul>
+        <p className="t-ui mt-4 text-sm text-dust">{app.questions}</p>
+      </div>
     </section>
   );
 }

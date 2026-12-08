@@ -58,7 +58,7 @@ export default async function SovereignPage() {
 
   return (
     <RegistrationFrame eyebrow="Sovereign dashboard" title="Welcome," voice={account.full_name.split(" ")[0] || "member"}
-      lead={<p>Your family&rsquo;s applications, cadets, payments and training in one place.{!account.email_confirmed && " Confirm your e-mail address (we sent you a link) before submitting an application."}</p>}>
+      lead={<p>Your family&rsquo;s applications, cadets, payments and training in one place.{!account.email_confirmed && (account.email ? " Confirm your e-mail address (we sent you a link) before submitting an application." : " Submitting an application needs a confirmed e-mail address, because receipts and decisions are sent by e-mail. Write to parents@blackstallion.academy and the academy will help you add one.")}</p>}>
       <div className="flex flex-wrap gap-3">
         <Link href="/enroll" className="label bg-gold px-6 py-3 text-night hover:bg-bone">Enrol a cadet</Link>
         <Link href="/register" className="label border border-line px-6 py-3 text-bone hover:border-gold">Other applications</Link>

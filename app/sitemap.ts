@@ -12,7 +12,7 @@ const BASE = "https://blackstallion.academy";
 const STATIC_ROUTES = [
   "/", "/legend", "/worlds", "/anatomy", "/director", "/statue", "/science", "/stride", "/why", "/curriculum", "/fleet", "/cadets",
   "/parents", "/safety", "/equipment", "/schools", "/app", "/verify", "/tournaments", "/command", "/journal",
-  "/about", "/contact", "/privacy", "/film", "/gallery",
+  "/about", "/contact", "/privacy", "/terms", "/refunds", "/safeguarding", "/film", "/gallery",
   "/story/pratap-chetak", "/story/rani-lakshmibai", "/story/alexander-bucephalus", "/history/marwar", "/history/india", "/history/world",
   "/history/pushkar",
   // 29 Nov 2026: the chapters directive's new pages, and Motion Lab (chapter 09)

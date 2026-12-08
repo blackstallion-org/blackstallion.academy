@@ -1,0 +1,44 @@
+{
+ "when": "2026-12-08T19:48:00.838Z",
+ "tool": "Lighthouse 12 (npx, not a project dependency), mobile form factor, simulated throttling",
+ "build": "local production build, no environment variables (search indexing off by design, so SEO is-crawlable fails)",
+ "results": [
+  {
+   "route": "/",
+   "performance": 72,
+   "accessibility": 100,
+   "best-practices": 96,
+   "seo": 66,
+   "open": [
+    "best-practices: font-size"
+   ]
+  },
+  {
+   "route": "/parents",
+   "performance": 76,
+   "accessibility": 100,
+   "best-practices": 100,
+   "seo": 69,
+   "open": []
+  },
+  {
+   "route": "/register",
+   "performance": 79,
+   "accessibility": 100,
+   "best-practices": 93,
+   "seo": 69,
+   "open": [
+    "best-practices: font-size",
+    "best-practices: errors-in-console"
+   ]
+  },
+  {
+   "route": "/terms",
+   "performance": 79,
+   "accessibility": 100,
+   "best-practices": 100,
+   "seo": 69,
+   "open": []
+  }
+ ]
+}

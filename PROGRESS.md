@@ -49,6 +49,18 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - [ ] **Payments** (`/pay`, Razorpay) and the parent app.
 - [ ] **Commissioned photography** replaces every placeholder one-for-one.
 
+## Session 8 Dec 2026 · Lane 5: website launch readiness (branch `lane/5-website`)
+
+- Draft legal pages `/terms`, `/refunds`, `/safeguarding` with the "Draft, waiting for legal review." banner (`lib/content/legal.ts`,
+  `components/site/LegalDraftPage.tsx`); footer small print and sitemap; `tests/legal-pages.test.mjs`.
+- Registration journey test (`tests/registration-journey.test.mjs`, fake database `tests/helpers/fake-registration-db.mjs` that reads
+  the live column grants). Fixes: edit of a draft sent `kind` (refused by the database); `/register` create-account link; parent next step
+  to `/enroll`; refunded fee no longer shown as paid; phone-only wording on `/sovereign`.
+- `/p/<token>` calm page before passports are switched on; `/app` "Coming soon", what it will do, no store links (`tests/launch-pages.test.mjs`).
+- Footer credit line contrast (Lighthouse accessibility 100 on `/`, `/parents`, `/register`, `/terms`).
+- Docs: README deploy section, `docs/LAUNCH_DAY.md`, PRODUCTION_READINESS §4c.
+- Checks: 570 / 570 unit, typecheck, lint 0 errors, build, e2e 29 / 29; screenshots at 390 and 1440 reviewed.
+
 ## Session 3 Dec 2026 · Gold light on main buttons only; /legend bottom bar removed
 
 - **Owner's screenshots (phone):** the Marwar Journey act bar at the foot of /legend ("I · THE LAND … I II III IV"), the three "Choose your door" chips with the travelling gold light, and the Door 03 picture (a rider in a white shirt). Asked: remove the bottom navigation, keep the gold effect only on the main buttons, and a Gemini prompt for Door 03.
