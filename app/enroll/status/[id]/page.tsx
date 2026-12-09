@@ -53,7 +53,8 @@ export default async function ApplicationPage({ params }: PageProps<"/enroll/sta
   const info = STATUS_INFO[app.status];
   const editHref = `${KIND_INFO[app.kind].route}?application=${app.id}`;
   const fee = app.fee_paise ? feeWithGst(app.fee_paise, Number(app.programs?.gst_rate ?? 0.18)) : null;
-  const paid = payments.find((p) => p.status === "PAID" || p.status === "REFUNDED");
+  const paid = payments.find((p) => p.status === "PAID");
+  const refunded = app.payment_status === "refunded" || payments.some((p) => p.status === "REFUNDED");
 
   return (
     <RegistrationFrame eyebrow={KIND_INFO[app.kind].label} title="Application" voice={app.reference} back={{ href: "/enroll/status", label: "All applications" }}>
@@ -110,7 +111,9 @@ export default async function ApplicationPage({ params }: PageProps<"/enroll/sta
               <dt className="text-dust">Total</dt><dd className="text-right text-gold">{rupees(fee.total)}</dd>
             </dl>
             <div className="mt-6">
-              {app.payment_status === "paid" || paid ? (
+              {refunded ? (
+                <p className="t-ui text-sand">Refunded. The academy has returned this fee; write to parents@blackstallion.academy with any question.</p>
+              ) : app.payment_status === "paid" || paid ? (
                 <p className="t-ui text-sand">Paid{paid?.paid_at ? ` on ${formatDateTimeIST(paid.paid_at)}` : ""}. Invoice {paid?.invoice_number ?? "being issued"}.</p>
               ) : app.payment_status === "pending" ? (
                 razorpayConfigured() ? <PayButton applicationId={app.id} amountPaise={fee.total} /> : <p className="t-ui text-sm text-dust">Online payment is not switched on yet. The academy will contact you about the fee.</p>

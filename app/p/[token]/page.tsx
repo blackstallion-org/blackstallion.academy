@@ -60,8 +60,12 @@ function Body({ view }: { view: PassportView }) {
       );
     case "unconfigured":
       return (
-        <Shell eyebrow={`Sovereign Passport · ${view.token}`} title="The passport registry is not connected yet.">
-          <p className="t-story mt-6 text-lg text-sand">Activation and verification open when the academy&rsquo;s registry goes live. Keep the passport safe; its code will work then.</p>
+        // Read by a parent holding a printed QR code before passports are switched on (Lane 5, 8 Dec 2026): calm, no blame,
+        // no technical words, and one clear thing to do (nothing, keep it safe) plus a person to ask.
+        <Shell eyebrow={`Sovereign Passport · ${view.token}`} title="Thank you for scanning. There is nothing more to do today.">
+          <p className="t-story mt-6 text-lg text-sand">Passports are switched on when the academy opens its records. Until then this page cannot show a cadet&rsquo;s record, and nothing has gone wrong.</p>
+          <p className="t-story mt-4 text-lg text-sand">Keep the printed passport safe: the same code and QR will work once it is switched on.</p>
+          <p className="t-ui mt-6 text-sm text-dust">Questions? Write to <a href="mailto:parents@blackstallion.academy" className="text-gold underline underline-offset-4">parents@blackstallion.academy</a>.</p>
         </Shell>
       );
     case "busy":
