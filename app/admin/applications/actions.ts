@@ -55,7 +55,9 @@ const activateInput = z.object({ id: uuid, role: z.enum(["INSTRUCTOR", "GROOM", 
  * The role is also written to the account's app metadata (server-side, secret key) so it survives and reaches the field apps.
  */
 export async function activateAccount(_prev: ReviewState, data: FormData): Promise<ReviewState> {
-  const { supabase } = await requireAdmissions();
+  const { supabase, account } = await requireAdmissions();
+  // Checked here too, before any database or secret-key call (the database function also refuses anyone else).
+  if (account?.role !== "SUPER_ADMIN") return { error: "Only a super admin can activate accounts." };
   const parsed = activateInput.safeParse({ id: data.get("id"), role: data.get("role"), hub: data.get("hub") || undefined });
   if (!parsed.success) return { error: "Choose a role." };
   const { error } = await supabase.rpc("application_activate_account", { p_application: parsed.data.id, p_role: parsed.data.role, p_hub: parsed.data.hub ?? null });

@@ -66,10 +66,24 @@ shortens the retry delays.
 | --- | --- | --- |
 | `UPTIME_URL` | Actions **variable** | base URL probed every 30 minutes by `.github/workflows/uptime.yml` (set it at launch) |
 
-## Payments (not used)
+## Payments (wired, switched off by leaving the keys empty)
 
-`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` — reserved; `lib/payments/core.ts` is tested but not
-connected. Live charging needs a merchant account and the owner's approval.
+`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` (server). Corrected 9 Dec 2026: these are no longer
+"reserved". Setting **all three** switches the enrolment-fee "Pay" step on in `/enroll` (`lib/registration/razorpay.ts`,
+`razorpayConfigured()`), and `/api/payments/razorpay` starts accepting signed webhook events; only a verified webhook can
+mark a fee paid. Leave all three empty until the owner has approved taking payments and the merchant account exists, and
+use Test Mode keys first. `RAZORPAY_API_URL` is a test-only override, ignored unless it is https on `api.razorpay.com`.
+
+## Stall-camera tokens (not configured)
+
+`STREAM_JWT_PRIVATE_KEY` (server; PKCS#8 PEM, RSA 2048 or larger) signs the 15-minute tokens from `/api/stream-token`
+(public keys at `/api/stream-jwks`); `STREAM_BASE_URL` is the camera gateway's https address. Without the key, streaming
+answers "not configured". Leave both empty until a camera provider is chosen.
+
+## Bot check switch
+
+`TURNSTILE_REQUIRED=1` (server): once both Turnstile keys are set, a missing secret refuses the forms instead of skipping
+the check. Unset by default, so the site works before the keys exist.
 
 ## Rotation procedure (staged)
 

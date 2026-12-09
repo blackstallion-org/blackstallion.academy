@@ -12,7 +12,9 @@ export function turnstileEnabled() {
 
 export async function verifyTurnstile(token: string | undefined, remoteIp?: string, fetchImpl: typeof fetch = fetch): Promise<TurnstileResult> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return { ok: true, skipped: true };
+  // Opt-in fail-closed: once the owner sets TURNSTILE_REQUIRED=1, a missing secret refuses the form instead of silently
+  // skipping the bot check. The default is unchanged, so the site keeps working before the keys exist.
+  if (!secret) return process.env.TURNSTILE_REQUIRED === "1" ? { ok: false, skipped: false } : { ok: true, skipped: true };
   if (!token || token.length > 2048) return { ok: false, skipped: false };
   try {
     const body = new URLSearchParams({ secret, response: token });
