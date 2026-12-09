@@ -18,7 +18,7 @@ const EXCLUDE = [
 const BANNED = [
   /AI placeholder/i, /placeholder art/i, /flagged for (clinical )?review/i, /scientific (review|scope) note/i,
   /scientific accuracy audit/i, /supported evidence/i, /verified citation/i, /\(sample\)/i, /· sample\b/i,
-  /sample (timings|figures|records|cadet)/i, /demo data/i, /illustrative (progression|views)/i,
+  /sample (timings|figures|records|cadet)/i, /demo data/i, /illustrative (progression|views)/i, /placeholder image/i,
 ];
 
 async function* walk(dir) {

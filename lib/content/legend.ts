@@ -34,7 +34,6 @@ export const ocean = {
   voice: "in one bloodline.",
   sub: "Man saw the world from horseback, and the world expanded.",
   body: "For centuries, civilisation was shaped by the partnership between horse and rider, and the world expanded from horseback. The Marwari emerged from a complex historical crucible: native desert stock, infused with influences from Arabian and Central Asian lines, refined through generations of strict selective breeding by the horsemen of Rajasthan. Whatever the exact genetic currents of its origins, the result is an undeniable masterpiece of adaptation. The Thar Desert stripped away weakness; what remained was a sovereign breed unique to Indian soil — compact, fiercely loyal, and structurally engineered for survival, endurance and absolute grace.",
-  caption: "A stallion of Marwar. Placeholder image.",
   theories: [
     {
       name: "The shipwreck",
