@@ -130,7 +130,11 @@ test("the site index links every chapter, every merged page and the small print,
   assert.equal(new Set(hrefs).size, hrefs.length, "each page once");
   for (const r of site.reels.filter((r) => r.href !== "/motion-lab")) assert.ok(hrefs.includes(r.href), r.href);
   for (const p of site.subpages) assert.ok(hrefs.includes(p.href), p.href);
-  for (const p of ["/equipment", "/gallery", "/vote", "/register", "/about", "/privacy", "/terms"]) assert.ok(hrefs.includes(p), p);
+  for (const p of ["/equipment", "/gallery", "/vote", "/register", "/about", "/privacy"]) assert.ok(hrefs.includes(p), p);
+  // The draft legal pages (/terms, /refunds, /safeguarding) are linked only once counsel signs them off; until then they
+  // answer "not found" and stay out of every menu (lib/content/legal-status.ts, owner's rule of 1 Dec 2026).
+  const legal = await loadTs("lib/content/legal-status.ts");
+  for (const p of legal.LEGAL_DRAFT_PATHS) assert.equal(hrefs.includes(p), legal.LEGAL_DRAFTS_PUBLISHED, p);
   for (const p of ["/account", "/enroll", "/schools/access", "/schools/apply", "/worlds/credits"]) assert.ok(!hrefs.includes(p), p);
   assert.ok(site.legalNav.some((l) => l.href === "/site-index"));
 });

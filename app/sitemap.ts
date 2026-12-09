@@ -3,6 +3,7 @@ import { posts } from "@/lib/content/journal";
 import { tournaments } from "@/lib/content/records";
 import { hubs } from "@/lib/content/schools";
 import { SITE_URL } from "@/lib/seo/site";
+import { LEGAL_DRAFT_PATHS, LEGAL_DRAFTS_PUBLISHED } from "@/lib/content/legal-status";
 
 /**
  * Public, indexable pages only, on the canonical www origin (lib/seo/site.ts). Excluded on purpose: /schools/access and
@@ -14,7 +15,7 @@ import { SITE_URL } from "@/lib/seo/site";
 const STATIC_ROUTES = [
   "/", "/legend", "/worlds", "/anatomy", "/director", "/statue", "/science", "/stride", "/why", "/curriculum", "/fleet", "/cadets",
   "/parents", "/safety", "/equipment", "/schools", "/app", "/verify", "/tournaments", "/command", "/journal",
-  "/about", "/contact", "/privacy", "/terms", "/refunds", "/safeguarding", "/film", "/gallery",
+  "/about", "/contact", "/privacy", "/film", "/gallery",
   "/story/pratap-chetak", "/story/rani-lakshmibai", "/story/alexander-bucephalus", "/history/marwar", "/history/india", "/history/world",
   "/history/pushkar",
   // 29 Nov 2026: the chapters directive's new pages, and Motion Lab (chapter 09)
@@ -23,6 +24,8 @@ const STATIC_ROUTES = [
   "/vote",
   // 9 Dec 2026: the account page parents start from, and the plain index of every public page (crawlable links)
   "/register", "/site-index",
+  // The draft legal pages join the sitemap only once counsel has signed them off (lib/content/legal-status.ts).
+  ...(LEGAL_DRAFTS_PUBLISHED ? LEGAL_DRAFT_PATHS : []),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
