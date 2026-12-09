@@ -109,7 +109,7 @@ test("e-mail templates escape everything a visitor typed", async () => {
 test("raw HTML is injected only from build-time constants (no visitor input reaches dangerouslySetInnerHTML)", () => {
   const allowed = new Map([
     ["app/layout.tsx", 3], // the intro, loader and theme boot scripts (lib/opening, lib/theme): constants
-    ["app/page.tsx", 1], // JSON-LD from a constant, with "<" escaped
+    ["components/seo/JsonLd.tsx", 1], // JSON-LD built from lib/content constants (lib/seo/schema.ts), with "<" escaped
     ["components/sections/home/Matrix.tsx", 1], // headline strings from the static DATA table in the same file
   ]);
   for (const file of SOURCES()) {
@@ -117,7 +117,8 @@ test("raw HTML is injected only from build-time constants (no visitor input reac
     if (!count) continue;
     assert.equal(count, allowed.get(file), `${file}: new raw-HTML sink; prove its input is constant, then list it`);
   }
-  assert.match(read("app/page.tsx"), /JSON\.stringify\(organisationJsonLd\)\.replace\(\/<\/g, "\\\\u003c"\)/);
+  assert.match(read("components/seo/JsonLd.tsx"), /__html: serializeJsonLd\(data\)/);
+  assert.match(read("lib/seo/schema.ts"), /JSON\.stringify\(data\)\.replace\(\/<\/g, "\\\\u003c"\)/);
   assert.match(read("components/sections/home/Matrix.tsx"), /const DATA: Record<AnatomicalPart, SystemData> = \{/);
 });
 

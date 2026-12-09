@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationJsonLd } from "@/lib/seo/schema";
 import { HomeTypography } from "@/components/sections/home/HomeTypography";
 import { Hero } from "@/components/sections/home/Hero";
 import { HomeDifference } from "@/components/sections/home/HomeDifference";
@@ -13,21 +15,11 @@ import { HomeCommand, Finale } from "@/components/sections/home/HomeClose";
  * the studbook and the five doors on /fleet, the circuit standings and hub map on /tournaments, the yield calculator on
  * /schools.
  */
-/** Organisation facts only (names, domain, logo): no ratings, counts or claims that need evidence. */
-const organisationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  name: "The Black Stallion Academy of Horsemanship",
-  legalName: "The Black Stallion Academy of Horsemanship Private Limited",
-  url: "https://blackstallion.academy",
-  logo: "https://blackstallion.academy/icon.png",
-  parentOrganization: { "@type": "Organization", name: "Vicarius Infinitum Holdings Private Limited" },
-};
-
 export default function Home() {
   return (
     <HomeTypography>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationJsonLd).replace(/</g, "\\u003c") }} />
+      {/* The academy's facts for search engines, only what the site already states (lib/seo/schema.ts). */}
+      <JsonLd data={organizationJsonLd()} />
       {/* 1 · Hero and audience bridge: crest, manifesto, statement, CTAs, three pillars, three audiences */}
       <Hero />
       {/* 2 · The BSAH difference */}

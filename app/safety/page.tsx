@@ -7,8 +7,8 @@ import { PageCurtain } from "@/components/sections/shared/PageCurtain";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/safety" },
-  title: "The Shield",
-  description: "Ex-cavalry instructors, daily veterinary care and the protocol behind every BSAH session.",
+  title: "Riding Safety for Children",
+  description: "How the academy keeps young riders safe: former cavalry instructors, certified helmets and boots, calm school horses and daily veterinary checks.",
 };
 
 export default function SafetyPage() {

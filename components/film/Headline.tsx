@@ -37,6 +37,11 @@ type HeadlineProps = {
   inscriptionClassName?: string;
   voiceClassName?: string;
   id?: string;
+  /**
+   * For a second copy of a page's title shown only at another screen width (as="div"): screen readers still hear a heading of
+   * this level, while the page's HTML keeps a single <h1> for search engines (SEO pass, 9 Dec 2026).
+   */
+  headingLevel?: 1 | 2 | 3;
 };
 
 /**
@@ -56,6 +61,7 @@ export function Headline({
   inscriptionClassName,
   voiceClassName,
   id,
+  headingLevel,
 }: HeadlineProps) {
   const trigger =
     animate === "none"
@@ -70,6 +76,7 @@ export function Headline({
   });
 
   const Tag = as;
+  const heading = headingLevel ? ({ role: "heading", "aria-level": headingLevel } as const) : {};
 
   // Title cards ("mount") rise with a CSS animation that starts at first paint instead of after hydration: the same
   // 1.55 s house-curve rise, but the headline no longer waits for the JavaScript bundle (it was the page's Largest
@@ -78,7 +85,7 @@ export function Headline({
   if (animate === "mount") {
     const rise = (i: number) => ({ "--rise-delay": `${delay + i * 0.22}s` }) as CSSProperties;
     return (
-      <Tag id={id} className={cn(sizes[size], "headline-motion-font text-balance", editorialFontVariables, editorialTypeStyles.heritage, className)}>
+      <Tag id={id} {...heading} className={cn(sizes[size], "headline-motion-font text-balance", editorialFontVariables, editorialTypeStyles.heritage, className)}>
         <span className="block">
           <span className="block overflow-hidden pb-[0.06em]">
             <span className={cn("headline-rise t-inscribe block text-[0.5em] leading-[1.02] text-bone", inscriptionClassName)} style={rise(0)}>
@@ -97,7 +104,7 @@ export function Headline({
   }
 
   return (
-    <Tag id={id} className={cn(sizes[size], "headline-motion-font text-balance", editorialFontVariables, editorialTypeStyles.heritage, className)}>
+    <Tag id={id} {...heading} className={cn(sizes[size], "headline-motion-font text-balance", editorialFontVariables, editorialTypeStyles.heritage, className)}>
       <motion.span className="block" {...trigger}>
         <span className="block overflow-hidden pb-[0.06em]">
           <motion.span

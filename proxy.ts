@@ -20,7 +20,9 @@ export async function proxy(request: NextRequest) {
   response.headers.set("cache-control", "private, no-store");
   if (!url || !key) {
     if (isPublic) return response;
-    return NextResponse.redirect(new URL("/admin/login?e=unconfigured", request.url));
+    const redirect = NextResponse.redirect(new URL("/admin/login?e=unconfigured", request.url));
+    redirect.headers.set("x-robots-tag", "noindex, nofollow");
+    return redirect;
   }
 
   const supabase = createServerClient(url, key, {
@@ -44,6 +46,7 @@ export async function proxy(request: NextRequest) {
     // keep the cookies the session refresh just set or cleared (an expired session is removed here, not left in the browser)
     for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
     redirect.headers.set("cache-control", "private, no-store");
+    redirect.headers.set("x-robots-tag", "noindex, nofollow");
     return redirect;
   }
   return response;

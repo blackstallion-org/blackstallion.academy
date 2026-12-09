@@ -6,8 +6,8 @@ import { Verifier } from "@/components/sections/verify/Verifier";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/verify" },
-  title: "The Seal · Verify a passport",
-  description: "Verify a BSAH cadet's rank, riding hours, hub and EFI registration from their Sovereign Passport code.",
+  title: "Verify a Cadet Passport",
+  description: "Check a Black Stallion Academy cadet's rank, riding hours, hub and EFI registration from the code on their Sovereign Passport.",
 };
 
 export default function VerifyPage() {

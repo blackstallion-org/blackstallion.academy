@@ -5,8 +5,8 @@ import { DesertAncestry } from "@/components/sections/legend/DesertAncestry";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/legend" },
-  title: "The Marwari",
-  description: "Eight hundred years of the horse that would not leave the field: born of legend, bred in the Thar, nearly lost, revived. Every BSAH cadet rides one.",
+  title: "The Marwari Horse",
+  description: "Eight hundred years of the Marwari horse: bred by the Rathores in the Thar, nearly lost after 1947, revived. Every cadet at the academy rides one.",
 };
 
 /**

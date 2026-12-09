@@ -10,8 +10,8 @@ import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/stpci" },
-  title: "The Council · STPCI",
-  description: "The School Tent Pegging Council of India: the governing council of the interscholastic circuit, and the federation pathway from the school arena to the EFI.",
+  title: "School Tent Pegging Council",
+  description: "The School Tent Pegging Council of India (STPCI): the council of the interschool tent pegging circuit and the pathway from school arena to the EFI.",
 };
 
 /**

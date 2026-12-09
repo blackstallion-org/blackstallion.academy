@@ -19,7 +19,7 @@ in `docs/BUSINESS_LEGAL_REVIEW.md`). Each remaining step needs its own explicit 
 | 2. Add the custom domain and its DNS records | `blackstallion.academy` and `www` start serving the production deployment | none while production stays protected | remove the domain in Vercel and restore the old DNS records |
 | 3. Verify the sending domain in Resend | branded sender and optional receipts | none (e-mail only) | remove the Resend records; unset `RESEND_FROM` |
 | 4. Open production to the public | switch Vercel protection from "All Deployments" to "Standard Protection" | **the site becomes public** | switch it back (immediate) |
-| 5. Allow search indexing | `NEXT_PUBLIC_ALLOW_INDEXING=1` on Production, redeploy, sitemap submitted | search engines may list the pages | unset, redeploy, request removal in the search console |
+| 5. Allow search indexing | automatic on the production deployment since 9 Dec 2026 (docs/SEO.md); sitemap submitted | search engines may list the pages | `NEXT_PUBLIC_ALLOW_INDEXING=0`, redeploy, request removal in the search console |
 
 Keep them in this order. Steps 1–3 can be finished and tested while nobody else can see the site; step 4 is the real
 launch; step 5 is last, a day or more after step 4, once the first enquiries have proved the pipeline.
@@ -116,7 +116,7 @@ touch mail (Vercel documentation, "Adding & Configuring a Custom Domain", 16 Sep
    `https://www.blackstallion.academy/**` only if `www` is served without redirecting. Leave the Supabase **Site URL**
    (`http://localhost:3000`) alone: other applications use it, and the website's own reset link passes an explicit
    `redirectTo` (`app/admin/actions.ts`).
-5. Vercel → Environment Variables → add `NEXT_PUBLIC_SITE_URL=https://blackstallion.academy` (Production) and redeploy,
+5. Vercel → Environment Variables → add `NEXT_PUBLIC_SITE_URL=https://www.blackstallion.academy` (Production) and redeploy,
    so reset e-mails always carry the canonical address.
 
 ## 5. Step 3 — sending domain (Resend)
@@ -160,7 +160,7 @@ Only when G4–G12 are done (G13–G14 strongly recommended).
 
 ## 7. Step 5 — indexing (a day or more later)
 
-1. Vercel → `NEXT_PUBLIC_ALLOW_INDEXING=1` for **Production only** (it is read at build time, so redeploy).
+1. Nothing to set since 9 Dec 2026: the production deployment is indexed automatically (`NEXT_PUBLIC_ALLOW_INDEXING=0` takes it out; read at build time, so redeploy).
 2. Check `/robots.txt` now allows crawling and names `https://blackstallion.academy/sitemap.xml`, and that
    `/schools/access`, `/verify/`, `/admin`, `/auth/` stay disallowed.
 3. Add the domain to Google Search Console and Bing Webmaster Tools (verification adds a DNS `TXT` record: it is a DNS

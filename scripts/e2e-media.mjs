@@ -228,7 +228,7 @@ async function visit(route, viewport) {
 
 try {
   const xml = await (await fetch(`${SITE}/sitemap.xml`)).text();
-  let routes = [...xml.matchAll(/<loc>https:\/\/blackstallion\.academy([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+  let routes = [...xml.matchAll(/<loc>https:\/\/www\.blackstallion\.academy([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
   routes = [...new Set([...routes, "/verify/BSAH-2026-HYD-042", "/schools/access", "/admissions", "/pay"])];
   const only = value("--only");
   if (only) routes = routes.filter((r) => only.split(",").includes(r));

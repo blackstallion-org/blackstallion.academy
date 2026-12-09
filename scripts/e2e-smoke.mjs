@@ -92,8 +92,14 @@ try {
     assert.equal(h.get("x-powered-by"), null);
     assert.match(h.get("content-security-policy"), /frame-ancestors 'none'/);
   });
-  await check("robots.txt blocks indexing unless NEXT_PUBLIC_ALLOW_INDEXING=1", async () => {
+  await check("robots.txt blocks indexing outside the production deployment (no VERCEL_ENV here)", async () => {
     assert.match(await (await fetch(`${BASE}/robots.txt`)).text(), /Disallow: \//);
+  });
+  await check("every sitemap page is ready for search engines (one h1, title, description, www canonical, no noindex)", async () => {
+    const { seoCheck } = await import("./seo-check.mjs");
+    const { checked, failures } = await seoCheck(BASE);
+    assert.deepEqual(failures, [], failures.map((f) => `${f.path}: ${f.problems.join("; ")}`).join(" | "));
+    return `${checked} pages`;
   });
   await check("health probe: shallow answers 200, deep reports the missing database setting, never cached", async () => {
     const shallow = await fetch(`${BASE}/api/health`);
@@ -111,7 +117,7 @@ try {
 
   // ---- route sweep
   const xml = await (await fetch(`${BASE}/sitemap.xml`)).text();
-  const routes = [...xml.matchAll(/<loc>https:\/\/blackstallion\.academy([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+  const routes = [...xml.matchAll(/<loc>https:\/\/www\.blackstallion\.academy([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
   await check(`sitemap lists routes (${routes.length})`, async () => assert.ok(routes.length >= 30));
   const extra = ["/verify/BSAH-2026-HYD-042", "/schools/access", "/admissions", "/pay"];
   const sweep = [];

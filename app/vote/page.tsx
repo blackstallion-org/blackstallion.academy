@@ -8,8 +8,8 @@ import { vote } from "@/lib/content/vote";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/vote" },
-  title: "Bring BSAH to your school",
-  description: "Should the Black Stallion Academy come to your school? Vote anonymously: your answer, your school and your city.",
+  title: "Bring BSAH to Your School",
+  description: "Should the Black Stallion Academy bring horse riding to your school? Vote anonymously with your school and your city.",
 };
 
 /**

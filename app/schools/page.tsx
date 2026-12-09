@@ -12,8 +12,8 @@ import { SchoolRingProgramme } from "@/components/sections/campaign/CampaignSect
 
 export const metadata: Metadata = {
   alternates: { canonical: "/schools" },
-  title: "The Citadel · For school boards",
-  description: "An equestrian programme on your campus: your school builds the arena and BSAH runs the programme: ex-cavalry training, safety and STPCI/EFI pathways. The Standard 6-Stall Citadel, the ten-circuit Pan-India network and the School Board & Partnership Brief.",
+  title: "Equestrian Programme for Schools",
+  description: "Bring horse riding to your school: your campus hosts the arena and the academy runs the programme, with former cavalry instructors and a STPCI pathway.",
 };
 
 export default function SchoolsPage() {

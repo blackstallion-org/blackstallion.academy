@@ -11,8 +11,8 @@ import { EditorialGallery } from "@/components/film/EditorialGallery";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/curriculum" },
-  title: "The Matrix · The 4-Level Syllabus",
-  description: "Four ranks (Squire, Outrider, Cavalier, Sovereign Cadet), fifteen pillars, a 45-minute military session protocol and batches on your child's own campus: the BSAH curriculum.",
+  title: "Riding Curriculum · Four Ranks",
+  description: "The horse riding syllabus for children: four ranks from Squire to Sovereign Cadet, fifteen character pillars and a 45-minute session on your child's campus.",
 };
 
 export default function CurriculumPage() {

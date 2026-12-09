@@ -11,8 +11,8 @@ import { BenefitsList, SaddleQuotes } from "@/components/sections/science/Saddle
 
 export const metadata: Metadata = {
   alternates: { canonical: "/science" },
-  title: "What the Saddle Does",
-  description: "What twenty minutes in the saddle asks of a child's brain, spine, muscles and heart, and what riding builds in a growing child.",
+  title: "What Riding Does for a Child",
+  description: "What twenty minutes in the saddle asks of a child's brain, spine, muscles and heart, and what horse riding builds in a growing child.",
 };
 
 export default function SciencePage() {

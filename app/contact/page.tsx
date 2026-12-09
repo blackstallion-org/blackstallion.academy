@@ -7,8 +7,8 @@ import { corridors, hq } from "@/lib/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
-  title: "The Gate & Command",
-  description: "Enrol a cadet, partner your campus, schedule an inaugural showcase, or ask the Command Terminal: The Black Stallion Academy of Horsemanship.",
+  title: "Contact & Admissions",
+  description: "Enrol your child, bring horse riding to your school campus or book an inaugural showcase. Write to the Black Stallion Academy in Hyderabad.",
 };
 
 export default function ContactPage() {

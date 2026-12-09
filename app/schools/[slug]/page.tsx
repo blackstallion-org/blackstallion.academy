@@ -1,7 +1,9 @@
+import { ChapterBreadcrumb } from "@/components/seo/ChapterBreadcrumb";
 import { ScrollRevealText } from "@/components/motion/ScrollRevealText";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { seoTitle } from "@/lib/seo/site";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
 import { Label } from "@/components/film/Marks";
@@ -19,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/schools/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const hub = hubBySlug(slug);
-  return hub ? { alternates: { canonical: `/schools/${slug}` }, title: hub.name, description: `${hub.name}: a planned BSAH corridor (not a campus yet). Proposed batch timings and how to register interest.` } : {};
+  return hub ? { alternates: { canonical: `/schools/${slug}` }, title: seoTitle(hub.name), description: `${hub.name}: a planned BSAH corridor (not a campus yet). Proposed batch timings and how to register interest.` } : {};
 }
 
 /** Hub landing: the page a parent reaches by scanning the flyer at their school. */
@@ -31,6 +33,7 @@ export default async function HubPage({ params }: PageProps<"/schools/[slug]">) 
 
   return (
     <>
+      <ChapterBreadcrumb path={`/schools/${hub.slug}`} title={hub.name} parent={{ title: "Schools", href: "/schools" }} />
       <section aria-labelledby="hub-h" className="editorial-scene">
 <div className="tone-photo editorial-visual relative min-h-[88svh] overflow-hidden">
         <FilmImage name={hub.image} priority />
