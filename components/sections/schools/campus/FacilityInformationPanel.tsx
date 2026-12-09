@@ -20,7 +20,7 @@ function SpecRows({ specs }: { specs: Spec[] }) {
         <div key={s.label} className="grid grid-cols-[7.5rem_1fr] gap-x-4 gap-y-1 border-b border-line py-3 sm:grid-cols-[9rem_1fr]">
           <dt className="label text-brass">{s.label}</dt>
           <dd className="t-ui text-sm leading-relaxed text-bone">
-            <span className={cn(s.basis === "tbc" && "text-dust italic")}>{s.value}</span>
+            <span className={cn(s.basis === "tbc" && "t-ui-italic text-dust")}>{s.value}</span>
             {s.basis !== "approved" && (
               <span
                 className={cn(

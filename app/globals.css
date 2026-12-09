@@ -316,6 +316,12 @@
     letter-spacing: 0;
   }
 
+  /* The UI face in italic. Its own family (lib/fonts.ts `jakartaItalic`) so the file is not preloaded on every page. */
+  .t-ui-italic {
+    font-family: var(--font-rupee), var(--font-jakarta-italic), var(--font-sans);
+    font-style: italic;
+  }
+
   .t-story {
     font-family: var(--font-serif);
     font-size: var(--text-lede);

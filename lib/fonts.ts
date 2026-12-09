@@ -29,12 +29,27 @@ export const serifDisplay = localFont({
 });
 
 export const jakarta = localFont({
-  src: [
-    { path: "../app/fonts/plus-jakarta-sans-latin-wght-normal.woff2", weight: "200 800", style: "normal" },
-    { path: "../app/fonts/plus-jakarta-sans-latin-wght-italic.woff2", weight: "200 800", style: "italic" },
-  ],
+  src: "../app/fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+  weight: "200 800",
+  style: "normal",
   variable: "--font-jakarta",
   display: "swap",
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
+});
+
+/**
+ * Plus Jakarta Sans italic, split out of `jakarta` on 9 Dec 2026 so it is not preloaded on every page (next/font preloads every
+ * file of a font). Only two sans-serif lines are italic: the Pratap photo credit and the unconfirmed campus specs. They use
+ * `.t-ui-italic` (app/globals.css). Same file and weight range as before, so the glyphs do not change; the file is fetched
+ * only when one of those lines is on the page. Body-serif italic is Newsreader and headline italic is Noto Serif Display.
+ */
+export const jakartaItalic = localFont({
+  src: "../app/fonts/plus-jakarta-sans-latin-wght-italic.woff2",
+  weight: "200 800",
+  style: "italic",
+  variable: "--font-jakarta-italic",
+  display: "swap",
+  preload: false,
   fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
 
@@ -85,4 +100,4 @@ export const rupee = localFont({
   declarations: [{ prop: "unicode-range", value: "U+20B9" }],
 });
 
-export const fontVariables = [serifDisplay, jakarta, kalnia, newsreader, mona, martian, rupee].map((f) => f.variable).join(" ");
+export const fontVariables = [serifDisplay, jakarta, jakartaItalic, kalnia, newsreader, mona, martian, rupee].map((f) => f.variable).join(" ");

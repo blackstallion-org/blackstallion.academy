@@ -24,7 +24,7 @@ export function PratapAfterword() {
             </div>
             <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
               <span className="t-voice text-lg text-bone">{pratapStatue.caption}</span>
-              <span className="t-ui text-[0.78rem] italic text-dust">{pratapStatue.credit}</span>
+              <span className="t-ui-italic text-[0.78rem] text-dust">{pratapStatue.credit}</span>
             </figcaption>
           </figure>
         </Reveal>
