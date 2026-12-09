@@ -123,6 +123,29 @@ redirect allow-list, and the effects integration (reviewed and fixed).
 - **Docs:** `docs/PASSPORT_SYSTEM.md` and `docs/CCTV_MEDIAMTX.md`.
 - **Until applied:** `/p/<token>` reports that the registry is not connected yet.
 
+## 4c. Lane 5 website pass (8 Dec 2026)
+
+- **Checks:** `npm test` 570 / 570, typecheck, lint (0 errors), build and the browser smoke test (29 / 29) all pass on `lane/5-website`.
+- **Legal drafts:** `/terms`, `/refunds` and `/safeguarding` added (text in `lib/content/legal.ts`), each with a visible "Draft, waiting
+  for legal review." banner, linked from the footer and listed in the sitemap. They state only what the site already says (fees, due
+  date, 30-day pause notice, no online payment yet); every other fact is an `[OWNER TO FILL: …]` marker for counsel.
+- **Registration journey:** an end-to-end test (`tests/registration-journey.test.mjs`) runs sign-up → confirmation link → add a child →
+  apply → edit → submit → status → "Online payment is not switched on yet", against a fake database that enforces the live column grants.
+  Fixed: editing a draft or answering "information required" was refused by the database (the edit sent `kind`); `/register` had no
+  create-account link; a parent's account page never pointed to `/enroll`; a refunded fee showed as "Paid"; phone-only accounts were told
+  "we sent you a link".
+- **Google and phone sign-in:** the code is consistent with the 4 Nov findings being configuration, not code: Google's
+  `redirect_uri_mismatch` is the Google Cloud redirect list, and the phone-sign-up 500 is fixed by migration 001500. **Both still need a live check.**
+- **Passport and app pages:** the `/p/<token>` page before passports are switched on now reads calmly for a parent with a printed QR
+  code; `/verify` sample codes unchanged and passing; `/app` says "Coming soon", what the app will do, and has no store links (no update
+  list: the lead form's privacy purpose is replying to an enquiry).
+- **Lighthouse (mobile, local build):** accessibility 100 and best practices 93–100 on `/`, `/parents`, `/register`, `/terms`
+  (`docs/perf/lighthouse-2026-12-08.json`). The footer credit line's contrast was fixed. SEO reads 66–69 only because indexing is off by design.
+- **Docs:** `README.md` deploy section, `docs/LAUNCH_DAY.md` (the owner's launch checklist).
+- **Owner only:** domain and DNS, Resend sending domain, Vercel Pro and Supabase Pro, key rotation (S9), the staff account and its
+  authenticator, the legal text, the four waiting live migrations (001300, 001700, 002000, 002100, then 002300), search indexing, the
+  uptime variable, branch protection, repository visibility.
+
 ## 5. Blockers and approvals (exact asks in the final message)
 
 Type: **A** approval, **B** owner signs in or enters a secret personally, **C** business, legal or expert sign-off,

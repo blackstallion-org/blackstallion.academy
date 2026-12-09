@@ -301,7 +301,7 @@ try {
     const { page, context } = await newPage();
     let res = await page.goto(`${BASE}/p/BSAH-HYD-26-8K4M9P`, { waitUntil: "domcontentloaded" });
     if (!res || res.status() !== 200) throw new Error(`/p status ${res?.status()}`);
-    await page.getByText(/registry is not connected yet/).first().waitFor({ timeout: 15000 });
+    await page.getByText(/nothing more to do today/).first().waitFor({ timeout: 15000 });
     res = await page.goto(`${BASE}/p/not-a-passport`, { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { name: /Not recognised/ }).first().waitFor({ timeout: 15000 });
     await page.goto(`${BASE}/verify/BSAH-HYD-26-8K4M9P`, { waitUntil: "domcontentloaded" });

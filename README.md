@@ -32,4 +32,18 @@ By default images load from the Higgsfield CDN, so the site works on Vercel with
 
 ## Deploy (Vercel)
 
-Import the repo (or run `npx vercel`). Framework preset: Next.js. No environment variables are required yet.
+Import the repo (or run `npx vercel`). Framework preset: Next.js.
+
+The site builds and runs with no environment variables: forms then say plainly that online submissions are not connected,
+and sign-in, registration and passports show their "not switched on" pages. A working deployment needs the variables listed in
+`docs/ENVIRONMENT_VARIABLES.md` (names and purposes only; values go in Vercel, never in the repository). The core set is
+`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`, `LEAD_NOTIFY_EMAIL`, `FORMSPREE_ENDPOINT`,
+`RATE_LIMIT_SALT` and `TRUSTEE_SESSION_SECRET`; set `NEXT_PUBLIC_SITE_URL` once the domain is live. Payments stay off until the three `RAZORPAY_*`
+variables are set. `NEXT_PUBLIC_ALLOW_INDEXING=1` is for the approved production site only.
+
+Launch steps for the owner: `docs/LAUNCH_DAY.md`.
+
+## Tests
+
+`npm test` (unit), `npm run typecheck`, `npm run lint`, `npm run build`, then `npm run test:e2e` against that production
+build (set `BSAH_PLAYWRIGHT_MODULE` to a Playwright install if it is not in `node_modules`).

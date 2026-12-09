@@ -25,6 +25,7 @@ const NEXT_STEPS: Record<MemberKind, { title: string; steps: readonly { text: st
       { text: "Read what parents are told before the first ride.", href: "/parents", link: "Parents" },
       { text: "See how the horses and the arena are checked.", href: "/safety", link: "Safety" },
       { text: "Send an enquiry for a visit; its progress appears below.", href: "/contact", link: "Enquire" },
+      { text: "Ready to apply? Add your child and fill in the cadet application.", href: "/enroll", link: "Enrol a cadet" },
     ],
   },
   teacher: {

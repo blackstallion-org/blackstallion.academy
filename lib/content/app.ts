@@ -21,7 +21,17 @@ export const app = {
     { n: "02", who: "For Cadets", title: "Ranks, Passport & Milestones", body: "Track rank advancement (Squire to Sovereign Cadet), skill check-offs, and character growth alongside the physical Sovereign Passport." },
     { n: "03", who: "For Arena & Ops", title: "Structured Discipline", body: "Organized batch scheduling, horse care and rest tracking (strictly capped daily workloads), and consistent evaluation across every session." },
   ],
-  status: "The app is being built. Every screen below is sample data.",
+  /** Lane 5 (8 Dec 2026): honest status, no store links. There is no update-email list: the lead form only replies to an
+   *  enquiry (its privacy purpose), so families are told how they will hear instead of being asked to sign up. */
+  status: "Coming soon",
+  availability: "The app is being built and is not in the App Store or Google Play yet. When it opens, enrolled families are invited from their academy account; nothing needs to be downloaded before then. The phone below shows how the screens are planned; no real cadet appears in it.",
+  /** What the app will do, in plain words (shown under the title). */
+  willDo: [
+    "Show parents each session's attendance and the instructor's note on the same day.",
+    "Track a cadet's rank, skill check-offs and milestones alongside the printed Sovereign Passport.",
+    "Keep batch schedules, horse rest and workloads on one record for the arena team.",
+  ],
+  questions: "Questions about the app: parents@blackstallion.academy",
 };
 
 const rider = ranks[1];

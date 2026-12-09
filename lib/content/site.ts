@@ -320,6 +320,9 @@ export const legalNav: NavMenuLink[] = links([
   introFilmEntry,
   { label: "About", href: "/about" },
   { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Refunds", href: "/refunds" },
+  { label: "Safeguarding", href: "/safeguarding" },
   { label: "Film credits", href: "/worlds/credits" },
 ]);
 
