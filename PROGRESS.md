@@ -53,6 +53,8 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 
 - [x] **Fonts:** Plus Jakarta Sans italic split out of the preloaded font so it is not preloaded on every page (`lib/fonts.ts`, `tests/fonts-preload.test.mjs`). Effect on load time not measured.
 - [x] **Leftover strings:** the unused "Placeholder image." caption removed and the phrase banned in `tests/public-labels.test.mjs`. "Coming soon" for Stallion Black Coffee (`lib/content/academy.ts`, shown on `/about`) is kept: Blueprint (docs/BLUEPRINT.md line 1143) prescribes it and it is true.
+- [x] **Static sweep** (`docs/qa/STATIC_SWEEP_2026-12-09.md`, `tests/static-sweep.test.mjs`): `/motion-lab` now has an h1; `/p/[token]` no longer inherits the home canonical; the MOU form's field errors are tied with `aria-describedby`. No browser check was run.
+- [ ] **/schools phone 3D:** not changed. The 3D campus has been off the page since 29 Nov; what remains is the map and the sealed-envelope model, both already lazy by scroll. Proposal and what to measure: `docs/qa/SCHOOLS_PHONE_3D_PROPOSAL_2026-12-10.md` (owner decision).
 - [x] **Stale documents:** "Current state, 9 December 2026" sections added to `PRODUCTION_READINESS.md` and `supabase/live/README.md`; older sections marked as history.
 
 ## Session 8 Dec 2026 · Lane 5: website launch readiness (branch `lane/5-website`)
