@@ -14,7 +14,7 @@ export default function MotionLabPage() {
     <main id="main" data-parallax-skip className="gutter relative pb-[clamp(4rem,10vh,8rem)] pt-[clamp(7rem,14vh,9rem)]">
       <header className="mb-[clamp(2rem,5vh,3.5rem)] max-w-3xl">
         <Label>{copy.label}</Label>
-        <Headline id="motion-h" className="mt-4" inscription={copy.inscription} voice={copy.voice} animate="none" />
+        <Headline id="motion-h" as="h1" className="mt-4" inscription={copy.inscription} voice={copy.voice} animate="none" />
         <p className="t-story mt-6 max-w-2xl text-lede text-sand">{copy.lead}</p>
         <p className="t-ui mt-5 max-w-2xl border-l-2 border-gold bg-ember/60 py-2 pl-3 pr-3 text-sm text-bone">
           <strong className="font-semibold">Not a diagnosis.</strong> {copy.note}

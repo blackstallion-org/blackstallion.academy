@@ -87,14 +87,18 @@ export function MouGenerator({ terms }: { terms: MouTerms }) {
         <input type="hidden" name="mou_tier" value={d.tier} />
         <input type="hidden" name="mou_cadets" value={d.cadets} />
         <div className="grid gap-6 sm:grid-cols-2">
-          {fields.map(([k, label, type]) => (
+          {fields.map(([k, label, type]) => {
+            const errKey = k === "trustee" ? "name" : k === "school" ? "organisation" : k;
+            const fieldError = state?.errors?.[errKey];
+            return (
             <div key={k} className="flex flex-col gap-1">
               <label htmlFor={`mou-${k}`} className="label text-dust">
                 {label}
               </label>
-              <input id={`mou-${k}`} name={k === "email" || k === "phone" ? k : undefined} type={type} required={k === "school" || k === "trustee" || k === "email"} autoComplete={k === "email" ? "email" : k === "phone" ? "tel" : k === "trustee" ? "name" : k === "school" ? "organization" : undefined} inputMode={k === "cadets" ? "numeric" : k === "land" ? "decimal" : undefined} value={d[k]} onChange={set(k)} aria-invalid={Boolean(state?.errors?.[k === "trustee" ? "name" : k === "school" ? "organisation" : k])} className={cn("field", state?.errors?.[k] && "border-blood")} />
+              <input id={`mou-${k}`} name={k === "email" || k === "phone" ? k : undefined} type={type} required={k === "school" || k === "trustee" || k === "email"} autoComplete={k === "email" ? "email" : k === "phone" ? "tel" : k === "trustee" ? "name" : k === "school" ? "organization" : undefined} inputMode={k === "cadets" ? "numeric" : k === "land" ? "decimal" : undefined} value={d[k]} onChange={set(k)} aria-invalid={Boolean(fieldError)} aria-describedby={fieldError ? `mou-err-${errKey}` : undefined} className={cn("field", fieldError && "border-blood")} />
             </div>
-          ))}
+            );
+          })}
         </div>
         <p className="t-ui text-sm text-dust">
           Base: <span className="text-bone">{tier.name}</span> · indicative civil setup {tier.capexLabel} (site-dependent).
@@ -117,7 +121,7 @@ export function MouGenerator({ terms }: { terms: MouTerms }) {
               Print
             </button>
             {pdfError && <p role="alert" className="t-ui w-full text-sm text-blood">{pdfError}</p>}
-            {state && !state.ok && <div role="alert" className="t-ui w-full text-sm text-blood"><p>{state.message}</p>{state.errors && <ul className="mt-2">{Object.values(state.errors).map((error) => <li key={error}>{error}</li>)}</ul>}<a className="mt-3 inline-block underline" href="mailto:partners@blackstallion.academy">Email the board office</a></div>}
+            {state && !state.ok && <div role="alert" className="t-ui w-full text-sm text-blood"><p>{state.message}</p>{state.errors && <ul className="mt-2">{Object.entries(state.errors).map(([key, error]) => <li key={key} id={`mou-err-${key}`}>{error}</li>)}</ul>}<a className="mt-3 inline-block underline" href="mailto:partners@blackstallion.academy">Email the board office</a></div>}
           </div>
         )}
       </form>

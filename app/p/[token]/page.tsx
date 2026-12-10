@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   title: "Sovereign Passport",
   description: "Activate or verify a Sovereign Cadet Passport.",
   robots: { index: false, follow: false },
+  alternates: { canonical: null },
 };
 
 /**
