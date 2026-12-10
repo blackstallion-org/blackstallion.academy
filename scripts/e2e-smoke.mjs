@@ -95,11 +95,13 @@ try {
   await check("robots.txt blocks indexing outside the production deployment (no VERCEL_ENV here)", async () => {
     assert.match(await (await fetch(`${BASE}/robots.txt`)).text(), /Disallow: \//);
   });
-  await check("every sitemap page is ready for search engines (one h1, title, description, www canonical, no noindex)", async () => {
+  await check("every sitemap page is ready for search engines (one h1, title, description, www canonical, no noindex, valid structured data, no broken internal links, no orphans)", async () => {
     const { seoCheck } = await import("./seo-check.mjs");
-    const { checked, failures } = await seoCheck(BASE);
+    const { checked, failures, linksChecked, brokenLinks, orphans } = await seoCheck(BASE);
     assert.deepEqual(failures, [], failures.map((f) => `${f.path}: ${f.problems.join("; ")}`).join(" | "));
-    return `${checked} pages`;
+    assert.deepEqual(brokenLinks, [], brokenLinks.map((b) => `${b.target} → ${b.status}`).join(" | "));
+    assert.deepEqual(orphans, [], `pages no other page links to: ${orphans.join(", ")}`);
+    return `${checked} pages, ${linksChecked} internal link targets, 0 broken, 0 orphans`;
   });
   await check("health probe: shallow answers 200, deep reports the missing database setting, never cached", async () => {
     const shallow = await fetch(`${BASE}/api/health`);

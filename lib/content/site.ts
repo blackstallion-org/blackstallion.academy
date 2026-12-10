@@ -365,7 +365,9 @@ export function siteIndexSections(): SiteIndexSection[] {
   const more = navMenus
     .flatMap((m) => m.columns.flatMap((c) => c.links))
     .flatMap((l) => take(l.href, l.label))
-    .concat(take("/vote", "Bring BSAH to your school"));
+    .concat(take("/vote", "Bring BSAH to your school"))
+    // Out of the menus by the owner's call (17 Nov 2026) but still a public page: listed here so crawlers reach it by a link.
+    .concat(take("/worlds", "The Opening Film"));
   const small = legalNav.flatMap((l) => take(l.href, l.label));
   return [...byAct, { heading: "More of the academy", links: more }, { heading: "Small print", links: small }];
 }

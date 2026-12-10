@@ -49,6 +49,31 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - [ ] **Payments** (`/pay`, Razorpay) and the parent app.
 - [ ] **Commissioned photography** replaces every placeholder one-for-one.
 
+## Session 10 Dec 2026 · SEO launch verified on the live site; audit follow-ups
+
+- **Live, after PR #55 merged** (`a78d04d`; fetched through Firecrawl without a cache):
+  - `robots.txt` allows crawling, disallows the private areas, and names `Host` and `Sitemap` on www.
+  - `sitemap.xml` lists 53 www URLs.
+  - All 53 sitemap pages answer 200 with: a title of 60 characters or less and a description of 160 or less, a www canonical, no robots noindex, one `<h1>`, and structured data that parses.
+  - Structured data: WebSite on every page, EducationalOrganization on `/`, BreadcrumbList on 17 pages, Article on the 5 journal posts.
+  - `/anatomy` looked like it had a noindex and a second `<h1>`, but both come from Firecrawl pasting in the embedded `/anatomy/matrix.html` frame, which is noindex on purpose. The page itself passes.
+  - `/admin/login` sends `noindex, nofollow`. The bare domain lands on www. `/manifest.webmanifest` answers 200.
+- **`scripts/seo-check.mjs` now also checks:**
+  - the fields each structured-data type needs (`checkJsonLd`)
+  - every internal link (66 targets, 0 broken)
+  - pages that no other page links to
+  - The e2e smoke test fails on any of these.
+- **`/worlds` was the only page nothing linked to.** It is out of the menus by the owner's choice, so it is now listed on `/site-index` only. `tests/seo.test.mjs` requires every sitemap page to appear on `/site-index`.
+- **Redirects:** all 18 fixed redirects in `next.config.mjs` end on a 200 within at most two hops.
+- **Lighthouse (mobile, lab):**
+  - Accessibility and SEO score 100 on `/`, `/parents`, `/schools`, `/safety`, `/tournaments` and `/site-index`.
+  - `/tournaments` performance was 37, because its 3D medal is drawn in software on a machine without a GPU, as Google's renderer is.
+  - Crawlers now get the still medal picture (`components/3d/ModelPlate.tsx`). Run as Googlebot: 71, with 210 ms of blocking time instead of about 160 s. Visitors still see the 3D medal.
+- **Blocked:**
+  - Rich Results Test: it asks for a sign-in.
+  - Search Console and Bing Webmaster: no signed-in browser.
+  - Real-visitor Core Web Vitals: need Speed Insights.
+
 ## Session 9 Dec 2026 · SEO and Google indexing (branch `claude/brave-mccarthy-ftd7mc`)
 
 - **Causes found:** production robots blocked all crawlers, and canonicals pointed at the bare domain, which redirects to www.

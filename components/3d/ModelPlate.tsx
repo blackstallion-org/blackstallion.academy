@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useRef, useState, type ReactNode } from "react";
 import { ModelBoundary } from "@/components/three/ModelBoundary";
+import { CRAWLER_UA_PATTERN } from "@/lib/opening/crawler";
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { useNearViewport, useOnScreen } from "@/lib/motion/use-near-viewport";
 import { cn } from "@/lib/utils";
@@ -42,11 +43,15 @@ export function ModelPlate({ src, label, fallback, mode = "turn", yaw = 0, swing
   const reduced = useReducedMotion();
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Search-engine renderers have no GPU, so a turning model costs them minutes of software drawing for nothing they index:
+  // they get the fallback picture, which is what the frame shows before the model loads (SEO pass, 10 Dec 2026). `near` is
+  // false on the server and on the first client render, so this never changes the hydrated markup.
+  const crawler = typeof navigator !== "undefined" && new RegExp(CRAWLER_UA_PATTERN, "i").test(navigator.userAgent);
 
   return (
     <div ref={ref} role="img" aria-label={label} className={cn("relative isolate overflow-hidden", className)}>
       <div className={cn("absolute inset-0 transition-opacity duration-700", ready && !failed ? "opacity-0" : "opacity-100")}>{fallback}</div>
-      {near && !failed && (
+      {near && !failed && !crawler && (
         <ModelBoundary onFailure={() => setFailed(true)}>
           <ModelPlateCanvas
             src={src}

@@ -46,7 +46,52 @@ Never add ratings, reviews or prices that are not real.
   structured data, the title and description limits, and the crawler pattern.
 - `npm run test:e2e` runs `scripts/seo-check.mjs` against a production build. It fetches every sitemap page as a crawler
   would and checks for: HTTP 200, one `<h1>`, a title and description, a www canonical, no noindex, and JSON-LD that parses.
+  Since 10 Dec it also checks:
+  - the fields each structured-data type needs (WebSite, EducationalOrganization, BreadcrumbList and Article)
+  - every internal link (a 200, or a redirect that ends on a 200)
+  - that every sitemap page is linked from at least one other page
 - On the live site, from any computer: `node scripts/seo-check.mjs --base https://www.blackstallion.academy`.
+
+## Verified on the live site, 10 December 2026
+
+The SEO change went live when PR #55 merged (`a78d04d`, 09:41 UTC). The live site was then fetched through Firecrawl, without a cache.
+- **`robots.txt`:**
+  - `Allow: /`
+  - the private disallow list
+  - `Host: https://www.blackstallion.academy`
+  - `Sitemap: https://www.blackstallion.academy/sitemap.xml`
+- **`sitemap.xml`:** 53 URLs, all on www. The journal posts carry their dates.
+- **Home page:**
+  - HTTP 200
+  - title "Black Stallion Academy of Horsemanship · Horse Riding India"
+  - canonical `https://www.blackstallion.academy/`, no robots meta
+  - WebSite and EducationalOrganization structured data, and the manifest is linked
+  - the page check finds no problems
+- **The other 52 sitemap pages:** see `PROGRESS.md`, session 10 Dec.
+- **Hidden and supporting pages:**
+  - `/admin/login` sends `noindex, nofollow`.
+  - `https://blackstallion.academy/` lands on `https://www.blackstallion.academy/`.
+  - `/manifest.webmanifest` answers 200.
+- **Rich Results Test:** not run. Google's tool asks for a sign-in when driven by a script. The structured data is checked in code instead (`checkJsonLd` in `scripts/seo-check.mjs`). Run the test yourself, signed in, on `/` and on one journal post.
+- **Indexing:** whether Google has indexed the site can only be read in Search Console (Pages report, URL Inspection). Nothing here measures it.
+
+**Lighthouse, mobile, local production build with indexing on (10 Dec):**
+- Scores are performance / accessibility / best practices / SEO.
+- These are lab numbers from a test machine with no GPU. Numbers from real visitors need Vercel Speed Insights.
+
+| Page | Scores | LCP | CLS |
+| --- | --- | --- | --- |
+| `/` | 72 / 100 / 96 / 100 | 8.1 s | 0 |
+| `/parents` | 75 / 100 / 100 / 100 | 6.6 s | 0 |
+| `/schools` | 72 / 100 / 100 / 100 | 6.7 s | 0 |
+| `/safety` | 77 / 100 / 100 / 100 | 6.0 s | 0 |
+| `/site-index` | 82 / 100 / 96 / 100 | 4.8 s | 0 |
+| `/tournaments` | 37 / 100 / 100 / 100 | 12.7 s | 0 |
+
+**Why `/tournaments` scores low:** its title card shows a turning 3D medal. On a machine without a GPU, the browser draws it in software, frame after frame. Google's page renderer has no GPU either.
+- Since 10 Dec, search-engine crawlers get the still medal picture (`components/3d/ModelPlate.tsx`).
+- Lighthouse run as Googlebot: `/tournaments` 71 / 100 / 100 / 100 with 210 ms of blocking time (was about 160 s); `/` 74 / 100 / 100 / 100.
+- Visitors still see the 3D medal.
 
 ## What only the owner can do (in this order)
 

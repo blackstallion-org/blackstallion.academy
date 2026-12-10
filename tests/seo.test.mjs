@@ -118,9 +118,15 @@ test("structured data: only facts the site states; valid JSON; no invented addre
   assert.match(read("app/page.tsx"), /<JsonLd data=\{organizationJsonLd\(\)\} \/>/);
 });
 
-test("the site index links every chapter, every merged page and the small print, and is in the footer", () => {
+test("the site index links every chapter, every merged page and the small print, and is in the footer", async () => {
   const sections = site.siteIndexSections();
   const hrefs = sections.flatMap((s) => s.links.map((l) => l.href));
+  // Every static sitemap page is reachable from /site-index by a plain link (no orphans; /worlds is out of the menus by design).
+  for (const e of (await loadTs("app/sitemap.ts")).default()) {
+    const path = new URL(e.url).pathname;
+    if (path === "/" || path === "/site-index" || /^\/(journal|schools|tournaments)\/./.test(path)) continue;
+    assert.ok(hrefs.includes(path), `${path} is in the sitemap but not on /site-index`);
+  }
   assert.equal(new Set(hrefs).size, hrefs.length, "each page once");
   for (const r of site.reels.filter((r) => r.href !== "/motion-lab")) assert.ok(hrefs.includes(r.href), r.href);
   for (const p of site.subpages) assert.ok(hrefs.includes(p.href), p.href);

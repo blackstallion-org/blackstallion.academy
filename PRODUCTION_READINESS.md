@@ -24,7 +24,7 @@ external account or approval) · **Deferred** (excluded from launch scope by ins
   - A web manifest and icons.
   - Crawlers skip the intro film.
   - `tests/seo.test.mjs` and `scripts/seo-check.mjs` (part of e2e).
-- **Status:** Complete in code. Whether Google indexes the site is up to Google, and the owner confirms it in Search Console.
+- **Status:** Complete in code and **verified on the live site on 10 Dec** (PR #55 merged as `a78d04d`; details in `docs/SEO.md` § "Verified on the live site"). Whether Google indexes the site is up to Google, and the owner confirms it in Search Console.
 - **Risk the owner accepted:** S9 key rotation and staff authenticator enrolment were still open when indexing was enabled.
 - Owner steps: `docs/SEO.md` and `docs/LAUNCH_DAY.md` step 11.
 
