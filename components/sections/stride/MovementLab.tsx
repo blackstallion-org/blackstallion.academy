@@ -479,9 +479,12 @@ export function MovementLab({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
                 <div>
                   <div
                     className="relative has-[input:focus-visible]:outline has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-4 has-[input:focus-visible]:outline-gold"
-                    role="img" aria-label="Typical walk footfall bars, timed to the side film's measured stride: left hind on the ground from 0 to 62% of the stride, left fore from 25 to 87%, right hind from 50% to 12% of the next, right fore from 75% to 37% of the next."
                   >
-                    <div className="flex flex-col gap-2">
+                    {/* role="img" sits on the bars only: around the slider it hid the slider from screen readers (axe nested-interactive, 10 Dec 2026) */}
+                    <div
+                      className="flex flex-col gap-2"
+                      role="img" aria-label="Typical walk footfall bars, timed to the side film's measured stride: left hind on the ground from 0 to 62% of the stride, left fore from 25 to 87%, right hind from 50% to 12% of the next, right fore from 75% to 37% of the next."
+                    >
                       {(Object.keys(LAB_STANCE) as Hoof[]).map((h) => (
                         <span key={h} className="relative h-2.5 overflow-hidden rounded-full bg-bone/10">
                           {LAB_STANCE[h].map(([a, b]) => <span key={a} className="absolute inset-y-0 rounded-full bg-gradient-to-r from-caramel to-gold" style={{ left: `${a * 100}%`, width: `${(b - a) * 100}%` }} />)}
@@ -561,7 +564,8 @@ export function MovementLab({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
               <h3 className="t-voice text-[1.35rem] text-bone">What moves in each stride</h3>
             </div>
             <p className="mt-1 text-[0.8rem] italic text-dust">{LAB_TABLE.caption}.</p>
-            <div className="mt-3 overflow-x-auto">
+            {/* focusable so a keyboard user can scroll the table on a phone (axe scrollable-region-focusable) */}
+            <div className="mt-3 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold" tabIndex={0} role="region" aria-label={LAB_TABLE.caption}>
               <table className="w-full min-w-[30rem] border-collapse text-[0.84rem]">
                 <thead>
                   <tr className="border-b border-line font-mono text-[0.62rem] uppercase tracking-[0.1em] text-dust">

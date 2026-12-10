@@ -58,7 +58,7 @@ export default function DirectorPage() {
                   {director.charter.name} <span className="text-sand">— {director.charter.role}</span>
                 </p>
                 <p className="t-story mt-3 text-sm italic leading-relaxed text-sand">{director.charter.motto}</p>
-                <p className="t-ui mt-3 text-xs leading-relaxed text-dust">{director.charter.seat}</p>
+                <p className="t-ui mt-3 text-xs leading-relaxed text-sand">{director.charter.seat}</p>
               </figcaption>
             </div>
           </Reveal>

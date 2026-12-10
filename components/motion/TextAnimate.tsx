@@ -12,7 +12,9 @@ import { ease } from "@/lib/motion/tokens";
  *   slideUp    word by word, each rising out of its own clipped line
  *   blurInUp   character by character, rising and sharpening
  *
- * The full string stays in the accessibility tree (one aria-label); the split pieces are aria-hidden. Reduced motion: a plain fade.
+ * The full string stays in the accessibility tree as one screen-reader-only copy (an aria-label on a <p> or <span> is not
+ * allowed and many screen readers ignore it, axe aria-prohibited-attr, 10 Dec 2026); the split pieces are aria-hidden.
+ * Reduced motion: a plain fade.
  * Weighted, never bouncy: the house curve, short staggers.
  */
 export type TextAnimation = "blurIn" | "slideUp" | "blurInUp";
@@ -57,13 +59,13 @@ export function TextAnimate({
 
   return (
     <Tag
-      aria-label={children}
       className={className}
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.4 }}
       variants={{ hidden: {}, show: { transition: { staggerChildren: reduced ? 0 : step, delayChildren: delay } } }}
     >
+      <span className="sr-only">{children}</span>
       {unit === "line" || reduced ? (
         <motion.span aria-hidden className="inline-block" variants={piece} transition={t}>
           {children}

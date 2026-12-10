@@ -111,7 +111,7 @@ export function GallopPanel({ film }: { film: Film }) {
           <img src={film.poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         )}
         {held && !pressed && !failed && (
-          <button type="button" onClick={toggle} aria-label={`Play the film: ${film.title}`} className={cn("group absolute inset-0 grid place-items-center bg-[rgb(var(--shade-rgb)/0.4)] transition-colors duration-500 hover:bg-[rgb(var(--shade-rgb)/0.28)]", RING)}>
+          <button type="button" onClick={toggle} aria-label={`Play the film · ${film.seconds} s: ${film.title}`} className={cn("group absolute inset-0 grid place-items-center bg-[rgb(var(--shade-rgb)/0.4)] transition-colors duration-500 hover:bg-[rgb(var(--shade-rgb)/0.28)]", RING)}>
             <span className="flex flex-col items-center gap-3 px-4 text-center">
               <span className={cn(CONTROL, "h-14 w-14 group-hover:border-gold group-hover:bg-gold group-hover:text-night")}>
                 <Play size={20} strokeWidth={1.4} aria-hidden className="translate-x-[1px]" />

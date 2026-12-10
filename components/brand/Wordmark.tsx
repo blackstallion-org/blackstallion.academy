@@ -28,6 +28,8 @@ export function Wordmark({ className, layout = "inline", size = "bar" }: Wordmar
         )}
       >
         <span className="t-inscribe text-[1em] font-[600] tracking-[0.07em]">Black Stallion</span>
+        {/* a real space (no visual effect in the flex column) so the link's text and its label match: axe label-content-name-mismatch */}
+        {" "}
         <span className="label mt-[0.45em] text-[0.5em] tracking-[0.15em] text-gold">Academy of Horsemanship</span>
       </span>
     );

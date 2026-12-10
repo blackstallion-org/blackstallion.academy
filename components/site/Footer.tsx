@@ -64,7 +64,7 @@ function PublicFooter() {
                       {/* prefetch off (4 Dec 2026): the footer lists every chapter, and prefetching all of them as it scrolled into view cost a phone
                           about 600 KB of script it had not asked for; a link still prefetches when it is touched or hovered */}
                       <Link href={link.href} prefetch={false}>
-                        <span className="mr-1.5 font-mono text-[0.72em] text-gold/80">{String(link.n).padStart(2, "0")}</span>
+                        <span className="mr-1.5 font-mono text-[0.72em] text-gold">{String(link.n).padStart(2, "0")}</span>
                         {link.label}
                       </Link>
                     </li>

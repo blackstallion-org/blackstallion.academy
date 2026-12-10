@@ -102,7 +102,7 @@ export function SpecimenPlate({ only, className }: Props) {
 
         {/* the quick-jump bar: Prev, a pill per point (n/7), Next */}
         <div className="flex items-stretch gap-2" role="group" aria-label="Points on the plate">
-          <button type="button" onClick={() => step(-1)} className={stepButton} aria-label="Previous point">
+          <button type="button" onClick={() => step(-1)} className={stepButton} aria-label="Prev point">
             <span aria-hidden>‹</span><span className="ml-1.5 hidden sm:inline">Prev</span>
           </button>
           <div ref={pills} className="flex min-w-0 flex-1 gap-2 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
