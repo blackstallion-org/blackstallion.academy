@@ -20,10 +20,10 @@ export async function proxy(request: NextRequest) {
   response.headers.set("cache-control", "private, no-store");
   if (!url || !key) {
     if (isPublic) return response;
-    const unconfigured = NextResponse.redirect(new URL("/admin/login?e=unconfigured", request.url));
-    unconfigured.headers.set("cache-control", "private, no-store"); // like every other answer here
-    unconfigured.headers.set("x-robots-tag", "noindex, nofollow");
-    return unconfigured;
+    const redirect = NextResponse.redirect(new URL("/admin/login?e=unconfigured", request.url));
+    redirect.headers.set("cache-control", "private, no-store"); // like every other answer here
+    redirect.headers.set("x-robots-tag", "noindex, nofollow");
+    return redirect;
   }
 
   const supabase = createServerClient(url, key, {
