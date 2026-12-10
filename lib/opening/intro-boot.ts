@@ -1,3 +1,5 @@
+import { crawlerTest } from "./crawler";
+
 /** sessionStorage key meaning "this visit has seen the intro film to its end (or skipped it)". Any old localStorage copy is cleared on load; ?intro plays it again. */
 export const INTRO_SEEN_KEY = "bsah-intro-seen";
 
@@ -24,7 +26,7 @@ export function buildIntroBootScript(): string {
     `if(/[?&]intro(=|&|$)/.test(q)){try{if(L)L.removeItem(K)}catch(e){}s.removeItem(K)}`,
     `try{if(L)L.removeItem(K)}catch(e){}var seen=!!s.getItem(K);`,
     `var c=navigator.connection||{};`,
-    `if(location.pathname==="/"&&!seen&&q.indexOf("nointro")===-1&&q.indexOf("noload")===-1&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!c.saveData&&!/(^|-)(slow-)?2g$/.test(c.effectiveType||"")){`,
+    `if(location.pathname==="/"&&!seen&&q.indexOf("nointro")===-1&&q.indexOf("noload")===-1&&!${crawlerTest}&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!c.saveData&&!/(^|-)(slow-)?2g$/.test(c.effectiveType||"")){`,
     `s.setItem("bsah-loaded","1");d.dataset.bsahIntro="1";`,
     `var t=document.createElement("style");t.textContent="html[data-bsah-intro=\\"1\\"]{background:#000}html[data-bsah-intro=\\"1\\"] body{visibility:hidden}";document.head.appendChild(t);`,
     // failsafe: if the film's code has not started within 20 s (a failed script, a blocked chunk), the page is shown, and anything

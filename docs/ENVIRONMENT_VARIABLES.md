@@ -29,8 +29,10 @@ when the feature is wanted.
 
 | Variable | Scope | Status | Effect |
 | --- | --- | --- | --- |
-| `NEXT_PUBLIC_ALLOW_INDEXING` | build | Unset | `1` = robots allow indexing + sitemap link. Production only, after launch approval |
-| `NEXT_PUBLIC_SITE_URL` | build | Unset | base for auth e-mail links; when empty the request origin is used (works on previews) |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | build | Unset | Unset: the production deployment is indexed, nothing else (9 Dec 2026). `0` = take the whole site out of search engines; `1` = force indexing (never on previews). See docs/SEO.md |
+| `NEXT_PUBLIC_SITE_URL` | build | Unset | base for auth e-mail links (set `https://www.blackstallion.academy` on Production); when empty the request origin is used (works on previews). Canonical URLs do not read it: they are fixed to www in lib/seo/site.ts |
+| `NEXT_PUBLIC_VERCEL_SPEED_INSIGHTS` | build | Unset | `1` loads Vercel Speed Insights (real-visitor Core Web Vitals; enable Speed Insights in Vercel first) |
+| `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` | build | Unset | optional ownership tokens for Search Console / Bing Webmaster (`<meta>` tags); not needed when the DNS TXT record is used |
 | `NEXT_PUBLIC_VERCEL_ANALYTICS` | build | Unset | `1` loads cookieless Vercel Web Analytics (enable Analytics in Vercel first; owner/privacy decision) |
 | `ERROR_ALERT_EMAIL` | server | Unset (optional) | alert e-mail for server errors, throttled to one per route/error every 15 minutes |
 | `NEXT_PUBLIC_LOCAL_MEDIA` | build | Unset | `1` serves the PNG masters (Mac only); deployments use the WebP copies in git |

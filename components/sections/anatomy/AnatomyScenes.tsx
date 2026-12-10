@@ -22,11 +22,11 @@ const catalogue: [string, string][] = [
 ];
 
 /** Rendered twice (wide-screen overlay and phone block, one hidden by CSS at any width), so each copy has its own heading id. */
-function AnatomyTitleText({ id }: { id: string }) {
+function AnatomyTitleText({ id, copy = false }: { id: string; copy?: boolean }) {
   return (
     <>
       <p className="label text-brass">Plate 02 · The Marwari</p>
-      <Headline id={id} as="h1" size="2" technique="lines" className="mt-5 whitespace-nowrap [&_.t-inscribe]:tracking-[0.32em]" inscription="The" voice="instrument." />
+      <Headline id={id} as={copy ? "div" : "h1"} headingLevel={copy ? 1 : undefined} size="2" technique="lines" className="mt-5 whitespace-nowrap [&_.t-inscribe]:tracking-[0.32em]" inscription="The" voice="instrument." />
       {/* on wide screens the line steps right of the croup and tail, into the empty studio */}
       <p className="t-story mt-6 max-w-sm text-lg leading-relaxed text-sand lg:ml-[42%] lg:max-w-[16rem]">A black Marwari stallion, studied whole: the body a cadet learns to read.</p>
       {/* Owner, 29 Nov 2026: the anchor line that says why anatomy is taught as self-command. */}
@@ -67,7 +67,8 @@ export function AnatomyTitle() {
           </motion.div>
         </div>
         <div className="gutter py-10 lg:hidden">
-          <AnatomyTitleText id="anatomy-h-phone" />
+          {/* the same title for phones and tablets (one of the two is always hidden): a heading for screen readers, one <h1> in the HTML */}
+          <AnatomyTitleText id="anatomy-h-phone" copy />
         </div>
       </div>
       <div className="tone-light editorial-details gutter">

@@ -8,8 +8,8 @@ import { ParentRingVisit } from "@/components/sections/campaign/CampaignSections
 
 export const metadata: Metadata = {
   alternates: { canonical: "/parents" },
-  title: "The Guardian · Sovereign Parent Portal",
-  description: "For parents and guardians: the BSAH Guardian App (progress, attendance, milestones and same-day session notes), safety, fees and admissions in five steps.",
+  title: "Horse Riding for Children",
+  description: "For parents: horse riding lessons for children aged 6 to 17 on their own school campus. Safety, fees, the Guardian App and admissions in five steps.",
 };
 
 export default function ParentsPage() {

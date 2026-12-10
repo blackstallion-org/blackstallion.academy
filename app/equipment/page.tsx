@@ -5,8 +5,8 @@ import { MaterialsEditorial } from "@/components/sections/editorial/ReferencePan
 
 export const metadata: Metadata = {
   alternates: { canonical: "/equipment" },
-  title: "Horse Shoes & Equipment",
-  description: "How the academy fits and checks a horse's tack and shoes, and why the horse has the last word on the fit.",
+  title: "Horse Shoes & Tack",
+  description: "How the academy fits and checks every horse's tack and shoes for safe riding lessons, and why the horse has the last word on the fit.",
 };
 
 export default function EquipmentPage() {

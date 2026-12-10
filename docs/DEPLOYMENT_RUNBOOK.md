@@ -68,7 +68,7 @@ on the Hobby plan (non-commercial use); a commercial launch needs Pro.
       (`https://blackstallion.academy/**` is already there) and update `UPTIME_URL`.
    b. **Resend domain:** verify `blackstallion.academy` in Resend (DNS records), then `RESEND_FROM`, optional
       `RESEND_CONFIRMATIONS=1` and a receipt test.
-   c. **Indexing:** `NEXT_PUBLIC_ALLOW_INDEXING=1` on Production only, redeploy, submit `/sitemap.xml`.
+   c. **Indexing:** automatic on the production deployment (docs/SEO.md); submit `https://www.blackstallion.academy/sitemap.xml`.
    d. **Media on Supabase Storage** (built, off, on the branch `feat/media-on-supabase`, not yet in `main`): merge the branch
       into `main` (needs a GitHub write path; the merge is the owner's approval), Supabase Pro, the owner's one upload
       command, then `NEXT_PUBLIC_MEDIA_BASE_URL` in Vercel and a redeploy without the build cache. Full steps, costs, checks and the undo:

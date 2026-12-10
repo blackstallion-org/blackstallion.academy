@@ -5,7 +5,7 @@ import { getLibraryItems } from "@/lib/storage/library-feed";
 export const metadata: Metadata = {
   alternates: { canonical: "/gallery" },
   title: "Gallery",
-  description: "Photographs, films and 3D studies from the Black Stallion Academy of Horsemanship.",
+  description: "Photographs, films and 3D studies of Marwari horses, young riders and tent pegging from the Black Stallion Academy of Horsemanship, India.",
 };
 
 /**

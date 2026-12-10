@@ -4,7 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Arrow, Horseshoe } from "@/components/film/Marks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { postBySlug, posts } from "@/lib/content/journal";
+import { mediaSrc } from "@/lib/content/media";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/schema";
+import { seoTitle } from "@/lib/seo/site";
 
 // Unknown slugs: wait for the static result (which calls notFound()) instead of streaming the fallback shell with a
 // 200 status first. Next 16 docs: route-segment-config/ensureStatic → "Dynamic route parameters".
@@ -18,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/journal/[slug]">)
   const { slug } = await params;
   const post = postBySlug(slug);
   if (!post) return {};
-  return { title: post.title.join(" "), description: post.dek, alternates: { canonical: `/journal/${slug}` } };
+  return { title: seoTitle(post.title.join(" ")), description: post.dek, alternates: { canonical: `/journal/${slug}` } };
 }
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
@@ -31,8 +35,13 @@ export default async function PostPage({ params }: PageProps<"/journal/[slug]">)
   const next = posts[(i + 1) % posts.length];
   const firstP = post.body.findIndex((b) => b.t === "p");
 
+  const path = `/journal/${post.slug}`;
+  const cover = mediaSrc(post.cover);
+
   return (
     <article>
+      <JsonLd data={articleJsonLd({ title: post.title.join(" "), description: post.dek, path, date: post.date, image: cover?.startsWith("/") ? cover : undefined })} />
+      <JsonLd data={breadcrumbJsonLd([["Journal", "/journal"], [post.title.join(" "), path]])} />
       <header className="editorial-scene"><div className="tone-photo editorial-visual relative min-h-[88svh] overflow-hidden">
         <FilmImage name={post.cover} priority />
         <div aria-hidden className="absolute inset-0 shade-b" />

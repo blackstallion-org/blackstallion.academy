@@ -5,9 +5,8 @@ import { monumentStudy } from "@/lib/content/chapters";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/statue" },
-  title: "The 3D Monument · Rossbändiger",
-  description:
-    "A six-chapter cinematic 3D journey through the Rossbändiger equestrian statue: Origin, The Steed, The Rider, Craft & Stone, Archive, and the 360° Sovereign Orbit.",
+  title: "The 3D Equestrian Monument",
+  description: "A cinematic 3D journey through the Rossbändiger equestrian statue, with the seven-point Marwari conformation and horsemanship study.",
 };
 
 export default function StatuePage() {

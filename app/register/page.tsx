@@ -4,8 +4,8 @@ import { RegistrationFrame } from "@/components/registration/Frame";
 import { APPLICATION_KINDS, KIND_INFO } from "@/lib/registration/model";
 
 export const metadata: Metadata = {
-  title: "Register",
-  description: "Enrol a cadet, apply as a school, an instructor or a partner of the Black Stallion Academy.",
+  title: "Register or Apply",
+  description: "Create a parent account to enrol a child in horse riding, or apply as a school, an instructor or a partner of the Black Stallion Academy.",
   alternates: { canonical: "/register" },
 };
 

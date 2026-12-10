@@ -39,7 +39,7 @@ and sign-in, registration and passports show their "not switched on" pages. A wo
 `docs/ENVIRONMENT_VARIABLES.md` (names and purposes only; values go in Vercel, never in the repository). The core set is
 `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`, `LEAD_NOTIFY_EMAIL`, `FORMSPREE_ENDPOINT`,
 `RATE_LIMIT_SALT` and `TRUSTEE_SESSION_SECRET`; set `NEXT_PUBLIC_SITE_URL` once the domain is live. Payments stay off until the three `RAZORPAY_*`
-variables are set. `NEXT_PUBLIC_ALLOW_INDEXING=1` is for the approved production site only.
+variables are set. Search engines index the production deployment only (`NEXT_PUBLIC_ALLOW_INDEXING=0` turns that off); see `docs/SEO.md`.
 
 Launch steps for the owner: `docs/LAUNCH_DAY.md`.
 

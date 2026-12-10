@@ -6,6 +6,28 @@ nothing is claimed live that was not observed. No credential appears in this fil
 Status words: **Complete** (works in the intended environment, evidence below) · **Partial** · **Blocked** (needs an
 external account or approval) · **Deferred** (excluded from launch scope by instruction) · **Not started**.
 
+## 0a. Search engines, 9 December 2026 (newest)
+
+- **Why Google could not index the site:** production `robots.txt` said `Disallow: /`, because `NEXT_PUBLIC_ALLOW_INDEXING`
+  was never set. Separately, every canonical and sitemap URL named `blackstallion.academy`, which 308-redirects to `www.`.
+- **The fix, by owner decision:**
+  - www is the canonical address (`lib/seo/site.ts`).
+  - Indexing is on automatically when `VERCEL_ENV=production`.
+  - Previews, local builds and every `*.vercel.app` host stay noindex.
+  - `NEXT_PUBLIC_ALLOW_INDEXING=0` is the kill switch.
+- **Also done:**
+  - Private routes are disallowed and noindexed.
+  - Login redirects and the APIs send `X-Robots-Tag`.
+  - Search-led titles and descriptions on every public page.
+  - Structured data: WebSite, EducationalOrganization, BreadcrumbList and Article.
+  - The `/site-index` page is linked from the footer.
+  - A web manifest and icons.
+  - Crawlers skip the intro film.
+  - `tests/seo.test.mjs` and `scripts/seo-check.mjs` (part of e2e).
+- **Status:** Complete in code and **verified on the live site on 10 Dec** (PR #55 merged as `a78d04d`; details in `docs/SEO.md` § "Verified on the live site"). Whether Google indexes the site is up to Google, and the owner confirms it in Search Console.
+- **Risk the owner accepted:** S9 key rotation and staff authenticator enrolment were still open when indexing was enabled.
+- Owner steps: `docs/SEO.md` and `docs/LAUNCH_DAY.md` step 11.
+
 ## Current state, 9 December 2026 (read this first)
 
 Sections 1 to 3, 5 and 6 below are a **24 October 2026 snapshot kept as history**; some of their statements are now false and are corrected

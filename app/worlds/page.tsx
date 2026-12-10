@@ -5,9 +5,8 @@ import { WORLDS_CREDITS } from "@/lib/content/worlds";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/worlds" },
-  title: "The Opening",
-  description:
-    "One horse, one lineage: a thirty-second film that follows a black Marwari across the Thar desert and through a palace to the citadel gate.",
+  title: "The Opening Film",
+  description: "One horse, one lineage: a thirty-second film that follows a black Marwari horse across the Thar desert and through a palace to the citadel gate.",
 };
 
 export default function WorldsPage() {

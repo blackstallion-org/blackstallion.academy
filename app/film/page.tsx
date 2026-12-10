@@ -7,9 +7,8 @@ import { introFilm } from "@/lib/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/film" },
-  title: "Intro film: The Lineage",
-  description:
-    "The whole website in one minute: the Marwar, the Mughal stables, Haldighati, Jhansi, Alexander and the Silk Roads, painted, and a cadet today.",
+  title: "Intro Film: The Lineage",
+  description: "The academy in one minute: the Marwar, the Mughal stables, Haldighati, Jhansi, Alexander and the Silk Roads, painted, and a young rider today.",
 };
 
 /**

@@ -4,8 +4,8 @@ import { CommandHero } from "@/components/sections/command/CommandHero";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/command" },
-  title: "The Command Terminal",
-  description: "Published information about enrolment, programmes, campus partnerships, safety and curriculum.",
+  title: "Questions & Answers",
+  description: "Answers about enrolment, horse riding programmes, school campus partnerships, safety and the curriculum at the Black Stallion Academy.",
 };
 
 export default function CommandPage() {

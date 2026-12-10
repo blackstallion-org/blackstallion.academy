@@ -12,8 +12,8 @@ import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/director" },
-  title: "The Director · Saef Ullah Khan",
-  description: "Saef Ullah Khan, Founder & Executive Chairman of the Black Stallion Academy of Horsemanship and Vicarius Infinitum Holdings: his role, his mandate and his letter to parents.",
+  title: "Saef Ullah Khan · Founder",
+  description: "Saef Ullah Khan, Founder & Executive Chairman of the Black Stallion Academy of Horsemanship: his role, his mandate and his letter to parents.",
 };
 
 /** "**bold**" runs in the owner's founding story become <strong>. */

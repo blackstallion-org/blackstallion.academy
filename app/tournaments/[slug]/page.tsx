@@ -1,7 +1,9 @@
+import { ChapterBreadcrumb } from "@/components/seo/ChapterBreadcrumb";
 import { ScrollRevealText } from "@/components/motion/ScrollRevealText";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { seoTitle } from "@/lib/seo/site";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Cta, Hoof, Label } from "@/components/film/Marks";
 import { fixtureStatusLabel, tournamentBySlug, tournaments } from "@/lib/content/records";
@@ -17,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/tournaments/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const t = tournamentBySlug(slug);
-  return t ? { alternates: { canonical: `/tournaments/${slug}` }, title: t.name, description: `${t.name} · ${t.window} · ${t.zone}. ${t.format}. ${fixtureStatusLabel[t.status]}.` } : {};
+  return t ? { alternates: { canonical: `/tournaments/${slug}` }, title: seoTitle(t.name), description: `${t.name} · ${t.window} · ${t.zone}. ${t.format}. ${fixtureStatusLabel[t.status]}.` } : {};
 }
 
 export default async function TournamentPage({ params }: PageProps<"/tournaments/[slug]">) {
@@ -29,6 +31,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
 
   return (
     <>
+      <ChapterBreadcrumb path={`/tournaments/${t.slug}`} title={t.name} parent={{ title: "Tent Pegging Circuit", href: "/tournaments" }} />
       <section aria-labelledby="t-h" className="editorial-scene">
 <div className="tone-photo editorial-visual relative min-h-[88svh] overflow-hidden">
         <FilmImage name={t.image} priority />

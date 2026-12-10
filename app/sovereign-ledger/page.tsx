@@ -9,7 +9,7 @@ import { reelNo } from "@/lib/content/site";
 export const metadata: Metadata = {
   alternates: { canonical: "/sovereign-ledger" },
   title: "The Sovereign Ledger",
-  description: "How BSAH keeps its record: equine welfare and ISO 11784 studbook identity, cadet progression, arena and safety governance, and the School Board & Partnership Brief, opened with a board access code.",
+  description: "How the academy keeps its record: equine welfare and studbook identity, cadet progression, arena and safety governance, and partnership documents.",
 };
 
 /**

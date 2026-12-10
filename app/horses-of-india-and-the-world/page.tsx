@@ -5,8 +5,8 @@ import { horsesOfIndiaAndTheWorld as page } from "@/lib/content/chapters";
 
 export const metadata: Metadata = {
   alternates: { canonical: page.route },
-  title: page.title,
-  description: page.description,
+  title: "Horses of India & the World",
+  description: "India's indigenous horse breeds, the Marwari and the Kathiawari, beside the great equestrian traditions of the world, told as illustrated histories.",
 };
 
 /** Chapter 06 · Horses of India & The World (owner's directive, 29 Nov 2026): India's cavalry breeds beside the world's traditions. */

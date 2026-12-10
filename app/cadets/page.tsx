@@ -11,8 +11,8 @@ import { PageCurtain } from "@/components/sections/shared/PageCurtain";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/cadets" },
-  title: "The Hall of Valour",
-  description: "Cadet spotlights, the Sovereign Passport, a cadet's day, the creed and ten-second milestone reels.",
+  title: "Cadets · The Hall of Valour",
+  description: "Life as a BSAH cadet: the Sovereign Passport, a cadet's day at the arena, the creed and the milestones young riders earn on the way up.",
 };
 
 export default function CadetsPage() {

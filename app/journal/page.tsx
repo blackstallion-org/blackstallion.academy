@@ -14,9 +14,8 @@ import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/journal" },
-  title: "The Traditional Lore",
-  description:
-    "Marwar's oral tradition in eight pillars, from Kaal the black horse and the hair whorls to Devman & Panchkalyan, the Loyalty Vow, the Revaal gait and Neza Bazi, each beside how BSAH reads it today, with the academy's own lore of the saddle.",
+  title: "Journal · Marwari Horse Lore",
+  description: "The traditional lore of the Marwari horse: Kaal the black horse, hair whorls, the Loyalty Vow and Neza Bazi, beside how the academy reads them today.",
 };
 
 /** One plate per pillar: the photograph, its numeral and where to hold the crop. */

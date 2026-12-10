@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RigBench } from "@/components/history-scroll/puppet/RigBench";
 
-export const metadata: Metadata = { title: "Rig bench", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Rig bench", robots: { index: false, follow: false }, alternates: { canonical: null } };
 
 async function Bench({ searchParams }: { searchParams: Promise<{ only?: string }> }) {
   const { only } = await searchParams;

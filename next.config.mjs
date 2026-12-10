@@ -103,6 +103,11 @@ const nextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Only the real domain is indexed (owner, 9 Dec 2026): every vercel.app address (previews and the production alias)
+      // tells search engines to stay away, so the same pages never compete under two hosts.
+      { source: "/:path*", has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }], headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      // APIs and the sign-in return address are never pages for search engines (robots.txt also disallows them).
+      ...["/api/:path*", "/auth/:path*"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] })),
       // The motion lab is the one page that opens the camera (its own origin only; no microphone) and loads the on-device AI runtime.
       { source: "/motion-lab", headers: [{ key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(self), gyroscope=(self)" }] },
       // Files under public/ keep their names when they change, so they are not marked immutable; a day in the browser's
