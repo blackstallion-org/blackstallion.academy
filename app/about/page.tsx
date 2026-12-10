@@ -19,8 +19,8 @@ import { DesertAncestryTribute } from "@/components/sections/legend/DesertAncest
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
-  title: "The Mandate",
-  description: "Dominus Sui, Dominus Equi. The Chairman's letter, the six truths behind the academy, and the house it belongs to.",
+  title: "About the Academy",
+  description: "Dominus Sui, Dominus Equi. Why the Black Stallion Academy of Horsemanship teaches riding and character, the Chairman's letter and the house behind it.",
 };
 
 export default function AboutPage() {

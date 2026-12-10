@@ -56,7 +56,8 @@ Today the site runs at the Vercel address (`*.vercel.app`). `blackstallion.acade
    - Resend → Domains → add a sending subdomain such as `updates.blackstallion.academy`; add the DNS records it shows.
    - When Resend says "Verified", set `RESEND_FROM` in Vercel (for example `Black Stallion Academy <office@updates.blackstallion.academy>`).
    - Leave `RESEND_CONFIRMATIONS` empty until counsel has approved the privacy notice; then set it to `1`.
-   - Set `NEXT_PUBLIC_SITE_URL` to `https://blackstallion.academy` (Production). Redeploy.
+   - Set `NEXT_PUBLIC_SITE_URL` to `https://www.blackstallion.academy` (Production; www is the main address, the bare
+     domain redirects to it). Redeploy.
 
 9. **Apply the four waiting database changes, in this order** (Supabase → SQL editor, one file at a time, each read
    through first; a developer can do this with you). Files are in `supabase/live/migrations/`:
@@ -77,12 +78,15 @@ Today the site runs at the Vercel address (`*.vercel.app`). `blackstallion.acade
 
 ## A day or more later
 
-11. **Turn on search engines.** Vercel → Environment Variables → `NEXT_PUBLIC_ALLOW_INDEXING` = `1`, **Production only**
-    (never on previews). Redeploy. Then add the site to Google Search Console and Bing Webmaster Tools (each asks for a DNS
-    TXT record). Done when: `https://blackstallion.academy/robots.txt` allows crawling and lists the sitemap.
+11. **Search engines (changed 9 Dec 2026, owner's decision).** Indexing is now automatic on the production deployment
+    (Vercel's own `VERCEL_ENV=production`); previews, the `vercel.app` addresses and local builds stay out. Nothing to set.
+    To take the whole site out of search engines again: `NEXT_PUBLIC_ALLOW_INDEXING` = `0` (Production), redeploy.
+    Then, in Google Search Console: submit `https://www.blackstallion.academy/sitemap.xml`, inspect `/` and press
+    "Request indexing". In Bing Webmaster Tools: "Import from Google Search Console". Full steps: `docs/SEO.md`.
+    Done when: `https://www.blackstallion.academy/robots.txt` allows crawling and lists the www sitemap.
 
 12. **Turn on the uptime monitor.** GitHub → repository → Settings → Secrets and variables → Actions → Variables →
-    `UPTIME_URL` = `https://blackstallion.academy`. Run the "uptime" workflow once by hand (Actions tab). Optionally add a
+    `UPTIME_URL` = `https://www.blackstallion.academy`. Run the "uptime" workflow once by hand (Actions tab). Optionally add a
     free external monitor as a second path.
 
 13. **Protect `main`.** GitHub → Settings → Branches → add a rule for `main`: require a pull request and the `verify`,

@@ -17,22 +17,41 @@ import { Soundscape } from "@/components/site/Soundscape";
 import { OpeningIntro } from "@/components/opening/OpeningIntro";
 import { fontVariables } from "@/lib/fonts";
 import Script from "next/script";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { websiteJsonLd } from "@/lib/seo/schema";
+import { SITE_NAME, SITE_SHORT_NAME, SITE_URL } from "@/lib/seo/site";
+
+const DESCRIPTION =
+  "Horse riding, horsemanship and tent pegging for school children in Hyderabad and across India. Marwari horses, former cavalry instructors, every hour on record.";
+
+// Search Console / Bing Webmaster ownership tokens (optional: a DNS TXT record does the same). Public by design, not secrets.
+const verification = {
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+  ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://blackstallion.academy"),
+  // The one address search engines are given (www; the bare domain redirects to it). lib/seo/site.ts
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "The Black Stallion Academy of Horsemanship",
+    default: "Black Stallion Academy of Horsemanship · Horse Riding India",
     template: "%s · Black Stallion Academy",
   },
-  description:
-    "The interscholastic equestrian leadership academy and national tent pegging circuit for India's schools. Indigenous Marwari stallions, ex-cavalry instructors, a verifiable ledger of every hour.",
+  description: DESCRIPTION,
+  applicationName: SITE_SHORT_NAME,
+  authors: [{ name: SITE_NAME, url: `${SITE_URL}/` }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "education",
   alternates: { canonical: "/" },
+  formatDetection: { telephone: false, email: false, address: false },
   twitter: { card: "summary_large_image" },
   openGraph: {
-    siteName: "Black Stallion Academy",
+    siteName: SITE_NAME,
     locale: "en_IN",
     type: "website",
   },
+  ...(Object.keys(verification).length ? { verification } : {}),
 };
 
 export const viewport: Viewport = {
@@ -52,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body className="grain bg-night text-bone">
+        <JsonLd data={websiteJsonLd()} />
         <MotionProvider>
           <SmoothScroll>
             <a
@@ -76,6 +96,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Cookieless Vercel Web Analytics, off unless NEXT_PUBLIC_VERCEL_ANALYTICS=1 (and Analytics is enabled for the
             project in Vercel). Same-origin script and endpoint, so the CSP needs no change. Owner/legal decision. */}
         {process.env.NEXT_PUBLIC_VERCEL_ANALYTICS === "1" && <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />}
+        {/* Real-visitor Core Web Vitals (Vercel Speed Insights), off unless NEXT_PUBLIC_VERCEL_SPEED_INSIGHTS=1 and Speed
+            Insights is enabled for the project. Same pattern as Analytics: a same-origin script, no package, no CSP change. */}
+        {process.env.NEXT_PUBLIC_VERCEL_SPEED_INSIGHTS === "1" && <Script src="/_vercel/speed-insights/script.js" strategy="afterInteractive" />}
       </body>
     </html>
   );

@@ -12,8 +12,8 @@ import { breedStandard, instrumentLessons } from "@/lib/content/anatomy";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/anatomy" },
-  title: "The Instrument",
-  description: "The Marwari, point by point: what its ears, neck, back, flank, reins and hooves teach a young rider.",
+  title: "Horse Anatomy for Young Riders",
+  description: "The Marwari horse, point by point: what its ears, neck, back, flank and hooves teach a young rider about calm, classical horsemanship.",
 };
 
 export default function AnatomyPage() {

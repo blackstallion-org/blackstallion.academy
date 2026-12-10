@@ -1,3 +1,4 @@
+import { crawlerTest } from "./crawler";
 import { LOADER_HORSE, LOADER_IMAGE, LOADER_IMAGE_SM, LOADER_PHONE_QUERY, type LoaderHorse } from "./config";
 
 /** sessionStorage key meaning "this session has already seen the loader (and so the opening)". */
@@ -16,7 +17,7 @@ export function buildLoaderBootScript({ sessionKey, horse }: { sessionKey: strin
   return [
     `try{`,
     `var d=document.documentElement,s=sessionStorage;`,
-    `if(s.getItem("${sessionKey}")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.search.indexOf("noload")!==-1){d.dataset.bsahLoaded="1"}`,
+    `if(s.getItem("${sessionKey}")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.search.indexOf("noload")!==-1||${crawlerTest}){d.dataset.bsahLoaded="1"}`,
     `else{`,
     `var l=document.createElement("link");l.rel="preload";l.as="${horse === "pixel" ? "script" : "image"}";${horse === "pixel" ? "" : 'l.crossOrigin="anonymous";'}l.href=${horse === "pixel" ? '"/animations/pixel-horse.js"' : `matchMedia("${LOADER_PHONE_QUERY}").matches?"${LOADER_IMAGE_SM}":"${LOADER_IMAGE}"`};document.head.appendChild(l)`,
     `}`,

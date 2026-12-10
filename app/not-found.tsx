@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { reels } from "@/lib/content/site";
+
+/** A missing page is never indexed (Next adds noindex on a 404) and must not claim the home page as its canonical. */
+export const metadata: Metadata = { title: "Page not found", alternates: { canonical: null }, robots: { index: false, follow: true } };
 
 export default function NotFound() {
   return (

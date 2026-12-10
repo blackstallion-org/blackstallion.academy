@@ -1,3 +1,4 @@
+import { ChapterBreadcrumb } from "@/components/seo/ChapterBreadcrumb";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,8 +12,8 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   alternates: { canonical: pushkar.route },
-  title: pushkar.title,
-  description: pushkar.description,
+  title: "The Pushkar Horse Fair",
+  description: "Each autumn, around the full moon of Kartik, the desert town of Pushkar near Ajmer holds a fair where horses, Marwaris among them, are shown and sold.",
 };
 
 /** A miniature's mount: a chestnut double rule, a thin gold rule inside it, on the parchment. */
@@ -44,6 +45,7 @@ export default function PushkarPage() {
   const t = pushkar.titlePlate;
   return (
     <div className="surface-paper">
+      <ChapterBreadcrumb path="/history/pushkar" />
       <header className="gutter relative pb-[clamp(3rem,7vh,5rem)] pt-[clamp(7rem,14vh,10rem)]">
         <ReelMark n={reelNo(pushkar.route)} />
         <Label className="mt-8">{pushkar.label}</Label>

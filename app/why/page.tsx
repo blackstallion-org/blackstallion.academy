@@ -6,8 +6,8 @@ import { ReplayHeadline } from "@/components/motion/ReplayHeadline";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/why" },
-  title: "Crisis & Cure",
-  description: "Screens fold a child's spine and scatter attention. A partner of several hundred kilograms asks for presence, poise and a quiet mind.",
+  title: "Why Horse Riding for Kids",
+  description: "Screens fold a child's spine and scatter attention. Riding a horse asks for presence, posture and a quiet mind. Why horse riding is good for children.",
 };
 
 export default function WhyPage() {

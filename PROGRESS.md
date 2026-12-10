@@ -49,6 +49,36 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - [ ] **Payments** (`/pay`, Razorpay) and the parent app.
 - [ ] **Commissioned photography** replaces every placeholder one-for-one.
 
+## Session 9 Dec 2026 · SEO and Google indexing (branch `claude/brave-mccarthy-ftd7mc`)
+
+- **Causes found:** production robots blocked all crawlers, and canonicals pointed at the bare domain, which redirects to www.
+- **Indexing:**
+  - One origin, `https://www.blackstallion.academy` (`lib/seo/site.ts`).
+  - `indexingAllowed()` is true on Vercel production only. `vercel.app` hosts send noindex.
+  - Private routes are disallowed and noindexed.
+  - The proxy's redirects and the API and auth routes send `X-Robots-Tag`.
+- **Sitemap:**
+  - Moved to www.
+  - `/register` and `/site-index` added; `/motion-lab` removed.
+  - Journal posts carry their dates.
+- **Page metadata:**
+  - Search-led titles (≤ 60 characters with the suffix) and descriptions (100–160 characters) on every public page.
+  - Root title: "Black Stallion Academy of Horsemanship · Horse Riding India". It is told apart from a Kochi school of a similar name.
+- **Structured data:**
+  - `components/seo/JsonLd.tsx` and `lib/seo/schema.ts`.
+  - WebSite on every page; EducationalOrganization on `/`.
+  - Breadcrumbs on history, story, journal, school and tournament pages; Article on journal posts.
+  - No phone, address, reviews or invented dates.
+- **Crawlable links and app icons:**
+  - `/site-index` lists every public page, built from `site.ts`, and is linked in the footer small print.
+  - `app/manifest.ts` and `public/icons/icon-192.png` / `icon-512.png`.
+- **Crawlers and headings:**
+  - Crawlers skip the intro film and loader (`lib/opening/crawler.ts`).
+  - `/anatomy` now has one `<h1>`: Headline gained a `headingLevel` prop.
+- **Tests and docs:**
+  - `tests/seo.test.mjs`; `scripts/seo-check.mjs`, run in e2e and against any host with `--base`.
+  - `docs/SEO.md` covers how indexing works, the keyword strategy and the owner's steps. LAUNCH_DAY step 11 rewritten; env docs updated.
+
 ## Session 8 Dec 2026 · Lane 5: website launch readiness (branch `lane/5-website`)
 
 - Draft legal pages `/terms`, `/refunds`, `/safeguarding` with the "Draft, waiting for legal review." banner (`lib/content/legal.ts`,

@@ -3,8 +3,8 @@ import Link from "next/link";
 import { entity } from "@/lib/content/site";
 
 export const metadata: Metadata = {
-  title: "Privacy notice",
-  description: "How The Black Stallion Academy of Horsemanship handles the details you send through this website.",
+  title: "Privacy Notice",
+  description: "How The Black Stallion Academy of Horsemanship handles the details you send through this website, how long it keeps them and whom to write to.",
   alternates: { canonical: "/privacy" },
 };
 

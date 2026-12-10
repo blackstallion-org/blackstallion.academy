@@ -324,6 +324,8 @@ export const legalNav: NavMenuLink[] = links([
   { label: "Refunds", href: "/refunds" },
   { label: "Safeguarding", href: "/safeguarding" },
   { label: "Film credits", href: "/worlds/credits" },
+  // 9 Dec 2026 (SEO pass): the plain index of every public page, so each one has a link a search engine can follow
+  { label: "Site index", href: "/site-index" },
 ]);
 
 /** Application screens (the staff console, its sign-in, and the dev preview of its overview): no public nav or footer. */
@@ -334,3 +336,36 @@ export const hidesFooter = (pathname: string) => isConsolePath(pathname) || path
 
 /** The crest files. `?v=` is bumped whenever the artwork changes: `/brand/*` is cached by browsers for a day, so a new file at the old address would not show. */
 export const LOGO = { sm: "/brand/bsah-logo-sm.webp?v=4", lg: "/brand/bsah-logo.webp?v=4" } as const;
+
+/** Pages that are signed-in, behind a code, or test benches: never listed in the site index (they are noindex). */
+const NOT_INDEXED = ["/account", "/enroll", "/schools/access", "/schools/mou", "/schools/apply", "/partners/apply", "/careers/apply", "/sovereign", "/login", "/stills", "/worlds/credits", "/site-index", "/motion-lab"];
+const indexable = (href: string) => !NOT_INDEXED.some((p) => href === p || href.startsWith(`${p}/`));
+
+export type SiteIndexSection = { heading: string; links: { href: string; title: string; n?: number }[] };
+
+/**
+ * The /site-index page (SEO pass, 9 Dec 2026): every public page as a plain link, built from the same lists as every menu,
+ * so titles match the Chapters drawer and the footer. Act by act (each chapter followed by the pages merged into it), then the
+ * pages that sit in the menus outside the chapters, then the small print.
+ */
+export function siteIndexSections(): SiteIndexSection[] {
+  const seen = new Set<string>();
+  const take = (href: string, title: string, n?: number) => {
+    if (seen.has(href) || !indexable(href)) return [];
+    seen.add(href);
+    return [{ href, title, n }];
+  };
+  const byAct = (Object.keys(acts) as Act[]).map((act) => ({
+    heading: `Act ${acts[act].numeral} · ${acts[act].name}`,
+    links: reels
+      .filter((r) => r.act === act)
+      .sort((a, b) => a.n - b.n)
+      .flatMap((r) => [...take(r.href, r.title, r.n), ...subpages.filter((p) => p.chapter === r.href).flatMap((p) => take(p.href, p.title))]),
+  }));
+  const more = navMenus
+    .flatMap((m) => m.columns.flatMap((c) => c.links))
+    .flatMap((l) => take(l.href, l.label))
+    .concat(take("/vote", "Bring BSAH to your school"));
+  const small = legalNav.flatMap((l) => take(l.href, l.label));
+  return [...byAct, { heading: "More of the academy", links: more }, { heading: "Small print", links: small }];
+}

@@ -1,3 +1,4 @@
+import { ChapterBreadcrumb } from "@/components/seo/ChapterBreadcrumb";
 import type { Metadata } from "next";
 import { AlexanderExhibition } from "@/components/sections/story/AlexanderExhibition";
 import { alexander } from "@/lib/content/history/alexander";
@@ -9,13 +10,14 @@ import { covenants } from "@/lib/content/history/covenants";
 /** Chapter 05 · Icons of Valour (since 29 Nov 2026): Alexander and Bucephalus as a twelve-room mosaic exhibition. */
 export const metadata: Metadata = {
   alternates: { canonical: exhibition.route },
-  title: exhibition.title,
-  description: exhibition.description,
+  title: "Alexander & Bucephalus",
+  description: "Alexander the Great and his horse Bucephalus in twelve mosaic rooms, from Macedon to the city named for the horse on the Hydaspes, told from Plutarch.",
 };
 
 export default function Page() {
   return (
     <>
+      <ChapterBreadcrumb path="/story/alexander-bucephalus" />
       <AlexanderExhibition
         reel={{ n: reelNo("/story/alexander-bucephalus"), act: "legend" }}
         intro={exhibition}

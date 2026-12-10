@@ -10,8 +10,8 @@ import { HubMap } from "@/components/sections/schools/SchoolScenes";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/tournaments" },
-  title: "The Circuit",
-  description: "The STPCI interscholastic circuit: the School Tent Pegging Council of India, the inaugural qualifying disciplines and fixtures, the Zone 01 hubs, the art of tent pegging and the Governor's Laurels.",
+  title: "Tent Pegging Circuit",
+  description: "The interschool tent pegging circuit for India's schools: the STPCI, the qualifying disciplines and fixtures, and the art of tent pegging on horseback.",
 };
 
 /**
