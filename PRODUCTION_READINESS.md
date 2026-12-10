@@ -6,6 +6,31 @@ nothing is claimed live that was not observed. No credential appears in this fil
 Status words: **Complete** (works in the intended environment, evidence below) · **Partial** · **Blocked** (needs an
 external account or approval) · **Deferred** (excluded from launch scope by instruction) · **Not started**.
 
+## Current state, 9 December 2026 (read this first)
+
+Sections 1 to 3, 5 and 6 below are a **24 October 2026 snapshot kept as history**; some of their statements are now false and are corrected
+here. Only this section, §0 (5 Dec) and §4b/§4c (30 Nov, 8 Dec) are current. Each fact names the file that records it; "not verified" marks
+what this pass could not check (no contact with any hosted project was made).
+
+- **Live database (5 Dec 2026, recorded in `docs/security/SECURITY-AUDIT.md` §6 and §0 above):** `001200`, `001600`, `001800`, `001900`
+  and `002200` are on the live project, applied with the owner's approval; the 24 Oct line "hardening 001200 ... not applied" (§2, Database) is
+  history. `002300` (`supabase/live/migrations/20261205002300_rpc_execute_revoke.sql`) is prepared and **not applied**: it waits for the
+  production deployment and `SUPABASE_SECRET_KEY`. Not verified today: the present live state (re-run `scripts/security-live-probe.mjs`, read-only).
+- **Not on the live database (per §0 above):** `001300` (media library, `20261029001300_bsah_media_library.sql`), `001700` (motion lab),
+  `002000` (passport tokens) and `002100` (school votes). The 5 Dec rehearsal note in `docs/security/evidence/2026-12-05/baseline/sql-live.txt`
+  shows 001300 being rehearsed on the replica only. Until applied, `/gallery` does not load its feed, and `/p/<token>` and `/vote` use their fallbacks.
+- **Legal pages:** `/terms`, `/refunds` and `/safeguarding` are working drafts hidden behind `lib/content/legal-status.ts`
+  (`LEGAL_DRAFTS_PUBLISHED = false`): each route answers "not found" and the footer and sitemap omit them until counsel signs off and every
+  `[OWNER TO FILL: ...]` marker in `lib/content/legal.ts` is replaced. This supersedes the §4c line that says the pages are linked from the footer
+  with a visible draft banner. `tests/legal-pages.test.mjs` refuses `true` while a marker remains.
+- **Command Center:** `/admin/command` is in this branch (`app/admin/command/`, `lib/admin/command-center*.ts`). The app-side operations panels
+  need the database function `command_center_ops` (called G38 in the code, `lib/admin/command-center-server.ts`), which is **not applied**; until
+  it is, those panels read "not connected yet" and the website-side panels still show. Not verified: that the G38 function text exists in this repository (it was not found under `supabase/`).
+- **Payments:** online payment switches on when all three of `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` are set
+  (`lib/registration/razorpay.ts`, `lib/payments/core.ts`, start-up check in `lib/env.ts`); with fewer, the site says online payment is not switched on.
+  Not verified: that a merchant account exists or the keys are set in Vercel.
+- **Tests:** the counts in §0 (555) and §4c (570) are older; use the latest line in `PROGRESS.md`.
+
 ## 0. Security update, 5 December 2026 (newer than the sections below)
 
 Full security audit on branch `security/audit-2026-12-05` (details, tests and remaining risks: `docs/security/SECURITY-AUDIT.md` §0).
@@ -25,7 +50,7 @@ Full security audit on branch `security/audit-2026-12-05` (details, tests and re
   staff account enrolling an authenticator at `/admin/mfa` (the database check applies per account once it has one). Then come the merge,
   `SUPABASE_SECRET_KEY` and `002300`. Also for the owner: leaked-password protection, branch protection, Turnstile, backups.
 
-## 1. Verdict
+## 1. Verdict (24 Oct 2026, history)
 
 - **Verified website readiness: 82.5 % (weighted, §3; 100 % is not claimed).** The score is flat against the previous
   audit (83 %) on purpose: deployment readiness went up (the branch is pushed, CI is green, previews run against the
@@ -43,18 +68,18 @@ Full security audit on branch `security/audit-2026-12-05` (details, tests and re
   private storage are implemented and tested; any signed-in user can still read camera links, microchips, revenue
   shares and all achievements (S7); no backups on the current plan; app deep links are not in the Auth allow-list yet.
 
-## 2. Where everything is
+## 2. Where everything is (24 Oct 2026, history)
 
 | Item | Value |
 | --- | --- |
 | Code | GitHub `blackstallion-org/blackstallion.academy` (public). Branch `session/2026-10-24-final-completion` is **pushed** (code head `561c8c8`, 84 commits). **Pull request #1 was merged into `main` on 24 Oct 2026 at 19:25 UTC** (merge commit `b76131b`, 889 files; document-only commits follow in a later pull request). `main` **has no branch protection** (the push token cannot set it; owner, `docs/DEPLOYMENT_RUNBOOK.md` §6). Rollback tag `checkpoint/pre-final-2026-10-23`. Earlier branch `session/2026-10-23-production-integration` also pushed |
 | CI | `.github/workflows/ci.yml` (`verify`, `database`, `e2e`) green on the code head for the push run and the pull-request run, on four earlier heads and on the merge commit `b76131b` on `main`; `.github/workflows/uptime.yml` waits for the repository variable `UPTIME_URL` (a production deployment now exists at `https://project-t9r95.vercel.app`; the variable is not set yet) |
 | Hosting | Vercel team `blackstallion` (**Hobby plan**: non-commercial use only, a commercial launch needs Pro), project `blackstallion-academy`, Git-connected, production branch `main`, eight environment variables for Production and Preview, functions pinned to Seoul (`icn1`). Deployment Protection is "Standard" (previews private, production domains public). Previews of `395216b` and `561c8c8` built and were checked. **Production of `b76131b` is live and public at `https://project-t9r95.vercel.app`** (the project's default domain; `blackstallion-academy.vercel.app` is not assigned to it) |
-| Database | Supabase `tgwadczrfbljnepoaqtb` (Free plan, Seoul; shared with the operations apps). Website layer and fixes F1/F2 live; hardening 001200 prepared, pre-flight clean, **not applied** |
+| Database | Supabase `tgwadczrfbljnepoaqtb` (Free plan, Seoul; shared with the operations apps). Website layer and fixes F1/F2 live; hardening 001200 prepared, pre-flight clean, **not applied** (24 Oct; **since applied**, see "Current state, 9 December 2026") |
 | Auth URLs | Redirect allow-list: `https://blackstallion-academy-*-blackstallion.vercel.app/**`, `https://blackstallion-academy.vercel.app/**`, `https://blackstallion.academy/**`. Site URL unchanged (`http://localhost:3000`, other apps). **The live address `https://project-t9r95.vercel.app/**` is not listed**, so a password-reset e-mail sent from it would fall back to the Site URL; add it (owner: Supabase → Authentication → URL Configuration) or give the project the `blackstallion-academy.vercel.app` name |
 | Docs | `docs/WEBSITE_HANDOVER.md` (start here), `docs/LAUNCH_INSTRUCTIONS.md`, `docs/BUSINESS_LEGAL_REVIEW.md`, `DATABASE_ARCHITECTURE.md`, `SECURITY_AUDIT.md`, `PERFORMANCE_REPORT.md`, `TEST_RESULTS.md`, `DEPLOYMENT_RUNBOOK.md`, `ENVIRONMENT_VARIABLES.md`, `MOBILE_BACKEND_CONTRACTS.md`, `ADMIN_CONSOLE.md`, `PERF_NOTES.md`, `IMPLEMENTATION_PROGRESS.md` (all under `docs/`) |
 
-## 3. Status by area
+## 3. Status by area (24 Oct 2026, history)
 
 Weights sum to 106 (payments carry 0 because they are outside the launch scope). The scores are judgments backed by
 the evidence column, not measurements; the weights are the earlier ones plus one new row (23).
@@ -146,7 +171,7 @@ redirect allow-list, and the effects integration (reviewed and fixed).
   authenticator, the legal text, the four waiting live migrations (001300, 001700, 002000, 002100, then 002300), search indexing, the
   uptime variable, branch protection, repository visibility.
 
-## 5. Blockers and approvals (exact asks in the final message)
+## 5. Blockers and approvals (24 Oct 2026, history) (exact asks in the final message)
 
 Type: **A** approval, **B** owner signs in or enters a secret personally, **C** business, legal or expert sign-off,
 **D** owner's machine or paid account.
@@ -175,7 +200,7 @@ Type: **A** approval, **B** owner signs in or enters a secret personally, **C** 
 | D3 | The original image for the `royal` hub thumbnail on `/schools` (the embedded copy is damaged) | D |
 | A11 | Supabase Pro ($25 per organisation per month, plus about $10 per month for each further active project in it; the owner buys it) and the media move: images, video, audio and 3D models into Supabase Storage. Approved in principle on 24 Oct 2026 ("Move all to Supabase after upgrading"). **Built and tested 25 Oct 2026, switched off, on the branch `feat/media-on-supabase` (not yet in `main`)**: (0) the branch is pushed and merged into `main` (needs a GitHub write path; the merge is the owner's approval), then the owner (1) upgrades the plan, (2) runs `output/media-upload/upload-media.command` on the Mac, (3) sets `NEXT_PUBLIC_MEDIA_BASE_URL` in Vercel and redeploys; undo = remove the variable and redeploy. Steps and costs: `docs/MEDIA_HOSTING.md` | A (cost) + D |
 
-## 6. Not done on purpose
+## 6. Not done on purpose (24 Oct 2026, history)
 
 - Mobile apps, Field Ops app, standalone Command Center (out of scope).
 - The HTML prototypes "The Art of the Peg" and "One Conversation. Two Bodies" were integrated by the effects session as

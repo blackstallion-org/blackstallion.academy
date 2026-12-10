@@ -49,6 +49,12 @@ Single source of truth: `docs/BLUEPRINT.md`. Each session ends with lint, typech
 - [ ] **Payments** (`/pay`, Razorpay) and the parent app.
 - [ ] **Commissioned photography** replaces every placeholder one-for-one.
 
+## Session 9 Dec 2026 · Website polish (branch `finish/20261209`)
+
+- [x] **Fonts:** Plus Jakarta Sans italic split out of the preloaded font so it is not preloaded on every page (`lib/fonts.ts`, `tests/fonts-preload.test.mjs`). Effect on load time not measured.
+- [x] **Leftover strings:** the unused "Placeholder image." caption removed and the phrase banned in `tests/public-labels.test.mjs`. "Coming soon" for Stallion Black Coffee (`lib/content/academy.ts`, shown on `/about`) is kept: Blueprint (docs/BLUEPRINT.md line 1143) prescribes it and it is true.
+- [x] **Stale documents:** "Current state, 9 December 2026" sections added to `PRODUCTION_READINESS.md` and `supabase/live/README.md`; older sections marked as history.
+
 ## Session 8 Dec 2026 · Lane 5: website launch readiness (branch `lane/5-website`)
 
 - Draft legal pages `/terms`, `/refunds`, `/safeguarding` with the "Draft, waiting for legal review." banner (`lib/content/legal.ts`,
