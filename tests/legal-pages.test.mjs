@@ -21,12 +21,29 @@ test("each draft legal page has a route that renders the shared draft layout", a
   assert.equal(legal.LEGAL_DRAFT_NOTICE, "Draft, waiting for legal review.");
 });
 
-test("the footer small print and the sitemap list all three pages once", async () => {
-  const sitemap = await read("app/sitemap.ts");
+const status = await loadTs("lib/content/legal-status.ts");
+
+test("drafts are not public: off by default, hidden routes, and never published while a marker remains", async () => {
+  const text = legal.legalPages.flatMap((p) => p.sections.flatMap((s) => s.p)).join("\n");
+  const markers = (text.match(/\[OWNER TO FILL:/g) ?? []).length;
+  // The owner's rule (1 Dec 2026): visitors never see editorial or production notes. A marker is one.
+  assert.ok(!(status.LEGAL_DRAFTS_PUBLISHED && markers > 0), `LEGAL_DRAFTS_PUBLISHED is true while ${markers} "[OWNER TO FILL" markers remain`);
+  assert.deepEqual([...status.LEGAL_DRAFT_PATHS], legal.legalPages.map((p) => p.path));
   for (const page of legal.legalPages) {
-    assert.equal(site.legalNav.filter((l) => l.href === page.path).length, 1, `${page.path} in the footer once`);
-    assert.ok(sitemap.includes(`"${page.path}"`), `${page.path} in the sitemap`);
+    const src = await read(`app${page.path}/page.tsx`);
+    assert.match(src, /if \(!LEGAL_DRAFTS_PUBLISHED\) notFound\(\);/, `${page.path} answers "not found" until the drafts are published`);
+    assert.match(src, /LEGAL_DRAFTS_PUBLISHED \? \{\} : \{ robots: \{ index: false, follow: false \} \}/, `${page.path} is not indexed as a draft`);
   }
+});
+
+test("the footer small print and the sitemap list the pages once when published, and not at all before", async () => {
+  const sitemap = await read("app/sitemap.ts");
+  const expected = status.LEGAL_DRAFTS_PUBLISHED ? 1 : 0;
+  for (const page of legal.legalPages) {
+    assert.equal(site.legalNav.filter((l) => l.href === page.path).length, expected, `${page.path} in the footer ${expected} time(s)`);
+    assert.ok(!sitemap.includes(`"${page.path}"`), `${page.path} is not hard-coded in the sitemap`);
+  }
+  assert.match(sitemap, /\.\.\.\(LEGAL_DRAFTS_PUBLISHED \? LEGAL_DRAFT_PATHS : \[\]\)/, "the sitemap follows the publication switch");
 });
 
 test("missing facts are left for the owner, not invented", () => {

@@ -1,3 +1,4 @@
+import { LEGAL_DRAFTS_PUBLISHED } from "./legal-status";
 import type { MediaKey } from "./media";
 
 /**
@@ -320,9 +321,14 @@ export const legalNav: NavMenuLink[] = links([
   introFilmEntry,
   { label: "About", href: "/about" },
   { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
-  { label: "Refunds", href: "/refunds" },
-  { label: "Safeguarding", href: "/safeguarding" },
+  // Draft legal pages: listed only once counsel has signed them off (lib/content/legal-status.ts).
+  ...(LEGAL_DRAFTS_PUBLISHED
+    ? [
+        { label: "Terms", href: "/terms" },
+        { label: "Refunds", href: "/refunds" },
+        { label: "Safeguarding", href: "/safeguarding" },
+      ]
+    : []),
   { label: "Film credits", href: "/worlds/credits" },
   // 9 Dec 2026 (SEO pass): the plain index of every public page, so each one has a link a search engine can follow
   { label: "Site index", href: "/site-index" },
