@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useRef, useState, type ReactNode } from "react";
 import { ModelBoundary } from "@/components/three/ModelBoundary";
 import { CRAWLER_UA_PATTERN } from "@/lib/opening/crawler";
+import { saveDataMode } from "@/lib/motion/save-data";
 import { useReducedMotion } from "@/lib/motion/reduced";
 import { useNearViewport, useOnScreen } from "@/lib/motion/use-near-viewport";
 import { cn } from "@/lib/utils";
@@ -47,11 +48,14 @@ export function ModelPlate({ src, label, fallback, mode = "turn", yaw = 0, swing
   // they get the fallback picture, which is what the frame shows before the model loads (SEO pass, 10 Dec 2026). `near` is
   // false on the server and on the first client render, so this never changes the hydrated markup.
   const crawler = typeof navigator !== "undefined" && new RegExp(CRAWLER_UA_PATTERN, "i").test(navigator.userAgent);
+  // Lite mode (13 Dec 2026: Data Saver, a 2G or 3G link, or 2 GB of memory or less) keeps the same still picture: the model and its
+  // WebGL runtime are the heaviest thing on the page for a weak Android phone.
+  const lite = saveDataMode();
 
   return (
     <div ref={ref} role="img" aria-label={label} className={cn("relative isolate overflow-hidden", className)}>
       <div className={cn("absolute inset-0 transition-opacity duration-700", ready && !failed ? "opacity-0" : "opacity-100")}>{fallback}</div>
-      {near && !failed && !crawler && (
+      {near && !failed && !crawler && !lite && (
         <ModelBoundary onFailure={() => setFailed(true)}>
           <ModelPlateCanvas
             src={src}

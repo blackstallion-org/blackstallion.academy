@@ -7,6 +7,9 @@ import { useReducedMotion } from "@/lib/motion/reduced";
 import { saveDataMode } from "@/lib/motion/save-data";
 
 const SRC = asset("/video/command-scrub.mp4");
+/** 13 Dec 2026 (owner: faster on Android): a 640 px copy, every frame still a keyframe, for screens under 768 px (1.2 MB, not 5.7 MB). */
+const SRC_SM = asset("/video/command-scrub-sm.mp4");
+const PHONE_QUERY = "(max-width: 767px)";
 const POSTER = asset("/media/command-scrub-poster.webp");
 
 /** Where the heads rest: the middle frame, looking at the camera. */
@@ -171,13 +174,17 @@ export function CursorScrubVideo({ className, objectPosition = "50% 50%", fit = 
     // The whole film is downloaded once and played from memory, so every seek lands on data that is already here. Streaming
     // it made seeks into parts not yet downloaded stall (the heads froze, and only a reload with the file cached fixed it).
     // Interaction waits for the metadata (the duration) of the in-memory copy.
-    // The guide also appears far down the home page and on /contact (30 Nov 2026), so the film (about 5.6 MB) is only fetched
+    // The guide also appears far down the home page and on /contact (30 Nov 2026), so the film (5.7 MB; 1.2 MB on phones) is only fetched
     // once the stage comes within a screen or so of the viewport; until then the poster (the middle frame) is all that loads.
     video.pause();
     let objectUrl = "";
     const ctrl = new AbortController();
+    const src = window.matchMedia(PHONE_QUERY).matches ? SRC_SM : SRC;
+    let started = false;
     const load = () => {
-      fetch(SRC, { signal: ctrl.signal })
+      if (started) return;
+      started = true;
+      fetch(src, { signal: ctrl.signal })
         .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
         .then((blob) => {
           if (disposed) return;
@@ -191,12 +198,18 @@ export function CursorScrubVideo({ className, objectPosition = "50% 50%", fit = 
           if (disposed) return;
           video.addEventListener("loadedmetadata", enable, { once: true });
           video.preload = "auto";
-          video.src = SRC;
+          video.src = src;
           video.load();
         });
     };
     let observer: IntersectionObserver | undefined;
-    if (typeof IntersectionObserver === "undefined") load();
+    // Touch screens (13 Dec 2026): the heads only turn when a finger drags across the section, so the film waits for the first
+    // touch there; until then the poster (the middle frame, the resting pose) is all that loads.
+    const area = stage.closest("section") ?? stage;
+    const onFirstTouch = (e: PointerEvent) => { if (e.pointerType === "touch") { area.removeEventListener("pointerdown", onFirstTouch as EventListener); load(); } };
+    if (window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(any-pointer: fine)").matches) {
+      area.addEventListener("pointerdown", onFirstTouch as EventListener);
+    } else if (typeof IntersectionObserver === "undefined") load();
     else {
       observer = new IntersectionObserver(
         (entries) => {
@@ -211,6 +224,7 @@ export function CursorScrubVideo({ className, objectPosition = "50% 50%", fit = 
     return () => {
       disposed = true;
       observer?.disconnect();
+      area.removeEventListener("pointerdown", onFirstTouch as EventListener);
       ctrl.abort();
       video.removeEventListener("loadedmetadata", enable);
       detach?.();

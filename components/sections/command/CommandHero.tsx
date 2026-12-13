@@ -33,7 +33,7 @@ export function CommandHero() {
       {/* The film, whole and uncropped, starting below the fixed bar (the bar never sits over the guide's head). Phones: under the
           words at its 16:9. Desktop: the full picture fitted to the space under the bar, anchored to the bottom and shifted right;
           its left edge fades into the same cream that carries the words. */}
-      <div className="relative mt-4 aspect-video w-full lg:absolute lg:bottom-0 lg:left-[14%] lg:right-[-2%] lg:top-[clamp(5.5rem,9vh,7.5rem)] lg:mt-0 lg:aspect-auto [mask-image:linear-gradient(to_bottom,transparent,#000_24%)] lg:[mask-image:linear-gradient(to_right,transparent,#000_16%)]">
+      <div className="relative mt-4 aspect-video w-full lg:absolute lg:bottom-0 lg:left-[14%] lg:right-[-2%] lg:top-[clamp(5.5rem,9vh,7.5rem)] lg:mt-0 lg:aspect-auto [mask-image:linear-gradient(to_bottom,transparent,#000_6%)] lg:[mask-image:linear-gradient(to_right,transparent,#000_16%)]">
         <CursorScrubVideo className="absolute inset-0" fit="contain" objectPosition="72% 100%" />
       </div>
     </section>

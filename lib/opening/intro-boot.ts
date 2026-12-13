@@ -1,4 +1,5 @@
 import { crawlerTest } from "./crawler";
+import { liteTest } from "@/lib/motion/save-data";
 
 /** sessionStorage key meaning "this visit has seen the intro film to its end (or skipped it)". Any old localStorage copy is cleared on load; ?intro plays it again. */
 export const INTRO_SEEN_KEY = "bsah-intro-seen";
@@ -13,7 +14,7 @@ export function markIntroSeen(): void {
  * Runs in <head> before first paint (app/layout.tsx), ahead of the first-visit loader's own script. On a visitor's first visit to the
  * home page (never seen the intro this session: no INTRO_SEEN_KEY in sessionStorage) it marks <html data-bsah-intro="1"> and hides the page (the intro
  * film is laid over it), and marks the loader as already seen so the running horse does not play in front of the film. It leaves
- * everything alone when the visitor asks for reduced motion, has data saver on or a very slow connection, or adds ?nointro (?intro
+ * everything alone when the visitor asks for reduced motion, has data saver on, a slow (2G or 3G) connection or a low-memory phone (lite mode, lib/motion/save-data.ts), or adds ?nointro (?intro
  * plays it again). The component that plays the film moves the marker to "reveal" when the film starts to fade (the page then shows
  * beneath it) and removes it when the film cannot play (it fails to load in time or errors) or has gone. Completion is stored by markIntroSeen(), not here,
  * so a visit that is closed halfway through plays again next time.
@@ -26,7 +27,7 @@ export function buildIntroBootScript(): string {
     `if(/[?&]intro(=|&|$)/.test(q)){try{if(L)L.removeItem(K)}catch(e){}s.removeItem(K)}`,
     `try{if(L)L.removeItem(K)}catch(e){}var seen=!!s.getItem(K);`,
     `var c=navigator.connection||{};`,
-    `if(location.pathname==="/"&&!seen&&q.indexOf("nointro")===-1&&q.indexOf("noload")===-1&&!${crawlerTest}&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!c.saveData&&!/(^|-)(slow-)?2g$/.test(c.effectiveType||"")){`,
+    `if(location.pathname==="/"&&!seen&&q.indexOf("nointro")===-1&&q.indexOf("noload")===-1&&!${crawlerTest}&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!c.saveData&&!/(^|-)(slow-)?2g$/.test(c.effectiveType||"")&&!${liteTest}){`,
     `s.setItem("bsah-loaded","1");d.dataset.bsahIntro="1";`,
     `var t=document.createElement("style");t.textContent="html[data-bsah-intro=\\"1\\"]{background:#000}html[data-bsah-intro=\\"1\\"] body{visibility:hidden}";document.head.appendChild(t);`,
     // failsafe: if the film's code has not started within 20 s (a failed script, a blocked chunk), the page is shown, and anything

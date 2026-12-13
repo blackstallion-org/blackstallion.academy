@@ -1,5 +1,6 @@
 "use client";
 
+import { saveDataMode } from "@/lib/motion/save-data";
 import { useEffect, useRef, type ComponentPropsWithoutRef, type ElementType, type FC, type ReactNode, type Ref } from "react";
 import { whenNearViewport } from "@/lib/motion/near-viewport";
 import { cn } from "@/lib/utils";
@@ -82,7 +83,8 @@ export function BrassBorder<T extends ElementType = "button">({ as, children, cl
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (!glow) return;
+    // Lite mode (13 Dec 2026): the border stays; the travelling light, an always-on canvas, is left out on weak phones.
+    if (!glow || saveDataMode()) return;
     const root = rootRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");

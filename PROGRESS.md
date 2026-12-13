@@ -2646,3 +2646,49 @@ progress in another session. Not tested: Safari and a real phone.
     `scripts/security-bundle-scan.mjs` (CI) and `scripts/security-live-probe.mjs` (read-only, output kept out of the repo).
   - `npm test` 555/555, SQL 235/640/683, lint 0 errors, types, build, bundle scan clean, `npm audit` 0. Screenshots at 390 and 1440 of
     `/science`, `/command` and `/admin/login`; reduced motion and focus checked. Report: `docs/security/SECURITY-AUDIT.md` §0.
+
+## Session 13 Dec 2026 · The cowboy picture shown whole; faster on slow and low-memory Android phones
+
+Prompted by a visitor's comment the owner forwarded ("it will be awesome if the image is completely visible") and the owner's ask to make the site faster on Android phones.
+
+- **The Command's guide (the cowboy and his horse) is never cropped.**
+  - **The cause:** the home-page box was 16:9 with a `max-height` cap, and the film filled it with `cover`. A short laptop window (1366 × about 650) lost the heads, and phones (a square box) lost the tail and the barrel. A dark fade also sat over the boots.
+  - **The fix:**
+    - The box is always exactly 16:9 and narrows through its width.
+    - The film is fitted with `contain`.
+    - It sits on a band of its own painted backdrop, with 4% soft side edges.
+    - The fade is gone.
+  - The same rule applies on /contact. /command's phone fade is narrowed from 24% to 6% so it no longer touches the hat.
+  - **Checked in a browser** (home, /command, /contact at 390×844, 1366×650 and 1440×900, light and dark): the drawn film equals its box every time, nothing cropped.
+  - **Guard:** `tests/command-guide.test.mjs`.
+- **Lite mode** (owner's decision, 13 Dec 2026).
+  - **Who:** Data Saver, a 2G or 3G link, or 2 GB of memory or less. Chrome on Android reports these; Safari and Firefox report nothing and are unchanged.
+  - **What it does:**
+    - Skips the loader and the intro film, so the page shows as soon as it draws.
+    - Keeps films on their posters.
+    - Keeps the still medal instead of the WebGL model.
+    - Leaves out the gold button light.
+  - **Code:** the rule is `isLiteDevice` and `liteTest` in `lib/motion/save-data.ts`, used by both head scripts (`lib/opening/boot.ts`, `intro-boot.ts`). The flag is `<html data-lite>`.
+  - **Guard:** `tests/lite-mode.test.mjs`.
+- **Cowboy film on phones:**
+  - A 640 px copy, every frame still a keyframe (`public/video/command-scrub-sm.mp4`): 1.2 MB instead of 5.7 MB.
+  - Fetched only on the first touch inside the section; until then only the 46 KB poster loads.
+- **Measured** with `scripts/measure-mobile.mjs`: Pixel 7 profile, 1.6 Mbit/s, 4× slower CPU, lab numbers.
+  - The script now reports "shown", the time the visitor can see the page, and takes `--lite`, which emulates 2 GB of memory.
+
+  | Page | Shown, before → lite | Bytes before scrolling, before → lite | Script, before → lite | Blocking time, before → lite |
+  |---|---|---|---|---|
+  | `/` | 4.7 s → **2.1 s** | 2.7 MB → **1.3 MB** (the opening film is skipped) | 420 → 420 KB | 0.15 → 0.06 s |
+  | `/parents` | 5.0 s → **2.2 s** | 1.26 MB, same | same | 0.17 → 0.10 s |
+  | `/contact` | 4.9 s → **2.2 s** | 1.04 MB, same | same | 0.07 → 0.08 s |
+  | `/schools` | 4.8 s → **2.1 s** | 1.28 MB, same | same | 0.21 → 0.30 s |
+  | `/tournaments` | 5.8 s → **2.2 s** | 2.8 → **2.45 MB** | 954 → **685 KB** | 2.8 → **0.29 s** |
+
+  - Fast phones and computers: unchanged within noise (shown 4.7–5.8 s, the approved opening).
+  - The /schools hero is a map drawn by script, so it stays dark until the script arrives either way.
+- **Not done:**
+  - Fonts: `next/font` preloads a whole family, so dropping one 30 KB italic file would mean splitting the label font.
+  - /schools 3D on tap: the 3D campus (`CampusExperience`) is no longer on any page, so there was nothing to change.
+- **Checks:** lint 0 errors, typecheck, `npm test` 589/589, build, e2e 30/30.
+  - A phone fetches no cowboy film until touched, then the small copy. Desktop keeps the full film.
+  - Real Android and iPhone checks remain (`docs/MOBILE_AUDIT_2026-12-04.md`, end).
