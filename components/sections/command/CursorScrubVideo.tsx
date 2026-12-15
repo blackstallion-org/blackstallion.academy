@@ -224,7 +224,7 @@ export function CursorScrubVideo({ className, objectPosition = "50% 50%", fit = 
       role="img"
       aria-label="The academy's guide, a cowboy leaning on a barrel beside his horse. Their heads turn to follow your cursor."
       data-scrub-ready={ready ? "true" : "false"}
-      className={cn("pointer-events-none relative overflow-hidden bg-[#e8c1a5]", className)}
+      className={cn("pointer-events-none relative overflow-hidden bg-guide-cream", className)}
     >
       <video
         ref={videoRef}

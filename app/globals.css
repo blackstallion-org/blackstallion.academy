@@ -48,6 +48,8 @@
   --color-leather: #493126;
   --color-charcoal: #171513;
   --color-antique: #c9a66b;
+  /* The /command guide film's own backdrop cream (sampled from its edges). Fixed: the clip does not change with the tone. */
+  --color-guide-cream: #e8c1a5;
   /* Swiss-editorial gallery pair (31 Oct 2026, owner's reference): off-white paper and black ink. */
   --color-paper: #f5f5f2;
   --color-ink: #111110;
@@ -2353,6 +2355,18 @@ html[data-theme="dark"] :is(.bg-parch, .bg-paper) { background-color: var(--colo
 html[data-theme="dark"] .bg-ivory { background-color: var(--color-night); }
 /* Documents (MOU, passport, certificates) stay paper in both themes. */
 html[data-theme="dark"] .parchment { --color-ink: #241a13; }
+/* The /command hero sits on the guide film's own cream in both themes, so its type keeps the light-scope inks (15 Dec 2026: in the
+   dark theme the headline and body were light on cream). Declared after the dark block and one class more specific than it. */
+html[data-theme="dark"] .guide-light {
+  --color-brass: #7b5636;
+  --color-gold: #78472f;
+  --color-line: rgb(120 71 47 / 0.24);
+  --color-bone: #30251e;
+  --color-sand: #4d3c30;
+  --color-dust: #6f5b4b;
+  color: var(--color-bone);
+  color-scheme: light;
+}
 /* Brief colour cross-fade when the visitor switches theme (not on first paint, not under reduced motion). */
 html.theme-switching, html.theme-switching * {
   transition: background-color .35s ease, color .35s ease, border-color .35s ease !important;
