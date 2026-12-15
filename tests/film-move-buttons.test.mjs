@@ -24,7 +24,7 @@ test("the gold travelling light is for the main buttons only; secondary buttons 
   assert.match(border, /light = "--color-gold"/);
   assert.match(border, /glow = true/, "the light is on by default");
   assert.match(border, /\{glow && \(\s*<canvas/, "no canvas without the light");
-  assert.match(border, /if \(!glow\) return;/, "no observers or animation loop without the light");
+  assert.match(border, /if \(!glow \|\| saveDataMode\(\)\) return;/, "no observers or animation loop without the light, or in lite mode (weak phones)");
 
   const marks = read("components/film/Marks.tsx");
   const cta = marks.slice(marks.indexOf("export function Cta"), marks.indexOf("export function Arrow"));

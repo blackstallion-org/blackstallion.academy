@@ -18,7 +18,7 @@ export function CommandExperience({ guide = false }: { guide?: boolean }) {
         <p className={styles.eyebrow}>The desk</p>
         {guide ? (
           <div className={styles.guide}>
-            <CursorScrubVideo className="absolute inset-0" fit="cover" objectPosition="50% 100%" />
+            <CursorScrubVideo className="absolute inset-0" fit="contain" objectPosition="50% 50%" />
           </div>
         ) : null}
         <div className={styles.workspace}>
@@ -36,7 +36,7 @@ export function CommandTeaser() {
       {/* 30 Nov 2026 (owner): the Command's guide, the cowboy and his horse from /command, is the signature of every Command
           terminal, so he replaces the pasture still here. Moving the cursor across the section turns their heads. */}
       <div className={styles.teaserHero}>
-        <CursorScrubVideo className="absolute inset-0" fit="cover" objectPosition="55% 100%" />
+        <CursorScrubVideo className="absolute inset-0" fit="contain" objectPosition="50% 50%" />
       </div>
     </figure>
     <div className={styles.teaserIntro}>

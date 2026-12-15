@@ -81,3 +81,21 @@ On one iPhone (Safari) and one Android phone (Chrome), on mobile data, not Wi-Fi
 5. /schools: the map and the 3D campus respond to touch without freezing.
 6. The footer: every link is easy to tap with a thumb.
 7. Scan a printed passport QR: the page opens within about two seconds.
+
+## Addendum, 13 Dec 2026: lite mode and the cowboy film
+Candidate 1 (the loader covering the page) is now done for slow and weak phones, by the owner's decision of 13 Dec 2026.
+- **Lite mode:** Data Saver, 2G or 3G, or 2 GB of memory or less.
+  - It skips the loader and the intro film.
+  - It also covers candidate 5 for those phones: posters instead of films, the still medal instead of WebGL, no button light.
+- **Measured** on the same profile as above, as the time the page is visible, before → lite:
+  - `/` 4.7 → 2.1 s
+  - `/parents` 5.0 → 2.2 s
+  - `/contact` 4.9 → 2.2 s
+  - `/schools` 4.8 → 2.1 s
+  - `/tournaments` 5.8 → 2.2 s, with script 954 → 685 KB and blocking time 2.8 → 0.29 s
+- **Cowboy film:** the Command's guide film has a 1.2 MB phone copy (the full one is 5.7 MB), fetched on the first touch.
+- **Still open:**
+  - Candidate 2: a lighter phone cut of the opening film for fast phones.
+  - Candidate 3: fonts.
+  - Candidate 4 no longer applies: the 3D campus is off /schools.
+- **Real-device check to add:** on an Android phone with Data Saver on, the home page appears at once, with no running horse and no film.
