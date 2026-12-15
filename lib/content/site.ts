@@ -321,6 +321,7 @@ export const legalNav: NavMenuLink[] = links([
   introFilmEntry,
   { label: "About", href: "/about" },
   { label: "Privacy", href: "/privacy" },
+  { label: "Delete account", href: "/delete-account" },
   // Draft legal pages: listed only once counsel has signed them off (lib/content/legal-status.ts).
   ...(LEGAL_DRAFTS_PUBLISHED
     ? [
