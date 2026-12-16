@@ -3,7 +3,9 @@
 # run.sh tests each migration in its own staging order (with 001300 and 001700, and 001800 only after a layer rollback); the live
 # project has neither 001300 nor 001700, and gets 001600, 001800, 001900 and 002200 on top of 001000-001500. This runner builds
 # exactly that chain, applies each new file twice, runs its tests, rolls each back (twice) and re-applies it, so the live step
-# is rehearsed as it will happen. 002300 (EXECUTE revokes, applied only after the code deploy) is rehearsed at the end.
+# is rehearsed as it will happen. 002300 (EXECUTE revokes, applied only after the code deploy) is rehearsed after that.
+# Last, the app's step 1 (../app-delta/, applied to live by the owner's 16 Dec 2026 database window) on top of that final state,
+# and the website's final-state suites run against it. Steps 2-27 of the window are not modelled.
 # Throwaway Postgres only; never touches a real database.
 # usage: supabase/live/tests/run_as_applied.sh   (needs postgres 16+ binaries; set PG_BIN, e.g. /opt/homebrew/opt/postgresql@18/bin)
 set -euo pipefail
@@ -75,6 +77,20 @@ twice "$M/20261205002300_rpc_execute_revoke.sql";                   ph after "$H
 ph after "$HERE/95_security_hardening_tests.sql"
 run "$R/20261205002300_rpc_execute_revoke_rollback.sql"; run "$R/20261205002300_rpc_execute_revoke_rollback.sql"
 ph rolled-back "$HERE/96_rpc_execute_revoke_tests.sql"
+
+# ---- 16 Dec 2026: the owner's database window put 27 app steps on live, on top of everything above (002300 included).
+# Step 1, the app's field authorization delta, is copied byte-for-byte in ../app-delta/ (provenance in its README). Per the app's
+# 15 Dec rehearsal (not re-checked here) it is the only one of the 27 that changes an answer these suites expect. Steps 2-27 add
+# app-owned objects, are tested in the app's own repository and are not modelled here, so this is not a copy of live.
+# The state is reconstructed, not replayed: 002300 goes back in after the rollback cycles above, then step 1. 96 checks only
+# its own list of functions, not the ones step 1 creates. 78 is not re-run here: its fixtures cannot run twice (a second run adds another pending order for the same
+# application, which 001900's one-pending-order index refuses, with or without step 1).
+echo "live since 16 Dec 2026: 002300 in, then app step 1"
+run "$M/20261205002300_rpc_execute_revoke.sql"
+twice "$LIVE/app-delta/20261104001700_mobile_field_authorization.sql"; ph app-delta "$HERE/90_authenticated_read_tests.sql"
+echo "the website's other final-state suites still hold with app step 1"
+ph after "$HERE/95_security_hardening_tests.sql"; ph after "$HERE/96_rpc_execute_revoke_tests.sql"
+tst "$HERE/76_application_documents_storage_tests.sql"
 
 P=$(grep -c '^PASS' "$D/out.txt" || true); F=$(grep -c '^FAIL' "$D/out.txt" || true)
 echo "---- $P passed, $F failed"; [ "$F" = 0 ]

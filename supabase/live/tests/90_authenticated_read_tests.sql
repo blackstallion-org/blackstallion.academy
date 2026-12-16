@@ -1,7 +1,17 @@
--- Signed-in read hardening (20261117001800). Run twice by run.sh: once after the migration (:'phase' = 'after'), once after its
--- rollback (:'phase' = 'rolled-back'), where the old open reads must be back. THROWAWAY Postgres only.
+-- Signed-in read hardening (20261117001800). THROWAWAY Postgres only. :'phase' is one of:
+--   after        after the migration (run.sh and run_as_applied.sh)
+--   rolled-back  after its rollback, where the old open reads must be back
+--   app-delta    001800 plus the app's step 1 (../app-delta/), applied to live on 16 Dec 2026. Steps 2-27 of that window
+--                are not modelled. The same checks as 'after', except that a parent's stall camera link and an instructor's
+--                direct session-skill insert are refused (42501)
 select coalesce(max(n), 0) as start_n from t.results \gset
 select set_config('t.phase', :'phase', false);
+do $$
+begin
+  if current_setting('t.phase') not in ('after', 'rolled-back', 'app-delta') then
+    raise exception '90_authenticated_read_tests: unknown phase %', current_setting('t.phase');
+  end if;
+end $$;
 do $$
 declare
   hub uuid := '00000000-0000-0000-0000-0000000000e1';
@@ -12,7 +22,8 @@ declare
   coach uuid := '00000000-0000-0000-0000-0000000000b3';
   groom uuid := '00000000-0000-0000-0000-0000000000b4';
   admin uuid := '00000000-0000-0000-0000-0000000000a1';
-  after boolean := current_setting('t.phase') = 'after';
+  after boolean := current_setting('t.phase') in ('after', 'app-delta');
+  app_delta boolean := current_setting('t.phase') = 'app-delta';
   cadet uuid;
   sess uuid;
   skill uuid;
@@ -50,7 +61,12 @@ begin
     perform t.eq('S7 parent: own child''s achievement', t.scalar(parent, 'authenticated', 'select count(*) from public.achievements where id = ''00000000-0000-0000-0000-00000000ac01'''), '1');
     perform t.eq('S7 parent: own child''s session skills', t.scalar(parent, 'authenticated', 'select count(*) from public.session_skills where session_id = ''00000000-0000-0000-0000-00000000ad01'''), '1');
     perform t.eq('S7 parent: only the horse assigned to their child', t.scalar(parent, 'authenticated', 'select string_agg(name, '','') from public.equine_fleet'), 'Toofan');
-    perform t.eq('S7 parent: that horse''s stall camera', t.scalar(parent, 'authenticated', 'select stall_cctv_rtsp_url from public.equine_fleet'), 'rtsp://cam.test/1');
+    if app_delta then
+      -- app step 1 (S7a/b): camera links are service-role only, so the parent no longer reads one
+      perform t.eq('S7 parent: that horse''s stall camera link is refused (app step 1)', t.scalar(parent, 'authenticated', 'select stall_cctv_rtsp_url from public.equine_fleet'), 'ERR:42501');
+    else
+      perform t.eq('S7 parent: that horse''s stall camera', t.scalar(parent, 'authenticated', 'select stall_cctv_rtsp_url from public.equine_fleet'), 'rtsp://cam.test/1');
+    end if;
     -- hub staff see their hub only
     perform t.eq('S7 school admin: own hub''s achievements', t.scalar(school, 'authenticated', 'select count(*) from public.achievements where id = ''00000000-0000-0000-0000-00000000ac01'''), '1');
     perform t.eq('S7 instructor: own hub''s horse, not the other hub''s', t.scalar(coach, 'authenticated', 'select string_agg(name, '','') from public.equine_fleet where id::text like ''00000000-0000-0000-0000-00000000aa0%'''), 'Toofan');
@@ -64,8 +80,12 @@ begin
     perform t.eq('S7 anon: active horses still listed', t.scalar(null, 'anon', 'select count(*) from public.equine_fleet where id::text like ''00000000-0000-0000-0000-00000000aa0%'''), '2');
     perform t.eq('S7 anon: microchip still hidden (001200)', t.scalar(null, 'anon', 'select microchip_iso_id from public.equine_fleet limit 1'), 'ERR:42501');
     perform t.eq('S7 anon: achievements still refused (001200)', t.scalar(null, 'anon', 'select count(*) from public.achievements'), 'ERR:42501');
-    -- writes are not affected
-    perform t.eq('S7 instructor: can still add a session skill', t.dml(coach, 'authenticated', 'insert into public.session_skills (session_id, skill_id) select ''00000000-0000-0000-0000-00000000ad01'', id from public.skills where id = ''00000000-0000-0000-0000-00000000ab01'' on conflict do nothing'), 'OK:0');
+    -- writes: 001800 does not change them; app step 1 (W1) takes direct session-skill writes away (they go through field_* functions)
+    if app_delta then
+      perform t.eq('S7 instructor: a direct session-skill insert is refused (app step 1)', t.dml(coach, 'authenticated', 'insert into public.session_skills (session_id, skill_id) select ''00000000-0000-0000-0000-00000000ad01'', id from public.skills where id = ''00000000-0000-0000-0000-00000000ab01'' on conflict do nothing'), 'ERR:42501');
+    else
+      perform t.eq('S7 instructor: can still add a session skill', t.dml(coach, 'authenticated', 'insert into public.session_skills (session_id, skill_id) select ''00000000-0000-0000-0000-00000000ad01'', id from public.skills where id = ''00000000-0000-0000-0000-00000000ab01'' on conflict do nothing'), 'OK:0');
+    end if;
   else
     perform t.eq('S7 rollback: a stranger reads every achievement again', t.scalar(stranger, 'authenticated', 'select count(*) from public.achievements where id = ''00000000-0000-0000-0000-00000000ac01'''), '1');
     perform t.eq('S7 rollback: a stranger reads every horse again', t.scalar(stranger, 'authenticated', 'select count(*) from public.equine_fleet where id::text like ''00000000-0000-0000-0000-00000000aa0%'''), '2');
