@@ -79,12 +79,18 @@
 @media (max-width: 500px) { .dossier { grid-template-columns: 1fr; } .dossierPanel:first-child { grid-column: auto; } }
 
 /* The terminal and its reading column have an opaque canvas. */
-.teaserBackground{position:relative;inset:auto;grid-column:1/-1;margin:0;opacity:1;z-index:0}.teaserBackground{margin-inline:calc(-1 * clamp(1.25rem, 5vw, 6rem))}.teaserHero{position:relative;overflow:hidden;aspect-ratio:16/9;max-height:min(86svh,980px);width:100%}.teaserHero img{object-fit:cover}.teaserHero::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(0deg,var(--color-night),transparent);pointer-events:none}@media (max-width:800px){.teaserBackground{margin-inline:-1rem}.teaserHero{aspect-ratio:1/1}}.teaser{padding-top:0;row-gap:3rem}.teaserIntro>p:not(.eyebrow){line-height:1.7}.teaserIntro>a{font-size:.8rem}.panelLabel{font-size:.7rem}.eyebrow{font-size:.7rem}
+.teaserBackground{position:relative;inset:auto;grid-column:1/-1;margin:0;opacity:1;z-index:0}.teaserBackground{margin-inline:calc(-1 * clamp(1.25rem, 5vw, 6rem))}@media (max-width:800px){.teaserBackground{margin-inline:-1rem}}
+/* 13 Dec 2026 (a visitor: "it will be awesome if the image is completely visible"): the guide's film is never cropped. The box is
+   always exactly the film's 16:9; on a short screen it narrows (its height is capped through its width) and sits centred on a band
+   of the film's own painted backdrop (#e8c1a5, matched to the footage, not a UI colour), so no edge shows. No fade over the boots. */
+.teaserBackground{background:#e8c1a5}
+.teaserHero{position:relative;overflow:hidden;aspect-ratio:16/9;width:min(100%,calc(86svh * 16 / 9),1742px);margin-inline:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+/* The film's left and right edges are a little darker (a vignette); a 4% soft edge lets them melt into the band, so no seam shows. */.teaser{padding-top:0;row-gap:3rem}.teaserIntro>p:not(.eyebrow){line-height:1.7}.teaserIntro>a{font-size:.8rem}.panelLabel{font-size:.7rem}.eyebrow{font-size:.7rem}
 
 .page .eyebrow{text-align:center;margin-bottom:1.5rem}.page .workspace{display:block;margin-top:0}.page .main{max-width:980px}
 
 /* The Command's guide above the desk terminal (/contact). */
-.guide { position: relative; overflow: hidden; aspect-ratio: 16 / 9; max-height: 62svh; margin: 0 auto 1.75rem; border-radius: 2px; }
+.guide { position: relative; overflow: hidden; aspect-ratio: 16 / 9; width: min(100%, calc(62svh * 16 / 9)); margin: 0 auto 1.75rem; border-radius: 2px; }
 
 /* Dark mode */
 :global(html[data-theme="dark"]) :is(.page, .teaser) { background: #171412; color: #f0ebe4; }

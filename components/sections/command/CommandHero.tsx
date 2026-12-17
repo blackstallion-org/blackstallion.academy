@@ -35,7 +35,7 @@ export function CommandHero() {
       {/* The film, whole and uncropped, starting below the fixed bar (the bar never sits over the guide's head). Phones: under the
           words at its 16:9. Desktop: a box of exactly 16:9, as wide as the space under the bar allows (88% of the page at most),
           in the flow so the section is as tall as the film; right-aligned, with its left and top edges fading into the cream. */}
-      <div className="relative mt-4 aspect-video w-full [mask-image:linear-gradient(to_bottom,transparent,#000_24%)] lg:mt-0 lg:ml-auto lg:mr-[-2%] lg:w-[min(88%,calc((100svh-clamp(5.5rem,9vh,7.5rem))*16/9))] lg:[mask-image:linear-gradient(to_right,transparent,#000_16%)]">
+      <div className="relative mt-4 aspect-video w-full [mask-image:linear-gradient(to_bottom,transparent,#000_6%)] lg:mt-0 lg:ml-auto lg:mr-[-2%] lg:w-[min(88%,calc((100svh-clamp(5.5rem,9vh,7.5rem))*16/9))] lg:[mask-image:linear-gradient(to_right,transparent,#000_16%)]">
         <CursorScrubVideo className="absolute inset-0" fit="contain" objectPosition="72% 100%" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 hidden h-[14%] bg-gradient-to-b from-guide-cream to-transparent lg:block" />
       </div>

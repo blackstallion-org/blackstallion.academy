@@ -66,7 +66,7 @@ jobs:
         run: bash supabase/tests/run.sh
       - name: Live operations replica tests (supabase/live)
         run: bash supabase/live/tests/run.sh
-      - name: Live project, as applied (5 Dec 2026 chain, each step twice, rollbacks, 002300 rehearsal)
+      - name: Live project, as applied (5 Dec 2026 chain, each step twice, rollbacks, 002300 rehearsal, 16 Dec app step 1)
         run: bash supabase/live/tests/run_as_applied.sh
       - name: Backup and restore rehearsal (supabase/live; the procedure in docs/DEPLOYMENT_RUNBOOK.md section 8)
         run: bash supabase/live/tests/backup_restore_rehearsal.sh
