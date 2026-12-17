@@ -2646,6 +2646,19 @@ progress in another session. Not tested: Safari and a real phone.
     `scripts/security-bundle-scan.mjs` (CI) and `scripts/security-live-probe.mjs` (read-only, output kept out of the repo).
   - `npm test` 555/555, SQL 235/640/683, lint 0 errors, types, build, bundle scan clean, `npm audit` 0. Screenshots at 390 and 1440 of
     `/science`, `/command` and `/admin/login`; reduced motion and focus checked. Report: `docs/security/SECURITY-AUDIT.md` §0.
+- [x] **Session 15 Dec 2026 · The empty band under the nav** (owner's screenshot of /command; branch `claude/fix-hero-band`).
+  - Cause on /command: the 16:9 guide film sat in a desktop box taller than 16:9 with `object-contain`, on a flat hard-coded `#e8c1a5`, so about
+    190 px of flat cream showed between the bar and the picture at 1440x900 (a seam, since the film's own backdrop is a soft gradient).
+  - Fix: the film box is now exactly 16:9 (`aspect-video`, width `min(88%, (100svh - bar padding) x 16/9)`), in the flow, right-aligned, with its left and
+    top edges fading into the cream; the section is as tall as the film. The cream is the new fixed token `--color-guide-cream`
+    (`bg-guide-cream`); no hex is left in `CommandHero` or `CursorScrubVideo`. The cartoon guide itself is unchanged (owner: keep it, fix the layout).
+  - Dark theme (found while checking): the hero's headline and body were light on the film's cream (every tone scope flips to dark inks). The section
+    is now `guide-light`, which keeps the light-scope inks in both themes.
+  - Same gap elsewhere: a read-only CSS audit of every chapter title card found /command as the only flat-colour letterbox. /cadets had a blank band
+    (photo stopped at 76svh, bottom-aligned): the photo now fills the card under the bar and the headline is centred beside it. /safety, /parents,
+    /science and /anatomy start at the bar and showed no sliver after scrolling.
+  - `tests/hero-band.test.mjs` (4). Checked at 1440x900, 1024x768, 1366x768, 1440x1200, 1920x1080, 768x1024 and 390x844; dark theme and reduced motion on
+    /command. Lint 0 errors, types, 585 tests, e2e 30/30, contrast 0 below target on /command and /cadets in both themes.
 
 ## Session 13 Dec 2026 · The cowboy picture shown whole; faster on slow and low-memory Android phones
 
