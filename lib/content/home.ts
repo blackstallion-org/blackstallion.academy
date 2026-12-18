@@ -1,3 +1,4 @@
+import { CUSTODIANS_PUBLISHED, CUSTODIANS_ROUTE } from "./custodians-status";
 import type { MediaKey } from "./media";
 
 /**
@@ -114,7 +115,8 @@ export const compass = {
   voice: "Explore the full chronicle.",
   body: "Black Stallion Academy is more than a single homepage—it is a complete archive of Indian equestrian heritage, disciplined horsemanship, cadet formation, and the nationwide revival of tent pegging across schools. Settle in, take your time, and move chapter by chapter to explore everything built within this portal.",
   stops: [
-    { href: "/heritage/marwari-revival", line: "Heritage & Custodians" },
+    // Until Custodians of the Line is published (lib/content/custodians-status.ts), the heritage stop opens Marwar Heritage.
+    CUSTODIANS_PUBLISHED ? { href: CUSTODIANS_ROUTE, line: "Heritage & Custodians" } : { href: "/history/marwar", line: "Heritage & Lineage" },
     { href: "/curriculum", line: "Sovereign Cadet Curriculum" },
     { href: "/stpci", line: "STPCI & Tent Pegging" },
     { href: "/director", line: "Leadership & Direction" },

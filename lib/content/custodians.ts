@@ -4,9 +4,9 @@
  *
  * Copy is the brief's, verbatim. The fact-check of 18 Dec 2026 (docs/audits/PRELAUNCH-FACT-CHECK.md, "Custodians of the Line")
  * found six points that public sources do not support as written ("Bonnie Sir", "Secretary General", "Sindhi", Francesca Kelly as
- * a founder, "A.H.A.A. Imam", the AIMHS year). By the owner's instruction they are NOT changed here without his decision: the
- * page must not go live until he has answered (the draft PR says so). Tone: factual, respectful, editorial. No portraits of
- * living people are shown.
+ * a founder, "A.H.A.A. Imam", the AIMHS year). By the owner's instruction they are NOT changed here without his decision, and
+ * the page stays unpublished (lib/content/custodians-status.ts) until he has answered. Tone: factual, respectful, editorial. No
+ * portraits of living people are shown.
  */
 export const custodians = {
   route: "/heritage/marwari-revival",

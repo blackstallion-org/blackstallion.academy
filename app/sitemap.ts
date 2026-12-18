@@ -4,6 +4,7 @@ import { tournaments } from "@/lib/content/records";
 import { hubs } from "@/lib/content/schools";
 import { SITE_URL } from "@/lib/seo/site";
 import { LEGAL_DRAFT_PATHS, LEGAL_DRAFTS_PUBLISHED } from "@/lib/content/legal-status";
+import { CUSTODIANS_PUBLISHED, CUSTODIANS_ROUTE } from "@/lib/content/custodians-status";
 
 /**
  * Public, indexable pages only, on the canonical www origin (lib/seo/site.ts). Excluded on purpose: /schools/access and
@@ -18,8 +19,9 @@ const STATIC_ROUTES = [
   "/about", "/contact", "/privacy", "/film", "/gallery",
   "/story/pratap-chetak", "/story/rani-lakshmibai", "/story/alexander-bucephalus", "/history/marwar", "/history/india", "/history/world",
   "/history/pushkar",
-  // 18 Dec 2026: Custodians of the Line (chairman's Master Update Document), a sub-page of chapter 01
-  "/heritage/marwari-revival",
+  // 18 Dec 2026: Custodians of the Line (chairman's Master Update Document), a sub-page of chapter 01, once the owner has
+  // answered its fact-check (lib/content/custodians-status.ts)
+  ...(CUSTODIANS_PUBLISHED ? [CUSTODIANS_ROUTE] : []),
   // 29 Nov 2026: the chapters directive's new pages, and Motion Lab (chapter 09)
   "/icons-of-valour", "/horses-of-india-and-the-world", "/sovereign-ledger", "/stpci",
   // 1 Dec 2026: the student vote for the Meta campaign (a landing page outside the chapter menus)

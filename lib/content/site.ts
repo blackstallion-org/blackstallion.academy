@@ -1,4 +1,5 @@
 import { LEGAL_DRAFTS_PUBLISHED } from "./legal-status";
+import { CUSTODIANS_PUBLISHED, CUSTODIANS_ROUTE } from "./custodians-status";
 import type { MediaKey } from "./media";
 
 /**
@@ -64,8 +65,9 @@ export const tools: { n: number; href: string; act: Act; title: string; badge?: 
  */
 export const subpages: { href: string; title: string; chapter: string }[] = [
   { href: "/history/marwar", title: "Marwar Heritage", chapter: "/legend" },
-  // 18 Dec 2026 (chairman's Master Update Document): the modern preservation of the Marwari and its custodians.
-  { href: "/heritage/marwari-revival", title: "Custodians of the Line", chapter: "/legend" },
+  // 18 Dec 2026 (chairman's Master Update Document): the modern preservation of the Marwari and its custodians. Listed only once
+  // the owner has answered the fact-check (lib/content/custodians-status.ts).
+  ...(CUSTODIANS_PUBLISHED ? [{ href: CUSTODIANS_ROUTE, title: "Custodians of the Line", chapter: "/legend" }] : []),
   { href: "/story/pratap-chetak", title: "Pratap & Chetak", chapter: "/icons-of-valour" },
   { href: "/story/rani-lakshmibai", title: "Rani Lakshmibai", chapter: "/icons-of-valour" },
   { href: "/story/alexander-bucephalus", title: "Alexander & Bucephalus", chapter: "/icons-of-valour" },
@@ -274,7 +276,7 @@ export const navMenus: NavMenu[] = [
     label: "Heritage",
     lead: "Eight hundred years of the Marwari, and the riders who made it a legend.",
     columns: [
-      column("The Marwari", ["/legend", "/anatomy", "/statue", "/history/marwar", "/heritage/marwari-revival"]),
+      column("The Marwari", ["/legend", "/anatomy", "/statue", "/history/marwar", ...(CUSTODIANS_PUBLISHED ? [CUSTODIANS_ROUTE] : [])]),
       column("Icons of Valour", ["/icons-of-valour", "/story/pratap-chetak", "/story/rani-lakshmibai", "/story/alexander-bucephalus"]),
       column("The Archive", ["/horses-of-india-and-the-world", "/history/india", "/history/world", "/history/pushkar", "/journal", introFilmEntry]),
     ],

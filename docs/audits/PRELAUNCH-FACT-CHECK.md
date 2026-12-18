@@ -84,7 +84,9 @@ Pages not read line by line: campus, schools and Command pricing/ROI numbers, pa
 
 The chairman's Master Website Update Document (§2) names real people, organisations and dates. Each claim was checked against
 public sources. **By the owner's instruction, nothing was reworded without his decision.** The page keeps the brief's copy, and
-it must not go live until the owner has answered the rows marked *Decide*.
+it stays unpublished (`lib/content/custodians-status.ts`: not found, not indexed, out of every menu) until the owner has answered
+the rows marked *Decide*. To publish, apply his answers, change each row to "Decided: …", then set `CUSTODIANS_PUBLISHED` to
+true (`tests/master-brief.test.mjs` refuses it while a *Decide* row remains).
 
 | # | Claim in the brief | Verdict | What the sources say | Sources | Action |
 |---|---|---|---|---|---|

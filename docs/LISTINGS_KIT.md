@@ -108,8 +108,8 @@ LinkedIn (1128 × 191) and Facebook (820 × 312) are best made from that correct
 1. Add a Domain property for `blackstallion.academy` (a DNS TXT record in Cloudflare) or the URL-prefix property
    `https://www.blackstallion.academy/`.
 2. Sitemaps → submit `https://www.blackstallion.academy/sitemap.xml`.
-3. URL Inspection → request indexing for `/`, `/parents`, `/schools`, `/stpci`, `/tournaments` and
-   `/heritage/marwari-revival`.
+3. URL Inspection → request indexing for `/`, `/parents`, `/schools`, `/stpci` and `/tournaments` (and
+   `/heritage/marwari-revival` once it is published, after the fact-check decisions).
 
 **Bing Webmaster Tools** (bing.com/webmasters) → "Import from Google Search Console" → submit the same sitemap.
 

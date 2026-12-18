@@ -2714,7 +2714,10 @@ Prompted by a visitor's comment the owner forwarded ("it will be awesome if the 
     owner's studio Marwari, the tribute column for Thakur Raghuvendra Singh Dundlod and the IHSI, the stewards, the hand-off.
     Copy verbatim (`lib/content/custodians.ts`). **Fact-check** (`docs/audits/PRELAUNCH-FACT-CHECK.md`): six points not
     supported as written ("Bonnie Sir", "Secretary General", "Sindhi", Francesca Kelly as a founder, "A.H.A.A." for "S.A.H.A.A.",
-    the AIMHS year): left unchanged by instruction; the page must not go live until the owner decides.
+    the AIMHS year): left unchanged by instruction. After review, the page sits behind `CUSTODIANS_PUBLISHED = false`
+    (`lib/content/custodians-status.ts`): not found, noindex, and out of the sub-pages, Heritage menu, site index, sitemap and
+    compass (whose heritage stop opens /history/marwar meanwhile), so the rest of the PR can merge; a test refuses `true` while a
+    fact-check row still says *Decide*.
   - **/director:** "Leadership & Direction" with Mir Raza Ali Khan, Director, Operations & Athletics (verbatim, no photograph).
   - **/stpci:** the Tent Pegging Revival introduction, a Polo and tent pegging comparison table, and For schools / For cadets /
     For parents & principals tabs (roving tabindex, arrow keys). Figures reworded (99%, 6–12 months, "hundreds of cadets",

@@ -14,6 +14,7 @@ const { director } = await loadTs("lib/content/director.ts");
 const { council } = await loadTs("lib/content/council.ts");
 const { compass } = await loadTs("lib/content/home.ts");
 const { custodians } = await loadTs("lib/content/custodians.ts");
+const status = await loadTs("lib/content/custodians-status.ts");
 
 test("Mir Raza Ali Khan's director profile is on /director, verbatim and without a photograph", () => {
   const raza = director.directors.find((d) => d.name === "Mir Raza Ali Khan");
@@ -29,16 +30,36 @@ test("Mir Raza Ali Khan's director profile is on /director, verbatim and without
   assert.doesNotMatch(JSON.stringify(director), /profit split|operating profit/i);
 });
 
-test("Custodians of the Line is a sub-page of chapter 01, in the Heritage menu and the sitemap", () => {
-  const sub = site.subpages.find((s) => s.href === "/heritage/marwari-revival");
-  assert.deepEqual(sub && { title: sub.title, chapter: sub.chapter }, { title: "Custodians of the Line", chapter: "/legend" });
-  assert.equal(site.reelNo("/heritage/marwari-revival"), 1);
-  const heritage = site.navMenus.find((m) => m.label === "Heritage");
-  assert.ok(heritage.columns.some((c) => c.links.some((l) => l.href === "/heritage/marwari-revival")));
-  assert.match(read("app/sitemap.ts"), /"\/heritage\/marwari-revival"/);
+test("Custodians of the Line stays unpublished until the owner answers the fact-check; then it is a sub-page of chapter 01", () => {
+  const route = "/heritage/marwari-revival";
+  assert.equal(status.CUSTODIANS_ROUTE, route);
+  assert.equal(custodians.route, route);
   assert.ok(existsSync(path.join(root, "app/heritage/marwari-revival/page.tsx")));
-  assert.equal(custodians.route, "/heritage/marwari-revival");
-  assert.match(read("docs/audits/PRELAUNCH-FACT-CHECK.md"), /## Custodians of the Line/);
+  const page = read("app/heritage/marwari-revival/page.tsx");
+  assert.match(page, /if \(!CUSTODIANS_PUBLISHED\) notFound\(\);/, "answers not found until published");
+  assert.match(page, /CUSTODIANS_PUBLISHED \? \{\} : \{ robots: \{ index: false, follow: false \} \}/, "not indexed until published");
+  // The fact-check is recorded, and publishing is refused while any of its rows still waits on the owner.
+  const audit = read("docs/audits/PRELAUNCH-FACT-CHECK.md");
+  const table = audit.slice(audit.indexOf("## Custodians of the Line"));
+  assert.ok(table.length > 100, "fact-check section present");
+  const pending = (table.match(/\| Decide/g) ?? []).length;
+  assert.ok(!(status.CUSTODIANS_PUBLISHED && pending > 0), `CUSTODIANS_PUBLISHED is true while ${pending} fact-check rows await the owner`);
+  const heritage = site.navMenus.find((m) => m.label === "Heritage");
+  const inMenu = heritage.columns.some((c) => c.links.some((l) => l.href === route));
+  const sub = site.subpages.find((s) => s.href === route);
+  const inIndex = site.siteIndexSections().some((sec) => sec.links.some((l) => l.href === route));
+  if (status.CUSTODIANS_PUBLISHED) {
+    assert.deepEqual(sub && { title: sub.title, chapter: sub.chapter }, { title: "Custodians of the Line", chapter: "/legend" });
+    assert.equal(site.reelNo(route), 1);
+    assert.ok(inMenu && inIndex, "listed in the Heritage menu and the site index");
+    assert.ok(compass.stops.some((s) => s.href === route), "the compass's heritage stop");
+  } else {
+    assert.equal(sub, undefined, "not a listed sub-page yet");
+    assert.ok(!inMenu && !inIndex, "not in the Heritage menu or the site index yet");
+    assert.ok(!compass.stops.some((s) => s.href === route), "the compass points elsewhere meanwhile");
+    assert.ok(compass.stops.some((s) => s.href === "/history/marwar"), "the heritage stop opens Marwar Heritage meanwhile");
+  }
+  assert.match(read("app/sitemap.ts"), /\.\.\.\(CUSTODIANS_PUBLISHED \? \[CUSTODIANS_ROUTE\] : \[\]\)/, "the sitemap follows the switch");
 });
 
 test("the polo and tent pegging copy carries no unsourced figures; the scripts stay internal", () => {

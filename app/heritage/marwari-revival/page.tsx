@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Headline } from "@/components/film/Headline";
 import { Arrow, Label, ReelMark } from "@/components/film/Marks";
 import { Reveal } from "@/components/film/Reveal";
 import { ChapterBreadcrumb } from "@/components/seo/ChapterBreadcrumb";
 import { custodians } from "@/lib/content/custodians";
+import { CUSTODIANS_PUBLISHED } from "@/lib/content/custodians-status";
 import { nextReel, reelNo } from "@/lib/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: custodians.route },
   title: "Marwari Horse Revival",
   description: "The modern preservation of the Marwari warhorse: Thakur Raghuvendra Singh Dundlod, the Indigenous Horse Society of India, and the breeders who kept the line.",
+  // Not indexed until the owner has answered the fact-check (lib/content/custodians-status.ts).
+  ...(CUSTODIANS_PUBLISHED ? {} : { robots: { index: false, follow: false } }),
 };
 
-const REEL = reelNo(custodians.route);
+/** Chapter 01 · The Marwari (the sub-page belongs to /legend; looked up by the chapter, so it holds while the page is unlisted). */
+const REEL = reelNo("/legend");
 
 /**
  * /heritage/marwari-revival · Custodians of the Line (chairman's Master Update Document, Dec 2026, §2). A sub-page of Chapter 01.
@@ -23,6 +28,8 @@ const REEL = reelNo(custodians.route);
  * hand-off. Copy: lib/content/custodians.ts.
  */
 export default function CustodiansPage() {
+  // Not public until the owner has answered the fact-check (lib/content/custodians-status.ts).
+  if (!CUSTODIANS_PUBLISHED) notFound();
   const next = nextReel(REEL);
   return (
     <>
