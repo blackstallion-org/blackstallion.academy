@@ -2714,7 +2714,7 @@ Prompted by a visitor's comment the owner forwarded ("it will be awesome if the 
     owner's studio Marwari, the tribute column for Thakur Raghuvendra Singh Dundlod and the IHSI, the stewards, the hand-off.
     Copy verbatim (`lib/content/custodians.ts`). **Fact-check** (`docs/audits/PRELAUNCH-FACT-CHECK.md`): six points not
     supported as written ("Bonnie Sir", "Secretary General", "Sindhi", Francesca Kelly as a founder, "A.H.A.A." for "S.A.H.A.A.",
-    the AIMHS year): left unchanged by instruction. After review, the page sits behind `CUSTODIANS_PUBLISHED = false`
+    the AIMHS year): left unchanged by instruction. After review, the page sat behind `CUSTODIANS_PUBLISHED = false`
     (`lib/content/custodians-status.ts`): not found, noindex, and out of the sub-pages, Heritage menu, site index, sitemap and
     compass (whose heritage stop opens /history/marwar meanwhile), so the rest of the PR can merge; a test refuses `true` while a
     fact-check row still says *Decide*.
@@ -2743,3 +2743,12 @@ Prompted by a visitor's comment the owner forwarded ("it will be awesome if the 
     contrast 0 below target on /, /heritage/marwari-revival, /director, /stpci, /contact, /parents and /schools in both themes,
     link crawl of 51 sitemap pages: no broken links or anchors. Screenshots at 1440 and 390; keyboard (tabs, compass links) and
     reduced motion checked.
+- [x] **Session 18 Dec 2026 (later) · Custodians of the Line published** (branch `claude/publish-custodians`).
+  - Sting's decision: publish, correcting only what the sources contradict. `CUSTODIANS_PUBLISHED = true`: the page is a listed
+    sub-page of chapter 01, in the Heritage menu, the site index, the sitemap and the home Chapter Compass, and is indexable.
+  - Corrections: "Bonnie Sir" → "Bonnie"; "co-founder and Secretary General" → "a founder member and office-bearer"; "Sindhi" →
+    Manipuri, Spiti and Zanskari; "A.H.A.A." → "S.A.H.A.A. Imam"; Francesca Kelly → "an early associate of the society". The AIMHS
+    year (1998; a 2022 article says 2003) is unchanged and flagged. Every change is listed in
+    `docs/audits/PRELAUNCH-FACT-CHECK.md` ("Changes made to the chairman's copy") for the chairman to approve or reverse; to take
+    the page down, set the switch to false.
+  - `tests/master-brief.test.mjs` (8): the pending-row guard now matches only "Decide:", and a new test pins the corrected copy.

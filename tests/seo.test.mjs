@@ -92,7 +92,10 @@ test("the sitemap lists public pages on www only, never a noindex page", async (
     const file = `app${p}/page.tsx`;
     assert.ok(existsSync(path.join(root, file)), file);
     const src = read(file);
-    assert.doesNotMatch(src, /index: false/, `${p} is in the sitemap but noindex`);
+    // A page behind a publish switch is noindex only while the switch is off (it is not in the sitemap then): that exact pattern is
+    // ignored, so a real noindex on a listed page still fails here.
+    const switched = src.replace(/\.\.\.\((?:CUSTODIANS|LEGAL_DRAFTS)_PUBLISHED \? \{\} : \{ robots: \{ index: false, follow: false \} \}\)/g, "");
+    assert.doesNotMatch(switched, /index: false/, `${p} is in the sitemap but noindex`);
     assert.match(src, /alternates: \{ canonical: /, `${p} sets its own canonical`);
   }
   for (const e of entries.filter((e) => e.url.includes("/journal/"))) assert.match(e.lastModified, /^\d{4}-\d{2}-\d{2}$/);

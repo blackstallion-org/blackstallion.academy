@@ -42,7 +42,7 @@ test("Custodians of the Line stays unpublished until the owner answers the fact-
   const audit = read("docs/audits/PRELAUNCH-FACT-CHECK.md");
   const table = audit.slice(audit.indexOf("## Custodians of the Line"));
   assert.ok(table.length > 100, "fact-check section present");
-  const pending = (table.match(/\| Decide/g) ?? []).length;
+  const pending = (table.match(/\| Decide:/g) ?? []).length;
   assert.ok(!(status.CUSTODIANS_PUBLISHED && pending > 0), `CUSTODIANS_PUBLISHED is true while ${pending} fact-check rows await the owner`);
   const heritage = site.navMenus.find((m) => m.label === "Heritage");
   const inMenu = heritage.columns.some((c) => c.links.some((l) => l.href === route));
@@ -60,6 +60,24 @@ test("Custodians of the Line stays unpublished until the owner answers the fact-
     assert.ok(compass.stops.some((s) => s.href === "/history/marwar"), "the heritage stop opens Marwar Heritage meanwhile");
   }
   assert.match(read("app/sitemap.ts"), /\.\.\.\(CUSTODIANS_PUBLISHED \? \[CUSTODIANS_ROUTE\] : \[\]\)/, "the sitemap follows the switch");
+});
+
+test("the published Custodians copy carries the corrections the fact-check required", () => {
+  const text = JSON.stringify(custodians);
+  // Points public sources contradict or do not support (docs/audits/PRELAUNCH-FACT-CHECK.md): never on the page.
+  for (const banned of [/Bonnie Sir/, /Secretary General/, /Sindhi/, /(?<!S\.)A\.H\.A\.A\./, /co-founder/i]) {
+    assert.doesNotMatch(text, banned, String(banned));
+  }
+  assert.equal(custodians.tribute.known, "“Bonnie”");
+  assert.deepEqual(custodians.tribute.facts.find((f) => f.k === "IHSI")?.v, "Founder member");
+  assert.match(custodians.tribute.facts.find((f) => f.k === "Breeds").v, /Manipuri · Spiti · Zanskari/);
+  assert.match(text, /Sh\. S\.A\.H\.A\.A\. Imam/);
+  assert.match(text, /an early associate of the society/);
+  // What the chairman wrote and the sources support stays verbatim.
+  assert.match(text, /pioneering equestrian safaris via Dundlod Safaris \(since 1985\)/);
+  assert.match(text, /All India Marwari Horse Society \(founded in 1998/);
+  const audit = read("docs/audits/PRELAUNCH-FACT-CHECK.md");
+  assert.match(audit, /### Changes made to the chairman's copy/);
 });
 
 test("the polo and tent pegging copy carries no unsourced figures; the scripts stay internal", () => {
