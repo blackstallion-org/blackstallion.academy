@@ -2,10 +2,12 @@
  * /heritage/marwari-revival · Custodians of the Line (chairman's Master Website Update Document, Dec 2026, §2). A sub-page of
  * Chapter 01 · The Marwari (lib/content/site.ts `subpages`).
  *
- * Copy is the brief's, verbatim. The fact-check of 18 Dec 2026 (docs/audits/PRELAUNCH-FACT-CHECK.md, "Custodians of the Line")
- * found six points that public sources do not support as written ("Bonnie Sir", "Secretary General", "Sindhi", Francesca Kelly as
- * a founder, "A.H.A.A. Imam", the AIMHS year). By the owner's instruction they are NOT changed here without his decision, and
- * the page stays unpublished (lib/content/custodians-status.ts) until he has answered. Tone: factual, respectful, editorial. No
+ * Copy is the brief's, verbatim, except for the points that the fact-check of 18 Dec 2026 (docs/audits/PRELAUNCH-FACT-CHECK.md,
+ * "Custodians of the Line") found public sources contradict or do not support. Published on 18 Dec 2026 by Sting's decision, with
+ * those points corrected and each change listed in that document ("Changes made to the chairman's copy") so the chairman can
+ * approve or reverse any of them: "Bonnie Sir" → "Bonnie"; "co-founder and Secretary General" → "a founder member and
+ * office-bearer"; "Sindhi" → IHSI's listed breeds; "A.H.A.A." → "S.A.H.A.A. Imam"; Francesca Kelly → "an early associate". The AIMHS
+ * year (1998, its own site; a 2022 newspaper says 2003) is unchanged and flagged. Tone: factual, respectful, editorial. No
  * portraits of living people are shown.
  */
 export const custodians = {
@@ -21,16 +23,16 @@ export const custodians = {
   tribute: {
     label: "A tribute",
     name: "Thakur Raghuvendra Singh Dundlod",
-    known: "“Bonnie Sir”",
-    heading: "Thakur Raghuvendra Singh Dundlod (“Bonnie Sir”) & The Indigenous Horse Society of India (IHSI)",
+    known: "“Bonnie”",
+    heading: "Thakur Raghuvendra Singh Dundlod (“Bonnie”) & The Indigenous Horse Society of India (IHSI)",
     paragraphs: [
-      "Among the foremost architects of the modern Marwari revival is Thakur Raghuvendra Singh Dundlod (“Bonnie Sir”). Through decades of fieldwork across Rajasthan, pioneering equestrian safaris via Dundlod Safaris (since 1985), and his leadership as co-founder and Secretary General of the Indigenous Horse Society of India (IHSI, founded in 1999), he helped bring structured breed documentation, endurance trials, international recognition, and rigorous conformation standards back to India's native horses—including the Marwari, Kathiawari, and Sindhi lines.",
+      "Among the foremost architects of the modern Marwari revival is Thakur Raghuvendra Singh Dundlod (“Bonnie”). Through decades of fieldwork across Rajasthan, pioneering equestrian safaris via Dundlod Safaris (since 1985), and his role as a founder member and office-bearer of the Indigenous Horse Society of India (IHSI, founded in 1999), he helped bring structured breed documentation, endurance trials, international recognition, and rigorous conformation standards back to India's native horses—including the Marwari, Kathiawari, Manipuri, Spiti, and Zanskari breeds.",
       "By treating the Marwari not as a museum relic but as a living working, endurance, and equestrian athlete, his stewardship helped ensure that future generations of Indian horsemen could still ride true indigenous bloodlines.",
     ],
     facts: [
       { k: "Dundlod Safaris", v: "Since 1985" },
-      { k: "IHSI", v: "Co-founder · Secretary General" },
-      { k: "Breeds", v: "Marwari · Kathiawari · Sindhi" },
+      { k: "IHSI", v: "Founder member" },
+      { k: "Breeds", v: "Marwari · Kathiawari · Manipuri · Spiti · Zanskari" },
     ],
   },
   stewards: {
@@ -43,7 +45,7 @@ export const custodians = {
       },
       {
         title: "IHSI Founding Circle & Stewards",
-        body: "Figures associated with IHSI's founding and indigenous breed advocacy—including Col. Sarpratap Singh, Sh. Arun Deo Sanger, Sh. A.H.A.A. Imam, and Francesca Kelly—contributed to indigenous horse registry work, parentage verification frameworks with the Stud Book Authority of India, and broader recognition.",
+        body: "Founder members of IHSI and advocates for the indigenous breeds—including Col. Sarpratap Singh, Sh. Arun Deo Sanger, and Sh. S.A.H.A.A. Imam, together with Francesca Kelly, an early associate of the society—contributed to indigenous horse registry work, parentage verification frameworks with the Stud Book Authority of India, and broader recognition.",
       },
       {
         title: "Traditional Breeders & Rural Custodians",
