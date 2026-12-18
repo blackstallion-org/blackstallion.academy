@@ -41,7 +41,7 @@ export function FleetTitle() {
     <section aria-labelledby="fleet-h" data-parallax-skip className="tone-photo relative overflow-hidden bg-night">
       <FleetWorlds>
         <Headline id="fleet-h" as="h1" size="2" animate="mount" className="[text-shadow:0_2px_18px_rgba(0,0,0,0.6)]" inscription="Twenty-one stallions." voice="Every one has a name." />
-        <p className="t-story mt-4 max-w-[36ch] text-sand [text-shadow:0_1px_10px_rgba(0,0,0,0.7)]">Indigenous Marwari and Kathiawari horses, vet-checked daily and watched over around the clock.</p>
+        <p className="t-story mt-4 max-w-[36ch] text-sand [text-shadow:0_1px_10px_rgba(0,0,0,0.7)]">A Marwari horse riding academy: indigenous Marwari and Kathiawari horses, vet-checked daily and watched over around the clock.</p>
       </FleetWorlds>
     </section>
   );

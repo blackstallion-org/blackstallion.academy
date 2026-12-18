@@ -13,7 +13,7 @@ import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
 export const metadata: Metadata = {
   alternates: { canonical: "/director" },
   title: "Saef Ullah Khan · Founder",
-  description: "Saef Ullah Khan, Founder & Executive Chairman of the Black Stallion Academy of Horsemanship: his role, his mandate and his letter to parents.",
+  description: "Saef Ullah Khan, Founder & Executive Chairman, and Mir Raza Ali Khan, Director of Operations & Athletics, lead the Black Stallion Academy in Hyderabad.",
 };
 
 /** "**bold**" runs in the owner's founding story become <strong>. */
@@ -114,6 +114,38 @@ export default function DirectorPage() {
             ))}
           </ol>
         </div>
+      </section>
+
+      {/* Leadership & Direction (chairman's Master Update Document, Dec 2026): the academy's directors beside the founder. No
+          director photographs for now (same brief): a ruled plate with the name, the office and the disciplines. */}
+      <section aria-labelledby="directors-h" className="gutter relative py-[clamp(5rem,12vh,9rem)]">
+        <Label>Leadership &amp; Direction</Label>
+        <Headline id="directors-h" className="mt-4" inscription="The directors" voice="on the ground." />
+        <ul className="mt-12 flex flex-col gap-12">
+          {director.directors.map((d) => (
+            <Reveal as="li" key={d.name} className="plate grid gap-8 p-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-14 md:p-12">
+              <div>
+                <h3 className="t-voice text-[clamp(1.8rem,2.8vw,2.6rem)] leading-tight text-bone">{d.name}</h3>
+                <p className="label mt-4 text-brass">{d.title}</p>
+                <span aria-hidden className="mt-6 block h-px w-24 bg-gradient-to-r from-brass/70 to-transparent" />
+                <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2" aria-label="Disciplines">
+                  {d.disciplines.map((s) => (
+                    <li key={s} className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-dust">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex flex-col gap-5">
+                {d.paragraphs.map((p) => (
+                  <p key={p.slice(0, 32)} className="t-story text-lg leading-relaxed text-sand">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </Reveal>
+          ))}
+        </ul>
       </section>
 
       {/* Vision: the founder's letter, the academy's standing charter */}

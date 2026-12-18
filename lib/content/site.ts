@@ -1,4 +1,5 @@
 import { LEGAL_DRAFTS_PUBLISHED } from "./legal-status";
+import { CUSTODIANS_PUBLISHED, CUSTODIANS_ROUTE } from "./custodians-status";
 import type { MediaKey } from "./media";
 
 /**
@@ -64,6 +65,9 @@ export const tools: { n: number; href: string; act: Act; title: string; badge?: 
  */
 export const subpages: { href: string; title: string; chapter: string }[] = [
   { href: "/history/marwar", title: "Marwar Heritage", chapter: "/legend" },
+  // 18 Dec 2026 (chairman's Master Update Document): the modern preservation of the Marwari and its custodians. Listed only once
+  // the owner has answered the fact-check (lib/content/custodians-status.ts).
+  ...(CUSTODIANS_PUBLISHED ? [{ href: CUSTODIANS_ROUTE, title: "Custodians of the Line", chapter: "/legend" }] : []),
   { href: "/story/pratap-chetak", title: "Pratap & Chetak", chapter: "/icons-of-valour" },
   { href: "/story/rani-lakshmibai", title: "Rani Lakshmibai", chapter: "/icons-of-valour" },
   { href: "/story/alexander-bucephalus", title: "Alexander & Bucephalus", chapter: "/icons-of-valour" },
@@ -272,7 +276,7 @@ export const navMenus: NavMenu[] = [
     label: "Heritage",
     lead: "Eight hundred years of the Marwari, and the riders who made it a legend.",
     columns: [
-      column("The Marwari", ["/legend", "/anatomy", "/statue", "/history/marwar"]),
+      column("The Marwari", ["/legend", "/anatomy", "/statue", "/history/marwar", ...(CUSTODIANS_PUBLISHED ? [CUSTODIANS_ROUTE] : [])]),
       column("Icons of Valour", ["/icons-of-valour", "/story/pratap-chetak", "/story/rani-lakshmibai", "/story/alexander-bucephalus"]),
       column("The Archive", ["/horses-of-india-and-the-world", "/history/india", "/history/world", "/history/pushkar", "/journal", introFilmEntry]),
     ],
@@ -296,7 +300,25 @@ export const entity = {
   motto: "Dominus Sui, Dominus Equi",
   mottoEn: "Master of oneself, master of the horse",
   city: "Hyderabad, Telangana, India",
+  /** The official number (chairman's message, 18 Dec 2026): the same on the site, the schema and every listing (NAP). */
+  phone: "+91 94922 79786",
+  phoneHref: "tel:+919492279786",
 };
+
+/**
+ * The academy's social profiles (chairman's message, 18 Dec 2026): target handle @blackstallionacademy (or @bsahindia if taken).
+ * A slot stays empty until its profile exists; the footer and the search-engine `sameAs` list only the slots that have a URL.
+ * Filling a URL here is the only change needed when a profile goes live.
+ */
+export const social: { id: "instagram" | "youtube" | "linkedin" | "facebook"; label: string; url: string }[] = [
+  { id: "instagram", label: "Instagram", url: "" },
+  { id: "youtube", label: "YouTube", url: "" },
+  { id: "linkedin", label: "LinkedIn", url: "" },
+  { id: "facebook", label: "Facebook", url: "" },
+];
+
+/** The profiles that are live (a URL is set). */
+export const liveSocial = () => social.filter((s) => s.url.startsWith("https://"));
 
 /** The academy's registered headquarters (owner's directive, 29 Nov 2026: Hyderabad only; no other locality is named). */
 export const hq = {

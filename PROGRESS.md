@@ -2705,3 +2705,41 @@ Prompted by a visitor's comment the owner forwarded ("it will be awesome if the 
 - **Checks:** lint 0 errors, typecheck, `npm test` 589/589, build, e2e 30/30.
   - A phone fetches no cowboy film until touched, then the small copy. Desktop keeps the full film.
   - Real Android and iPhone checks remain (`docs/MOBILE_AUDIT_2026-12-04.md`, end).
+- [x] **Session 18 Dec 2026 · The chairman's Master Website Update Document, SEO and social groundwork** (branch `claude/master-brief`).
+  - Owner's decisions: soften the Polo copy's unsourced figures; fact-check the named custodians and flag mismatches instead of
+    rewording them; keep the two spoken scripts internal; the Chapter Compass inside the home's closing section with real chapter
+    numbers; a `/card` link for the NFC cards; the official number on the site and in the schema; keyword titles, descriptions and
+    subheadings, but not the H1 headlines.
+  - **Custodians of the Line** (`/heritage/marwari-revival`, sub-page of chapter 01, Heritage menu, sitemap): title card with the
+    owner's studio Marwari, the tribute column for Thakur Raghuvendra Singh Dundlod and the IHSI, the stewards, the hand-off.
+    Copy verbatim (`lib/content/custodians.ts`). **Fact-check** (`docs/audits/PRELAUNCH-FACT-CHECK.md`): six points not
+    supported as written ("Bonnie Sir", "Secretary General", "Sindhi", Francesca Kelly as a founder, "A.H.A.A." for "S.A.H.A.A.",
+    the AIMHS year): left unchanged by instruction. After review, the page sits behind `CUSTODIANS_PUBLISHED = false`
+    (`lib/content/custodians-status.ts`): not found, noindex, and out of the sub-pages, Heritage menu, site index, sitemap and
+    compass (whose heritage stop opens /history/marwar meanwhile), so the rest of the PR can merge; a test refuses `true` while a
+    fact-check row still says *Decide*.
+  - **/director:** "Leadership & Direction" with Mir Raza Ali Khan, Director, Operations & Athletics (verbatim, no photograph).
+  - **/stpci:** the Tent Pegging Revival introduction, a Polo and tent pegging comparison table, and For schools / For cadets /
+    For parents & principals tabs (roving tabindex, arrow keys). Figures reworded (99%, 6–12 months, "hundreds of cadets",
+    "certified instructors"). Scripts and the commercial argument: `docs/reference/stpci-scripts.md`.
+  - **Home:** the Chapter Compass under the finale, in §8 (still eight sections): five stops with their chapter numbers and
+    titles from `site.ts` (01, 08, 16, 15, 11) and the brief's labels as descriptions.
+  - **Revenue share:** no public page names it now (/schools, /sovereign-ledger, /command, the /schools/access gate); the figures
+    and the MOU stay behind the board code.
+  - **NFC:** `/card` → `/?utm_source=nfc&utm_medium=card` (307). A site-wide first-visit capture (`FirstTouch`) keeps the tag for
+    the tab, so an enquiry made later from another page still records the tap.
+  - **NAP and social:** `entity.phone` +91 94922 79786 in the footer, on /contact and in the schema (now
+    `EducationalOrganization` + `SportsActivityLocation`); `social` slots for Instagram, YouTube, LinkedIn and Facebook, empty
+    until live (footer row and `sameAs` appear only then). `tests/seo.test.mjs` updated.
+  - **SEO copy:** new titles and descriptions for home, /parents, /schools, /stpci, /tournaments, /fleet and the heritage page;
+    keyword subheadings on /parents, /schools and /tournaments; phrases in the home and /fleet opening lines.
+  - **Listings kit** (`docs/LISTINGS_KIT.md`): NAP, handles, bios within each platform's limit, categories, links, step lists,
+    and a text-free circular profile mark (`docs/brand/social/`). Both existing logo artworks have spelling errors
+    ("CONSTENCY"; "DOMINUS EQU", "SCHOOL, TENT PEGGING"): flagged for the designer.
+  - **3D and demo check** (software rendering, no GPU in the container): /anatomy, /schools, /fleet, /app and /parents run at
+    54–60 fps with no long tasks at 1366×768 and 1024×1366; **/statue** ran at about 11 fps (laptop) and 4 fps (tablet) with
+    half-second long tasks. Needs a check on a real laptop and tablet before the meetings.
+  - `tests/master-brief.test.mjs` (7). Lint 0 errors (16 warnings, as on main), types, build, `npm test` 600/600, e2e 30/30,
+    contrast 0 below target on /, /heritage/marwari-revival, /director, /stpci, /contact, /parents and /schools in both themes,
+    link crawl of 51 sitemap pages: no broken links or anchors. Screenshots at 1440 and 390; keyboard (tabs, compass links) and
+    reduced motion checked.

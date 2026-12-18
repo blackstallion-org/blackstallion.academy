@@ -153,6 +153,9 @@ const nextConfig = {
       // 29 Nov 2026: the printed weekly insert cards (KGN Xerox job sheet 02) say "blackstallion.academy/passport"; it opens the
       // signed-in cadet dashboard with the passport code and QR. Temporary, so the target can change without cached redirects.
       { source: "/passport", destination: "/sovereign", permanent: false },
+      // 18 Dec 2026 (chairman's Master Update Document): the NFC business cards open blackstallion.academy/card. Temporary, so the
+      // target can change without cached redirects; the utm pair is kept by lib/leads/attribution.ts, so an enquiry from a tap says so.
+      { source: "/card", destination: "/?utm_source=nfc&utm_medium=card", permanent: false },
       // Chapter 16 directive (30 Nov 2026): the inaugural fixtures lost their dates, and their addresses lost the years
       // (lib/content/records.ts `retiredTournamentSlugs`; tests/act3-close.test.mjs keeps the two lists in step).
       { source: "/tournaments/governors-cup-2026", destination: "/tournaments/governors-cup", permanent: true },

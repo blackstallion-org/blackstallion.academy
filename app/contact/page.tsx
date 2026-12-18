@@ -3,7 +3,7 @@ import Link from "next/link";
 import { GateTitle, Gates } from "@/components/sections/contact/Gates";
 import { GateBondScene } from "@/components/sections/contact/GateBondScene";
 import { CommandExperience } from "@/components/sections/command/CommandExperience";
-import { corridors, hq } from "@/lib/content/site";
+import { corridors, entity, hq } from "@/lib/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -43,7 +43,7 @@ export default function ContactPage() {
 
       {/* §4 · Coordinates */}
       <section aria-label="Coordinates" className="gutter relative pb-[clamp(6rem,14vh,12rem)]">
-        <dl className="grid gap-px bg-line md:grid-cols-2">
+        <dl className="grid gap-px bg-line md:grid-cols-3">
           {[
             ["Office", hq.office],
             ["Desk hours", hq.hours],
@@ -53,6 +53,15 @@ export default function ContactPage() {
               <dd className="t-voice mt-2 text-xl text-bone">{v}</dd>
             </div>
           ))}
+          {/* The official number (chairman's message, 18 Dec 2026): the same as the footer, the schema and the listings. */}
+          <div className="bg-night p-6">
+            <dt className="label text-dust">Telephone</dt>
+            <dd className="t-voice mt-2 text-xl text-bone">
+              <a href={entity.phoneHref} className="inline-block min-h-11 py-1 underline decoration-line underline-offset-4 hover:text-gold">
+                {entity.phone}
+              </a>
+            </dd>
+          </div>
         </dl>
         <p className="mt-10 text-center">
           <Link href="/legend" className="label text-gold hover:text-bone">

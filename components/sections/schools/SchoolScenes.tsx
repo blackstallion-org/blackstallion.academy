@@ -49,6 +49,8 @@ export function SchoolsTitle() {
       <div className="tone-light editorial-details gutter">
         <ReelMark n={reelNo("/schools")} act="ledger" />
         <Headline id="schools-title" as="h1" size="1" animate="mount" inscription="Your campus" voice="becomes a citadel." />
+        {/* 18 Dec 2026 (SEO, chairman's message): the phrases schools search for, as the page's first subheading. */}
+        <h2 className="label text-brass">School horse riding program in Hyderabad · Equestrian training for schools across India</h2>
         <ScrollRevealText className="t-story text-sand">Your school builds the arena to BSAH’s specification; BSAH brings the programme: ex-cavalry instructors, school-master horses, daily veterinary care and the STPCI/EFI curriculum.</ScrollRevealText>
         <div className="flex flex-wrap items-center gap-4">
           <Cta href="/schools/access" variant="solid">School Board &amp; Partnership Brief</Cta>

@@ -28,6 +28,14 @@ export function clearLeadKey(gate: string) {
   storage()?.removeItem(keyName(gate));
 }
 
+/**
+ * Remember the campaign tags of the page a visit lands on (an NFC card tap, a printed QR code, a campaign link), even when that
+ * page has no form, so an enquiry made later in the same tab still carries them (18 Dec 2026, the /card link).
+ */
+export function rememberFirstTouch() {
+  readAttribution();
+}
+
 /** Campaign tags from the first page of this visit (kept for the tab only), then the current URL. */
 function readAttribution(hub?: string): Record<string, string> {
   const out: Record<string, string> = {};

@@ -7,11 +7,12 @@ import { asset } from "@/lib/content/asset";
 import { council } from "@/lib/content/council";
 import { reelNo } from "@/lib/content/site";
 import { PaintedBackdrop } from "@/components/film/PaintedBackdrop";
+import { AudienceTabs } from "@/components/sections/stpci/AudienceTabs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/stpci" },
-  title: "School Tent Pegging Council",
-  description: "The School Tent Pegging Council of India (STPCI): the council of the interschool tent pegging circuit and the pathway from school arena to the EFI.",
+  title: "Tent Pegging Training India · STPCI",
+  description: "Tent pegging training in India's schools: the School Tent Pegging Council of India, the royal cavalry sport compared with polo, and the path to the EFI.",
 };
 
 /**
@@ -49,6 +50,62 @@ export default function CouncilPage() {
             />
           </figure>
         </div>
+      </section>
+
+      {/* The Tent Pegging Revival (chairman's Master Update Document, Dec 2026): the introduction, Polo vs Tent Pegging as a
+          two-column comparison ledger, and the three audiences as tabs. Copy: council.revival. */}
+      <section aria-labelledby="stpci-revival-h" className="gutter relative border-t border-line py-[clamp(5rem,12vh,9rem)]">
+        <Label>{council.revival.label}</Label>
+        <Headline id="stpci-revival-h" className="mt-4 max-w-4xl" inscription={council.revival.inscription} voice={council.revival.voice} />
+        <div className="mt-10 grid max-w-5xl gap-6 md:grid-cols-2 md:gap-12">
+          {council.revival.intro.map((p) => (
+            <p key={p.slice(0, 32)} className="t-story text-lg leading-relaxed text-sand">
+              {p}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="stpci-compare-h" className="tone-dark surface-leather relative py-[clamp(5rem,12vh,9rem)]">
+        <div className="gutter">
+          <Label>{council.revival.compare.label}</Label>
+          <Headline id="stpci-compare-h" className="mt-4" inscription={council.revival.compare.inscription} voice={council.revival.compare.voice} />
+          <p className="t-story mt-8 max-w-3xl text-lg leading-relaxed text-sand">{council.revival.compare.lede}</p>
+          <table className="mt-12 w-full border-collapse text-left">
+            <caption className="sr-only">Polo and tent pegging compared</caption>
+            <thead>
+              <tr className="border-b border-brass/50">
+                <th scope="col" className="label w-[18%] py-4 pr-4 align-bottom text-dust">
+                  <span className="sr-only">Topic</span>
+                </th>
+                {council.revival.compare.columns.map((c, i) => (
+                  <th key={c} scope="col" className={i === 1 ? "label py-4 pl-4 align-bottom text-gold md:pl-8" : "label py-4 px-4 align-bottom text-sand md:px-8"}>
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {council.revival.compare.rows.map((r) => (
+                <tr key={r.topic} className="border-b border-line align-top">
+                  <th scope="row" className="label py-6 pr-4 text-[0.7rem] text-brass">
+                    {r.topic}
+                  </th>
+                  <td className="py-6 px-4 leading-relaxed text-sand md:px-8">{r.polo}</td>
+                  <td className="t-story py-6 pl-4 text-lg leading-relaxed text-bone md:pl-8">{r.pegging}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="stpci-audience-h" className="gutter relative py-[clamp(5rem,12vh,9rem)]">
+        <Label>{council.revival.audiences.label}</Label>
+        <h2 id="stpci-audience-h" className="sr-only">
+          {council.revival.audiences.label}
+        </h2>
+        <AudienceTabs label={council.revival.audiences.label} blocks={council.revival.audiences.blocks} />
       </section>
 
       <section aria-labelledby="stpci-duties-h" className="gutter relative py-[clamp(5rem,12vh,9rem)]">

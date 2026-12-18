@@ -33,6 +33,21 @@ export const director = {
     motto: "Dominus Sui, Dominus Equi — Master of Oneself, Master of the Horse",
     seat: "Established in Hyderabad, Telangana • Governing House of The Black Stallion Academy of Horsemanship Private Limited",
   },
+  /**
+   * Leadership & Direction (chairman's Master Update Document, Dec 2026, §1, copy verbatim): the academy's directors beside the
+   * founder. No director photographs on the website for now (same brief). The PRD's internal profit split is never shown here.
+   */
+  directors: [
+    {
+      name: "Mir Raza Ali Khan",
+      title: "Director — Operations & Athletics",
+      paragraphs: [
+        "Mir Raza Ali Khan is a disciplined multi-sport athlete and coach across basketball, volleyball, football, swimming, and table tennis, bringing practical athletic leadership, outdoor sporting drive, and competitive mentorship to The Black Stallion Academy of Horsemanship (BSAH).",
+        "During his B.Tech tenure, he served as team captain, and he has also worked as a professional coach within an international school environment, training many students in basketball and across multi-sport fundamentals. He has further assisted district-, national-, and international-level players in volleyball and basketball tournaments as a team manager, while also expressing a personal interest to swim and ride horse. Combining structured athletic administration with hands-on mentorship, he supports academy operations, cadet discipline, and field execution on the ground.",
+      ],
+      disciplines: ["Basketball", "Volleyball", "Football", "Swimming", "Table tennis"],
+    },
+  ],
   /** The founding story, between his role and his leadership (owner's text, verbatim). Bold runs are marked with **. */
   origin: {
     label: "The Origin",

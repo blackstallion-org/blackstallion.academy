@@ -55,6 +55,8 @@ export function CircuitTitle() {
       <div className="editorial-details gutter flex flex-wrap items-center justify-between gap-x-12 gap-y-8 pb-16">
         <div className="min-w-0 max-w-2xl">
           <ReelMark n={reelNo("/tournaments")} act="ledger" />
+          {/* 18 Dec 2026 (SEO, chairman's message) */}
+          <h2 className="label mt-6 text-brass">Tent pegging training in India&rsquo;s schools</h2>
           <ScrollRevealText className="t-story mt-6 text-sand">The STPCI interscholastic circuit: tent pegging, barrel racing and mounted archery between India&rsquo;s schools.</ScrollRevealText>
         </div>
       </div>

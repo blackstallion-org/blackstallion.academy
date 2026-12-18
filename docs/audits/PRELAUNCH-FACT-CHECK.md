@@ -79,3 +79,25 @@ Severity: C critical, H high, M medium, L low.
 ## Not checked
 
 Pages not read line by line: campus, schools and Command pricing/ROI numbers, parents page captions, uploaded video/audio, image alt text beyond the museum plates, admin and registration copy. Financial figures (capex, revenue share, fees) are business claims and out of scope for an equine fact check; they need owner and legal review.
+
+## Custodians of the Line (/heritage/marwari-revival), checked 18 Dec 2026
+
+The chairman's Master Website Update Document (§2) names real people, organisations and dates. Each claim was checked against
+public sources. **By the owner's instruction, nothing was reworded without his decision.** The page keeps the brief's copy, and
+it stays unpublished (`lib/content/custodians-status.ts`: not found, not indexed, out of every menu) until the owner has answered
+the rows marked *Decide*. To publish, apply his answers, change each row to "Decided: …", then set `CUSTODIANS_PUBLISHED` to
+true (`tests/master-brief.test.mjs` refuses it while a *Decide* row remains).
+
+| # | Claim in the brief | Verdict | What the sources say | Sources | Action |
+|---|---|---|---|---|---|
+| 1 | Thakur Raghuvendra Singh Dundlod is "Bonnie Sir" | Partly | "Bonnie" and "Bonnie Dundlod" are well attested; "Bonnie Sir" was not found anywhere | equus-journeys.com (Shekhawati ride), reliefridersinternational.com/letter_Aug_07.htm | Decide: "Bonnie Sir" (house usage) or "Bonnie" |
+| 2 | Dundlod Safaris since 1985 | Confirmed (family source) | His daughter: he "started Dundlod Horse safaris back in 1985"; an operator says "over thirty years" | facebook.com/mallykasinghdundlod (post 1714150428926988), bookhorseridingholidays.com (Dundlod Safaris) | Keep |
+| 3 | Co-founder and Secretary General of IHSI, founded 1999 | Partly | IHSI founded 19 March 1999; he is a listed founder member. Title varies: IHSI's contact page and his X bio say Secretary General; IHSI's committee list says Vice President (Admn), with Devendra Singh Nawalgarh as Secretary General | horseindian.in/profile.htm, horseindian.in/contact_us.htm | Decide: confirm his current title |
+| 4 | IHSI's work covers the Marwari, Kathiawari and **Sindhi** lines | Partly | IHSI's breed standards cover Marwari (2003), Kathiawari (2008), Manipuri, Spiti and Zanskari (2009); **Sindhi is not one of its breeds** (the Lakhi Sindhi breeders' society is only an institutional member). Stud book from 1999, endurance from 1996, international fairs: confirmed | horseindian.in/activities.htm, horseindian.in/indianhorse.htm | Decide: replace "Sindhi" (e.g. "Manipuri, Spiti and Zanskari") |
+| 5 | Maharaja Gaj Singh II of Jodhpur, patron | Confirmed | Patron of AIMHS; also listed as an IHSI founder member | marwarihorsesociety.com, horseindian.in/profile.htm | Keep |
+| 6 | All India Marwari Horse Society (AIMHS), founded 1998, EFI-affiliated | Partly | Name and EFI affiliation confirmed by its own site, which says "founded in the year 1998". A 2022 Times of India article quotes its secretary: "established in 2003". The Marwari stud book is kept by a separate body (Marwari Horse Stud Book Registration Society of India) | marwarihorsesociety.com, timesofindia.indiatimes.com/city/jodhpur (article 94575095) | Decide: keep 1998 (society's own site) or drop the year |
+| 7 | IHSI founding circle: Col. Sarpratap Singh, Sh. Arun Deo Sanger, Sh. **A.H.A.A.** Imam, Francesca Kelly | Partly | Col. Sarpratap Singh (founder member, Vice President Dev & Tech) and Sh. Arun Deo Sanger (founder member) confirmed; IHSI spells the third name **Sh. S.A.H.A.A. Imam**; **Francesca Kelly is not on IHSI's founder list** (IHSI lists her as Honorable Member for Life and Overseas Executive Director; Wikipedia says Kelly and Dundlod led the group that founded IHSI) | horseindian.in/profile.htm, en.wikipedia.org/wiki/Marwari_horse | Decide: the spelling, and how to describe Kelly |
+| 8 | Parentage verification with the Stud Book Authority of India | Confirmed, with a nuance | DNA parentage testing began with the Stud Book Authority of India's help, through the National Confederation of Indigenous Horse Societies under IHSI's patronage | sbih.in, sbih.in/Organization.php | Keep |
+
+The existing /legend timeline entries (1995 Marwari Bloodlines, 1999 IHSI; `lib/content/legend.ts` around line 270) match
+these sources. Francesca Kelly's nationality is weakly supported either way (the timeline says "British"); naming none is safest.

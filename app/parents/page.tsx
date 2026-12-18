@@ -8,8 +8,8 @@ import { ParentRingVisit } from "@/components/sections/campaign/CampaignSections
 
 export const metadata: Metadata = {
   alternates: { canonical: "/parents" },
-  title: "Horse Riding for Children",
-  description: "For parents: horse riding lessons for children aged 6 to 17 on their own school campus. Safety, fees, the Guardian App and admissions in five steps.",
+  title: "Horse Riding for Kids, Hyderabad",
+  description: "Horse riding classes for kids in Hyderabad, aged 6 to 17, on their own school campus: safety, fees, the Guardian App and admission in five steps.",
 };
 
 export default function ParentsPage() {

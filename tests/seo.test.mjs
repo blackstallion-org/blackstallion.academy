@@ -102,14 +102,20 @@ test("private and token pages never claim the home page as their canonical", () 
   for (const f of ["app/p/[token]/page.tsx", "app/dev/rigs/page.tsx", "app/not-found.tsx"]) assert.match(read(f), /canonical: null/, f);
 });
 
-test("structured data: only facts the site states; valid JSON; no invented address, phone, rating or profile", () => {
+test("structured data: only facts the site states; valid JSON; no invented address, rating or profile", () => {
   const org = schema.organizationJsonLd();
   const web = schema.websiteJsonLd();
   const text = JSON.stringify([org, web, schema.breadcrumbJsonLd([["Journal", "/journal"]]), schema.articleJsonLd({ title: "T", description: "D", path: "/journal/x", date: "2026-10-01" })]);
-  assert.equal(org["@type"], "EducationalOrganization");
+  // 18 Dec 2026 (chairman's message): an academy and the place it teaches riding; the official number, the same as the footer
+  // and /contact; `sameAs` only for profiles that are live in lib/content/site.ts `social` (none yet).
+  assert.deepEqual(org["@type"], ["EducationalOrganization", "SportsActivityLocation"]);
+  assert.equal(org.telephone, "+91 94922 79786");
+  const live = site.social.filter((p) => p.url.startsWith("https://")).map((p) => p.url);
+  if (live.length) assert.deepEqual(org.sameAs, live);
+  else assert.equal(org.sameAs, undefined);
   assert.equal(org.url, `${WWW}/`);
   assert.equal(org.address.addressLocality, "Hyderabad");
-  for (const k of ["telephone", "streetAddress", "aggregateRating", "review", "sameAs", "foundingDate", "priceRange"]) assert.ok(!text.includes(`"${k}"`), k);
+  for (const k of ["streetAddress", "aggregateRating", "review", "foundingDate", "priceRange"]) assert.ok(!text.includes(`"${k}"`), k);
   for (const banned of [/40%/, /300\+/, /tech-neck/i, /zero joint/i, /only 5,000/i, /3rd century/i]) assert.doesNotMatch(text, banned);
   assert.equal(web["@type"], "WebSite");
   assert.ok(web.alternateName.includes("Black Stallion Academy"));
@@ -140,7 +146,7 @@ test("the site index links every chapter, every merged page and the small print,
 });
 
 test("search engines are given titles within 60 characters and descriptions within 160", async () => {
-  const pages = ["about", "anatomy", "app", "cadets", "command", "contact", "curriculum", "director", "equipment", "film", "fleet", "gallery", "journal", "legend", "parents", "privacy", "register", "safety", "schools", "science", "sovereign-ledger", "statue", "stpci", "stride", "tournaments", "verify", "vote", "why", "worlds", "site-index", "icons-of-valour", "horses-of-india-and-the-world", "history/india", "history/marwar", "history/pushkar", "history/world", "story/alexander-bucephalus", "story/pratap-chetak", "story/rani-lakshmibai"];
+  const pages = ["about", "anatomy", "app", "cadets", "command", "contact", "curriculum", "director", "equipment", "film", "fleet", "gallery", "journal", "legend", "parents", "privacy", "register", "safety", "schools", "science", "sovereign-ledger", "statue", "stpci", "stride", "tournaments", "verify", "vote", "why", "worlds", "site-index", "icons-of-valour", "horses-of-india-and-the-world", "history/india", "history/marwar", "history/pushkar", "history/world", "story/alexander-bucephalus", "story/pratap-chetak", "story/rani-lakshmibai", "heritage/marwari-revival"];
   const titles = new Set();
   for (const p of pages) {
     const src = read(`app/${p}/page.tsx`);

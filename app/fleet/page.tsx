@@ -11,8 +11,8 @@ import { WelfareEthics } from "@/components/sections/fleet/WelfareEthics";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/fleet" },
-  title: "Our Marwari Horses",
-  description: "The academy's indigenous Marwari and Kathiawari horses: microchipped, checked by a vet every day, and cared for under an equine welfare and ethics code.",
+  title: "Marwari Horse Riding Academy",
+  description: "A Marwari horse riding academy: our indigenous Marwari and Kathiawari horses, microchipped, checked by a vet every day and cared for under a welfare code.",
 };
 
 export default function FleetPage() {

@@ -29,14 +29,19 @@ Structured data holds only facts the site already states:
 - the names
 - Hyderabad, Telangana, India
 - contact@
+- the official telephone, +91 94922 79786 (since 18 Dec 2026; also printed in the footer and on /contact, the same NAP as
+  every listing)
 - the founder
 - what the academy teaches
+- the type: `EducationalOrganization` and `SportsActivityLocation` (a LocalBusiness), so local riding searches can match it
+
+**Social profiles (`sameAs`):** fill the profile's URL in `lib/content/site.ts` → `social` (Instagram, YouTube, LinkedIn,
+Facebook). That one edit adds it to the footer and to `sameAs`; empty slots appear nowhere. Add the Google Business Profile
+link the same way once it exists.
 
 **Add these once they exist** (in `organizationJsonLd()`):
 - the street address and postcode
-- the phone number
 - the founding date
-- `sameAs` links to the official Instagram, YouTube, LinkedIn and Facebook pages and to the Google Business Profile
 
 Never add ratings, reviews or prices that are not real.
 
@@ -63,7 +68,8 @@ The SEO change went live when PR #55 merged (`a78d04d`, 09:41 UTC). The live sit
 - **`sitemap.xml`:** 53 URLs, all on www. The journal posts carry their dates.
 - **Home page:**
   - HTTP 200
-  - title "Black Stallion Academy of Horsemanship · Horse Riding India"
+  - title "Black Stallion Academy of Horsemanship · Horse Riding India" (renamed "Black Stallion Academy of Horsemanship
+    Hyderabad" on 18 Dec 2026)
   - canonical `https://www.blackstallion.academy/`, no robots meta
   - WebSite and EducationalOrganization structured data, and the manifest is linked
   - the page check finds no problems
@@ -112,7 +118,9 @@ The SEO change went live when PR #55 merged (`a78d04d`, 09:41 UTC). The live sit
 5. **Google Business Profile** (free, business.google.com):
    - Category "Riding school" (or "Equestrian club"), the Hyderabad address, phone, hours and photos.
    - This is the single biggest lever for the brand search and for "horse riding near me" in Hyderabad.
-   - Send the profile link and the official social media links to the developer for `sameAs`.
+   - Send the profile link and the official social media links to the developer for `sameAs` (one edit in
+     `lib/content/site.ts` → `social`).
+   - Copy-paste text for every profile and listing: `docs/LISTINGS_KIT.md`.
 6. **Directories and links:**
    - List the academy, with the same name, address and phone, on Justdial, Sulekha and Lyfskills (they rank on page one for
      riding searches in Hyderabad).
@@ -132,7 +140,7 @@ The SEO change went live when PR #55 merged (`a78d04d`, 09:41 UTC). The live sit
 There is another "Black Stallion Academy" (Black Stallion Horse Riding Academy, Kochi), plus a football club and a film
 of the same name. So:
 - **Lead with the full name**, "The Black Stallion Academy of Horsemanship", and "BSAH". The home title is "Black Stallion
-  Academy of Horsemanship · Horse Riding India".
+  Academy of Horsemanship Hyderabad" (since 18 Dec 2026, so the name and the city sit together in the result).
 - **Tie the name to Hyderabad.** It appears in the description, the structured data and the Business Profile.
 - **Match the profiles.** The Google Business Profile, social profiles and directory listings must use exactly the same
   name. Linking them with `sameAs` lets Google build a knowledge panel for this academy rather than the Kochi one.
