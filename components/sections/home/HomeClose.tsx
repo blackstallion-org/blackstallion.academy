@@ -4,8 +4,8 @@ import Link from "next/link";
 import { FilmImage } from "@/components/film/FilmImage";
 import { Arrow } from "@/components/film/Marks";
 import { CommandTeaser } from "@/components/sections/command/CommandExperience";
-import { finale } from "@/lib/content/home";
-import { entity } from "@/lib/content/site";
+import { compass, finale } from "@/lib/content/home";
+import { chapterFor, entity, numberedPage, subpages } from "@/lib/content/site";
 import { cn } from "@/lib/utils";
 import { BrassBorder } from "@/components/motion/fx/BrassBorder";
 
@@ -19,7 +19,56 @@ export function Finale() {
   return (
     <section aria-label="The arena is open" className="relative tone-photo surface-leather min-h-[100svh] overflow-hidden bg-night">
       <FinaleFrame />
+      <ChapterCompass />
     </section>
+  );
+}
+
+/**
+ * The Chapter Compass (chairman's Master Update Document, Dec 2026): a calm band under the finale, in the same section, so a
+ * first-time visitor sees the site is a chronicle of chapters. Each stop shows its page's real chapter number and title from
+ * site.ts; the brief's label sits under it as a description.
+ */
+function ChapterCompass() {
+  const stops = compass.stops.map((s) => {
+    const n = chapterFor(s.href)?.n;
+    const title = numberedPage(s.href)?.title ?? subpages.find((p) => p.href === s.href)?.title ?? s.line;
+    return { ...s, n, title };
+  });
+  return (
+    <div className="tone-dark relative border-t border-brass/30 bg-night">
+      <div className="gutter py-[clamp(4rem,10vh,7rem)]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div>
+            <p className="label text-brass">{compass.eyebrow}</p>
+            <h2 className="mt-5">
+              <span className="t-inscribe block text-[clamp(1.5rem,1.1rem+1.6vw,2.6rem)] text-bone">{compass.inscription}</span>
+              <span className="t-voice mt-1 block text-[clamp(1.6rem,1.1rem+2vw,3rem)] leading-tight text-gold">{compass.voice}</span>
+            </h2>
+            <p className="t-story mt-6 max-w-xl text-lg leading-relaxed text-sand">{compass.body}</p>
+          </div>
+          <nav aria-label="Explore the chapters">
+            <ol className="flex flex-col">
+              {stops.map((s) => (
+                <li key={s.href} className="border-t border-line last:border-b">
+                  <Link
+                    href={s.href}
+                    className="group grid min-h-16 grid-cols-[3.25rem_minmax(0,1fr)_auto] items-center gap-4 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  >
+                    <span className="font-mono text-sm tracking-[0.12em] text-brass">{s.n ? String(s.n).padStart(2, "0") : ""}</span>
+                    <span>
+                      <span className="t-voice block text-[clamp(1.25rem,1rem+0.8vw,1.7rem)] leading-tight text-bone transition-colors group-hover:text-gold">{s.title}</span>
+                      <span className="label mt-1 block text-[0.66rem] text-dust">{s.line}</span>
+                    </span>
+                    <Arrow className="text-gold transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
   );
 }
 

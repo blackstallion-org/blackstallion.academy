@@ -18,6 +18,8 @@ const STATIC_ROUTES = [
   "/about", "/contact", "/privacy", "/film", "/gallery",
   "/story/pratap-chetak", "/story/rani-lakshmibai", "/story/alexander-bucephalus", "/history/marwar", "/history/india", "/history/world",
   "/history/pushkar",
+  // 18 Dec 2026: Custodians of the Line (chairman's Master Update Document), a sub-page of chapter 01
+  "/heritage/marwari-revival",
   // 29 Nov 2026: the chapters directive's new pages, and Motion Lab (chapter 09)
   "/icons-of-valour", "/horses-of-india-and-the-world", "/sovereign-ledger", "/stpci",
   // 1 Dec 2026: the student vote for the Meta campaign (a landing page outside the chapter menus)

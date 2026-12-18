@@ -37,6 +37,8 @@ export function ParentsTitle() {
       </div>
     </div>
 <div className="tone-light editorial-details gutter">
+{/* 18 Dec 2026 (SEO, chairman's message): the search phrase parents use, as the page's first subheading. */}
+<h2 className="label text-brass">Horse riding classes for kids in Hyderabad</h2>
 <ScrollRevealText className="t-story max-w-xl text-sand">{parentsHero.lead}</ScrollRevealText>
       {/* Act II directive (29 Nov 2026): the anchor line, directly beneath the opening lead. */}
       <p className="t-voice mt-4 max-w-2xl text-[clamp(1.25rem,2vw,1.6rem)] leading-snug text-gold">{parentsHero.anchor}</p></div>

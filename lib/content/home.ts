@@ -16,7 +16,7 @@ export const hero = {
   statement: ["We do not teach children to ride.", "We forge them to lead."],
   /** The line over the doctrine (owner's hero copy, 27 Nov 2026). */
   quote: "Five hundred kilograms of living power teaches what no classroom can: stillness commands strength.",
-  sub: "A structured, syllabus-driven equestrian and character academy for premier schools—combining horsemanship, ex-cavalry discipline, and STPCI/EFI competitive pathways.",
+  sub: "The Black Stallion Academy of Horsemanship, Hyderabad: a structured, syllabus-driven equestrian and character academy for premier schools—combining horsemanship, ex-cavalry discipline, and STPCI/EFI competitive pathways.",
   /** The second paragraph under the doctrine. */
   audience: "Built for ambitious young cadets, reassuring for safety-first parents, and engineered as a turnkey leadership and sporting asset for partner schools—where every session turns nervous energy into calm authority.",
   ctas: [
@@ -102,6 +102,25 @@ export const finale = {
     { label: "Schedule an Inaugural Showcase", href: "/contact?gate=audit" },
   ],
 };
+
+/**
+ * The Chapter Compass (chairman's Master Update Document, Dec 2026, §4): the exploration guide at the very end of the home page,
+ * inside §8 (the home stays at eight sections, owner's decision 18 Dec 2026). The brief's labels describe each stop; the number
+ * and title come from lib/content/site.ts, so the compass never numbers its own list or retitles a page (CLAUDE.md → Navigation).
+ */
+export const compass = {
+  eyebrow: "Continue exploring",
+  inscription: "Take your time.",
+  voice: "Explore the full chronicle.",
+  body: "Black Stallion Academy is more than a single homepage—it is a complete archive of Indian equestrian heritage, disciplined horsemanship, cadet formation, and the nationwide revival of tent pegging across schools. Settle in, take your time, and move chapter by chapter to explore everything built within this portal.",
+  stops: [
+    { href: "/heritage/marwari-revival", line: "Heritage & Custodians" },
+    { href: "/curriculum", line: "Sovereign Cadet Curriculum" },
+    { href: "/stpci", line: "STPCI & Tent Pegging" },
+    { href: "/director", line: "Leadership & Direction" },
+    { href: "/parents", line: "Cadet Onboarding" },
+  ],
+} as const;
 
 /** Atelier moodboard: the academy's materials and colours (art direction, not a claim). */
 export const atelier = {

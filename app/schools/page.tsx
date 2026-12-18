@@ -12,8 +12,8 @@ import { SchoolRingProgramme } from "@/components/sections/campaign/CampaignSect
 
 export const metadata: Metadata = {
   alternates: { canonical: "/schools" },
-  title: "Equestrian Programme for Schools",
-  description: "Bring horse riding to your school: your campus hosts the arena and the academy runs the programme, with former cavalry instructors and a STPCI pathway.",
+  title: "School Horse Riding Programme",
+  description: "A school horse riding program for Hyderabad and equestrian training for schools across India: your campus hosts the arena, the academy runs the programme.",
 };
 
 export default function SchoolsPage() {

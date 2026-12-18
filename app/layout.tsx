@@ -12,6 +12,7 @@ import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { SiteParallaxLazy } from "@/components/motion/SiteParallaxLazy";
 import { Footer } from "@/components/site/Footer";
+import { FirstTouch } from "@/components/site/FirstTouch";
 import { SiteNav } from "@/components/site/SiteNav";
 import { Soundscape } from "@/components/site/Soundscape";
 import { OpeningIntro } from "@/components/opening/OpeningIntro";
@@ -22,7 +23,7 @@ import { websiteJsonLd } from "@/lib/seo/schema";
 import { SITE_NAME, SITE_SHORT_NAME, SITE_URL } from "@/lib/seo/site";
 
 const DESCRIPTION =
-  "Horse riding, horsemanship and tent pegging for school children in Hyderabad and across India. Marwari horses, former cavalry instructors, every hour on record.";
+  "The Black Stallion Academy of Horsemanship, Hyderabad: horse riding classes for kids, school riding programmes and tent pegging training on Marwari horses.";
 
 // Search Console / Bing Webmaster ownership tokens (optional: a DNS TXT record does the same). Public by design, not secrets.
 const verification = {
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   // The one address search engines are given (www; the bare domain redirects to it). lib/seo/site.ts
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Black Stallion Academy of Horsemanship · Horse Riding India",
+    default: "Black Stallion Academy of Horsemanship Hyderabad",
     template: "%s · Black Stallion Academy",
   },
   description: DESCRIPTION,
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <OpeningIntro />
             <SiteNav />
             <Soundscape />
+            <FirstTouch />
             <Atmosphere />
             {/* overflow-x: clip, not hidden: no scroll container, so sticky and pinned scenes keep working. It stops the gold light's
                 canvas (BrassBorder draws 24 px outside each button) from widening the page when a button sits near the screen edge

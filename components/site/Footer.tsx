@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { Wordmark } from "@/components/brand/Wordmark";
-import { acts, corridors, entity, footerNav, hidesFooter, legalNav, LOGO, reels, type Act } from "@/lib/content/site";
+import { acts, corridors, entity, footerNav, hidesFooter, legalNav, liveSocial, LOGO, reels, type Act } from "@/lib/content/site";
 import { MUSIC } from "@/lib/audio/mixer";
 import { illustratedFilm, introFilm } from "@/lib/content/intro-film";
 import { journeyFilm } from "@/lib/content/journey-film";
@@ -77,16 +77,37 @@ function PublicFooter() {
 
         {/* Tri-Corridor Direct Contacts */}
         <div className="footer-meridian__corridors" aria-label="Direct Corridors">
-          {corridors.map((c, i) => (
+          {corridors.map((c) => (
             <span key={c.id} className="footer-meridian__corridor-item">
               <span className="footer-meridian__corridor-label">{c.title.toUpperCase()}:</span>
               <a href={`mailto:${c.email}`} className="footer-meridian__corridor-link">
                 {c.email}
               </a>
-              {i < corridors.length - 1 && <span className="footer-meridian__corridor-sep" aria-hidden="true">·</span>}
+              <span className="footer-meridian__corridor-sep" aria-hidden="true">·</span>
             </span>
           ))}
+          {/* The official number (18 Dec 2026): the same NAP as the schema and the listings. */}
+          <span className="footer-meridian__corridor-item">
+            <span className="footer-meridian__corridor-label">OFFICE:</span>
+            <a href={entity.phoneHref} className="footer-meridian__corridor-link">
+              {entity.phone}
+            </a>
+          </span>
         </div>
+
+        {/* Social profiles: only those that are live (lib/content/site.ts `social`); the row is absent until one is. */}
+        {liveSocial().length > 0 && (
+          <div className="footer-meridian__corridors" aria-label="The academy on social media">
+            {liveSocial().map((p, i, all) => (
+              <span key={p.id} className="footer-meridian__corridor-item">
+                <a href={p.url} className="footer-meridian__corridor-link" rel="me noopener" target="_blank">
+                  {p.label}
+                </a>
+                {i < all.length - 1 && <span className="footer-meridian__corridor-sep" aria-hidden="true">·</span>}
+              </span>
+            ))}
+          </div>
+        )}
 
         {/* Institutional copyright, regulatory authority & legal directory */}
         <div className="footer-meridian__copy">

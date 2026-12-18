@@ -40,7 +40,7 @@ export const partnership = {
 export const model = [
   { n: "01", title: "The School Builds to Spec", line: "Your institution provides the demarcated campus footprint and builds the riding arena and 6-stall block to BSAH’s safety and civil specification." },
   { n: "02", title: "BSAH Runs the Programme", line: "Ex-cavalry instructors, certified school-master horses, daily veterinary care, tack, safety gear, and STPCI/EFI curriculum delivery." },
-  { n: "03", title: "Gated Commercial Terms", line: "Institutional revenue-share slabs and campus yield projections are unlocked strictly inside the School Board & Partnership Brief via your school’s Board Access Code." },
+  { n: "03", title: "Gated Commercial Terms", line: "Partnership terms and campus yield projections are unlocked strictly inside the School Board & Partnership Brief via your school’s Board Access Code." },
 ];
 
 export const seals = [

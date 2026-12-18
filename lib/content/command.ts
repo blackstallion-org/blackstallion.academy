@@ -30,7 +30,7 @@ export const knowledge: Entry[] = [
   },
   {
     id: "capex",
-    ask: "How does the school revenue share work?",
+    ask: "How does the school partnership work?",
     query: "What is the financial model for partner school boards?",
     keywords: ["roi", "payback", "return", "revenue", "share", "earn", "income", "capex", "financial", "model", "fund", "slab", "tier", "tiers"],
     answer:

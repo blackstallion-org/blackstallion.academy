@@ -1,11 +1,12 @@
 import { director } from "@/lib/content/director";
-import { corridors, entity } from "@/lib/content/site";
+import { corridors, entity, liveSocial } from "@/lib/content/site";
 import { absoluteUrl, SITE_NAME, SITE_SHORT_NAME, SITE_URL } from "@/lib/seo/site";
 
 /**
  * Structured data (schema.org JSON-LD) built only from facts the site already prints (lib/content). Nothing here may be
- * invented for search engines: no street address, phone, ratings, prices, social profiles or event dates until the owner
- * supplies them (docs/SEO.md lists what to add once they exist). Hyderabad is the only place named (owner, 29 Nov 2026).
+ * invented for search engines: no street address, ratings, prices or event dates until the owner supplies them (docs/SEO.md
+ * lists what to add once they exist). Hyderabad is the only place named (owner, 29 Nov 2026). Since 18 Dec 2026 (chairman's
+ * message): the official telephone, printed in the footer and on /contact, and `sameAs` for the social profiles that are live.
  */
 
 type Json = Record<string, unknown>;
@@ -19,7 +20,8 @@ const email = corridors.find((c) => c.id === "general")?.email;
 export function organizationJsonLd(): Json {
   return {
     "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
+    // An academy and the place it teaches riding (SportsActivityLocation is a LocalBusiness), so local searches can match it.
+    "@type": ["EducationalOrganization", "SportsActivityLocation"],
     "@id": ORGANIZATION_ID,
     name: SITE_NAME,
     alternateName: [SITE_SHORT_NAME, "BSAH"],
@@ -31,11 +33,13 @@ export function organizationJsonLd(): Json {
       "An equestrian academy for school-age children in India: horse riding, classical horsemanship and tent pegging, taught by former cavalry instructors on Marwari horses.",
     slogan: `${entity.motto} (${entity.mottoEn})`,
     ...(email ? { email } : {}),
+    telephone: entity.phone,
+    ...(liveSocial().length ? { sameAs: liveSocial().map((p) => p.url) } : {}),
     address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
     areaServed: { "@type": "Country", name: "India" },
     founder: { "@type": "Person", name: director.name, jobTitle: director.title, url: absoluteUrl("/director") },
     parentOrganization: { "@type": "Organization", name: "Vicarius Infinitum Holdings Private Limited" },
-    knowsAbout: ["Horse riding", "Equestrian education", "Classical horsemanship", "Tent pegging", "Marwari horse"],
+    knowsAbout: ["Horse riding", "Horse riding for children", "Equestrian education", "Classical horsemanship", "Tent pegging", "Marwari horse"],
   };
 }
 
