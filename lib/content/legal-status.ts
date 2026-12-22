@@ -1,7 +1,7 @@
 /**
- * Publication switch for the draft legal pages (/terms, /refunds, /safeguarding).
+ * Publication switch for the draft legal pages (/terms, /refunds, /safeguarding, /app-privacy).
  *
- * The three pages are working drafts: they carry "[OWNER TO FILL: …]" markers and a draft banner. The owner's standing
+ * The pages are working drafts: they carry "[OWNER TO FILL: …]" markers and a draft banner. The owner's standing
  * rule (1 Dec 2026) is that visitors never see editorial or production notes, so until counsel signs the pages off they
  * are NOT public: each route answers "not found", and the footer and the sitemap leave them out.
  *
@@ -13,4 +13,4 @@
 export const LEGAL_DRAFTS_PUBLISHED: boolean = false;
 
 /** The draft pages' addresses, in footer order. */
-export const LEGAL_DRAFT_PATHS = ["/terms", "/refunds", "/safeguarding"] as const;
+export const LEGAL_DRAFT_PATHS = ["/terms", "/refunds", "/safeguarding", "/app-privacy"] as const;
