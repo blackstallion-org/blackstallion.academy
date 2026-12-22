@@ -331,7 +331,7 @@ export const hq = {
   hours: "Monday – Saturday, 09:00 – 18:00 IST",
 } as const;
 
-/** The three public inboxes (owner's blueprint, 28 Nov 2026). Every public address on the site is one of these (privacy@ only on /privacy). */
+/** The three public inboxes (owner's blueprint, 28 Nov 2026). Every public address on the site is one of these (privacy@ only on /privacy, /app-privacy and /delete-account). */
 export const corridors = [
   { id: "general", title: "General & Press", email: "contact@blackstallion.academy" },
   { id: "partners", title: "School Trustees & Principals", email: "partners@blackstallion.academy" },
@@ -350,6 +350,7 @@ export const legalNav: NavMenuLink[] = links([
         { label: "Terms", href: "/terms" },
         { label: "Refunds", href: "/refunds" },
         { label: "Safeguarding", href: "/safeguarding" },
+        { label: "App privacy", href: "/app-privacy" },
       ]
     : []),
   { label: "Film credits", href: "/worlds/credits" },

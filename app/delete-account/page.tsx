@@ -9,11 +9,16 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Draft text from the app repo, docs/release/ACCOUNT_DELETION_PAGE.md (web page version), verbatim. Values not yet decided stay "[to be filled]". */
+/**
+ * Draft text. It follows the app repo, docs/release/ACCOUNT_DELETION_PAGE.md ("Corrected web page text"), and the words on the
+ * app's own Delete account screen: a request the academy completes by hand, never "immediately". Values not yet decided stay
+ * "[to be filled]".
+ */
 const TO_FILL = "[to be filled]";
-const DRAFT_DATE = "15 December 2026";
+const DRAFT_DATE = "22 December 2026";
+const PRIVACY_EMAIL = "privacy@blackstallion.academy";
 
-const steps = ["Open BSAH on your phone.", "Go to Settings (gear icon).", "Scroll to Delete Account.", "Follow the on-screen instructions."];
+const steps = ["Open BSAH on your phone and sign in.", "Go to Settings, then Delete account.", "Type the confirmation word and press Request deletion.", "Keep the reference number. You can follow the request on the same screen."];
 
 export default function DeleteAccountPage() {
   return (
@@ -39,24 +44,22 @@ export default function DeleteAccountPage() {
       <section className="mt-12" aria-labelledby="by-email">
         <h2 id="by-email" className="t-voice text-2xl text-bone">If you cannot open the app</h2>
         <p className="mt-4 leading-relaxed text-sand">
-          Email {TO_FILL} (privacy contact email) with the subject line &ldquo;Account Deletion Request&rdquo; and include the email address associated with your account.
-          We will process your request within {TO_FILL} business days.
+          Write to <a href={`mailto:${PRIVACY_EMAIL}?subject=Account%20deletion%20request`} className="text-gold underline underline-offset-2 hover:text-bone">{PRIVACY_EMAIL}</a> from
+          the address you sign in with, with the subject &ldquo;Account deletion request&rdquo;.
         </p>
       </section>
 
       <section className="mt-12" aria-labelledby="what-happens">
         <h2 id="what-happens" className="t-voice text-2xl text-bone">What happens to your data</h2>
         <p className="mt-4 leading-relaxed text-sand">
-          Deleting your account will permanently remove your personal data from BSAH, including your name, email address, and sign-in credentials.
+          The academy reviews each request and completes it by hand, within {TO_FILL} days. Nothing is deleted the moment you ask.
         </p>
         <ul className="mt-4 list-disc space-y-3 pl-6 leading-relaxed text-sand marker:text-brass">
-          <li><strong className="font-semibold text-bone">Your account</strong> is deactivated immediately and scheduled for permanent deletion.</li>
-          <li><strong className="font-semibold text-bone">Session records</strong> (scores, notes) that involve other people (instructors, cadets) may be retained in anonymised form for the academy&rsquo;s records, per our data retention policy.</li>
-          <li><strong className="font-semibold text-bone">Video clips</strong> of your child&rsquo;s sessions will be permanently deleted.</li>
-          <li><strong className="font-semibold text-bone">Consent records</strong> are retained as an audit trail for a limited period, as required by our legal obligations, then permanently deleted.</li>
-          <li><strong className="font-semibold text-bone">Care logs and attendance records</strong> (for staff accounts) may be retained in anonymised form for the hub&rsquo;s operational records.</li>
+          <li><strong className="font-semibold text-bone">Your account.</strong> When the request is completed, your sign-in is closed and your profile and contact details are deleted.</li>
+          <li><strong className="font-semibold text-bone">Your child&rsquo;s records.</strong> Academy records about your children are not deleted by this request. To ask about them, write to the address above.</li>
+          <li><strong className="font-semibold text-bone">Records we must keep.</strong> Records the law requires us to keep, such as payment records, are kept only for as long as the law requires: {TO_FILL}.</li>
         </ul>
-        <p className="mt-4 leading-relaxed text-sand">This action cannot be undone once the deletion is completed. You can cancel a pending request from Settings before it is processed.</p>
+        <p className="mt-4 leading-relaxed text-sand">You can cancel in the app while the request is waiting for review. A completed deletion cannot be undone.</p>
       </section>
 
       <p className="mt-16 flex flex-wrap gap-x-8 gap-y-4">

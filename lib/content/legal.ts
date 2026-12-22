@@ -2,7 +2,7 @@ import { entity } from "@/lib/content/site";
 import { inr, priceLabel, total } from "@/lib/content/pricing";
 
 /**
- * Draft legal pages: /terms, /refunds, /safeguarding (Lane 5, 8 Dec 2026).
+ * Draft legal pages: /terms, /refunds, /safeguarding (Lane 5, 8 Dec 2026) and /app-privacy (22 Dec 2026).
  * DRAFTS, waiting for legal review. Each page shows the DraftNotice banner. Text is drawn only from what the site already
  * promises (pricing.ts, the FAQ in academy.ts, /privacy, the safety answers in command.ts). Every fact the site does not yet
  * state is left as an "[OWNER TO FILL: …]" marker for the owner and counsel; never replace one with a guess.
@@ -11,7 +11,7 @@ import { inr, priceLabel, total } from "@/lib/content/pricing";
 
 export type LegalSection = { h: string; p: string[] };
 export type LegalPage = {
-  path: "/terms" | "/refunds" | "/safeguarding";
+  path: "/terms" | "/refunds" | "/safeguarding" | "/app-privacy";
   navLabel: string;
   eyebrow: string;
   title: string;
@@ -196,4 +196,96 @@ export const safeguarding: LegalPage = {
   ],
 };
 
-export const legalPages = [terms, refunds, safeguarding] as const;
+/**
+ * How the BSAH phone app handles personal data (22 Dec 2026). A draft for counsel. Every statement was checked against the
+ * app repository (docs/release/DATA_SAFETY_ANSWERS.md, its privacy guard test, the face check notice, the deletion screen)
+ * and the live project's settings. The app opens /privacy, so when counsel approves this text it moves into
+ * app/privacy/page.tsx (with a new notice version there and in app/actions.ts) and this draft page goes.
+ */
+export const appPrivacy: LegalPage = {
+  path: "/app-privacy",
+  navLabel: "App privacy",
+  eyebrow: "The BSAH app",
+  title: "How the BSAH app handles your details.",
+  description: "Draft privacy information for the BSAH phone app used by parents and staff of The Black Stallion Academy of Horsemanship.",
+  sections: [
+    {
+      h: "Who this covers",
+      p: [
+        `The BSAH app is run by ${entity.operator} ("BSAH", "we"). It is for parents, legal guardians and academy staff, who must be adults. Children do not have accounts; the details about them are entered by their parents or by our staff.`,
+      ],
+    },
+    {
+      h: "Your account",
+      p: ["We keep your name, your e-mail address and an account number so that you can sign in and see only what belongs to you."],
+    },
+    {
+      h: "Your child's details",
+      p: [
+        "When you apply for a place we ask for your child's name and date of birth, the programme you want and a photo of a document that proves their age. The school, class, riding experience and medical notes are optional.",
+        "Medical notes and the proof of age can be read only by you and the academy's admissions team.",
+        "Our instructors record attendance, assessments and notes about your child's sessions. You and authorised academy staff can see them.",
+      ],
+    },
+    {
+      h: "Session clips and photos of children",
+      p: [
+        "An instructor can record a short clip of a session only if you have given consent in the app. Clips have no sound. You can withdraw consent at any time in the app; clips are then hidden.",
+        `How long hidden clips are kept after you withdraw consent: ${fill("the period, approved by counsel")}.`,
+      ],
+    },
+    {
+      h: "Camera, location and microphone",
+      p: [
+        "The camera is used only when you press a button that needs it. The app never asks for the microphone, your contacts or your photo library.",
+        "Location is used for staff only, at the moment they punch in or send proof of a care task, to show the work was done at the yard. It is never used in the background, and never for parents.",
+      ],
+    },
+    {
+      h: "Face check for staff",
+      p: [
+        "Staff may choose to use a face check when they punch in. It is never used for children or parents. The phone turns the face into 128 numbers. They are kept in the phone's locked storage, with an encrypted copy on our server. They are not a photo.",
+        "The comparison happens on the phone. If it does not match, one photo can go to a manager for review. The numbers are deleted when the person withdraws or leaves, or after a period without use that is stated in the app's notice. Anyone who says no can punch in without it.",
+        `How long a review photo is kept: ${fill("the period, approved by counsel")}.`,
+      ],
+    },
+    {
+      h: "Features that are not switched on",
+      p: [
+        "No payment is taken in the app. Phone notifications and riding-posture suggestions are not switched on. We will update this page before we switch any of them on.",
+      ],
+    },
+    {
+      h: "Crash reports",
+      p: [
+        "If the app fails, it sends a technical report to our provider, Sentry, in the United States, so that we can fix the fault. The app removes e-mail addresses, phone numbers, account numbers and the fields that hold names before it sends the report.",
+        "The app has no advertising and no tracking.",
+      ],
+    },
+    {
+      h: "Where it is stored",
+      p: [
+        "App data is stored with Supabase in the Northeast Asia (Seoul) region. Photos, clips and documents are in private storage and open only through links that expire after two minutes. Data is encrypted while it travels.",
+        "Work that has not been sent yet is kept on your phone until it is sent.",
+      ],
+    },
+    {
+      h: "How long we keep it",
+      p: [`Accounts, children's records, session records and documents: ${fill("the period for each, with its legal basis, approved by counsel")}.`],
+    },
+    {
+      h: "Deleting your account",
+      p: [
+        "In the app, open Settings, then Delete account. The academy reviews each request and completes it by hand. You get a reference and can cancel while the request is waiting for review. The delete account page explains what is deleted and what is kept.",
+      ],
+    },
+    {
+      h: "Your rights and contact",
+      p: [
+        "The rights and the contact address in our privacy notice apply to the app too: privacy@blackstallion.academy, Grievance & Data Protection Desk.",
+      ],
+    },
+  ],
+};
+
+export const legalPages = [terms, refunds, safeguarding, appPrivacy] as const;

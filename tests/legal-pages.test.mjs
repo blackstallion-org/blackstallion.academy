@@ -1,4 +1,4 @@
-// Draft legal pages (Lane 5, 8 Dec 2026): /terms, /refunds and /safeguarding exist, carry the visible draft banner, are linked
+// Draft legal pages (Lane 5, 8 Dec 2026; /app-privacy 22 Dec 2026): /terms, /refunds, /safeguarding and /app-privacy exist, carry the visible draft banner, are linked
 // from the footer small print and listed in the sitemap, and never invent a fact the site does not already state.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -59,4 +59,12 @@ test("missing facts are left for the owner, not invented", () => {
   assert.match(text, /by the 5th of each month/);
   assert.match(text, /30 days' written notice/);
   assert.match(text, /no payment is taken on this website/i);
+});
+
+test("the delete-account page keeps to what the app does: a request the academy completes by hand", async () => {
+  const src = await read("app/delete-account/page.tsx");
+  assert.match(src, /completes it by hand/);
+  assert.match(src, /are not deleted by this request/, "children's records stay, as the app says");
+  assert.doesNotMatch(src, /deactivated immediately|permanently remove/, "no promise the app does not keep");
+  assert.match(src, /data-legal-draft/, "the draft banner stays until counsel approves the text");
 });
